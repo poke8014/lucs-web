@@ -13,6 +13,7 @@ src/
     tangtherapeutics/   # /tangtherapeutics — Tang Therapeutics massage business
       layout.tsx
       page.tsx
+      BookingEmbed.tsx  # client component — Cal.com inline booking (60 / 75 min)
     sunshower/          # /sunshower — Pollinator garden project hub
       layout.tsx
       page.tsx

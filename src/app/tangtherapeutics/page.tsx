@@ -1,4 +1,4 @@
-import Script from 'next/script'
+import BookingEmbed from './BookingEmbed'
 
 const SERVICES = [
   {
@@ -347,15 +347,7 @@ export default function MassagePage() {
             just unavailable.
           </p>
 
-          <div
-            className="calendly-inline-widget"
-            data-url="https://calendly.com/lucttang/30min?hide_event_type_details=1"
-            style={{ minWidth: '320px', height: '750px', overflow: 'hidden' }}
-          />
-          <Script
-            src="https://assets.calendly.com/assets/external/widget.js"
-            strategy="lazyOnload"
-          />
+          <BookingEmbed />
         </div>
       </section>
 
