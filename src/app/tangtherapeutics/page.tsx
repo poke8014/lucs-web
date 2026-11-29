@@ -1,22 +1,17 @@
 import BookingEmbed from './BookingEmbed'
+import { SCHEDULES, SESSIONS } from './sessions'
 
 const SERVICES = [
   {
     name: 'Swedish Massage',
     description:
-      'A gentle, flowing massage that eases tension, improves circulation, and invites deep relaxation. A great starting point — no experience needed.',
+      'A gentle, flowing massage that eases tension, improves circulation, and invites deep relaxation. A great starting point, with no experience needed.',
   },
   {
     name: 'Deep Tissue',
     description:
       'Sustained, focused pressure that reaches deeper layers of muscle. Ideal for chronic tension, postural patterns, or areas that need real attention.',
   },
-]
-
-const AVAILABILITY = [
-  { day: 'Friday', hours: '5:00 pm – 8:00 pm' },
-  { day: 'Saturday', hours: '9:00 am – 5:00 pm' },
-  { day: 'Sunday', hours: '9:00 am – 5:00 pm' },
 ]
 
 export default function MassagePage() {
@@ -80,7 +75,7 @@ export default function MassagePage() {
           marginBottom: '1.5rem',
           fontWeight: 500,
         }}>
-          Therapeutic Massage &amp; Bodywork
+          Mobile Therapeutic Massage &amp; Bodywork
         </p>
 
         <h1 style={{
@@ -104,7 +99,7 @@ export default function MassagePage() {
           marginBottom: '0.75rem',
         }}>
           Massage should not be a luxury, but a regular part of
-          taking care of yourself. Every session is tailored to what your body needs.
+          taking care of yourself. I come to you, and every session is tailored to what your body needs.
         </p>
 
         <p style={{
@@ -216,25 +211,59 @@ export default function MassagePage() {
                   fontSize: '0.95rem',
                   color: '#7A5C4A',
                   lineHeight: 1.75,
-                  marginBottom: '1.5rem',
                }}>
                   {service.description}
                 </p>
-                <span style={{
-                  display: 'inline-block',
-                  background: '#F2E5D7',
-                  color: '#9C7560',
-                  padding: '0.35rem 0.9rem',
-                  borderRadius: '2rem',
-                  fontSize: '0.78rem',
-                  fontWeight: 500,
-                  letterSpacing: '0.05em',
-                }}>
-                  Pricing coming soon
-                </span>
               </div>
             ))}
           </div>
+
+          <h3 style={{
+            fontFamily: 'var(--font-heading, Georgia, serif)',
+            fontSize: 'clamp(1.6rem, 3vw, 2.1rem)',
+            fontWeight: 500,
+            color: '#3D2B1F',
+            margin: '3.5rem 0 0.75rem',
+          }}>
+            Pricing
+          </h3>
+          <p style={{ color: '#7A5C4A', marginBottom: '1rem', maxWidth: '62ch', lineHeight: 1.7 }}>
+            You pay for the length of your massage, not the style. I always tailor the
+            session to your needs, whether that&apos;s full-body relaxation or targeted work.
+          </p>
+          <p style={{ color: '#7A5C4A', marginBottom: '2rem', maxWidth: '62ch', lineHeight: 1.7 }}>
+            If you want targeted work, I recommend 75 minutes. A 60-minute session with
+            targeted work will likely be a partial-body massage.
+          </p>
+
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+            gap: '1.25rem',
+          }}>
+            {SESSIONS.map((session) => (
+              <div
+                key={session.minutes}
+                style={{
+                  background: '#FFFCF8',
+                  border: '1px solid #E8DDD4',
+                  borderRadius: '1.25rem',
+                  padding: '2rem 1.75rem',
+                }}
+              >
+                <p style={{ fontSize: '1.35rem', color: '#3D2B1F' }}>
+                  <strong style={{ fontWeight: 700 }}>{session.minutes} minutes</strong>
+                  <span aria-hidden="true" style={{ color: '#B8917C', margin: '0 0.6rem' }}>·</span>
+                  <span>${session.price}</span>
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p style={{ fontSize: '0.875rem', color: '#7A5C4A', marginTop: '1.25rem', maxWidth: '62ch', lineHeight: 1.7 }}>
+            All sessions are mobile. A travel fee applies and is not included in the prices
+            above; the amount is still being finalized.
+          </p>
         </div>
       </section>
 
@@ -270,8 +299,8 @@ export default function MassagePage() {
             maxWidth: '52ch',
             lineHeight: 1.6,
           }}>
-            Sessions run Friday through Sunday. Booking ahead is recommended — same-week
-            slots go quickly.
+            Sessions are by appointment only, at your location. Weekday sessions must be booked
+            at least 3 days in advance and weekend sessions at least a week in advance.
           </p>
 
           <div style={{
@@ -279,9 +308,9 @@ export default function MassagePage() {
             gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
             gap: '1.25rem',
           }}>
-            {AVAILABILITY.map((slot) => (
+            {SCHEDULES.map((slot) => (
               <div
-                key={slot.day}
+                key={slot.slug}
                 style={{
                   background: '#FFFCF8',
                   border: '1px solid #E8DDD4',
@@ -296,7 +325,10 @@ export default function MassagePage() {
                   color: '#3D2B1F',
                   marginBottom: '0.5rem',
                 }}>
-                  {slot.day}
+                  {slot.label}
+                </p>
+                <p style={{ fontSize: '0.85rem', color: '#9C7560', marginBottom: '0.35rem' }}>
+                  {slot.days}
                 </p>
                 <p style={{
                   fontSize: '0.95rem',
@@ -332,20 +364,10 @@ export default function MassagePage() {
             fontSize: 'clamp(2rem, 4vw, 3rem)',
             fontWeight: 500,
             color: '#3D2B1F',
-            marginBottom: '0.75rem',
+            marginBottom: '2rem',
           }}>
             Reserve Your Time
           </h2>
-          <p style={{
-            color: '#9C7560',
-            fontSize: '1rem',
-            marginBottom: '2.5rem',
-            maxWidth: '52ch',
-            lineHeight: 1.6,
-          }}>
-            Only open slots are shown. Any time I&apos;m unavailable is blocked — no details,
-            just unavailable.
-          </p>
 
           <BookingEmbed />
         </div>
@@ -371,7 +393,7 @@ export default function MassagePage() {
           Tang Therapeutics
         </span>
         <p style={{ fontSize: '0.8rem', color: '#B8917C' }}>
-          © {new Date().getFullYear()} · Sessions available Fri – Sun
+          © {new Date().getFullYear()} · Mobile massage · Weekday evenings &amp; weekends
         </p>
       </footer>
 

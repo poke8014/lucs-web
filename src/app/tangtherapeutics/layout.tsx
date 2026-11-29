@@ -11,7 +11,7 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   title: 'Tang Therapeutics | Massage & Bodywork',
   description:
-    'Therapeutic massage services available Friday through Sunday. Deep tissue, Swedish, and more. Book your session today.',
+    'Mobile therapeutic massage, weekday evenings and weekends. Deep tissue, Swedish, and more. Book your session today.',
 }
 
 export default function MassageLayout({ children }: { children: React.ReactNode }) {
