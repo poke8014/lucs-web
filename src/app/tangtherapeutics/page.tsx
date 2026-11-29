@@ -20,10 +20,11 @@ export default function MassagePage() {
 
       {/* ── Nav ─────────────────────────────────────────────────────────── */}
       <nav style={{
-        padding: '1.5rem 2rem',
+        padding: '1.5rem clamp(1rem, 5vw, 2rem)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
+        gap: '0.75rem',
         background: '#FAF7F2',
         borderBottom: '1px solid #E8DDD4',
         position: 'sticky',
@@ -50,6 +51,8 @@ export default function MassagePage() {
             fontWeight: 500,
             textDecoration: 'none',
             letterSpacing: '0.03em',
+            whiteSpace: 'nowrap',
+            flexShrink: 0,
           }}
         >
           Book a Session
