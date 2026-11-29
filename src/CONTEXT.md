@@ -13,6 +13,8 @@ src/
     tangtherapeutics/   # /tangtherapeutics — Tang Therapeutics massage business
       layout.tsx
       page.tsx
+      BookingEmbed.tsx  # client component — Cal.com inline booking (weekday/weekend × 60/75 min)
+      sessions.ts       # prices, lengths, hours, Cal.com event slugs
     sunshower/          # /sunshower — Pollinator garden project hub
       layout.tsx
       page.tsx

@@ -40,6 +40,7 @@ Recurring workflows are packaged as project skills in [.claude/skills/](../.clau
 | Scripts: committed pipelines in `vault/scripts/`, scratch in `.firecrawl/` | Pipelines must be re-runnable by successors; raw scrape output and job files must never bloat the repo | **sunshower-scrape** skill |
 | Site profile: versioned localStorage (`sunshower.siteProfile.v1`), no auth dependency | The walkthrough must work before Supabase exists; `version` gates migrations and the shape maps 1:1 to a future `site_profiles` table (2026-07-04) | [planning/sunshower_site_inventory_mvp.md](../planning/sunshower_site_inventory_mvp.md) |
 | Unit tests via vitest (`npm test`), colocated `*.test.ts`, in CI | First test runner in the repo (2026-07-04); pure-logic modules (profile helpers) get tests, UI verification stays manual for now | `src/app/sunshower/site-inventory/site-inventory.test.ts` |
+| Tang Therapeutics booking is Cal.com, not Calendly | Calendly would not sync with Apple Calendar (2026-11-28). Event slugs, durations, hours and notice periods live in Cal.com; changing them there can break the embed or make the page text wrong | `src/app/tangtherapeutics/sessions.ts` + `page.tsx` |
 
 ## State of play (2026-07-02)
 
