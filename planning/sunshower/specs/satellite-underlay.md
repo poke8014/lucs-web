@@ -1,6 +1,6 @@
 # Sunshower — Bed Planner: Satellite Underlay (build spec)
 
-> **Status: BUILT 2026-07-11 (units S1–S3, branch `feat/bed-planner-satellite-underlay`) — ⚠️ sign-offs pending Luc's confirmation at PR review (bottom).** Written for future agents, same spec → build-record pattern as [sunshower_bed_planner_spec.md](sunshower_bed_planner_spec.md). This is a follow-on to the shipped bed planner (units A–I, PR #32): it reworks **only the base-map address on-ramp** (unit B's path 1). Nothing else in the planner changes.
+> **Status: BUILT 2026-07-11 (units S1–S3, branch `feat/bed-planner-satellite-underlay`) — ⚠️ sign-offs pending Luc's confirmation at PR review (bottom).** Written for future agents, same spec → build-record pattern as [specs/bed-planner.md](bed-planner.md). This is a follow-on to the shipped bed planner (units A–I, PR #32): it reworks **only the base-map address on-ramp** (unit B's path 1). Nothing else in the planner changes.
 
 **User-facing goal:** type your address and a real bird's-eye photo of your yard appears *under* the drawing surface — then trace your own boundary, house, fences, and tree canopies over it. Luc's direction (2026-07-07): the satellite view should sit under the user's sketch **instead of an auto-outline generator** — "this helps the user draw their own outline instead of our guess work, and also helps the user better visualize." Inspired by ShadeMap's satellite basemap; it pays off twice, because the unit-H sun/shade timelapse already renders above the underlay layer — shadows sweeping across a photo of *your actual yard* is the ShadeMap moment.
 
@@ -8,7 +8,7 @@
 
 ## Where this sits
 
-**What shipped (unit B, PR #32):** three base-map on-ramps. Path 1 (address) = Nominatim geocode → Overpass building-footprint fetch → an **auto-traced** rough boundary + building obstructions. It shipped *best-effort* because Overpass proved intermittent ([build record](sunshower_bed_planner_spec.md#build-record-all-units-ai-2026-07-0607)).
+**What shipped (unit B, PR #32):** three base-map on-ramps. Path 1 (address) = Nominatim geocode → Overpass building-footprint fetch → an **auto-traced** rough boundary + building obstructions. It shipped *best-effort* because Overpass proved intermittent ([build record](bed-planner.md#build-record-all-units-ai-2026-07-0607)).
 
 **The old spec predicted this design.** Its privacy-contract bullet: *"if no zero-cost parcel source proves workable, path 1 can degrade to 'fetch a satellite tile for the address, trace it yourself' (imagery in, no auto-parcel) without changing the privacy contract."* This spec promotes that from degradation path to **the** design — not because parcels failed, but because Luc prefers it: the auto-trace was our guesswork; the imagery is the user's own eyes.
 
@@ -32,7 +32,7 @@
    | Google Maps Static | ❌ **ToS prohibits tracing building outlines** and caching content | ❌ | — | ruled out |
    | Santa Clara County 6″ ortho | *unverified* — public REST endpoint not confirmed | *unverified* | likely none | 0.15 m — would beat everything; verify manually before relying on it |
 
-   Ladder at runtime: `NEXT_PUBLIC_MAPBOX_TOKEN` set → Mapbox; unset or fetch fails → NAIP (with a "photo may be blurry — trace the big shapes" expectation-setter); both fail → the existing friendly fallback to upload/rectangle. The Mapbox token is the app's **first browser-exposed API key** — but Mapbox is already the planned stack addition for the Phase-2 range map ([tech-stack.md](sunshower/tech-stack.md)), so the account/token would exist eventually anyway; this just moves it earlier.
+   Ladder at runtime: `NEXT_PUBLIC_MAPBOX_TOKEN` set → Mapbox; unset or fetch fails → NAIP (with a "photo may be blurry — trace the big shapes" expectation-setter); both fail → the existing friendly fallback to upload/rectangle. The Mapbox token is the app's **first browser-exposed API key** — but Mapbox is already the planned stack addition for the Phase-2 range map ([tech-stack.md](../tech-stack.md)), so the account/token would exist eventually anyway; this just moves it earlier.
 4. **Snapshot persistence: keep-by-default, visibly optional, raster-only.** The fetched image is stored in the `blobs` store exactly like a path-2 upload — because it carries the *same information* as the satellite screenshot the privacy contract already blesses users to upload themselves; the user initiating the fetch by typing their address is the consent moment. A visible toggle at fetch time ("Keep this photo with your plan — or keep only your tracing") lets the privacy-sensitive opt out, in which case the underlay lives for the session and the saved plan carries geometry only. What is **never** persisted, toggle or not: the address, lat/lng, tile coordinates, zoom, or provider URL — raster pixels and an attribution string only. Nothing machine-readable about location touches the saved document.
 
 ## Anti-goals
@@ -45,7 +45,7 @@
 
 ## Data contract (diff)
 
-One field on `BaseMap` ([types.ts](../src/app/sunshower/bed-planner/types.ts)):
+One field on `BaseMap` ([types.ts](../../../src/app/sunshower/bed-planner/types.ts)):
 
 ```ts
 interface BaseMap {
@@ -75,7 +75,7 @@ New `src/app/sunshower/bed-planner/satelliteFetch.ts`, pure parts unit-tested:
 
 ## Deletion list (from the 2026-07-07 code recon)
 
-In [addressImport.ts](../src/app/sunshower/bed-planner/addressImport.ts): `fetchBuildingRings()` (L133–161), the Overpass step + failure branches (L81–99), the feet-space projection step (L101–126), `ringArea()` (L163–171), constants `OVERPASS`/`SEARCH_RADIUS_M`/`PAD_FT` (L41–43), and the now-unused `boundingBox`/`latLngRingToFeet` imports. **Keep:** the `importAddress()` shell + abort handling, `NOMINATIM`, the geocode error copy. `AddressImportSuccess` reshapes from `{boundary, widthFt, heightFt, obstructions}` to the fetched-image result (`imageKey`, extent, attribution). `AddressPanel.run()` (`BaseMapStep.tsx:287–294`) writes the new patch. `baseMapMath.ts`'s `latLngRingToFeet`/`boundingBox` stay (tested, harmless, and useful if geo ever returns); their `addressImport` call sites go.
+In [addressImport.ts](../../../src/app/sunshower/bed-planner/addressImport.ts): `fetchBuildingRings()` (L133–161), the Overpass step + failure branches (L81–99), the feet-space projection step (L101–126), `ringArea()` (L163–171), constants `OVERPASS`/`SEARCH_RADIUS_M`/`PAD_FT` (L41–43), and the now-unused `boundingBox`/`latLngRingToFeet` imports. **Keep:** the `importAddress()` shell + abort handling, `NOMINATIM`, the geocode error copy. `AddressImportSuccess` reshapes from `{boundary, widthFt, heightFt, obstructions}` to the fetched-image result (`imageKey`, extent, attribution). `AddressPanel.run()` (`BaseMapStep.tsx:287–294`) writes the new patch. `baseMapMath.ts`'s `latLngRingToFeet`/`boundingBox` stay (tested, harmless, and useful if geo ever returns); their `addressImport` call sites go.
 
 ## Unit H synergy (the ShadeMap payoff)
 
@@ -107,4 +107,4 @@ MVP = all three; S1 ∥ nothing, it's the spike-shaped unit — if Mapbox static
 
 ## References
 
-[sunshower_bed_planner_spec.md](sunshower_bed_planner_spec.md) (unit B, privacy contract, build record) · [ops/HANDOFF.md → invariant 9](../ops/HANDOFF.md) · [tech-stack.md](sunshower/tech-stack.md) (planned Mapbox) · code seams: [addressImport.ts](../src/app/sunshower/bed-planner/addressImport.ts) · [BaseMapStep.tsx](../src/app/sunshower/bed-planner/BaseMapStep.tsx) · [blobStore.ts](../src/app/sunshower/bed-planner/blobStore.ts) · [types.ts](../src/app/sunshower/bed-planner/types.ts) · research sources: [Mapbox Static Images API](https://docs.mapbox.com/api/maps/static-images/) · [Mapbox caching terms](https://docs.mapbox.com/help/dive-deeper/api-caching/) · [USGS NAIP ImageServer](https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer) · [ShadeMap](https://shademap.app/about/)
+[specs/bed-planner.md](bed-planner.md) (unit B, privacy contract, build record) · [ops/HANDOFF.md → invariant 9](../../../ops/HANDOFF.md) · [tech-stack.md](../tech-stack.md) (planned Mapbox) · code seams: [addressImport.ts](../../../src/app/sunshower/bed-planner/addressImport.ts) · [BaseMapStep.tsx](../../../src/app/sunshower/bed-planner/BaseMapStep.tsx) · [blobStore.ts](../../../src/app/sunshower/bed-planner/blobStore.ts) · [types.ts](../../../src/app/sunshower/bed-planner/types.ts) · research sources: [Mapbox Static Images API](https://docs.mapbox.com/api/maps/static-images/) · [Mapbox caching terms](https://docs.mapbox.com/help/dive-deeper/api-caching/) · [USGS NAIP ImageServer](https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer) · [ShadeMap](https://shademap.app/about/)

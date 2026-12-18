@@ -5,13 +5,13 @@ Sunshower is organized around the actual sequence a gardener moves through, not 
 | Phase | Goal | App content | Status |
 |---|---|---|---|
 | **1. Cleanup & prep** | Identify what's in the yard, decide keep/remove, prepare beds for planting. | Weed/invasive ID, cleanup methods, soil prep for natives, timing windows. | Closed 2026-05-18 — polish only. |
-| **2. Plant selection & sourcing** | Choose the right natives for the user's site; find them at nurseries. | Plant database, native range map, nursery finder, native/non-native/invasive tiering. | **Active** — 150 Calscape natives live; build spec ready ([../sunshower_plant_selector_spec.md](../sunshower_plant_selector_spec.md)); enrichment scrape in flight. |
-| **3. Garden planning tools** | Lay out beds, place plants, design for bloom succession and visual structure. | Layout planner, companion planting, bloom-season visualizer. | **Build spec ready** (2026-07-05): [../sunshower_bed_planner_spec.md](../sunshower_bed_planner_spec.md). |
+| **2. Plant selection & sourcing** | Choose the right natives for the user's site; find them at nurseries. | Plant database, native range map, nursery finder, native/non-native/invasive tiering. | **Active** — 150 Calscape natives live; build spec ready ([specs/plant-selector.md](specs/plant-selector.md)); enrichment scrape in flight. |
+| **3. Garden planning tools** | Lay out beds, place plants, design for bloom succession and visual structure. | Layout planner, companion planting, bloom-season visualizer. | **Build spec ready** (2026-07-05): [specs/bed-planner.md](specs/bed-planner.md). |
 | **4. Ongoing care** | Seasonal calendar, lifecycle care, alerts for critical windows. | Seasonal care guide, per-plant care timelines. | Future. |
 
 Phases overlap in research and content — but the content order and UX entry point mirror this sequence. A user who lands on the app should be able to start at Phase 1 if their yard is overgrown, or skip ahead if they've already cleared their planting area.
 
-**The phase sequence runs per *section*, not per yard (direction set 2026-07-03).** Most users can't tackle the whole yard at once. The saved garden plan holds the master layout (the finished look); each **section** moves through cleanup → prep → selection → planting on its own timeline, and different sections can sit at different phases simultaneously. This matches how experienced native gardeners actually work — bounded areas, "only clear what you have plants for," momentum from finished small patches ([vault/concepts/phased-planting.md](../../vault/concepts/phased-planting.md), [vault/synthesis/garden-planning-flow-signals.md](../../vault/synthesis/garden-planning-flow-signals.md)). Full rationale in [CONTEXT.md → Direction set 2026-07-03](CONTEXT.md#direction-set-2026-07-03--density-sectioning-saved-plans). Build order across the phases is tracked as milestones M0–M7 in the [backlog → Roadmap — planning-flow milestones](../sunshower_backlog.md) (added 2026-07-03; next up: the M2 site-inventory editor).
+**The phase sequence runs per *section*, not per yard (direction set 2026-07-03).** Most users can't tackle the whole yard at once. The saved garden plan holds the master layout (the finished look); each **section** moves through cleanup → prep → selection → planting on its own timeline, and different sections can sit at different phases simultaneously. This matches how experienced native gardeners actually work — bounded areas, "only clear what you have plants for," momentum from finished small patches ([vault/concepts/phased-planting.md](../../vault/concepts/phased-planting.md), [vault/synthesis/garden-planning-flow-signals.md](../../vault/synthesis/garden-planning-flow-signals.md)). Full rationale in [CONTEXT.md → Direction set 2026-07-03](CONTEXT.md#direction-set-2026-07-03--density-sectioning-saved-plans). Build order across the phases is tracked as milestones M0–M7 in the [backlog → Roadmap — planning-flow milestones](backlog.md) (added 2026-07-03; next up: the M2 site-inventory editor).
 
 ---
 
@@ -35,7 +35,7 @@ Help a user with any yard state — overgrown, weedy, partially planted, or bare
 
 `vault/concepts/` has since been built out (19 pages as of 2026-07-02). Phase-1-relevant pages that exist: [site-inventory](../../vault/concepts/site-inventory.md), [soil-basics](../../vault/concepts/soil-basics.md), [planting-technique](../../vault/concepts/planting-technique.md) (incl. cardboard/black-plastic suppression), [cal-ipc-scoring](../../vault/concepts/cal-ipc-scoring.md), [vegetative-spread](../../vault/concepts/vegetative-spread.md), [wildlife-coexistence](../../vault/concepts/wildlife-coexistence.md).
 
-Still unbuilt from the originally anticipated set: removal-methods/sheet-mulching, soil-prep-for-natives, ca-planting-window — tracked as the 📋 "Phase-1 management concepts" item in [../sunshower_backlog.md](../sunshower_backlog.md).
+Still unbuilt from the originally anticipated set: removal-methods/sheet-mulching, soil-prep-for-natives, ca-planting-window — tracked as the 📋 "Phase-1 management concepts" item in [backlog.md](backlog.md).
 
 ### Priority sources to ingest
 
@@ -52,7 +52,7 @@ Full list in [resources.md](resources.md). Highest priority:
 - Cleanup-method comparison: pros/cons by yard state, time, effort, season.
 - Timing reminders tied to user's region (e.g., "for Bay Area zone 9b, ideal sheet-mulching window is...").
 
-Live Phase 1 MVP: [/sunshower/cleanup-plan](../../src/app/sunshower/cleanup-plan/page.tsx). GUI MVP backlog: [../sunshower_gui_mvp.md](../sunshower_gui_mvp.md).
+Live Phase 1 MVP: [/sunshower/cleanup-plan](../../src/app/sunshower/cleanup-plan/page.tsx). GUI MVP backlog: [specs/gui-mvp.md](specs/gui-mvp.md).
 
 ---
 
@@ -131,7 +131,7 @@ Full list in [resources.md](resources.md). Highest priority:
 
 Help users lay out beds and place plants thoughtfully, accounting for site conditions, mature plant size, bloom succession, and visual structure.
 
-**Built (2026-07-07):** the bed planner ships at [/sunshower/bed-planner](../../src/app/sunshower/bed-planner) — base map (image-upload / address-import / rectangle on-ramps), paths-first sectioning, per-section density style + phase order, layered placement (individual/drift/matrixFill) with quantities, a plan checker, and a season scrubber whose **sun/shade timelapse** replaces the year of yard-watching. Multi-draft, forkable, JSON export/import; a mobile read-mode for the nursery and the yard. Spec + build record (incl. the unit-H solar-math and unit-B address-import spike verdicts): [../sunshower_bed_planner_spec.md](../sunshower_bed_planner_spec.md), units A–I. The grown-in three.js view was split out at sign-off into its own requirement ([backlog → App/UI](../sunshower_backlog.md)); the subsections below remain the phase's concept-level framing.
+**Built (2026-07-07):** the bed planner ships at [/sunshower/bed-planner](../../src/app/sunshower/bed-planner) — base map (image-upload / address-import / rectangle on-ramps), paths-first sectioning, per-section density style + phase order, layered placement (individual/drift/matrixFill) with quantities, a plan checker, and a season scrubber whose **sun/shade timelapse** replaces the year of yard-watching. Multi-draft, forkable, JSON export/import; a mobile read-mode for the nursery and the yard. Spec + build record (incl. the unit-H solar-math and unit-B address-import spike verdicts): [specs/bed-planner.md](specs/bed-planner.md), units A–I. The grown-in three.js view was split out at sign-off into its own requirement ([backlog → App/UI](backlog.md)); the subsections below remain the phase's concept-level framing.
 
 ### Garden layout planner
 
@@ -160,7 +160,7 @@ The community's layout heuristics — tall-back/short-front, odd-number groups, 
 
 ### Site inventory & bubble drawing
 
-**Site inventory has moved forward:** it now ships as an app surface *between Phases 1 and 2* — the guided walkthrough at `/sunshower/site-inventory` (built 2026-07-04, spec: [sunshower_site_inventory_mvp.md](../sunshower_site_inventory_mvp.md)). It produces the localStorage `SiteProfile` that both the [Phase-2 selector](../sunshower_plant_selector_spec.md) and the [Phase-3 bed planner](../sunshower_bed_planner_spec.md) consume. What remains Phase-3 territory is the drawing side: base map + zone painting, sketch/address import, and bubble-drawing iteration on top of that profile — all specified in the [bed planner spec](../sunshower_bed_planner_spec.md).
+**Site inventory has moved forward:** it now ships as an app surface *between Phases 1 and 2* — the guided walkthrough at `/sunshower/site-inventory` (built 2026-07-04, spec: [specs/site-inventory.md](specs/site-inventory.md)). It produces the localStorage `SiteProfile` that both the [Phase-2 selector](specs/plant-selector.md) and the [Phase-3 bed planner](specs/bed-planner.md) consume. What remains Phase-3 territory is the drawing side: base map + zone painting, sketch/address import, and bubble-drawing iteration on top of that profile — all specified in the [bed planner spec](specs/bed-planner.md).
 
 The planning UX should embrace the iterative low-fidelity workflow documented in:
 
@@ -171,8 +171,8 @@ Implications: layout creation should be lightweight, with easy duplication of va
 
 ### Open questions for this phase
 
-- ~~Should the layout planner integrate with satellite/map view of the user's yard?~~ **Resolved (Luc, 2026-07-05): yes, optionally and privacy-guarded** — the planner offers an address-based rough-layout import as the low-effort base-map on-ramp, but the address is used once in-session and never saved, and address-free paths (upload / draw) stay first-class. Detail in [../sunshower_bed_planner_spec.md](../sunshower_bed_planner_spec.md) (Scope decision 1). (Community signal: GIS/satellite screenshots are already the de-facto base map — see [vault/concepts/site-inventory.md](../../vault/concepts/site-inventory.md).)
-- ~~How specific should regional filtering go — city-level, ZIP, ecoregion?~~ **Resolved (Luc, 2026-07-05): ecoregion-level**, matching the `native.communities` / RPRP basis the [Phase-2 selector](../sunshower_plant_selector_spec.md) ranks on. (v1 fixed to South Bay per [ops/HANDOFF.md](../../ops/HANDOFF.md) invariant 8.)
+- ~~Should the layout planner integrate with satellite/map view of the user's yard?~~ **Resolved (Luc, 2026-07-05): yes, optionally and privacy-guarded** — the planner offers an address-based rough-layout import as the low-effort base-map on-ramp, but the address is used once in-session and never saved, and address-free paths (upload / draw) stay first-class. Detail in [specs/bed-planner.md](specs/bed-planner.md) (Scope decision 1). (Community signal: GIS/satellite screenshots are already the de-facto base map — see [vault/concepts/site-inventory.md](../../vault/concepts/site-inventory.md).)
+- ~~How specific should regional filtering go — city-level, ZIP, ecoregion?~~ **Resolved (Luc, 2026-07-05): ecoregion-level**, matching the `native.communities` / RPRP basis the [Phase-2 selector](specs/plant-selector.md) ranks on. (v1 fixed to South Bay per [ops/HANDOFF.md](../../ops/HANDOFF.md) invariant 8.)
 - Naturalistic-mode spacing numbers need an authoritative CA-native design source — the drift/density heuristics are currently community-sourced only ([vault/concepts/plant-spacing.md](../../vault/concepts/plant-spacing.md) flags the gap).
 
 ---
@@ -202,7 +202,7 @@ The artifact that ties the phases together. Once a user has an idea, they can **
 - **One plan per yard; sections within the plan.** Each section carries its own phase state (cleaned / prepped / planted / established), its density style, its plant list, and its site-inventory labels (sun, moisture).
 - **Cheap to revise.** "Plans are always going to change and gardens will never be finished" is the community's top-voted sentiment ([vault/synthesis/garden-planning-flow-signals.md](../../vault/synthesis/garden-planning-flow-signals.md)) — revisions are per-section and lightweight, never a locked "final" document.
 - **Outcome log.** A per-plant record (thrived / struggled / died / moved) closes the loop: next season's recommendations weight what actually worked in *this* yard.
-- **Sequencing:** requires Supabase auth + user-data tables — tracked in the [backlog → App / Database](../sunshower_backlog.md); the plan model is sketched in [tech-stack.md](tech-stack.md).
+- **Sequencing:** requires Supabase auth + user-data tables — tracked in the [backlog → App / Database](backlog.md); the plan model is sketched in [tech-stack.md](tech-stack.md).
 
 ---
 

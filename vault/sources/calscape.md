@@ -111,7 +111,7 @@ How plant selection should work, per Luc — Calscape's own model is the referen
 - **Plant pairing** — suggest companions that go well together, via the `native.companions` graph (now extracted).
 - **Digestible batches** — present *fewer* plants at a time; progressive disclosure, small coherent groupings (lean on the companion graph + facet filters), not a 150-item dump.
 
-Tracked as a Phase-2 design item in [sunshower_backlog.md](../../planning/sunshower_backlog.md).
+Tracked as a Phase-2 design item in [backlog.md](../../planning/sunshower/backlog.md).
 
 ## Licensing posture
 

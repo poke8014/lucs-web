@@ -18,7 +18,7 @@ description: Finish and merge a unit of work in this repo — pre-merge checks, 
 
 ## 2. Closeout bookkeeping
 
-- **Backlog** ([planning/sunshower_backlog.md](../../../planning/sunshower_backlog.md)): flip 🚧 → ✅ with the date, then **move the line** to the matching section of `planning/sunshower_backlog_archive.md`. Update the **Current state** paragraph if the picture changed. The backlog carries no standalone ✅ items.
+- **Backlog** ([planning/sunshower/backlog.md](../../../planning/sunshower/backlog.md)): flip 🚧 → ✅ with the date, then **move the line** to the matching section of `planning/sunshower/backlog-archive.md`. Update the **Current state** paragraph if the picture changed. The backlog carries no standalone ✅ items.
 - **Vault log**: if you performed a wiki operation (ingest/lint/refactor/synthesis), append the `log.md` entry per [vault/CLAUDE.md → Log format](../../../vault/CLAUDE.md).
 - If your change alters an invariant or adds a decision, update [ops/HANDOFF.md](../../../ops/HANDOFF.md).
 

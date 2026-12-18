@@ -12,7 +12,7 @@ The canonical procedure is [vault/CLAUDE.md → Operations → Ingest](../../../
 0. Be on a task branch, never `main` (see the **start-task** skill) — vault edits merge through PRs like any other change.
 1. Read [vault/CLAUDE.md](../../../vault/CLAUDE.md) in full — schema, naming, frontmatter, the whole contract.
 2. Read the **last 2–3 entries of [vault/log.md](../../../vault/log.md)** (it's chronological; read the tail). Recent entries carry decisions and open threads the backlog doesn't — e.g. which schema questions were just resolved, what was deferred.
-3. Check [planning/sunshower_backlog.md](../../../planning/sunshower_backlog.md) — the source you're ingesting may be a tracked 📋 item. If so, flip it to 🚧 with yourself as owner.
+3. Check [planning/sunshower/backlog.md](../../../planning/sunshower/backlog.md) — the source you're ingesting may be a tracked 📋 item. If so, flip it to 🚧 with yourself as owner.
 
 ## The workflow (short form — full text in vault/CLAUDE.md)
 

@@ -1,6 +1,6 @@
 # Sunshower — Site-Inventory Walkthrough MVP
 
-> **Status: BUILT (2026-07-04, branch `feat/site-inventory-mvp`).** Detailed build plan for the backlog item *In-app site-inventory walkthrough* ([sunshower_backlog.md → Beginner-gardening ideas](sunshower_backlog.md#beginner-gardening-ideas-added-2026-05-15)). Modeled on the (closed) [sunshower_gui_mvp.md](sunshower_gui_mvp.md) — scope decisions locked up top, then parallelizable agent work packages.
+> **Status: BUILT (2026-07-04, branch `feat/site-inventory-mvp`).** Detailed build plan for the backlog item *In-app site-inventory walkthrough* ([backlog.md → Beginner-gardening ideas](../backlog.md#beginner-gardening-ideas-added-2026-05-15)). Modeled on the (closed) [specs/gui-mvp.md](gui-mvp.md) — scope decisions locked up top, then parallelizable agent work packages.
 >
 > **Build record (all four packages, done inline in one session):**
 > - **A — data layer:** `types.ts` (contract verbatim, no deviations), `profile.ts`, `useSiteProfile.ts`, 13 unit tests in `site-inventory.test.ts` (vitest added as devDep + `npm test` script — first test runner in the repo).
@@ -10,7 +10,7 @@
 
 **User-facing goal:** a user with a mostly-bare (or freshly cleaned-up) yard walks through a guided inventory of their site — feel, aspect, sun, wind, water/slope, utilities, sightlines, soil clues — and ends with a persistent **site profile**: the structured "what my yard offers" record that the Phase-2 plant selector will consume.
 
-Replaces the "coming soon" interstitial at [/sunshower/site-inventory](../src/app/sunshower/site-inventory/page.tsx) (shipped in PR #16 as the yard-state router's "mostly bare" destination). Content source of truth: [vault/concepts/site-inventory.md](../vault/concepts/site-inventory.md) + the pages it links.
+Replaces the "coming soon" interstitial at [/sunshower/site-inventory](../../../src/app/sunshower/site-inventory/page.tsx) (shipped in PR #16 as the yard-state router's "mostly bare" destination). Content source of truth: [vault/concepts/site-inventory.md](../../../vault/concepts/site-inventory.md) + the pages it links.
 
 ---
 
@@ -19,7 +19,7 @@ Replaces the "coming soon" interstitial at [/sunshower/site-inventory](../src/ap
 - **Shape: multi-step guided wizard.** One step per inventory dimension, progress indicator, every step skippable, ends in a site-profile summary. Not a single-page form, not a passive checklist.
 - **Persistence: localStorage.** No auth / no Supabase dependency. Profile survives revisits (the sun-map task alone spans a day). Schema is versioned and designed to map 1:1 onto a future Supabase `site_profiles` table. Single-device limitation accepted for MVP.
 - **No in-app visuals.** The app *prompts* the paper-sketch and hourly-photo methods; the user does them offline and enters the results as structured data (zone list, bearing, checkboxes). Sketch upload / drawing canvas are fast-follows, not MVP.
-- **Archetype step opens the flow.** The Rainer & West qualitative front-end (wander → squint → landscape-selection key → goal archetype) is step 1, ahead of the measured inventory. It's a 2–3 question dichotomous key and its output is exactly what anchors Phase-2 community selection ([vault/concepts/landscape-archetypes.md](../vault/concepts/landscape-archetypes.md): "the selection key is simple enough to encode as an app step").
+- **Archetype step opens the flow.** The Rainer & West qualitative front-end (wander → squint → landscape-selection key → goal archetype) is step 1, ahead of the measured inventory. It's a 2–3 question dichotomous key and its output is exactly what anchors Phase-2 community selection ([vault/concepts/landscape-archetypes.md](../../../vault/concepts/landscape-archetypes.md): "the selection key is simple enough to encode as an app step").
 - **Single yard, zone-granular.** One profile per browser for MVP. Sun zones (and sightline entries) are repeatable list items — that's the granularity the density-sectioning direction needs later; no multi-yard or per-section profiles yet.
 - **Copy tone:** friendly-to-natives, curiosity-forward ("a blank yard is full of clues" register of the current interstitial). This flow has no invasives in it — no urgency language anywhere.
 
@@ -126,14 +126,14 @@ Each step = short *why* (2–3 sentences from the vault page) + a *do this* fiel
 
 | # | Step | Venue | Field task prompt | Captures | Vault anchor |
 |---|------|-------|-------------------|----------|--------------|
-| 1 | **Feel the site** | outdoor | Wander with no agenda; note pulls/repels; squint past details to the bones | `archetype` via 2–3-question key: trees/shrubs present? → canopy open or closed? → transition zone? | [landscape-archetypes](../vault/concepts/landscape-archetypes.md), [site-inventory §two modes](../vault/concepts/site-inventory.md) |
-| 2 | **Aspect** | outdoor | Open phone compass, stand at back of yard facing out, read bearing | `aspect.bearingDeg` → derived `cardinal`; blurb on S-facing = warmer/earlier, N-facing = cooler/moister | [site-inventory §sun and aspect](../vault/concepts/site-inventory.md) |
-| 3 | **Sun map** | either | Hourly-photo method: alarm every hour 8am–8pm on a sunny day, same vantage point, compare at day's end | `sunZones[]` — add/name zones, assign 5-tier; explicit "come back tomorrow — your progress is saved" affordance | [site-inventory §hourly-photo method](../vault/concepts/site-inventory.md), [sun-requirements 5-tier](../vault/concepts/sun-requirements.md) |
-| 4 | **Wind** | outdoor | Where do you feel it? Flags/trees lean? Note sheltered vs. exposed corners | `wind.exposure`, optional prevailing `direction` | [site-inventory §wind](../vault/concepts/site-inventory.md) |
-| 5 | **Water & slope** | outdoor | After rain (or hose test): where does water pool, where does it race off? Does the hose reach? | `waterSlope` | [site-inventory §topography](../vault/concepts/site-inventory.md) |
-| 6 | **Utilities** | either | Look up (power lines), look around (AC, spigots, meters), call **811** before any digging | `utilities`; 811 rendered as a prominent tel: action, `called811` tri-state | [site-inventory §utilities](../vault/concepts/site-inventory.md) |
-| 7 | **Sightlines** | indoor | Walk your windows + seating spots: what view do you love, what do you want gone, where do you feel watched? | `sightlines[]` (highlight / disguise / privacy) | [site-inventory §sightlines](../vault/concepts/site-inventory.md) |
-| 8 | **Soil clues** | outdoor | *"See any rhododendrons or lavenders thriving nearby?"* — neighborhood indicator plants as the first-pass pH read; optional jar/drainage tests | `soil` — `phClue` required framing, texture/drainage optional | [gardenersworld-soil-ph](../vault/sources/gardenersworld-soil-ph.md), [soil-basics](../vault/concepts/soil-basics.md) |
+| 1 | **Feel the site** | outdoor | Wander with no agenda; note pulls/repels; squint past details to the bones | `archetype` via 2–3-question key: trees/shrubs present? → canopy open or closed? → transition zone? | [landscape-archetypes](../../../vault/concepts/landscape-archetypes.md), [site-inventory §two modes](../../../vault/concepts/site-inventory.md) |
+| 2 | **Aspect** | outdoor | Open phone compass, stand at back of yard facing out, read bearing | `aspect.bearingDeg` → derived `cardinal`; blurb on S-facing = warmer/earlier, N-facing = cooler/moister | [site-inventory §sun and aspect](../../../vault/concepts/site-inventory.md) |
+| 3 | **Sun map** | either | Hourly-photo method: alarm every hour 8am–8pm on a sunny day, same vantage point, compare at day's end | `sunZones[]` — add/name zones, assign 5-tier; explicit "come back tomorrow — your progress is saved" affordance | [site-inventory §hourly-photo method](../../../vault/concepts/site-inventory.md), [sun-requirements 5-tier](../../../vault/concepts/sun-requirements.md) |
+| 4 | **Wind** | outdoor | Where do you feel it? Flags/trees lean? Note sheltered vs. exposed corners | `wind.exposure`, optional prevailing `direction` | [site-inventory §wind](../../../vault/concepts/site-inventory.md) |
+| 5 | **Water & slope** | outdoor | After rain (or hose test): where does water pool, where does it race off? Does the hose reach? | `waterSlope` | [site-inventory §topography](../../../vault/concepts/site-inventory.md) |
+| 6 | **Utilities** | either | Look up (power lines), look around (AC, spigots, meters), call **811** before any digging | `utilities`; 811 rendered as a prominent tel: action, `called811` tri-state | [site-inventory §utilities](../../../vault/concepts/site-inventory.md) |
+| 7 | **Sightlines** | indoor | Walk your windows + seating spots: what view do you love, what do you want gone, where do you feel watched? | `sightlines[]` (highlight / disguise / privacy) | [site-inventory §sightlines](../../../vault/concepts/site-inventory.md) |
+| 8 | **Soil clues** | outdoor | *"See any rhododendrons or lavenders thriving nearby?"* — neighborhood indicator plants as the first-pass pH read; optional jar/drainage tests | `soil` — `phClue` required framing, texture/drainage optional | [gardenersworld-soil-ph](../../../vault/sources/gardenersworld-soil-ph.md), [soil-basics](../../../vault/concepts/soil-basics.md) |
 | 9 | **Your site profile** | — | — | Summary card of everything captured; per-step edit links; "what this unlocks" bridge to Phase 2 (coming-soon framing) + back-links to cleanup-plan and `/sunshower` | — |
 
 Steps are skippable and revisitable in any order after first pass (the stepper is navigation, not a gate). The sun-map step is the one designed as explicitly multi-session.
@@ -172,7 +172,7 @@ Same round structure as the GUI MVP. Agents A and B are parallel; C and D build 
 - Step 9: site-profile summary card (compact, scannable, per-dimension edit links, completeness state for skipped steps: "not mapped yet").
 - "What this unlocks" bridge: Phase-2 coming-soon framing that names *how* the profile will be used (sun zones → sun-requirement matching, archetype → plant-community palette). No plant recommendations.
 - Entry-point audit: yard-state router "mostly bare" already lands here (keep); add a pointer from cleanup-plan's §3 "Coming next" ("yard clean? map what it offers →"); check `/sunshower/care` interstitial for a natural cross-link.
-- Update [phases.md](sunshower/phases.md) (site inventory currently sits under Phase 3; it's now a between-1-and-2 app surface) and the backlog item on completion.
+- Update [phases.md](../phases.md) (site inventory currently sits under Phase 3; it's now a between-1-and-2 app surface) and the backlog item on completion.
 
 ### Explicitly deferred (fast-follows, keep on the backlog)
 

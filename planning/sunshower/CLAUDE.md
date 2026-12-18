@@ -16,5 +16,6 @@ You are helping **Luc** on **Sunshower**, a Next.js + WebGL guide-and-tool for n
 - [phases.md](phases.md): Phase 1-4 detail (goals, subtopics, app features)
 - [tech-stack.md](tech-stack.md): Next.js + three.js + Supabase architecture, navigation pattern, multi-state scaling
 - [resources.md](resources.md): phase-by-phase source catalog
-- [../sunshower_backlog.md](../sunshower_backlog.md): coarse-grained task tracker
-- [../sunshower_gui_mvp.md](../sunshower_gui_mvp.md): Phase 1 GUI MVP backlog
+- [backlog.md](backlog.md): coarse-grained task tracker; its **Current state** paragraph is the project's status
+- [backlog-archive.md](backlog-archive.md): completed work and the historical changelog
+- [specs/](specs/): one build spec per shipped or planned build, each doubling as its build record: [site-inventory](specs/site-inventory.md), [plant-selector](specs/plant-selector.md), [bed-planner](specs/bed-planner.md), [satellite-underlay](specs/satellite-underlay.md), [gui-mvp](specs/gui-mvp.md) (Phase 1, closed)

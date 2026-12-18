@@ -20,7 +20,7 @@ Full strategy: [ops/CONTEXT.md → Branching Strategy](../../../ops/CONTEXT.md).
 
 ## 2. Backlog pickup (Sunshower work)
 
-[planning/sunshower_backlog.md](../../../planning/sunshower_backlog.md) is the coordination surface:
+[planning/sunshower/backlog.md](../../../planning/sunshower/backlog.md) is the coordination surface:
 
 - Flip the item 📋 → 🚧 and name yourself as owner.
 - If your pickup changes the big picture, update the **Current state** paragraph at the top.

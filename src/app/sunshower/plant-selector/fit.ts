@@ -2,7 +2,7 @@
 // plus the other profile signals folded in. Pure + unit-tested against the
 // real corpus. Reasons are human sentences, never scores.
 //
-// Sun matrix (planning/sunshower_plant_selector_spec.md §"Sun tier ↔ sun_range
+// Sun matrix (planning/sunshower/specs/plant-selector.md §"Sun tier ↔ sun_range
 // compatibility"), mapped onto observed Calscape tokens:
 //   Full Sun ↔ full_sun · Partial Shade ↔ part-shade · Deep Shade ↔ full-shade
 //

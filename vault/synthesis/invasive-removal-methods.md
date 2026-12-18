@@ -479,7 +479,7 @@ encounter in a yard. The initial 38 prioritize:
 2. **Method-group coverage for Agent D's grouped output** — five brooms in
    one bucket, five bromes/oats in another, four vines, three thistles. A
    user who picks several plants from one bucket gets one grouped action,
-   not multiple near-identical cards. (Per [planning/sunshower_gui_mvp.md](../../planning/sunshower_gui_mvp.md) Agent D.)
+   not multiple near-identical cards. (Per [planning/sunshower/specs/gui-mvp.md](../../planning/sunshower/specs/gui-mvp.md) Agent D.)
 3. **Severity** — bias toward Cal-IPC "High" ratings, with selected
    "Moderate" entries (mustards, common thistles, taproot herbs, fountain
    grass, cotoneaster) added because they are far more common in residential
