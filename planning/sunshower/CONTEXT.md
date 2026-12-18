@@ -1,4 +1,20 @@
-# Current Project — Sunshower
+# Sunshower - project home
+
+Status: active build. Current state, in-flight and next work: the **Current state** paragraph of [the backlog](../sunshower_backlog.md).
+
+## Footprint
+
+| What | Where |
+|---|---|
+| Pages | [src/app/sunshower/](../../src/app/sunshower/): hub + cleanup-plan, site-inventory, plant-selector, bed-planner, care (route list in [src/CONTEXT.md](../../src/CONTEXT.md)) |
+| Plant data the app reads | `src/data/plants.json`, derived by [ops/build-plant-data.mjs](../../ops/build-plant-data.mjs) from vault plant frontmatter; never hand-edited |
+| Knowledge base | [vault/](../../vault/): schema and workflows in [vault/CLAUDE.md](../../vault/CLAUDE.md) |
+| Scrape and build pipelines | [vault/scripts/](../../vault/scripts/); scratch in `.firecrawl/` (gitignored) |
+| Plans | this folder: backlog, backlog archive, build specs |
+| Workflows | skills [vault-ingest](../../.claude/skills/vault-ingest/SKILL.md), [vault-lint](../../.claude/skills/vault-lint/SKILL.md), [sunshower-scrape](../../.claude/skills/sunshower-scrape/SKILL.md) |
+| Outside services | Firecrawl (scrapes, paid credits), iNaturalist (CC display photos), Mapbox (optional satellite tiles; keyless USGS NAIP fallback) |
+| Env vars | `FIRECRAWL_API_KEY`, `NEXT_PUBLIC_MAPBOX_TOKEN` in [.env.example](../../.env.example) |
+| Rules | [CLAUDE.md](CLAUDE.md) (this project) + [ops/HANDOFF.md](../../ops/HANDOFF.md) invariants 2-9 |
 
 ## What we are building
 

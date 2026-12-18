@@ -1,17 +1,8 @@
 # Architect's Handoff
 
-Orientation for any agent working in this repo. Read this before your first edit; it is the judgment layer — the *why* behind the rules the other docs state. Facts here were true as of **2026-07-02**; where this file and a dated doc disagree, trust the newer one and fix the older.
+The judgment layer for any agent working in this repo: the *why* behind the rules the other docs state. Read it before your first edit. Where to go for a given task is in [AGENTS.md](../AGENTS.md); project status lives in each project's backlog, not here. Where this file and a newer dated doc disagree, trust the newer one and fix this file.
 
-## Orient by task
-
-| Task | Read, in order |
-|---|---|
-| Any Sunshower work | [planning/sunshower/CLAUDE.md](../planning/sunshower/CLAUDE.md) → [CONTEXT.md](../planning/sunshower/CONTEXT.md) → [backlog "Current state"](../planning/sunshower_backlog.md) |
-| Vault (wiki) work | [vault/CLAUDE.md](../vault/CLAUDE.md) — non-negotiable — then the tail of [vault/log.md](../vault/log.md) |
-| App code | [src/CONTEXT.md](../src/CONTEXT.md) |
-| Deploy / CI / branching | [ops/CONTEXT.md](CONTEXT.md) |
-
-Recurring workflows are packaged as project skills in [.claude/skills/](../.claude/skills/): **start-task**, **vault-ingest**, **vault-lint**, **sunshower-scrape**, **ship**. Use them — they encode the failure modes below.
+The recurring workflows in [.claude/skills/](../.claude/skills/) encode the failure modes below. Use them.
 
 ## Invariants — do not break these
 
@@ -42,14 +33,9 @@ Recurring workflows are packaged as project skills in [.claude/skills/](../.clau
 | Unit tests via vitest (`npm test`), colocated `*.test.ts`, in CI | First test runner in the repo (2026-07-04); pure-logic modules (profile helpers) get tests, UI verification stays manual for now | `src/app/sunshower/site-inventory/site-inventory.test.ts` |
 | Tang Therapeutics booking is Cal.com, not Calendly | Calendly would not sync with Apple Calendar (2026-11-28). Event slugs, durations, hours and notice periods live in Cal.com; changing them there can break the embed or make the page text wrong | `src/app/tangtherapeutics/sessions.ts` + `page.tsx` |
 
-## State of play (2026-07-02)
-
-Canonical, maintained status lives in the **Current state** paragraph of [planning/sunshower_backlog.md](../planning/sunshower_backlog.md). Snapshot: Phase 1 (Cleanup) closed 2026-05-18; Phase 2 data layer live (150 Calscape native stubs, PR #19).
-
-**In flight, uncommitted** (invisible to the backlog): branch `feat/calscape-enrichment` holds `vault/scripts/scrape_calscape_enrichment.py` (new) + a small `build_calscape_plant_pages.py` tweak — the per-species enrichment scrape (editorial prose for re-expression + named lep hosts; ~283 credits budgeted; pilot before `--all`). The scrape/parse stage emits `_extracted.json`; the *applier* stage it feeds (and the hand-authored `_prose.json` it consumes) is **not written yet** — don't go hunting for it. The region-hub cross-link for the 150 natives rides this pass, and the shipped pages' stale `# PROPOSED schema block` comment (approved 2026-05-17, comment never updated) should be dropped by the same regeneration. Then: Phase-2 selector design (model captured in [vault/sources/calscape.md](../vault/sources/calscape.md)).
-
 ## Gotchas that bit us
 
+- **The Calscape enrichment applier doesn't exist yet.** `vault/scripts/scrape_calscape_enrichment.py` (scrape + parse, ~283 credits budgeted, pilot before `--all`) emits `_extracted.json`; the *applier* stage it feeds, and the hand-authored `_prose.json` it consumes, are **not written yet**. Don't go hunting for them. The 150 natives' region cross-link and the removal of the stale `# PROPOSED schema block` comment ride the same regeneration. Tracked in the Sunshower backlog under *Native plant ingest*.
 - **Pilot runs don't catch everything.** The Calscape `--all` rollout hit a lone-`.` float-parse crash at ~130/150 and an unmapped `Fern` plant type *after* a clean 6-taxon pilot. Keep pipelines resumable so a mid-run abort costs nothing.
 - **`vault/index.md`'s natives catalog is regenerated programmatically** by `build_calscape_plant_pages.py` — don't hand-sync those sections; re-run the script.
 - **Backgrounded jobs:** one layer only, harness-tracked. Nesting `nohup`/`&` inside a backgrounded call orphans the process, and its gitignored scratch dies with the sandbox.

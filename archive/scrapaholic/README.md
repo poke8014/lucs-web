@@ -6,18 +6,21 @@ Scrapaholic was a clinical product verification engine that compared supplements
 via trust scoring, Reddit sentiment, and FDA/PubMed data. The MVP reached the
 certification scrapers and FDA adverse-events lookup before being shelved.
 
-## Live components (NOT in this archive)
+## Removed code (not in this archive)
 
-These remain in the main tree because the `/scrapaholic` route still serves on
-`scrapaholic.lucttang.dev`:
+The live code was removed from `main` on 2026-05-10 (commit `dd33e86`, then
+`fbac3e8` for leftover Prisma references); `/scrapaholic` no longer serves.
+To recover it, check out the parent of `dd33e86`. What was removed:
 
-- `src/app/scrapaholic/` — UI route, components, login page
-- `src/app/api/{analyze,products,scrapaholic-auth}/` — API routes
+- `src/app/scrapaholic/`: UI route, components, login page
+- `src/app/api/{analyze,products,scrapaholic-auth}/`: API routes
 - `src/lib/{firecrawl,apify-reddit,gemini,sentiment,fda,certifications/*}.ts`
-- `src/lib/schemas/` — Zod schemas
-- `src/middleware.ts` — subdomain rewrite + password gate
-- `prisma/schema.prisma` and migrations — DB schema
-- `.env.example` — third-party API keys
+- `src/lib/schemas/`: Zod schemas
+- `src/middleware.ts`: subdomain rewrite + password gate
+- `prisma/schema.prisma` and migrations: DB schema
+
+Its API keys (`GEMINI_API_KEY`, `APIFY_API_TOKEN`, `DATABASE_URL`, `FDA_API_KEY`,
+`NCBI_API_KEY`, `SCRAPAHOLIC_PASSWORD`) are still listed in `.env.example`.
 
 ## What's in this archive
 
