@@ -16,6 +16,8 @@ Status: active build. Current state, in-flight and next work: the **Current stat
 | Env vars | `FIRECRAWL_API_KEY`, `NEXT_PUBLIC_MAPBOX_TOKEN` in [.env.example](../../.env.example) |
 | Rules | [CLAUDE.md](CLAUDE.md) (this project) + [ops/HANDOFF.md](../../ops/HANDOFF.md) invariants 2-9 |
 
+**Check** after any change: the [ship](../../.claude/skills/ship/SKILL.md) skill's checks for what you touched (plant frontmatter means regenerating `plants.json`; vault content means `lint_vault.py`), then close out the backlog item.
+
 ## What we are building
 
 Sunshower is a guide-and-tool for new gardeners to plan, prepare, plant, and maintain a native California pollinator garden. Audience: **any starting yard state** (overgrown weedy lot, bare dirt, existing-but-tired garden) and **any experience level** (first-time gardeners through experienced ones new to natives). The thesis is "right plant, right place" interpreted ecologically — native plants supporting the native pollinators that co-evolved with them ([vault/concepts/right-plant-right-place.md](../../vault/concepts/right-plant-right-place.md)).
