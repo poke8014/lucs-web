@@ -58,7 +58,7 @@ This affects copy in [/sunshower/cleanup-plan](../../src/app/sunshower/cleanup-p
 
 - The ecological reading of [[concepts/right-plant-right-place]] is wildlife coexistence applied to plant choice — natives support native wildlife better than non-native cultivars.
 - [[concepts/cal-ipc-scoring]] is the calibration tool: it tells us *which* removals genuinely matter for ecosystem function, separating those from the broader pool of "weeds."
-- The friendly tone direction is captured in [planning/sunshower/CONTEXT.md](../../planning/sunshower/CONTEXT.md#ideas-surfaced-from-beginner-gardening-ingest-2026-05-15) and should flow through to app copy.
+- The friendly tone direction is captured in [planning/sunshower/direction.md](../../planning/sunshower/direction.md#ideas-surfaced-from-beginner-gardening-ingest-2026-05-15) and should flow through to app copy.
 
 ## Sources
 

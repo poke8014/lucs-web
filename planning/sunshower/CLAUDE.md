@@ -12,6 +12,7 @@ You are helping **Luc** on **Sunshower**, a Next.js + WebGL guide-and-tool for n
 ## Documents in this folder
 
 - [CONTEXT.md](CONTEXT.md): project home: footprint, what Sunshower is, what good looks like, what to avoid
+- [direction.md](direction.md): dated product direction (2026-05-15 ideas, 2026-07-03 direction set) and open questions
 - [REFERENCES.md](REFERENCES.md): Persepolis vision, three.js inspiration sites, planting principles
 - [phases.md](phases.md): Phase 1-4 detail (goals, subtopics, app features)
 - [tech-stack.md](tech-stack.md): Next.js + three.js + Supabase architecture, navigation pattern, multi-state scaling
