@@ -35,7 +35,7 @@ Before pushing to `main`, run checks locally to catch issues early:
 3. `npm test` — vitest unit tests
 4. `npm run build` — full production build
 
-If you moved or renamed any doc, also run `python3 -I ops/check-links.py` (exits 1 on any link or contract input that doesn't resolve; CI runs it too).
+If you changed any `.md` file, also run `python3 -I ops/check-links.py` (exits 1 on any link or contract input that doesn't resolve; CI runs it on every push to a PR).
 
 If all pass locally, push. Vercel auto-deploys from `main`; GitHub Actions runs CI in parallel.
 

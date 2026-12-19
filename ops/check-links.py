@@ -6,20 +6,21 @@ From the ICM architect skill's links.py, kept in ops/ for this repo. Run from an
 ROOT defaults to the repo root (the folder that holds ops/). Standard library only.
 
 Checks every .md file outside dot-folders (except .claude/skills/, whose skills link into the
-repo), node_modules/, _archive/, _templates/, raw/ and any folder named with --skip.
+repo), node_modules/, archive/ and _archive/ (retired projects may link to code that is gone),
+_templates/, raw/ and any folder named with --skip.
 A missing link target that git ignores (a fetched image, local scratch) is skipped, not
 broken: it exists only on machines that generated it, so CI can't see it either.
+File names must match in letter case, as on CI's case-sensitive filesystem, even on a Mac.
   - markdown links [text](path), .md paths in consumes: / produces: frontmatter, and import
     lines such as @AGENTS.md (the one-line pointers CLAUDE.md and GEMINI.md hold).
     Web links, #anchors, {placeholders} and [[wikilinks]] are not checked.
   - backticked paths in list items under an Inputs heading, relative to the file or to ROOT.
     A reference (every-run) input must exist; any other input passes if its folder exists,
     since this run's output may not be made yet.
-Fenced code blocks are skipped.
+Fenced code blocks and inline `code` spans are not read as links.
 
 --graph FILE also writes the graph it walked, one JSON object per line: first the root (relative
 to FILE), then each file (path, type, title, description, tags) and each link between .md files.
-viz.py draws it.
 """
 import json
 import os
@@ -34,8 +35,9 @@ try:
 except Exception:
     pass
 
-SKIP = {"node_modules", "_archive", "_templates", "raw"}
+SKIP = {"node_modules", "archive", "_archive", "_templates", "raw"}
 LINK = re.compile(r"\[[^\]]*\]\((<[^>]+>|[^)\s]+)\)")
+CODE_SPAN = re.compile(r"`[^`]*`")
 TICK = re.compile(r"`([^`\s]+)`")
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 LINK_KEYS = re.compile(r"^(?:consumes|produces):\s*(.+)$", re.M)
@@ -85,6 +87,9 @@ def looks_like_path(s):
 
 def main():
     args, skip, graph_out = sys.argv[1:], set(SKIP), None
+    for flag in ("--skip", "--graph"):
+        if flag in args and args.index(flag) == len(args) - 1:
+            sys.exit(f"{flag} needs a value\nusage: python3 -I ops/check-links.py [ROOT] [--skip FOLDER ...] [--graph FILE]")
     while "--skip" in args:
         i = args.index("--skip")
         skip.add(args[i + 1])
@@ -110,13 +115,32 @@ def main():
         except OSError:  # no git
             return False
 
+    listings = {}
+
+    def exists(path):
+        """path.exists(), but letter case must match too, inside the tree (CI's filesystem is case-sensitive)."""
+        if not path.exists():
+            return False
+        try:
+            parts = path.relative_to(root).parts
+        except ValueError:  # outside the tree
+            return True
+        cur = root
+        for part in parts:
+            if cur not in listings:
+                listings[cur] = set(os.listdir(cur))
+            if part not in listings[cur]:
+                return False
+            cur = cur / part
+        return True
+
     def link(f, rel, target):
         nonlocal checked, ignored
         if re.match(r"^[a-z]+:", target) or target.startswith("#") or "{" in target:
             return  # web link, anchor, or a template's {placeholder}
         checked += 1
         path = (f.parent / urllib.parse.unquote(target.split("#")[0])).resolve()
-        if not path.exists():
+        if not exists(path):
             if git_ignores(path):
                 ignored += 1
             else:
@@ -144,7 +168,7 @@ def main():
             imp = IMPORT.match(line.strip())
             if imp and not re.match(r"^(~|/|[A-Za-z]:)", imp.group(1)):  # home or absolute paths aren't the tree's
                 link(f, rel, imp.group(1))
-            for m in LINK.finditer(line):
+            for m in LINK.finditer(CODE_SPAN.sub("", line)):
                 link(f, rel, m.group(1)[1:-1] if m.group(1).startswith("<") else m.group(1))
             if in_inputs and re.match(r"\s*[-*]\s", line):
                 strict = "reference" in line.lower()  # every-run inputs must already exist
@@ -154,7 +178,7 @@ def main():
                         continue
                     checked += 1
                     hits = [(f.parent / p).resolve(), (root / p).resolve()]
-                    if not any(h.exists() or (not strict and h.parent.is_dir()) for h in hits):
+                    if not any(exists(h) or (not strict and h.parent.is_dir()) for h in hits):
                         broken.append(f"{rel}: input `{p}`")
         nodes.append({"node": rel, "type": field(front, "type"), "title": title or f.stem,
                       "description": field(front, "description"), "tags": field(front, "tags")})

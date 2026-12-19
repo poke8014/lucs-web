@@ -14,7 +14,7 @@ Status: active build. Current state, in-flight and next work: the **Current stat
 | Workflows | skills [vault-ingest](../../.claude/skills/vault-ingest/SKILL.md), [vault-lint](../../.claude/skills/vault-lint/SKILL.md), [sunshower-scrape](../../.claude/skills/sunshower-scrape/SKILL.md) |
 | Outside services | Firecrawl (scrapes, paid credits), iNaturalist (CC display photos), Mapbox (optional satellite tiles; keyless USGS NAIP fallback) |
 | Env vars | `FIRECRAWL_API_KEY`, `NEXT_PUBLIC_MAPBOX_TOKEN` in [.env.example](../../.env.example) |
-| Rules | [CLAUDE.md](CLAUDE.md) (this project) + [ops/HANDOFF.md](../../ops/HANDOFF.md) invariants 2-9 |
+| Rules | [CLAUDE.md](CLAUDE.md) (this project) + [ops/HANDOFF.md](../../ops/HANDOFF.md) invariants 1-9 |
 
 **Check** after any change: the [ship](../../.claude/skills/ship/SKILL.md) skill's checks for what you touched (plant frontmatter means regenerating `plants.json`; vault content means `lint_vault.py`), then close out the backlog item.
 

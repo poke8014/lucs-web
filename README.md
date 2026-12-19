@@ -17,7 +17,7 @@ Full route list: [src/CONTEXT.md](src/CONTEXT.md).
 - **3D**: three.js via react-three-fiber (Sunshower scene)
 - **Tests**: vitest
 - **Hosting**: Vercel, auto-deploys from `main`
-- **CI**: GitHub Actions (lint, typecheck, tests)
+- **CI**: GitHub Actions (lint, typecheck, tests, doc link check)
 
 ## Getting started
 
