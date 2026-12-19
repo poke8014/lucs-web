@@ -6,7 +6,9 @@ From the ICM architect skill's links.py, kept in ops/ for this repo. Run from an
 ROOT defaults to the repo root (the folder that holds ops/). Standard library only.
 
 Checks every .md file outside dot-folders (except .claude/skills/, whose skills link into the
-repo), node_modules/, _archive/, _templates/, raw/ and any folder named with --skip:
+repo), node_modules/, _archive/, _templates/, raw/ and any folder named with --skip.
+A missing link target that git ignores (a fetched image, local scratch) is skipped, not
+broken: it exists only on machines that generated it, so CI can't see it either.
   - markdown links [text](path), .md paths in consumes: / produces: frontmatter, and import
     lines such as @AGENTS.md (the one-line pointers CLAUDE.md and GEMINI.md hold).
     Web links, #anchors, {placeholders} and [[wikilinks]] are not checked.
@@ -22,6 +24,7 @@ viz.py draws it.
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.parse
 from pathlib import Path
@@ -98,16 +101,26 @@ def main():
         return any(p.startswith(".") or p in skip for p in parts)
 
     files = sorted(f for f in root.rglob("*.md") if not skipped(f.relative_to(root).parts[:-1]))
-    broken, nodes, edges, checked = [], [], [], 0
+    broken, nodes, edges, checked, ignored = [], [], [], 0, 0
+
+    def git_ignores(path):
+        try:
+            return subprocess.run(["git", "-C", str(root), "check-ignore", "-q", str(path)],
+                                  capture_output=True).returncode == 0
+        except OSError:  # no git
+            return False
 
     def link(f, rel, target):
-        nonlocal checked
+        nonlocal checked, ignored
         if re.match(r"^[a-z]+:", target) or target.startswith("#") or "{" in target:
             return  # web link, anchor, or a template's {placeholder}
         checked += 1
         path = (f.parent / urllib.parse.unquote(target.split("#")[0])).resolve()
         if not path.exists():
-            broken.append(f"{rel}: {target}")
+            if git_ignores(path):
+                ignored += 1
+            else:
+                broken.append(f"{rel}: {target}")
         elif path.suffix == ".md" and path != f.resolve():
             try:
                 edges.append((rel, Path(os.path.relpath(path, root)).as_posix()))
@@ -160,7 +173,8 @@ def main():
 
     for b in broken:
         print(b)
-    print(f"{len(files)} files, {checked} links and inputs checked, {len(broken)} broken")
+    note = f" ({ignored} gitignored targets skipped)" if ignored else ""
+    print(f"{len(files)} files, {checked} links and inputs checked, {len(broken)} broken{note}")
     sys.exit(1 if broken else 0)
 
 

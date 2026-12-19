@@ -28,3 +28,6 @@ jobs:
 
       - name: Unit tests
         run: npm test
+
+      - name: Doc links
+        run: python3 -I ops/check-links.py
