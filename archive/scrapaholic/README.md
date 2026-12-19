@@ -20,7 +20,8 @@ To recover it, check out the parent of `dd33e86`. What was removed:
 - `prisma/schema.prisma` and migrations: DB schema
 
 Its API keys (`GEMINI_API_KEY`, `APIFY_API_TOKEN`, `DATABASE_URL`, `FDA_API_KEY`,
-`NCBI_API_KEY`, `SCRAPAHOLIC_PASSWORD`) are still listed in `.env.example`.
+`NCBI_API_KEY`, `SCRAPAHOLIC_PASSWORD`) were dropped from `.env.example` on 2026-12-18;
+the old file is in git history if the project resumes.
 
 ## What's in this archive
 
