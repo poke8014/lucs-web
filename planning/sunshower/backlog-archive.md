@@ -99,7 +99,7 @@ The MVP Plan step's three data layers (sequenced A → C → B) + the three rend
 
 ## Documentation
 
-- ✅ [Project home — planning/sunshower/](./) (split 2026-05-11 from the original [sunshower.md](../sunshower.md) outline)
+- ✅ [Project home — planning/sunshower/](./) (split 2026-05-11 from the original `planning/sunshower.md` outline, which was removed 2026-12-18; it is in git history)
 - ✅ [Vault schema (vault/CLAUDE.md)](../../vault/CLAUDE.md)
 - ✅ The backlog itself
 
