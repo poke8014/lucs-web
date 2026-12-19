@@ -40,7 +40,7 @@ New project: copy [_templates/project/CONTEXT.md](_templates/project/CONTEXT.md)
 | bulk scraping for the vault | [sunshower-scrape](.claude/skills/sunshower-scrape/SKILL.md) |
 | deploying, CI, branching, env vars | [ops/CONTEXT.md](ops/CONTEXT.md) |
 | finishing a task | [ship](.claude/skills/ship/SKILL.md) |
-| moving or renaming any doc | run `python3 -I ops/check-links.py` afterwards |
+| changing an `.md` file | run `python3 -I ops/check-links.py` afterwards (CI runs it too) |
 
 ## Conventions
 
