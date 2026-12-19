@@ -32,7 +32,7 @@ When taking on a new bed, an allotment, or any larger area, beginners commonly t
 
 The principle scales to any new gardener: pick one bed, do it well, suppress the rest passively while you work. The suppressed areas wait quietly until you have capacity. Mulching over the cardboard makes it visually neutral while it does the suppression work.
 
-This pairs with Sunshower's [parallel-tracks idea](../../planning/sunshower/CONTEXT.md#ideas-surfaced-from-beginner-gardening-ingest-2026-05-15): a user can be **site-inventorying or planning** at the kitchen table while the cardboard does its slow work outdoors, and **actively removing weeds** in the bed they're currently developing. The "do everything at once" trap is the failure mode the cardboard avoids.
+This pairs with Sunshower's [parallel-tracks idea](../../planning/sunshower/direction.md#ideas-surfaced-from-beginner-gardening-ingest-2026-05-15): a user can be **site-inventorying or planning** at the kitchen table while the cardboard does its slow work outdoors, and **actively removing weeds** in the bed they're currently developing. The "do everything at once" trap is the failure mode the cardboard avoids.
 
 ## Plant last — work logically
 

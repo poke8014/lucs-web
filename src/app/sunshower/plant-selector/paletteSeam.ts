@@ -1,6 +1,6 @@
 // Palette seam — bed-planner adapter.
 //
-// The bed-planner spec (planning/sunshower_bed_planner_spec.md §"Locked by
+// The bed-planner spec (planning/sunshower/specs/bed-planner.md §"Locked by
 // direction…") defines the palette interface as a single seam:
 //
 //   "section labels in → ranked plant list out"

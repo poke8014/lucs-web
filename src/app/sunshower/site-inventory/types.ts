@@ -1,4 +1,4 @@
-// Site-profile data contract — planning/sunshower_site_inventory_mvp.md.
+// Site-profile data contract — planning/sunshower/specs/site-inventory.md.
 // Versioned; designed to map 1:1 onto a future Supabase `site_profiles` table.
 
 // 5-tier sun vocabulary — vault/concepts/sun-requirements (SummerWinds)

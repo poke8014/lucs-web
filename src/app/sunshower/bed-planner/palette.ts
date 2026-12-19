@@ -1,6 +1,6 @@
 // Bed-planner palette — interim picker over the selector seam.
 //
-// The spec (planning/sunshower_bed_planner_spec.md §"Locked by direction") says:
+// The spec (planning/sunshower/specs/bed-planner.md §"Locked by direction") says:
 //   "Define the palette as one interface seam (section labels in → ranked plant
 //   list out) so the real selector slots in without touching the canvas code."
 //

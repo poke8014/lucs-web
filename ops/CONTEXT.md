@@ -5,7 +5,7 @@ Deployment and operations configuration. Agent-facing invariants and decision ra
 ## Infrastructure
 
 - **Hosting**: Vercel (auto-deploy from `main` branch)
-- **CI**: GitHub Actions (`.github/workflows/ci.yml`) — lint + typecheck on push/PR to main
+- **CI**: GitHub Actions (`.github/workflows/ci.yml`) — lint + typecheck + unit tests + doc link check on push/PR to main
 - **Database**: Supabase (Postgres) planned for Sunshower — not yet wired up. Schema sketched in [../planning/sunshower/tech-stack.md](../planning/sunshower/tech-stack.md#database-architecture).
 - **Env vars**: see `.env.example` at project root
 
@@ -32,9 +32,12 @@ Before pushing to `main`, run checks locally to catch issues early:
 
 1. `npm run lint` — ESLint
 2. `npm run typecheck` — `tsc --noEmit`
-3. `npm run build` — full production build
+3. `npm test` — vitest unit tests
+4. `npm run build` — full production build
 
-If all three pass locally, push. Vercel auto-deploys from `main`; GitHub Actions runs CI in parallel.
+If you changed any `.md` file, also run `python3 -I ops/check-links.py` (exits 1 on any link or contract input that doesn't resolve; CI runs it on every push to a PR).
+
+If all pass locally, push. Vercel auto-deploys from `main`; GitHub Actions runs CI in parallel.
 
 ## Monitoring a Deploy
 
@@ -47,5 +50,5 @@ After pushing, check the CI pipeline:
 ## Debugging a Failed Deploy
 
 1. Run `gh run view <run-id> --log-failed` to see only the failed step output.
-2. Identify which step failed (lint or typecheck) and fix locally.
+2. Identify which step failed (lint, typecheck or tests) and fix locally.
 3. Do not push again until the fix passes the same local pre-deploy checks above.

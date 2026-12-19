@@ -23,7 +23,7 @@ Read-only. Covers: orphans (strict + graph), stub counts, index drift, frontmatt
 
 ## 3. Interpret against known debt — don't re-report it
 
-Baseline as of 2026-07-02 (tracked in [planning/sunshower_backlog.md](../../../planning/sunshower_backlog.md) → *Schema / wiki maintenance* and *Native plant ingest*):
+Baseline as of 2026-07-02 (tracked in [planning/sunshower/backlog.md](../../../planning/sunshower/backlog.md) → *Schema / wiki maintenance* and *Native plant ingest*):
 
 - **~285 graph-orphans** (150 Calscape natives + ~135 invasives reachable only from index.md). Known. The natives' fix rides the Calscape enrichment scrape (companions graph + region hub); the invasives' de-orphaning path is a backlog item. Report the **delta**, not the baseline.
 - **150 natives with `regions: []`** and only `regions/central-west.md` existing. Known; rides the enrichment pass.

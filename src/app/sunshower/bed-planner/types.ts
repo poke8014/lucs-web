@@ -1,6 +1,6 @@
 // GardenPlan contract — the bed planner's data model.
 //
-// Verbatim from planning/sunshower_bed_planner_spec.md §Data contract (signed
+// Verbatim from planning/sunshower/specs/bed-planner.md §Data contract (signed
 // off 2026-07-06); deviations get noted in that doc like the walkthrough's did.
 // SunTier imports from the site-inventory types — one vocabulary.
 //

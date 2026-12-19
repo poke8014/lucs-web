@@ -1,5 +1,5 @@
 // Plant-selector core types (Unit A — data & logic core).
-// See planning/sunshower_plant_selector_spec.md. Pure logic only: no React,
+// See planning/sunshower/specs/plant-selector.md. Pure logic only: no React,
 // no localStorage, no scoring theater (levels + reasons, never percentages).
 
 // ── The plant shape emitted by ops/build-plant-data.mjs ───────────────────

@@ -1,49 +1,32 @@
 # Luc's Web
 
-Personal brand website.
+Personal site at lucttang.dev: a landing page plus side projects, each a section of one Next.js app.
 
-## Sites
+| Project | Route | What it is |
+|---|---|---|
+| Landing | `/` | About me + index of projects |
+| Tang Therapeutics | `/tangtherapeutics` | Mobile massage: services, pricing, Cal.com booking |
+| Sunshower | `/sunshower` | Native California pollinator garden planner, in progress |
 
-| Site | Route | Domain | Description |
-|------|-------|--------|-------------|
-| Landing | `/` | lucttang.dev | About me + index of active projects |
-| Massage | `/tangtherapeutics` | lucttang.dev | Tang Therapeutics — massage services, availability, Calendly booking |
-| Sunshower | `/sunshower` | lucttang.dev | Native CA pollinator garden, in progress |
-| Cleanup plan | `/sunshower/cleanup-plan` | lucttang.dev | Weed identification + removal planner (sunshower) |
+Full route list: [src/CONTEXT.md](src/CONTEXT.md).
 
-## Tech Stack
+## Tech stack
 
 - **Framework**: Next.js 16 (App Router) + TypeScript
 - **Styling**: Tailwind CSS 4
-- **Database**: PostgreSQL + Prisma 7
-- **Hosting**: Vercel
-- **CI**: GitHub Actions (lint + typecheck)
+- **3D**: three.js via react-three-fiber (Sunshower scene)
+- **Tests**: vitest
+- **Hosting**: Vercel, auto-deploys from `main`
+- **CI**: GitHub Actions (lint, typecheck, tests, doc link check)
 
-## Getting Started
+## Getting started
 
 ```bash
-# Install dependencies
 npm install
-
-# Set up environment variables
-cp .env.example .env
-# Fill in API keys (see .env.example for descriptions)
-
-# Run dev server
-npm run dev
+cp .env.example .env   # fill in only the keys you need; see comments in the file
+npm run dev            # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) for the landing page.
+## Working in this repo
 
-## Scripts
-
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start local dev server |
-| `npm run build` | Build for production |
-| `npm run lint` | Run ESLint |
-| `npm run typecheck` | Run `tsc --noEmit` |
-
-## Project Structure
-
-See [CLAUDE.md](CLAUDE.md) for the full folder structure and workspace guide.
+Agents and contributors start at [AGENTS.md](AGENTS.md): it routes by project and by task.
