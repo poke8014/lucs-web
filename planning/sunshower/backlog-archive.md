@@ -88,6 +88,7 @@ The MVP Plan step's three data layers (sequenced A → C → B) + the three rend
 - ✅ Cut `archive/scrapaholic` branch from `main` at the pre-removal state (full code + Prisma schema + planning docs intact). Pushed to origin. (2026-05-10)
 - ✅ Removed `/scrapaholic` route, API handlers, lib modules, Prisma models, and middleware from `main` (commits `dd33e86` + follow-up `fbac3e8`). Package.json deps for Google AI, Firecrawl, Prisma, pg all dropped. (2026-05-10)
 - ✅ CLAUDE.md no longer mentions scrapaholic — clean break rather than an "archived" pointer; archive branch is the only reference. (2026-05-10)
+- ✅ Retired env vars removed: all unused Scrapaholic variables deleted from Vercel by Luc, and the six Scrapaholic keys dropped from `.env.example` (`d9c64b1`). `FIRECRAWL_API_KEY` stays local-only for the vault scrape scripts. (2026-12-18)
 
 ## Tooling
 

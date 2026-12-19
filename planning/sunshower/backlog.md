@@ -133,7 +133,7 @@ Surfaced from the r/NativePlantGardening planning-thread ingest — see [vault/s
 
 The `/scrapaholic` project is archived. `main` carries only active project links and code; scrapaholic is preserved on the `archive/scrapaholic` branch. Branch cut + code removal + CLAUDE.md cleanup are done (→ archive).
 
-- 📋 **`scrapaholic.lucttang.dev` subdomain decision** — DNS still points at the old route. Options: take down in Vercel, redirect to a static archive notice, or point at the archive branch's deploy. Followups in commit `dd33e86` message also include dropping `products` / `certification_cache` / `scrape_cache` / `brand_reputation` tables in Postgres and removing `SCRAPAHOLIC_PASSWORD` / `FIRECRAWL_API_KEY` / `GEMINI_API_KEY` / `APIFY_API_TOKEN` env vars in Vercel.
+- 📋 **`scrapaholic.lucttang.dev` subdomain decision** — DNS still points at the old route. Options: take down in Vercel, redirect to a static archive notice, or point at the archive branch's deploy. Followups in commit `dd33e86` message also include dropping `products` / `certification_cache` / `scrape_cache` / `brand_reputation` tables in Postgres. (Vercel env-var removal done 2026-12-18 → archive.)
 
 ## Tooling
 
