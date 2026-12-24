@@ -3,6 +3,7 @@ import Link from "next/link";
 const PROJECTS = [
   { href: "/tangtherapeutics", label: "Tang Therapeutics", note: "massage & bodywork" },
   { href: "/sunshower", label: "sunshower", note: "native CA pollinator garden, in progress" },
+  { href: "/zazen", label: "zazen", note: "plan your year, one small habit at a time" },
 ];
 
 export default function HomePage() {

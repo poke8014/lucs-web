@@ -32,6 +32,8 @@ The recurring workflows in [.claude/skills/](../.claude/skills/) encode the fail
 | Site profile: versioned localStorage (`sunshower.siteProfile.v1`), no auth dependency | The walkthrough must work before Supabase exists; `version` gates migrations and the shape maps 1:1 to a future `site_profiles` table (2026-07-04) | [planning/sunshower/specs/site-inventory.md](../planning/sunshower/specs/site-inventory.md) |
 | Unit tests via vitest (`npm test`), colocated `*.test.ts`, in CI | First test runner in the repo (2026-07-04); pure-logic modules (profile helpers) get tests, UI verification stays manual for now | `src/app/sunshower/site-inventory/site-inventory.test.ts` |
 | Tang Therapeutics booking is Cal.com, not Calendly | Calendly would not sync with Apple Calendar (2026-11-28). Event slugs, durations, hours and notice periods live in Cal.com; changing them there can break the embed or make the page text wrong | `src/app/tangtherapeutics/sessions.ts` + `page.tsx` |
+| Zazen suggestions are guided rules, not an LLM | Goals, whys and identity statements are personal; deterministic rules (80% check, never miss twice, keep/shrink/swap) keep them on the device and cost nothing per use. Luc, 2026-12-23 | `src/app/zazen/lib/rules.ts`; [planning/zazen/CONTEXT.md](../planning/zazen/CONTEXT.md) |
+| Zazen is local-first; Supabase arrives with groups | The solo planner must be usable before any backend exists (same call as Sunshower's site profile). The `zazen.plan.v1` shape maps onto future tables; accounts come with the group milestone (M4). Luc, 2026-12-23 | [planning/zazen/backlog.md](../planning/zazen/backlog.md) |
 
 ## Gotchas that bit us
 

@@ -1,0 +1,91 @@
+# Zazen - solo planner spec (M1 + M2)
+
+Build spec for the first usable release: the onboarding planner (M1) and living with the plan (M2). Content and the reasons behind each step: [../method.md](../method.md). Project rules: [../CONTEXT.md](../CONTEXT.md).
+
+## Scope decisions (Luc, 2026-12-23)
+
+- **Solo first.** One person, one plan per browser, saved in localStorage. Groups are M3 and M4.
+- **Guided rules, no LLM.** Every suggestion is a deterministic rule from `src/app/zazen/lib/rules.ts`. Goals never leave the device.
+- **Groups later are invite-only**, among people who already meet in person.
+- **Reminders without a backend.** The summary hands out a calendar file (.ics) for the check-in schedule. No push, no email.
+
+## Anti-goals
+
+- No streaks, points or badges. The only counts shown are this week's ticks against the plan.
+- No AI suggestions, no analytics, no network calls with plan data.
+- No multi-plan management. One plan; start over replaces it (after a backup prompt).
+
+## Routes
+
+| Route | What it is |
+|---|---|
+| `/zazen` | Intro and start/resume when there is no funded goal; the dashboard once there is |
+| `/zazen/plan` | The wizard. `?step=<id>` deep-links a step; `&goal=<id>` opens a per-goal step on that goal |
+| `/zazen/deck` | The card deck: flip through, or print as 3x5 index cards |
+| `/zazen/check-in` | Reviews. `?type=weekly`, `monthly`, `quarterly` or `halfyear`; with no type it opens whichever is due |
+
+## Data contract
+
+The source of truth is `src/app/zazen/lib/types.ts`. Shape in brief:
+
+- `ZazenPlan`: `version: 1`, `createdAt`, `updatedAt`, `year`, `startDate`, `steps` (status per wizard step), `wheel` (snapshots; `[0]` is the baseline), `deck` (values, mission, proof), `goals`, `ticks` (daily habit ticks), `checkIns` (completed reviews), `settings` (review weekday and time).
+- `Goal`: title, area, status (`candidate`, `funded`, `parked`, `merged`, `done`, `dropped`), rank, difficulty, moonshot, `helps` (synergy edges), `mergedInto`, the why chain, feeling, end result, identity statements, the current 90-day target and past targets, milestones, habits, pre-mortem entries.
+- `Habit`: action, optional amount and unit (per session), times per week, minimum version, cue, enjoyment pairing, reward, confidence (0 to 100, unset until rated), focus month, retired date, and a history of shrink, grow, replace and keep decisions.
+- Storage key `zazen.plan.v1`. Load falls back to an empty plan on missing, malformed or unknown-version data. Writes are debounced. The export file wraps the plan in `{ app: "zazen", exportVersion: 1, exportedAt, plan }`.
+
+## Wizard steps
+
+Chapters: **Gather** (`wheel`, `goals`), **Choose** (`difficulty`, `synergy`, `prioritize`), **Why** (`why`, `identity`), **Build** (`target`, `habits`, `worst_day`, `premortem`), then `summary`. Every step is skippable except `goals` (at least one goal). The stepper is navigation, not a gate. With no deep link, a plan with progress resumes at the first step that is neither done nor skipped.
+
+The Why and Build steps work on funded goals, one at a time, with goal tabs ("Goal 2 of 3"). Before anything is funded they ask the person to fund a goal first.
+
+| Step | Key behavior |
+|---|---|
+| `wheel` | Eight default areas (Health, Work, Money, Family and friends, Love, Growth, Fun, Home), each renamable and removable, more can be added (3 to 10). Rate 1 to 10. A radar chart draws the shape. |
+| `goals` | Add, edit, remove; optional area tag from the wheel. The two lowest-rated areas show as prompts. |
+| `difficulty` | Easy, hard or out of reach. Easy opens a "stretch it" rewrite. Out of reach stores the original text as `moonshot` and asks for the first milestone this year, which becomes the title. |
+| `synergy` | For each goal, toggle which others it makes easier. Clusters (connected components) are listed. "Part of..." merges a goal into another (status `merged`, undoable). |
+| `prioritize` | Tap to fund; at most 5. Funded goals can be reordered. Each goal shows how many others it connects to. Warns when the funded set touches more than 3 areas. Unfunded goals become `parked` when the step is completed. |
+| `why` | Why, then two optional deeper whys, the feeling, and the end result in the present tense. |
+| `identity` | Up to three "I'm someone who..." statements per goal. Deck-wide: values, mission, proof. |
+| `target` | The 90-day target (text, optional amount and unit, due date defaulting to start + 90 days) and a milestone list. |
+| `habits` | Habit editor plus the 80% check. Below 80 shows shrink options; picking one updates the habit, logs it in history, clears the rating and rescales the target when the goal has exactly one habit with an amount and the target has an amount. |
+| `worst_day` | Minimum version per habit. |
+| `premortem` | Failure reasons with if-then rules, prompted by three kinds (inside you, what you did, outside your control). Mark one as the biggest risk, then choose the habit that guards against it as this month's focus. |
+| `summary` | Funded goals with targets and habits, the parked shelf, review day and time, .ics download, JSON export, links to the dashboard and deck. |
+
+## Rules and thresholds (`lib/rules.ts`)
+
+| Constant | Value | Used for |
+|---|---|---|
+| `MAX_FUNDED` | 5 | Prioritize cap |
+| `CONFIDENCE_LINE` | 80 | The 80% check |
+| `STRUGGLE_HIT_RATE` | 0.6 | Shrink when the hit rate over the last 3 weekly reviews is below this |
+| `EASY_STREAK_WEEKS` | 3 | Grow when the last 3 weekly reviews were all at or above plan and the latest felt easy |
+
+- Weekly volume = (amount, or 1 when unset) x times per week. Rescaling the target uses the ratio of new to old weekly volume. Test case from the method: 125 a week toward 1500, shrunk to 75 a week, gives 900.
+- Shrink options: amount at 75% and 50%, times per week minus one and halved, and "make the minimum version the plan" when one exists. Rounded to whole units, to the nearest 5 above 20. Only options strictly smaller than today's plan are offered.
+- Grow options: amount at 110% and 125%, times per week plus one (at most 7).
+- A week is **missed** when its weekly review recorded zero sessions. **Missed twice** is the last two reviewed weeks both missed. For daily habits (7 a week) the dashboard also watches daily ticks: no tick yesterday after ticks earlier in the week shows the "today counts" nudge.
+- Hit rate = sum of min(done, planned) over sum of planned, across the last 3 weekly reviews of that habit.
+
+## Check-ins
+
+Periods: week (keyed by its Monday; the review day falls inside it), month (`YYYY-MM`), quarter (`YYYY-Qn`), half (`YYYY-Hn`). A check-in opens a few days before its period ends and stays open for a while after; a period that ended before the plan's start date never opens.
+
+| Type | Opens before end | Stays open after | What it does |
+|---|---|---|---|
+| weekly | 1 day | 2 days | Per habit: sessions done (prefilled from ticks), how it felt; the three questions; friction picker and fix when struggling; shrink or grow offers |
+| monthly | 3 days | 7 days | Focus habit: keep, adjust (shrink or grow) or replace; choose next month's focus |
+| quarterly | 7 days | 14 days | Score each 90-day target (hit, partly, missed), set the next one, add pre-mortem entries |
+| halfyear | 7 days | 21 days | Re-rate the wheel against the baseline; keep, shrink or swap each funded goal |
+
+Any check-in can also be opened by hand from its route at any time; it then records against the current period.
+
+## Calendar file (`lib/ics.ts`)
+
+Four recurring events with floating local times, each linking back to its check-in route: weekly on the review day (15 minutes), monthly on the last day of the month (30), quarterly on the last day of each quarter (45), half-yearly on June 30 and December 31 (60). `RRULE` uses `FREQ=WEEKLY;BYDAY=..` and `FREQ=MONTHLY;BYMONTHDAY=-1` with `INTERVAL=3` or `6`, starting from the first matching date on or after the plan start.
+
+## Verification
+
+Unit tests beside the code (`*.test.ts` in `src/app/zazen/lib/`) cover the rules, period math, check-in windows, the .ics output, and the storage and export shape guards. UI is verified by hand: the walk-through in [../CONTEXT.md](../CONTEXT.md) under Check, plus the M2 scenarios in [../backlog.md](../backlog.md).
