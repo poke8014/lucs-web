@@ -1,0 +1,206 @@
+'use client'
+
+import { useId } from 'react'
+import { DEFAULT_AREAS, newGoal, removeGoal, updateGoal } from '../../lib/plan'
+import { lowestAreas } from '../../lib/rules'
+import type { WheelSnapshot, ZazenPlan } from '../../lib/types'
+import { CardHead, joinNames, LineInput, NumberPad } from '../../ui'
+import WheelChart from '../../WheelChart'
+import type { StepProps } from '../stepTypes'
+
+const MIN_AREAS = 3
+const MAX_AREAS = 10
+
+function defaultSnapshot(): WheelSnapshot {
+  return { takenAt: '', ratings: DEFAULT_AREAS.map((area) => ({ area, score: 0 })) }
+}
+
+/** The baseline wheel, or the unsaved default until the person touches it. */
+export function baselineWheel(plan: ZazenPlan): WheelSnapshot {
+  return plan.wheel[0] ?? defaultSnapshot()
+}
+
+export function WheelStep({ plan, update }: StepProps) {
+  const snap = baselineWheel(plan)
+
+  const write = (ratings: WheelSnapshot['ratings']) =>
+    update((p) => {
+      const first: WheelSnapshot = {
+        takenAt: p.wheel[0]?.takenAt || new Date().toISOString(),
+        ratings,
+      }
+      return { ...p, wheel: [first, ...p.wheel.slice(1)] }
+    })
+
+  const low = lowestAreas(snap)
+
+  return (
+    <>
+      <CardHead
+        title="How is each part of your life going?"
+        lede="Score each area from 1 to 10 on gut feel. The first number that comes to mind is usually the honest one. Rename or remove areas so the list fits your life."
+      />
+      <div className="grid gap-8 md:grid-cols-[1fr_15rem] md:items-start">
+        <ul className="space-y-5">
+          {snap.ratings.map((r, i) => (
+            <li key={i} className="space-y-2">
+              <div className="flex items-end gap-2">
+                <LineInput
+                  aria-label={`Area ${i + 1} name`}
+                  value={r.area}
+                  maxLength={40}
+                  onChange={(e) =>
+                    write(snap.ratings.map((x, j) => (j === i ? { ...x, area: e.target.value } : x)))
+                  }
+                />
+                {snap.ratings.length > MIN_AREAS && (
+                  <button
+                    type="button"
+                    className="zz-x"
+                    aria-label={`Remove ${r.area || 'this area'}`}
+                    onClick={() => write(snap.ratings.filter((_, j) => j !== i))}
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+              <NumberPad
+                from={1}
+                to={10}
+                label={`Score for ${r.area || 'this area'}`}
+                value={r.score || undefined}
+                onChange={(score) =>
+                  write(snap.ratings.map((x, j) => (j === i ? { ...x, score } : x)))
+                }
+              />
+            </li>
+          ))}
+          {snap.ratings.length < MAX_AREAS && (
+            <li>
+              <button
+                type="button"
+                className="zz-btn zz-btn-small"
+                onClick={() => write([...snap.ratings, { area: 'New area', score: 0 }])}
+              >
+                Add an area
+              </button>
+            </li>
+          )}
+        </ul>
+        <div className="space-y-4 md:sticky md:top-6">
+          <WheelChart ratings={snap.ratings} />
+          {low.length > 0 ? (
+            <p className="zz-note">
+              Lowest right now: {joinNames(low)}. A weak spot often holds the others back, so
+              keep these in mind when you write your goals.
+            </p>
+          ) : (
+            <p className="zz-note">If this wheel were on a bike, how smoothly would it roll?</p>
+          )}
+        </div>
+      </div>
+    </>
+  )
+}
+
+export function GoalsStep({ plan, update }: StepProps) {
+  const areaId = useId()
+  const areas = baselineWheel(plan).ratings.map((r) => r.area).filter(Boolean)
+  const low = plan.wheel.length > 0 ? lowestAreas(plan.wheel[0]) : []
+  const goals = plan.goals.filter((g) => g.status !== 'merged')
+
+  const add = (title: string) => {
+    const t = title.trim()
+    if (!t) return
+    update((p) => ({ ...p, goals: [...p.goals, newGoal(t, new Date().toISOString())] }))
+  }
+
+  return (
+    <>
+      <CardHead
+        title="Write down every goal you have in mind."
+        lede="For the year or just the next month, big or small. Don't sort or judge them yet. That comes next."
+      />
+      {low.length > 0 && (
+        <p className="zz-note mb-6">
+          You scored {joinNames(low)} lowest. What would move one of them up a point or two by the
+          end of the year? Not to a 10, just better.
+        </p>
+      )}
+      <ul className="space-y-4">
+        {goals.map((g) => (
+          <li key={g.id} className="space-y-1">
+            <div className="flex items-end gap-2">
+              <LineInput
+                aria-label="Goal"
+                value={g.title}
+                maxLength={140}
+                onChange={(e) => update((p) => updateGoal(p, g.id, { title: e.target.value }))}
+              />
+              <button
+                type="button"
+                className="zz-x"
+                aria-label={`Remove "${g.title}"`}
+                onClick={() => update((p) => removeGoal(p, g.id))}
+              >
+                ×
+              </button>
+            </div>
+            {areas.length > 0 && (
+              <div className="flex items-center gap-2">
+                <label className="zz-hint" htmlFor={`${areaId}-${g.id}`}>
+                  Area
+                </label>
+                <select
+                  id={`${areaId}-${g.id}`}
+                  className="zz-select"
+                  value={g.area ?? ''}
+                  onChange={(e) =>
+                    update((p) => updateGoal(p, g.id, { area: e.target.value || undefined }))
+                  }
+                >
+                  <option value="">None</option>
+                  {areas.map((a) => (
+                    <option key={a} value={a}>
+                      {a}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+      <NewGoalLine onAdd={add} first={goals.length === 0} />
+      {goals.length === 0 && (
+        <p className="zz-hint mt-4">Add at least one goal to keep going. Press Enter after each one.</p>
+      )}
+    </>
+  )
+}
+
+function NewGoalLine({ onAdd, first }: { onAdd: (t: string) => void; first: boolean }) {
+  return (
+    <form
+      className="mt-5 flex items-end gap-2"
+      onSubmit={(e) => {
+        e.preventDefault()
+        const input = e.currentTarget.elements.namedItem('goal') as HTMLInputElement
+        onAdd(input.value)
+        input.value = ''
+        input.focus()
+      }}
+    >
+      <LineInput
+        name="goal"
+        aria-label="New goal"
+        maxLength={140}
+        placeholder={first ? 'Run a half marathon' : 'Another goal'}
+        autoFocus={first}
+      />
+      <button type="submit" className="zz-btn zz-btn-small">
+        Add
+      </button>
+    </form>
+  )
+}

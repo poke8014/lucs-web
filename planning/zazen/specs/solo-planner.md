@@ -60,7 +60,7 @@ The Why and Build steps work on funded goals, one at a time, with goal tabs ("Go
 |---|---|---|
 | `MAX_FUNDED` | 5 | Prioritize cap |
 | `CONFIDENCE_LINE` | 80 | The 80% check |
-| `STRUGGLE_HIT_RATE` | 0.6 | Shrink when the hit rate over the last 3 weekly reviews is below this |
+| `STRUGGLE_HIT_RATE` | 0.6 | Shrink when the hit rate over the last 3 weekly reviews (at least 2 of them) is below this. One bad week alone is noise. |
 | `EASY_STREAK_WEEKS` | 3 | Grow when the last 3 weekly reviews were all at or above plan and the latest felt easy |
 
 - Weekly volume = (amount, or 1 when unset) x times per week. Rescaling the target uses the ratio of new to old weekly volume. Test case from the method: 125 a week toward 1500, shrunk to 75 a week, gives 900.

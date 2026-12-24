@@ -1,0 +1,233 @@
+import { describe, expect, it } from 'vitest'
+import { buildIcs, escapeText, foldLine } from './ics'
+import {
+  emptyPlan,
+  firstUnfinishedStep,
+  focusHabit,
+  focusMonthFor,
+  newHabit,
+  resizeHabit,
+  setFocusHabit,
+  fundedGoals,
+  MAX_FUNDED,
+  mergeGoal,
+  moveFunded,
+  newGoal,
+  parkUnfunded,
+  removeGoal,
+  setFunded,
+  toggleHelps,
+  unmergeGoal,
+} from './plan'
+import { exportPlanJson, importPlanJson, parseStoredPlan } from './storage'
+import type { ZazenPlan } from './types'
+
+const NOW = '2026-12-23T12:00:00.000Z'
+const fallback = () => emptyPlan('2026-12-23', NOW)
+
+function withGoals(...titles: string[]): ZazenPlan {
+  const p = fallback()
+  return { ...p, goals: titles.map((t) => ({ ...newGoal(t, NOW), id: t })) }
+}
+
+describe('stored plan', () => {
+  it('round-trips through JSON', () => {
+    const p = withGoals('Run', 'Save')
+    expect(parseStoredPlan(JSON.stringify(p), fallback())).toEqual(p)
+  })
+
+  it('rejects malformed JSON and unknown versions', () => {
+    expect(parseStoredPlan('{not json', fallback())).toBeNull()
+    expect(parseStoredPlan(JSON.stringify({ ...fallback(), version: 2 }), fallback())).toBeNull()
+    expect(parseStoredPlan(JSON.stringify({ version: 1 }), fallback())).toBeNull()
+  })
+
+  it('fills in missing fields and drops records it cannot read', () => {
+    const raw = {
+      ...fallback(),
+      steps: { goals: 'done', wheel: 'bogus' },
+      goals: [
+        { id: 'a', title: 'Run', habits: [{ id: 'h', action: 'Jog', perWeek: 12 }] },
+        { title: 'no id' },
+      ],
+      deck: { values: ['Health', 3] },
+    }
+    const p = parseStoredPlan(JSON.stringify(raw), fallback())!
+    expect(p.steps.goals).toBe('done')
+    expect(p.steps.wheel).toBe('todo')
+    expect(p.goals).toHaveLength(1)
+    expect(p.goals[0].helps).toEqual([])
+    expect(p.goals[0].status).toBe('candidate')
+    expect(p.goals[0].habits[0].perWeek).toBe(7)
+    expect(p.goals[0].habits[0].history).toEqual([])
+    expect(p.deck).toEqual({ values: ['Health'], proof: [], mission: undefined })
+  })
+})
+
+describe('backup file', () => {
+  it('imports what it exports', () => {
+    const p = withGoals('Run')
+    const result = importPlanJson(exportPlanJson(p, NOW), fallback())
+    expect(result).toEqual({ ok: true, plan: p })
+  })
+
+  it('refuses files that are not a Zazen backup it can read', () => {
+    expect(importPlanJson('nope', fallback())).toEqual({ ok: false, error: 'not_json' })
+    expect(importPlanJson('{"app":"other"}', fallback())).toEqual({ ok: false, error: 'not_zazen' })
+    expect(
+      importPlanJson(JSON.stringify({ app: 'zazen', exportVersion: 9, plan: fallback() }), fallback()),
+    ).toEqual({ ok: false, error: 'newer_version' })
+    expect(
+      importPlanJson(JSON.stringify({ app: 'zazen', exportVersion: 1, plan: {} }), fallback()),
+    ).toEqual({ ok: false, error: 'bad_plan' })
+  })
+})
+
+describe('plan edits', () => {
+  it(`funds at most ${MAX_FUNDED} goals, in the order chosen`, () => {
+    let p = withGoals('a', 'b', 'c', 'd', 'e', 'f')
+    for (const id of ['c', 'a', 'b', 'd', 'e', 'f']) p = setFunded(p, id, true)
+    expect(fundedGoals(p).map((g) => g.id)).toEqual(['c', 'a', 'b', 'd', 'e'])
+    p = setFunded(p, 'a', false)
+    expect(fundedGoals(p).map((g) => [g.id, g.rank])).toEqual([
+      ['c', 0],
+      ['b', 1],
+      ['d', 2],
+      ['e', 3],
+    ])
+  })
+
+  it('reorders funded goals', () => {
+    let p = withGoals('a', 'b', 'c')
+    for (const id of ['a', 'b', 'c']) p = setFunded(p, id, true)
+    p = moveFunded(p, 'c', -1)
+    expect(fundedGoals(p).map((g) => g.id)).toEqual(['a', 'c', 'b'])
+    expect(moveFunded(p, 'a', -1)).toBe(p)
+  })
+
+  it('parks every unfunded candidate', () => {
+    let p = setFunded(withGoals('a', 'b'), 'a', true)
+    p = parkUnfunded(p)
+    expect(p.goals.map((g) => g.status)).toEqual(['funded', 'parked'])
+  })
+
+  it('removing a goal cleans up edges and merges that point at it', () => {
+    let p = toggleHelps(withGoals('a', 'b', 'c'), 'a', 'b')
+    p = mergeGoal(p, 'c', 'b')
+    p = removeGoal(p, 'b')
+    expect(p.goals.map((g) => [g.id, g.helps, g.status])).toEqual([
+      ['a', [], 'candidate'],
+      ['c', [], 'candidate'],
+    ])
+  })
+
+  it('merging moves synergy edges to the surviving goal and can be undone', () => {
+    let p = toggleHelps(withGoals('a', 'b', 'c'), 'a', 'c')
+    p = mergeGoal(p, 'a', 'b')
+    expect(p.goals.find((g) => g.id === 'b')!.helps).toEqual(['c'])
+    expect(p.goals.find((g) => g.id === 'a')!.status).toBe('merged')
+    p = unmergeGoal(p, 'a')
+    expect(p.goals.find((g) => g.id === 'a')!.status).toBe('candidate')
+  })
+
+  it('resumes at the first step neither done nor skipped', () => {
+    const p = fallback()
+    expect(firstUnfinishedStep(p)).toBe('wheel')
+    const q = { ...p, steps: { ...p.steps, wheel: 'skipped' as const, goals: 'done' as const } }
+    expect(firstUnfinishedStep(q)).toBe('difficulty')
+  })
+})
+
+describe('habit changes', () => {
+  function savingsPlan(): ZazenPlan {
+    const habit = { ...newHabit('Transfer'), id: 'h', amount: 125, unit: '€', perWeek: 1, confidence: 40, minimumVersion: 'Transfer 20 €' }
+    const goal = {
+      ...newGoal('Emergency fund', NOW),
+      id: 'g',
+      status: 'funded' as const,
+      rank: 0,
+      target: { text: 'Save toward the fund', amount: 1500, unit: '€', due: '2027-03-31' },
+      habits: [habit],
+    }
+    return { ...fallback(), goals: [goal] }
+  }
+
+  it('shrinks a habit, logs it, clears the rating and rescales the target', () => {
+    const p = resizeHabit(savingsPlan(), 'g', 'h', { amount: 75 }, 'shrink', NOW, 'too_big')
+    const g = p.goals[0]
+    expect(g.habits[0].amount).toBe(75)
+    expect(g.habits[0].confidence).toBeUndefined()
+    expect(g.habits[0].history).toEqual([
+      {
+        at: NOW,
+        kind: 'shrink',
+        from: 'Transfer, 125 € each time, once a week',
+        to: 'Transfer, 75 € each time, once a week',
+        reason: 'too_big',
+      },
+    ])
+    expect(g.target?.amount).toBe(900)
+  })
+
+  it('leaves the target alone when the minimum version becomes the plan', () => {
+    const p = resizeHabit(
+      savingsPlan(),
+      'g',
+      'h',
+      { action: 'Transfer 20 €', amount: undefined, unit: undefined },
+      'shrink',
+      NOW,
+    )
+    expect(p.goals[0].target?.amount).toBe(1500)
+    expect(p.goals[0].habits[0].action).toBe('Transfer 20 €')
+  })
+
+  it('keeps one focus habit per month', () => {
+    let p = savingsPlan()
+    const second = { ...newHabit('Cook at home'), id: 'h2' }
+    p = { ...p, goals: [{ ...p.goals[0], habits: [...p.goals[0].habits, second] }] }
+    const month = focusMonthFor(p, '2026-12-23')
+    expect(month).toBe('2027-01')
+    p = setFocusHabit(p, 'h', month)
+    p = setFocusHabit(p, 'h2', month)
+    expect(focusHabit(p, month)?.habit.id).toBe('h2')
+    expect(p.goals[0].habits[0].focusMonth).toBeUndefined()
+    expect(focusMonthFor(p, '2027-02-10')).toBe('2027-02')
+  })
+})
+
+describe('calendar file', () => {
+  const ics = buildIcs({
+    startDate: '2027-01-01',
+    settings: { reviewDay: 0, reviewTime: '18:00' },
+    origin: 'https://lucttang.dev',
+    now: NOW,
+  })
+  const lines = ics.split('\r\n')
+
+  it('schedules four recurring reviews from the plan start', () => {
+    expect(ics).toContain('DTSTART:20270103T180000\r\nDURATION:PT15M\r\nRRULE:FREQ=WEEKLY;BYDAY=SU')
+    expect(ics).toContain('DTSTART:20270131T180000\r\nDURATION:PT30M\r\nRRULE:FREQ=MONTHLY;BYMONTHDAY=-1')
+    expect(ics).toContain('DTSTART:20270331T180000\r\nDURATION:PT45M\r\nRRULE:FREQ=MONTHLY;INTERVAL=3;BYMONTHDAY=-1')
+    expect(ics).toContain('DTSTART:20270630T180000\r\nDURATION:PT60M\r\nRRULE:FREQ=MONTHLY;INTERVAL=6;BYMONTHDAY=-1')
+    expect(lines.filter((l) => l === 'BEGIN:VEVENT')).toHaveLength(4)
+    expect(ics).toContain('DTSTAMP:20261223T120000Z')
+  })
+
+  it('links back to each check-in', () => {
+    expect(ics).toContain('URL:https://lucttang.dev/zazen/check-in?type=quarterly')
+  })
+
+  it('keeps every line within 75 octets and uses CRLF', () => {
+    expect(ics.endsWith('\r\n')).toBe(true)
+    expect(ics.replace(/\r\n/g, '')).not.toContain('\n')
+    for (const l of lines) expect(new TextEncoder().encode(l).length).toBeLessThanOrEqual(75)
+  })
+
+  it('escapes and folds text', () => {
+    expect(escapeText('a,b;c\\d\ne')).toBe('a\\,b\\;c\\\\d\\ne')
+    const folded = foldLine('X'.repeat(160))
+    expect(folded.split('\r\n ').join('')).toBe('X'.repeat(160))
+    expect(folded.split('\r\n')[0]).toHaveLength(75)
+  })
+})
