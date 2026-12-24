@@ -2,7 +2,7 @@
 
 A goal-planning app at `/zazen`: a guided question flow that turns a pile of goals for the year into a few funded goals, each with a why, a future identity, a 90-day target and small weekly habits, then keeps them honest with weekly, monthly, quarterly and half-year check-ins. Written for anyone planning a year, and later for small in-person groups who plan together.
 
-Status: active build. The solo planner (M1, M2) is built on `feat/zazen` and waiting on Luc's run-through; groups (M3, M4) follow. Milestones and status: [backlog.md](backlog.md).
+Status: active build. The solo planner (M1, M2) is live at `/zazen` (2026-12-23); groups (M3, M4) follow. Milestones and status: [backlog.md](backlog.md).
 
 Origin: [IDEADUMP.md](IDEADUMP.md) (Luc, 2026-12-23). The method, mapped stage by stage to the techniques it borrows: [method.md](method.md). Build spec for the solo planner: [specs/solo-planner.md](specs/solo-planner.md).
 

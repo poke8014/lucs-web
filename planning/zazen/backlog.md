@@ -2,15 +2,15 @@
 
 Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog: 🚧 in progress (name the owner), 📋 up next, 🧊 icebox, ❓ blocked or open, ✅ done (with date).
 
-**Current state (2026-12-23):** M1 and M2 are built on `feat/zazen` (not merged). Lint, typecheck, unit tests (62 for Zazen) and the production build pass, and every page was checked by screenshot at phone and desktop width in light and dark mode. Waiting on Luc's own run-through with his real 2027 goals, then merge. M3 needs a go-ahead.
+**Current state (2026-12-23):** M1 and M2 are merged and live at `/zazen`, linked from the landing page. Lint, typecheck, unit tests (62 for Zazen) and the production build pass, and every page was checked by screenshot at phone and desktop width in light and dark mode. The M2 scenarios below that need a person are still open. M3 needs a go-ahead.
 
 ## M1: the onboarding planner
 
-🚧 Built, awaiting Luc's review (`feat/zazen`). The wizard at `/zazen/plan`: Gather, Choose, Why, Build, summary. Data contract, storage, rules and calendar export in `src/app/zazen/lib/`. Spec and build notes: [specs/solo-planner.md](specs/solo-planner.md).
+✅ Live 2026-12-23. The wizard at `/zazen/plan`: Gather, Choose, Why, Build, summary. Data contract, storage, rules and calendar export in `src/app/zazen/lib/`. Spec and build notes: [specs/solo-planner.md](specs/solo-planner.md).
 
 ## M2: living with the plan
 
-🚧 Built, awaiting Luc's review (`feat/zazen`). Dashboard with daily ticks and the never-miss-twice nudge, the card deck with print layout, and the four check-ins with friction diagnosis and shrink/grow suggestions. JSON backup and restore.
+✅ Live 2026-12-23. Dashboard with daily ticks and the never-miss-twice nudge, the card deck with print layout, and the four check-ins with friction diagnosis and shrink/grow suggestions. JSON backup and restore.
 
 Scenarios. The first two were checked in a headless browser with a seeded plan; the rest need a person:
 - Two weekly reviews in a row with zero sessions for a habit: the second offers the friction picker and shrink options.

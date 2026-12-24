@@ -2,7 +2,7 @@
 
 Build spec for the first usable release: the onboarding planner (M1) and living with the plan (M2).
 
-> **Status: BUILT (2026-12-23, branch `feat/zazen`), not merged.** Where the build differs from or adds to the text below:
+> **Status: LIVE (2026-12-23).** Where the build differs from or adds to the text below:
 > - The Choose chapter's last step is labelled **Prioritize** in the UI (its buttons say Fund; one word for both confused the step row).
 > - Life-area scores start at 0, meaning not scored yet, so the wheel never shows a made-up 5.
 > - Shrink needs at least two weekly reviews; one bad week alone is noise.
