@@ -1,6 +1,14 @@
 # Zazen - solo planner spec (M1 + M2)
 
-Build spec for the first usable release: the onboarding planner (M1) and living with the plan (M2). Content and the reasons behind each step: [../method.md](../method.md). Project rules: [../CONTEXT.md](../CONTEXT.md).
+Build spec for the first usable release: the onboarding planner (M1) and living with the plan (M2).
+
+> **Status: BUILT (2026-12-23, branch `feat/zazen`), not merged.** Where the build differs from or adds to the text below:
+> - The Choose chapter's last step is labelled **Prioritize** in the UI (its buttons say Fund; one word for both confused the step row).
+> - Life-area scores start at 0, meaning not scored yet, so the wheel never shows a made-up 5.
+> - Shrink needs at least two weekly reviews; one bad week alone is noise.
+> - A check-in opened by hand outside its window records against the current period.
+> - Print lays the deck out as real 3x5 cards in one centered column, three to a letter page.
+> - Wizard steps live one file per chapter in `src/app/zazen/plan/steps/`; the M2 logic is in `src/app/zazen/lib/living.ts`. Content and the reasons behind each step: [../method.md](../method.md). Project rules: [../CONTEXT.md](../CONTEXT.md).
 
 ## Scope decisions (Luc, 2026-12-23)
 

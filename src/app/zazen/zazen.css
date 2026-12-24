@@ -459,8 +459,9 @@
 
     .zz-print-grid {
       display: grid;
-      grid-template-columns: repeat(2, 5in);
-      gap: 0.25in;
+      grid-template-columns: 5in;
+      justify-content: center;
+      gap: 0.3in;
     }
 
     .zz-print-card {
