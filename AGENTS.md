@@ -13,6 +13,7 @@ Each project has one home file that lists everything it owns (its footprint). St
 | Landing | `/` | live | [src/CONTEXT.md](src/CONTEXT.md) (the shared app shell) |
 | Tang Therapeutics | `/tangtherapeutics` | live | [planning/tangtherapeutics/CONTEXT.md](planning/tangtherapeutics/CONTEXT.md) |
 | Sunshower | `/sunshower` | active build | [planning/sunshower/CONTEXT.md](planning/sunshower/CONTEXT.md) |
+| Zazen | `/zazen` | active build | [planning/zazen/CONTEXT.md](planning/zazen/CONTEXT.md) |
 | Scrapaholic | none | archived 2026-05-07 | [archive/scrapaholic/README.md](archive/scrapaholic/README.md) |
 
 New project: copy [_templates/project/CONTEXT.md](_templates/project/CONTEXT.md) to `planning/<slug>/CONTEXT.md` and follow its checklist. Retiring one: the same checklist, in reverse.

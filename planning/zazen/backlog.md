@@ -1,0 +1,38 @@
+# Zazen - backlog
+
+Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog: 🚧 in progress (name the owner), 📋 up next, 🧊 icebox, ❓ blocked or open, ✅ done (with date).
+
+**Current state (2026-12-23):** M1 and M2 are merged and live at `/zazen`, linked from the landing page. Lint, typecheck, unit tests (62 for Zazen) and the production build pass, and every page was checked by screenshot at phone and desktop width in light and dark mode. The M2 scenarios below that need a person are still open. M3 needs a go-ahead.
+
+## M1: the onboarding planner
+
+✅ Live 2026-12-23. The wizard at `/zazen/plan`: Gather, Choose, Why, Build, summary. Data contract, storage, rules and calendar export in `src/app/zazen/lib/`. Spec and build notes: [specs/solo-planner.md](specs/solo-planner.md).
+
+## M2: living with the plan
+
+✅ Live 2026-12-23. Dashboard with daily ticks and the never-miss-twice nudge, the card deck with print layout, and the four check-ins with friction diagnosis and shrink/grow suggestions. JSON backup and restore.
+
+Scenarios. The first two were checked in a headless browser with a seeded plan; the rest need a person:
+- Two weekly reviews in a row with zero sessions for a habit: the second offers the friction picker and shrink options.
+- Three weekly reviews at or above plan, the last marked easy: grow options appear.
+- The downloaded .ics imports into Apple Calendar as four recurring events.
+- Print preview of `/zazen/deck` lays out 3x5 cards.
+- Export, clear site data, import: the plan comes back intact.
+
+## M3: group research
+
+📋 Needs Luc's go-ahead and a pick of method (the deep-research skill, multi-agent and costlier, or a focused web pass). Output: `group-design.md` in this folder, with decisions for M4. Questions, with leads still to verify:
+
+1. **Effort equivalence.** How does a group agree that goals are equal in effort? Lead: planning-poker-style relative estimation with a simultaneous reveal so nobody anchors; judge effort as how much change a goal forces, not how big the outcome is.
+2. **Share plans or progress?** Leads: Gollwitzer et al. 2009, "When intentions go public" (announcing identity goals can feel like progress and reduce effort); Harkin et al. 2016 meta-analysis (monitoring helps more when reported or recorded); Matthews' weekly-progress-to-a-friend study (weak, not peer reviewed). Likely implication: share milestones reached, not intentions.
+3. **What kind of reward?** Lead: Deci, Koestner and Ryan 1999 (expected tangible rewards can undercut intrinsic motivation; recognition does not). This is in tension with "the group rewards the member", so the answer shapes the design. Also: commitment contracts, temptation bundling.
+4. **Group size, cadence, meetup format**, and group norms for misses.
+
+## M4: group space
+
+🧊 After M3. Needs Luc to create a Supabase project and add its env vars in Vercel. The repo's first Supabase wiring: magic-link sign-in, invite-only groups, row-level security so members read only their group's shared rows. Sketch of tables: `profiles`, `groups`, `group_members`, `invites`, `shared_goals`, `effort_votes`, `meetings`, `milestone_shares`, `rewards`. Meetup "table mode" (each member presents a goal card, everyone votes effort at once, the group adjusts until goals are equivalent). Milestone shares queue for the next meetup's agenda; the organizer marks rewards given. One-time move of the local plan into the account. Gets its own spec after M3, and a HANDOFF invariant for the privacy contract.
+
+## Icebox
+
+🧊 Optional photo on the deck's future-self card (the "age yourself" exercise). Needs a storage decision; data URLs would strain localStorage.
+🧊 A second plan per browser (for example a partner on the same laptop).

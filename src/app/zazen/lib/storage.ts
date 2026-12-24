@@ -1,0 +1,177 @@
+// localStorage persistence and the JSON backup format. Same pattern as
+// Sunshower's site profile: versioned key, shape guard, fall back to an empty
+// plan on anything unexpected, never throw into the UI.
+
+import { emptyPlan, STEP_IDS } from './plan'
+import type { Goal, Habit, ZazenPlan } from './types'
+
+export const STORAGE_KEY = 'zazen.plan.v1'
+export const EXPORT_APP = 'zazen'
+export const EXPORT_VERSION = 1
+
+type Obj = Record<string, unknown>
+
+function isObj(v: unknown): v is Obj {
+  return typeof v === 'object' && v !== null && !Array.isArray(v)
+}
+
+function arr<T>(v: unknown, keep: (x: unknown) => x is T): T[] {
+  return Array.isArray(v) ? v.filter(keep) : []
+}
+
+function isString(v: unknown): v is string {
+  return typeof v === 'string'
+}
+
+/** Minimum shape needed to trust a stored plan. */
+export function isPlanShaped(value: unknown): value is ZazenPlan {
+  if (!isObj(value)) return false
+  return (
+    value.version === 1 &&
+    typeof value.year === 'number' &&
+    typeof value.startDate === 'string' &&
+    isObj(value.steps) &&
+    Array.isArray(value.goals)
+  )
+}
+
+function normalizeHabit(h: Obj): Habit | null {
+  if (!isString(h.id)) return null
+  const perWeek = typeof h.perWeek === 'number' ? Math.min(7, Math.max(1, Math.round(h.perWeek))) : 3
+  return {
+    ...(h as unknown as Habit),
+    action: isString(h.action) ? h.action : '',
+    perWeek,
+    minimumVersion: isString(h.minimumVersion) ? h.minimumVersion : '',
+    history: Array.isArray(h.history) ? (h.history as Habit['history']) : [],
+  }
+}
+
+function normalizeGoal(g: Obj): Goal | null {
+  if (!isString(g.id) || !isString(g.title)) return null
+  const habits = arr(g.habits, isObj)
+    .map(normalizeHabit)
+    .filter((h): h is Habit => h !== null)
+  return {
+    ...(g as unknown as Goal),
+    status: isString(g.status) ? (g.status as Goal['status']) : 'candidate',
+    helps: arr(g.helps, isString),
+    why: arr(g.why, isString),
+    identity: arr(g.identity, isString),
+    pastTargets: Array.isArray(g.pastTargets) ? (g.pastTargets as Goal['pastTargets']) : [],
+    milestones: Array.isArray(g.milestones) ? (g.milestones as Goal['milestones']) : [],
+    premortem: Array.isArray(g.premortem) ? (g.premortem as Goal['premortem']) : [],
+    habits,
+  }
+}
+
+/**
+ * Fill in anything missing so the UI can trust every field. Unknown extra
+ * fields are kept as-is (a newer build may have written them).
+ */
+export function normalizePlan(raw: ZazenPlan, fallback: ZazenPlan): ZazenPlan {
+  const r = raw as unknown as Obj
+  const steps = { ...fallback.steps }
+  if (isObj(r.steps)) {
+    for (const id of STEP_IDS) {
+      const s = r.steps[id]
+      if (s === 'todo' || s === 'done' || s === 'skipped') steps[id] = s
+    }
+  }
+  const deck = isObj(r.deck) ? r.deck : {}
+  const settings = isObj(r.settings) ? r.settings : {}
+  return {
+    ...fallback,
+    ...raw,
+    steps,
+    wheel: Array.isArray(r.wheel) ? (r.wheel as ZazenPlan['wheel']) : [],
+    deck: {
+      values: arr(deck.values, isString),
+      proof: arr(deck.proof, isString),
+      mission: isString(deck.mission) ? deck.mission : undefined,
+    },
+    goals: arr(r.goals, isObj)
+      .map(normalizeGoal)
+      .filter((g): g is Goal => g !== null),
+    ticks: Array.isArray(r.ticks) ? (r.ticks as ZazenPlan['ticks']) : [],
+    checkIns: Array.isArray(r.checkIns) ? (r.checkIns as ZazenPlan['checkIns']) : [],
+    settings: {
+      reviewDay:
+        typeof settings.reviewDay === 'number' ? settings.reviewDay : fallback.settings.reviewDay,
+      reviewTime: isString(settings.reviewTime)
+        ? settings.reviewTime
+        : fallback.settings.reviewTime,
+    },
+  }
+}
+
+/** Parse stored JSON into a plan, or null when it isn't one we can read. */
+export function parseStoredPlan(raw: string, fallback: ZazenPlan): ZazenPlan | null {
+  try {
+    const parsed: unknown = JSON.parse(raw)
+    if (!isPlanShaped(parsed)) return null
+    return normalizePlan(parsed, fallback)
+  } catch {
+    return null
+  }
+}
+
+export function loadPlan(fallback: ZazenPlan): ZazenPlan {
+  if (typeof window === 'undefined') return fallback
+  let raw: string | null = null
+  try {
+    raw = window.localStorage.getItem(STORAGE_KEY)
+  } catch {
+    return fallback
+  }
+  if (!raw) return fallback
+  return parseStoredPlan(raw, fallback) ?? fallback
+}
+
+export function savePlan(plan: ZazenPlan): void {
+  if (typeof window === 'undefined') return
+  try {
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ ...plan, updatedAt: new Date().toISOString() }),
+    )
+  } catch {
+    // Quota or private-mode restrictions: the plan lives in memory for this visit.
+  }
+}
+
+// ---------- backup file ----------
+
+export function exportPlanJson(plan: ZazenPlan, now: string): string {
+  return JSON.stringify(
+    { app: EXPORT_APP, exportVersion: EXPORT_VERSION, exportedAt: now, plan },
+    null,
+    2,
+  )
+}
+
+export type ImportResult =
+  | { ok: true; plan: ZazenPlan }
+  | { ok: false; error: 'not_json' | 'not_zazen' | 'newer_version' | 'bad_plan' }
+
+export function importPlanJson(json: string, fallback: ZazenPlan): ImportResult {
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(json)
+  } catch {
+    return { ok: false, error: 'not_json' }
+  }
+  if (!isObj(parsed) || parsed.app !== EXPORT_APP) return { ok: false, error: 'not_zazen' }
+  if (typeof parsed.exportVersion !== 'number' || parsed.exportVersion > EXPORT_VERSION) {
+    return { ok: false, error: 'newer_version' }
+  }
+  if (!isPlanShaped(parsed.plan)) return { ok: false, error: 'bad_plan' }
+  return { ok: true, plan: normalizePlan(parsed.plan, fallback) }
+}
+
+export const IMPORT_ERRORS: Record<Exclude<ImportResult, { ok: true }>['error'], string> = {
+  not_json: 'That file is not JSON. Pick the .json file Zazen exported.',
+  not_zazen: 'That JSON file did not come from Zazen.',
+  newer_version: 'That backup came from a newer version of Zazen than this one.',
+  bad_plan: 'That backup is missing parts of the plan, so it was not loaded.',
+}

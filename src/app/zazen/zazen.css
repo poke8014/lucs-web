@@ -1,0 +1,484 @@
+/* Zazen: index cards on a desk. The app prints the questions (graphite,
+   Atkinson Hyperlegible); the person writes the answers (ballpoint blue,
+   Kalam) on ruled lines. Everything is scoped under .zazen. */
+
+/* Same layer order Tailwind declares, so it holds whichever file loads first:
+   these component classes beat preflight, and Tailwind utilities beat them. */
+@layer theme, base, components, utilities;
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in;
+  }
+}
+
+@layer components {
+  .zazen {
+    --zz-desk: #e3e7e3;
+    --zz-desk-deep: #cfd6d1;
+    --zz-card: #fffefa;
+    --zz-card-edge: #e4e0d3;
+    --zz-red: #d4524b;
+    --zz-rule: #c3d5ea;
+    --zz-graphite: #25282d;
+    --zz-muted: #5f656d;
+    --zz-ink: #2441a3;
+    --zz-ink-soft: #e7ecfa;
+    --zz-ok: #2d7550;
+    --zz-ok-soft: #e3f1e8;
+    --zz-shadow: 0 1px 0 var(--zz-card-edge), 0 14px 26px -20px rgb(28 40 36 / 0.55);
+    --zz-line: 2.25rem;
+
+    flex: 1;
+    min-height: 100dvh;
+    background: var(--zz-desk);
+    color: var(--zz-graphite);
+    font-family: var(--font-zz-print), system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .zazen {
+      --zz-desk: #15181b;
+      --zz-desk-deep: #23282d;
+      --zz-card: #1f2328;
+      --zz-card-edge: #2b3036;
+      --zz-red: #e0685f;
+      --zz-rule: #33455c;
+      --zz-graphite: #e6e7e9;
+      --zz-muted: #a3a9b1;
+      --zz-ink: #9db6ff;
+      --zz-ink-soft: #263354;
+      --zz-ok: #7fd1a1;
+      --zz-ok-soft: #1f3a2c;
+      --zz-shadow: 0 1px 0 #0d0f11, 0 16px 28px -20px rgb(0 0 0 / 0.8);
+    }
+  }
+
+  .zazen ::selection {
+    background: var(--zz-ink-soft);
+  }
+
+  .zazen :focus-visible {
+    outline: 2px solid var(--zz-ink);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  /* ---------- type ---------- */
+
+  .zz-hand {
+    font-family: var(--font-zz-hand), 'Comic Sans MS', cursive;
+    color: var(--zz-ink);
+  }
+
+  .zz-title {
+    font-size: clamp(1.45rem, 1.1rem + 1.6vw, 1.9rem);
+    line-height: 1.18;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  .zz-lede {
+    margin-top: 0.5rem;
+    color: var(--zz-muted);
+    max-width: 34rem;
+    text-wrap: pretty;
+  }
+
+  .zz-label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .zz-hint {
+    display: block;
+    color: var(--zz-muted);
+    font-size: 0.875rem;
+  }
+
+  /* ---------- cards ---------- */
+
+  .zz-card {
+    position: relative;
+    background: var(--zz-card);
+    border-radius: 4px;
+    box-shadow: var(--zz-shadow);
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .zz-card {
+      padding: 1.75rem 2rem 2rem;
+    }
+  }
+
+  /* The red header rule every index card has. */
+  .zz-card-head {
+    border-bottom: 2px solid var(--zz-red);
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  /* A smaller card inside a card, e.g. one habit. */
+  .zz-subcard {
+    border: 1.5px solid var(--zz-rule);
+    border-radius: 4px;
+    padding: 0.85rem;
+  }
+
+  @media (min-width: 640px) {
+    .zz-subcard {
+      padding: 1.1rem 1.25rem;
+    }
+  }
+
+  /* The deck peeking out behind the working card. */
+  .zz-stack {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .zz-stack::before {
+    content: '';
+    position: absolute;
+    inset: 0.5rem -0.35rem -0.45rem 0.4rem;
+    z-index: -1;
+    background: var(--zz-card);
+    border-radius: 4px;
+    box-shadow: var(--zz-shadow);
+    transform: rotate(1.2deg);
+    opacity: 0.75;
+  }
+
+  /* ---------- card-file divider tabs (chapters) ---------- */
+
+  .zz-tabs {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .zz-tab {
+    flex: 0 0 auto;
+    border: 0;
+    background: var(--zz-desk-deep);
+    color: var(--zz-muted);
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.95rem 0.5rem;
+    border-radius: 7px 7px 0 0;
+    cursor: pointer;
+  }
+
+  .zz-tab[aria-current='step'] {
+    background: var(--zz-card);
+    color: var(--zz-graphite);
+  }
+
+  .zz-tab-done {
+    color: var(--zz-graphite);
+  }
+
+  /* ---------- inputs: writing on the ruled lines ---------- */
+
+  .zz-line,
+  .zz-area {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    font-family: var(--font-zz-hand), 'Comic Sans MS', cursive;
+    font-size: 1.22rem;
+    color: var(--zz-ink);
+    line-height: var(--zz-line);
+    padding: 0 0.15rem;
+  }
+
+  .zz-line {
+    height: var(--zz-line);
+    border-bottom: 1.5px solid var(--zz-rule);
+  }
+
+  .zz-area {
+    resize: vertical;
+    min-height: calc(var(--zz-line) * 2);
+    background-image: linear-gradient(transparent calc(var(--zz-line) - 1.5px), var(--zz-rule) 0);
+    background-size: 100% var(--zz-line);
+    background-attachment: local;
+  }
+
+  .zz-line:focus,
+  .zz-area:focus {
+    outline: none;
+  }
+
+  .zz-line:focus-visible {
+    outline: none;
+    border-bottom-color: var(--zz-ink);
+    box-shadow: 0 1.5px 0 0 var(--zz-ink);
+    border-radius: 0;
+  }
+
+  .zz-area:focus-visible {
+    outline: 2px solid var(--zz-ink-soft);
+    outline-offset: 4px;
+  }
+
+  .zz-line::placeholder,
+  .zz-area::placeholder {
+    color: var(--zz-muted);
+    opacity: 0.6;
+  }
+
+  .zz-select,
+  .zz-small-input {
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--zz-graphite);
+    background: transparent;
+    border: 1.5px solid var(--zz-rule);
+    border-radius: 4px;
+    padding: 0.35rem 0.5rem;
+    min-height: 2.5rem;
+  }
+
+  .zz-select option {
+    background: var(--zz-card);
+    color: var(--zz-graphite);
+  }
+
+  .zz-range {
+    width: 100%;
+    accent-color: var(--zz-ink);
+  }
+
+  /* ---------- buttons and chips ---------- */
+
+  .zz-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 4px;
+    border: 1.5px solid var(--zz-graphite);
+    background: transparent;
+    color: var(--zz-graphite);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .zz-btn-primary {
+    background: var(--zz-graphite);
+    color: var(--zz-card);
+  }
+
+  .zz-btn-quiet {
+    border-color: transparent;
+    color: var(--zz-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding-inline: 0.5rem;
+  }
+
+  .zz-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .zz-btn-small {
+    min-height: 2.25rem;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.9rem;
+  }
+
+  .zz-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 4px;
+    border: 1.5px solid var(--zz-rule);
+    background: transparent;
+    color: var(--zz-graphite);
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .zz-chip[aria-pressed='true'],
+  .zz-chip[aria-checked='true'] {
+    border-color: var(--zz-ink);
+    background: var(--zz-ink-soft);
+    color: var(--zz-ink);
+    font-weight: 700;
+  }
+
+  .zz-chip:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Number pad for 1-10 scores and 1-7 frequencies. */
+  /* Up to 7 in one row; 1-10 goes 5 + 5 on phones, one row from 640px. */
+  .zz-pad {
+    display: grid;
+    grid-template-columns: repeat(var(--zz-pad-n, 7), minmax(0, 2.5rem));
+    gap: 0.3rem;
+  }
+
+  .zz-pad[data-wide] {
+    grid-template-columns: repeat(5, minmax(0, 2.5rem));
+  }
+
+  @media (min-width: 640px) {
+    .zz-pad[data-wide] {
+      grid-template-columns: repeat(10, 2.25rem);
+      gap: 0.25rem;
+    }
+  }
+
+  .zz-pad button {
+    min-width: 0;
+    height: 2.5rem;
+    border-radius: 4px;
+    border: 1.5px solid var(--zz-rule);
+    background: transparent;
+    color: var(--zz-graphite);
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  .zz-pad button[aria-checked='true'] {
+    background: var(--zz-ink);
+    border-color: var(--zz-ink);
+    color: var(--zz-card);
+  }
+
+  .zz-x {
+    flex: 0 0 auto;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--zz-muted);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .zz-x:hover {
+    color: var(--zz-red);
+  }
+
+  /* ---------- notes ---------- */
+
+  .zz-note {
+    border-left: 3px solid var(--zz-rule);
+    padding: 0.15rem 0 0.15rem 0.85rem;
+    color: var(--zz-muted);
+  }
+
+  .zz-note-warn {
+    border-left-color: var(--zz-red);
+    color: var(--zz-graphite);
+  }
+
+  .zz-note-ok {
+    border-left-color: var(--zz-ok);
+    color: var(--zz-graphite);
+  }
+
+  /* ---------- motion: one move, the card coming off the deck ---------- */
+
+  @keyframes zz-deal {
+    from {
+      opacity: 0;
+      transform: translateX(14px) rotate(0.6deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .zz-deal {
+    animation: zz-deal 220ms ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .zz-deal {
+      animation: none;
+    }
+  }
+
+  /* Footer nav sits on the desk, sticky on small screens. */
+  .zz-footer {
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(to top, var(--zz-desk) 70%, transparent);
+    padding: 1.25rem 0 calc(0.75rem + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- print: the deck as 3x5 index cards ---------- */
+
+  .zz-print-only {
+    display: none;
+  }
+
+  @media print {
+    .zazen {
+      background: #fff;
+      color: #000;
+      min-height: 0;
+    }
+
+    .zz-screen-only {
+      display: none !important;
+    }
+
+    .zz-print-only {
+      display: block;
+    }
+
+    .zz-print-grid {
+      display: grid;
+      grid-template-columns: 5in;
+      justify-content: center;
+      gap: 0.3in;
+    }
+
+    .zz-print-card {
+      width: 5in;
+      height: 3in;
+      overflow: hidden;
+      break-inside: avoid;
+      border: 1px dashed #999;
+      padding: 0.2in 0.25in;
+      background: #fff;
+      color: #222;
+    }
+
+    .zz-print-card .zz-card-head {
+      border-bottom-color: #d4524b;
+      margin-bottom: 0.1in;
+      padding-bottom: 0.05in;
+    }
+  }
+}

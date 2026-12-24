@@ -68,3 +68,6 @@ vault/raw/assets/**/*.png
 next-env.d.ts
 
 /src/generated/prisma
+
+# zazen research notes and video transcripts, local-only
+/planning/zazen/research/

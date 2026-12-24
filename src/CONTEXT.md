@@ -12,6 +12,8 @@ src/
     tangtherapeutics/                      Tang Therapeutics (home: planning/tangtherapeutics/)
     sunshower/                             Sunshower (home: planning/sunshower/)
       cleanup-plan/  site-inventory/  plant-selector/  bed-planner/  care/
+    zazen/                                 Zazen (home: planning/zazen/)
+      lib/  plan/  deck/  check-in/
   data/
     plants.json                            DERIVED by `node ops/build-plant-data.mjs`; never hand-edit
 ```
@@ -30,6 +32,10 @@ Each project is a regular App Router segment with its own `layout.tsx`, which sc
 | `/sunshower/plant-selector` | M4 per-section native plant selector |
 | `/sunshower/bed-planner` | M3 bed planner: base map, paths, sections, placement, sun/shade timelapse |
 | `/sunshower/care` | Phase 4 care interstitial (established-yard entry point) |
+| `/zazen` | Zazen: intro, or the dashboard once a plan has funded goals |
+| `/zazen/plan` | The goal-planning wizard (Gather, Choose, Why, Build, summary) |
+| `/zazen/deck` | The plan as a flip-through and printable index-card deck |
+| `/zazen/check-in` | Weekly, monthly, quarterly and half-year reviews |
 
 ## Tests and scripts
 
