@@ -2,16 +2,74 @@
 
 import Link from 'next/link'
 import { formatLong, formatMonth } from '../../lib/dates'
+import { GOAL_STEPS, isGoalSetUp, PLAN_STEPS } from '../../lib/flow'
 import { activeHabits, fundedGoals, parkedGoals } from '../../lib/plan'
 import { describeHabit, formatAmount } from '../../lib/rules'
-import type { Goal } from '../../lib/types'
+import type { Goal, StepId } from '../../lib/types'
 import { CheckInSchedule } from '../../PlanTools'
 import { CardHead } from '../../ui'
 import type { StepProps } from '../stepTypes'
 
-function GoalSummary({ goal, onEdit }: { goal: Goal; onEdit: (step: string) => void }) {
+const STEP_NAMES: Record<StepId, string> = {
+  first_goal: 'First goal',
+  wheel: 'Life check',
+  goals: 'All goals',
+  difficulty: 'Difficulty',
+  synergy: 'How goals connect',
+  prioritize: 'What is funded',
+  why: 'Why',
+  identity: 'Future self',
+  target: '90-day target',
+  habits: 'Weekly habits',
+  worst_day: 'Worst day',
+  premortem: 'What could go wrong',
+  stamps: 'Stamp card',
+  cards: 'Cards to write',
+}
+
+/** Every step, now that the person has met them all. */
+function StepLinks({ steps, label, onOpen }: { steps: StepId[]; label: string; onOpen: (step: StepId) => void }) {
+  return (
+    <ul aria-label={label} className="flex flex-wrap gap-x-4 gap-y-1">
+      {steps.map((id) => (
+        <li key={id}>
+          <button
+            type="button"
+            className="min-h-9 cursor-pointer text-[0.95rem] text-[var(--zz-muted)] underline underline-offset-[3px] hover:text-[var(--zz-graphite)]"
+            onClick={() => onOpen(id)}
+          >
+            {STEP_NAMES[id]}
+          </button>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function GoalSummary({
+  goal,
+  onEdit,
+  onSetUp,
+}: {
+  goal: Goal
+  onEdit: (step: StepId) => void
+  onSetUp: () => void
+}) {
   const deepestWhy = [...goal.why].reverse().find((w) => w.trim())
   const habits = activeHabits(goal)
+  if (!isGoalSetUp(goal)) {
+    return (
+      <li className="zz-subcard flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="zz-hand text-2xl leading-snug break-words">{goal.title}</p>
+          <p className="zz-hint">Funded, not set up yet.</p>
+        </div>
+        <button type="button" className="zz-btn" onClick={onSetUp}>
+          Set it up
+        </button>
+      </li>
+    )
+  }
   return (
     <li className="zz-subcard space-y-3">
       <p className="zz-hand text-2xl leading-snug">{goal.title}</p>
@@ -21,7 +79,7 @@ function GoalSummary({ goal, onEdit }: { goal: Goal; onEdit: (step: string) => v
           <span className="zz-hand text-lg">{deepestWhy}</span>
         </p>
       )}
-      {goal.target?.text ? (
+      {goal.target && (
         <p>
           <span className="font-bold">By {formatLong(goal.target.due)}: </span>
           <span className="zz-hand text-lg">
@@ -29,42 +87,46 @@ function GoalSummary({ goal, onEdit }: { goal: Goal; onEdit: (step: string) => v
             {goal.target.amount !== undefined && ` (${formatAmount(goal.target.amount, goal.target.unit)})`}
           </span>
         </p>
-      ) : (
-        <button type="button" className="zz-btn zz-btn-quiet zz-btn-small" onClick={() => onEdit('target')}>
-          Set a 90-day target
-        </button>
       )}
-      {habits.length > 0 ? (
-        <ul className="space-y-1.5">
-          {habits.map((h) => (
-            <li key={h.id}>
-              <span className="zz-hand text-lg">{describeHabit(h)}</span>
-              {h.minimumVersion && <span className="zz-hint">Worst day: {h.minimumVersion}</span>}
-              {h.focusMonth && <span className="zz-hint">Focus habit for {formatMonth(h.focusMonth)}</span>}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <button type="button" className="zz-btn zz-btn-quiet zz-btn-small" onClick={() => onEdit('habits')}>
-          Add weekly habits
-        </button>
+      <ul className="space-y-1.5">
+        {habits.map((h) => (
+          <li key={h.id}>
+            <span className="zz-hand text-lg">{describeHabit(h)}</span>
+            {h.minimumVersion && <span className="zz-hint">Worst day: {h.minimumVersion}</span>}
+            {h.focusMonth && <span className="zz-hint">Focus habit for {formatMonth(h.focusMonth)}</span>}
+          </li>
+        ))}
+      </ul>
+      {goal.celebration?.trim() && (
+        <p>
+          <span className="font-bold">At ten stamps: </span>
+          <span className="zz-hand text-lg">{goal.celebration}</span>
+        </p>
       )}
+      <div className="border-t border-[var(--zz-rule)] pt-2">
+        <StepLinks steps={GOAL_STEPS} label={`Change ${goal.title}`} onOpen={onEdit} />
+      </div>
     </li>
   )
 }
 
-export function SummaryStep({ plan, update, goTo }: StepProps) {
+export function SummaryStep({ plan, update, goTo, onSetUp }: StepProps & { onSetUp: (goalId: string) => void }) {
   const funded = fundedGoals(plan)
   const shelf = parkedGoals(plan)
+  const ready = funded.filter(isGoalSetUp).length
+  const lede =
+    funded.length === 0
+      ? 'Nothing is funded yet. Pick the goals to put your energy into.'
+      : ready === funded.length
+        ? 'Here is what you funded and how you will work on it each week. Everything stays editable.'
+        : ready > 0
+          ? `${ready} of ${funded.length} goals ready to live with. Start with ${ready === 1 ? 'that one' : 'those'} today, or set up the next while you are here.`
+          : 'Your goals are funded. Set one up to get started.'
   return (
     <>
       <CardHead
         title={`Your ${plan.year} plan`}
-        lede={
-          funded.length > 0
-            ? 'Here is what you funded and how you will work on it each week. Everything stays editable.'
-            : 'Nothing is funded yet. Pick three to five goals to put your energy into.'
-        }
+        lede={lede}
       />
       {funded.length === 0 ? (
         <button type="button" className="zz-btn zz-btn-primary" onClick={() => goTo('prioritize')}>
@@ -73,9 +135,25 @@ export function SummaryStep({ plan, update, goTo }: StepProps) {
       ) : (
         <ol className="space-y-4">
           {funded.map((g) => (
-            <GoalSummary key={g.id} goal={g} onEdit={(step) => goTo(step, g.id)} />
+            <GoalSummary
+              key={g.id}
+              goal={g}
+              onEdit={(step) => goTo(step, g.id)}
+              onSetUp={() => onSetUp(g.id)}
+            />
           ))}
         </ol>
+      )}
+
+      {ready > 0 && (
+        <div className="mt-6 flex flex-wrap gap-2">
+          <Link href="/zazen" className="zz-btn zz-btn-primary">
+            Go to this week
+          </Link>
+          <Link href="/zazen/deck" className="zz-btn">
+            Open your deck
+          </Link>
+        </div>
       )}
 
       {shelf.length > 0 && (
@@ -93,20 +171,15 @@ export function SummaryStep({ plan, update, goTo }: StepProps) {
       )}
 
       <section className="mt-8 space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
+        <h2 className="zz-label text-lg">Rethink the bigger picture</h2>
+        <p className="zz-hint">Add a goal, fund a different one, or score your life again.</p>
+        <StepLinks steps={PLAN_STEPS} label="Change the whole plan" onOpen={(id) => goTo(id)} />
+      </section>
+
+      <section className="mt-8 space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
         <h2 className="zz-label text-lg">Check-ins</h2>
         <CheckInSchedule plan={plan} update={update} />
       </section>
-
-      {funded.length > 0 && (
-        <section className="mt-8 flex flex-wrap gap-2 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
-          <Link href="/zazen" className="zz-btn zz-btn-primary">
-            Go to this week
-          </Link>
-          <Link href="/zazen/deck" className="zz-btn">
-            Open your deck
-          </Link>
-        </section>
-      )}
     </>
   )
 }

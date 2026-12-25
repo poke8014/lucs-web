@@ -124,10 +124,13 @@ describe('deck', () => {
       'Why: Half marathon',
       'Who I am becoming',
       '3 times a week',
+      'Stamp card: Half marathon',
+      'What earns a stamp',
     ])
-    expect(cards[2].lines).toEqual(['I finished in October.', 'Run 10k (10 km)'])
+    expect(cards[2].lines).toEqual(['I finished in October.', 'By April 1, 2027: Run 10k (10 km)'])
     expect(cards[3].lines).toEqual(['Feel capable', 'I want to feel proud.'])
     expect(cards[5].lines).toEqual(['Run', 'Worst day: Walk 10 minutes'])
+    expect(cards[6]).toMatchObject({ stamps: true, lines: ['At ten: celebrate with the group'] })
   })
 })
 

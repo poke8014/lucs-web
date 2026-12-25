@@ -1,7 +1,6 @@
 'use client'
 
 import { useId, useState, type CSSProperties, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react'
-import type { Goal } from './lib/types'
 
 export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')
@@ -250,40 +249,6 @@ export function NumberPad({
         </button>
       ))}
     </div>
-  )
-}
-
-/** Which funded goal a per-goal step is working on. */
-export function GoalTabs({
-  goals,
-  currentId,
-  onSelect,
-}: {
-  goals: Goal[]
-  currentId: string
-  onSelect: (id: string) => void
-}) {
-  const index = goals.findIndex((g) => g.id === currentId)
-  if (goals.length <= 1) return null
-  return (
-    <nav aria-label="Funded goals" className="mb-5 space-y-2">
-      <p className="zz-hint">
-        Goal {index + 1} of {goals.length}
-      </p>
-      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap">
-        {goals.map((g) => (
-          <button
-            key={g.id}
-            type="button"
-            aria-pressed={g.id === currentId}
-            className="zz-chip max-w-[14rem] shrink-0"
-            onClick={() => onSelect(g.id)}
-          >
-            <span className="truncate">{g.title || 'Untitled goal'}</span>
-          </button>
-        ))}
-      </div>
-    </nav>
   )
 }
 

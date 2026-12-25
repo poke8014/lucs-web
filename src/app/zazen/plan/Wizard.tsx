@@ -3,56 +3,48 @@
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
-import { firstUnfinishedStep, fundedGoals, hasAnyProgress, openGoals, parkUnfunded } from '../lib/plan'
-import type { StepId, ZazenPlan } from '../lib/types'
-import { cx, GoalTabs, LoadingCard } from '../ui'
+import {
+  GOAL_STEPS,
+  isGoalStep,
+  reachableStep,
+  settleStep,
+  stepBlocker,
+  walkthroughDone,
+  walkthroughGoal,
+  walkthroughSteps,
+} from '../lib/flow'
+import { fundedGoals, hasAnyProgress, STEP_IDS } from '../lib/plan'
+import type { Goal, StepId } from '../lib/types'
+import LivingNav from '../LivingNav'
+import { BackupTools } from '../PlanTools'
+import { LoadingCard } from '../ui'
 import { usePlan } from '../usePlan'
 import type { GoalStepProps, StepProps } from './stepTypes'
-import { BackupTools } from '../PlanTools'
 import { HabitsStep, PremortemStep, TargetStep, WorstDayStep } from './steps/BuildSteps'
 import { DifficultyStep, PrioritizeStep, SynergyStep } from './steps/ChooseSteps'
-import { GoalsStep, WheelStep } from './steps/GatherSteps'
+import { FirstGoalStep, GoalsStep, WheelStep } from './steps/GatherSteps'
+import { CardsStep, StampsStep } from './steps/PaperSteps'
 import { SummaryStep } from './steps/SummaryStep'
 import { IdentityStep, WhyStep } from './steps/WhySteps'
 
 type WizardStepId = StepId | 'summary'
-const CHAPTERS = ['Gather', 'Choose', 'Why', 'Build'] as const
-type Chapter = (typeof CHAPTERS)[number]
 
-interface StepEntry {
-  id: WizardStepId
-  title: string
-  chapter: Chapter | null
-  perGoal: boolean
+/**
+ * walkthrough: the first pass, one step at a time, nothing ahead is reachable.
+ * setup: the per-goal steps in a row, for each goal after the first.
+ * edit: one step opened from the plan page, then straight back to it.
+ */
+type Mode = 'walkthrough' | 'setup' | 'edit'
+
+function isStepId(v: string | null): v is StepId {
+  return v !== null && (STEP_IDS as string[]).includes(v)
 }
 
-const REGISTRY: StepEntry[] = [
-  { id: 'wheel', title: 'Life check', chapter: 'Gather', perGoal: false },
-  { id: 'goals', title: 'Goals', chapter: 'Gather', perGoal: false },
-  { id: 'difficulty', title: 'Difficulty', chapter: 'Choose', perGoal: false },
-  { id: 'synergy', title: 'Synergy', chapter: 'Choose', perGoal: false },
-  { id: 'prioritize', title: 'Prioritize', chapter: 'Choose', perGoal: false },
-  { id: 'why', title: 'Why', chapter: 'Why', perGoal: true },
-  { id: 'identity', title: 'Future self', chapter: 'Why', perGoal: true },
-  { id: 'target', title: '90 days', chapter: 'Build', perGoal: true },
-  { id: 'habits', title: 'Weekly habits', chapter: 'Build', perGoal: true },
-  { id: 'worst_day', title: 'Worst day', chapter: 'Build', perGoal: true },
-  { id: 'premortem', title: 'Pre-mortem', chapter: 'Build', perGoal: true },
-  { id: 'summary', title: 'Your plan', chapter: null, perGoal: false },
-]
-
-const IDS = REGISTRY.map((s) => s.id)
-
-function isWizardStepId(v: string | null): v is WizardStepId {
-  return v !== null && (IDS as string[]).includes(v)
-}
-
-function entryFor(id: WizardStepId): StepEntry {
-  return REGISTRY.find((s) => s.id === id)!
-}
-
-function stepSettled(plan: ZazenPlan, id: WizardStepId): boolean {
-  return id === 'summary' || plan.steps[id] === 'done' || plan.steps[id] === 'skipped'
+function stepUrl(id: WizardStepId, goalId?: string, setup?: boolean): string {
+  const q = new URLSearchParams({ step: id })
+  if (goalId) q.set('goal', goalId)
+  if (setup) q.set('setup', '1')
+  return `/zazen/plan?${q.toString()}`
 }
 
 export default function Wizard() {
@@ -63,15 +55,17 @@ export default function Wizard() {
   )
 }
 
-function Frame({ children, year }: { children: ReactNode; year?: number }) {
+function Frame({ children, header }: { children: ReactNode; header?: ReactNode }) {
   return (
     <main className="mx-auto w-full max-w-[52rem] px-4 pt-5 sm:px-6 sm:pt-8">
-      <div className="mb-5 flex items-baseline justify-between gap-4">
-        <Link href="/zazen" className="text-lg font-bold no-underline">
-          Zazen
-        </Link>
-        {year && <span className="zz-hint">Planning {year}, saved in this browser</span>}
-      </div>
+      {header ?? (
+        <div className="mb-5 flex items-baseline justify-between gap-4">
+          <Link href="/zazen" className="text-lg font-bold no-underline">
+            Zazen
+          </Link>
+          <span className="zz-hint">Saved in this browser</span>
+        </div>
+      )}
       {children}
     </main>
   )
@@ -83,23 +77,48 @@ function WizardInner() {
   const stepParam = params.get('step')
   const goalParam = params.get('goal')
   const { ready, plan, today, update, replace, startOver } = usePlan()
-
-  const [current, setCurrent] = useState<WizardStepId>(isWizardStepId(stepParam) ? stepParam : 'wheel')
-  const [goalId, setGoalId] = useState<string | null>(goalParam)
   const [resumed, setResumed] = useState(false)
-  const [deal, setDeal] = useState(0)
+  const cardRef = useRef<HTMLDivElement>(null)
+  const shownKey = useRef<string | null>(null)
 
-  // Resume: with no deep link, open a plan with progress at its first open step.
-  const resumeChecked = useRef(false)
+  const walking = !!plan && !walkthroughDone(plan)
+  const asked = isStepId(stepParam) ? stepParam : null
+  const current: WizardStepId = plan && walking ? reachableStep(plan, asked) : (asked ?? 'summary')
+
+  const funded = plan ? fundedGoals(plan) : []
+  const perGoal = current !== 'summary' && isGoalStep(current)
+  let goal: Goal | undefined
+  if (plan && perGoal) {
+    goal = walking
+      ? walkthroughGoal(plan)
+      : (funded.find((g) => g.id === goalParam) ?? (funded.length === 1 ? funded[0] : undefined))
+  }
+  const mode: Mode = walking ? 'walkthrough' : goal && params.get('setup') === '1' ? 'setup' : 'edit'
+
+  // Keep the URL on the step being shown, so answers typed into it can't move
+  // the page along, and a reload or the back button lands in the right place.
   useEffect(() => {
-    if (!ready || !plan || resumeChecked.current) return
-    resumeChecked.current = true
-    if (isWizardStepId(stepParam) || !hasAnyProgress(plan)) return
-    // One-time jump after localStorage hydration.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setCurrent(firstUnfinishedStep(plan) ?? 'summary')
-    setResumed(true)
-  }, [ready, plan, stepParam])
+    if (!ready || !plan || stepParam === current) return
+    if (walking && !stepParam && hasAnyProgress(plan)) {
+      // One-time note after localStorage hydration.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setResumed(true)
+    }
+    router.replace(stepUrl(current), { scroll: false })
+  }, [ready, plan, stepParam, current, walking, router])
+
+  // Each step is its own page: start at the top, with focus on the new card.
+  const pageKey = ready ? `${current}-${goal?.id ?? ''}` : null
+  useEffect(() => {
+    if (pageKey === null) return
+    const first = shownKey.current === null
+    const changed = shownKey.current !== pageKey
+    shownKey.current = pageKey
+    if (first || !changed) return
+    window.scrollTo({ top: 0 })
+    const card = cardRef.current
+    if (card && !card.contains(document.activeElement)) card.focus({ preventScroll: true })
+  }, [pageKey])
 
   if (!ready || !plan || !today) {
     return (
@@ -109,136 +128,151 @@ function WizardInner() {
     )
   }
 
-  const funded = fundedGoals(plan)
-  const entry = entryFor(current)
-  const index = IDS.indexOf(current)
-  const goal = entry.perGoal ? (funded.find((g) => g.id === goalId) ?? funded[0]) : undefined
-  const goalIndex = goal ? funded.indexOf(goal) : -1
-
-  function goTo(id: string, gid?: string) {
-    if (!isWizardStepId(id)) return
-    setCurrent(id)
-    setGoalId(gid ?? null)
+  function open(id: WizardStepId, goalId?: string, setup?: boolean) {
     setResumed(false)
-    setDeal((d) => d + 1)
-    const q = new URLSearchParams({ step: id })
-    if (gid) q.set('goal', gid)
-    router.replace(`/zazen/plan?${q.toString()}`, { scroll: false })
-    window.scrollTo({ top: 0 })
+    router.push(stepUrl(id, goalId, setup), { scroll: false })
   }
 
-  function settle(status: 'done' | 'skipped') {
-    if (current === 'summary') return
-    const id = current
-    update((p) => {
-      const next = { ...p, steps: { ...p.steps, [id]: status } }
-      return id === 'prioritize' && status === 'done' ? parkUnfunded(next) : next
-    })
-  }
-
-  function stepTo(target: WizardStepId, atEnd: 'first' | 'last') {
-    const e = entryFor(target)
-    const gid = e.perGoal && funded.length ? funded[atEnd === 'first' ? 0 : funded.length - 1].id : undefined
-    goTo(target, gid)
-  }
-
-  function next() {
-    if (goal && goalIndex < funded.length - 1) {
-      goTo(current, funded[goalIndex + 1].id)
-      return
-    }
-    settle('done')
-    if (index < IDS.length - 1) stepTo(IDS[index + 1], 'first')
-  }
-
-  function back() {
-    if (goal && goalIndex > 0) {
-      goTo(current, funded[goalIndex - 1].id)
-      return
-    }
-    if (index > 0) stepTo(IDS[index - 1], 'last')
-  }
-
-  function skip() {
-    settle('skipped')
-    if (index < IDS.length - 1) stepTo(IDS[index + 1], 'first')
+  /** Links inside a step. A setup run stays a setup run while it is on the same goal. */
+  function goTo(id: string, goalId?: string) {
+    if (id !== 'summary' && !isStepId(id)) return
+    open(id, goalId, mode === 'setup' && goalId === goal?.id)
   }
 
   const stepProps: StepProps = { plan, update, today, goTo }
-  const needsGoals = current === 'goals' && openGoals(plan).length === 0
-  const nextIsGoal = !!goal && goalIndex < funded.length - 1
-  const nextLabel = nextIsGoal
-    ? 'Next goal'
-    : IDS[index + 1] === 'summary'
-      ? 'See your plan'
-      : 'Next'
+
+  if (current === 'summary') {
+    return (
+      <Frame header={<LivingNav plan={plan} />}>
+        <div className="zz-stack mb-16">
+          <div key="summary" ref={cardRef} tabIndex={-1} className="zz-card zz-deal outline-none">
+            <SummaryStep {...stepProps} onSetUp={(id) => open(GOAL_STEPS[0], id, true)} />
+            <section className="mt-8 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
+              <h2 className="zz-label mb-2 text-lg">Backup</h2>
+              <BackupTools plan={plan} replace={replace} startOver={startOver} />
+            </section>
+          </div>
+        </div>
+      </Frame>
+    )
+  }
+
+  const step = current
+  const steps = mode === 'walkthrough' ? walkthroughSteps(plan) : mode === 'setup' ? GOAL_STEPS : [step]
+  const index = steps.indexOf(step)
+  const nextStep = steps[index + 1]
+  // Measured against every step, so the bar never slips back when synergy joins the walkthrough.
+  const track = mode === 'walkthrough' ? STEP_IDS : steps
+  const blocker = mode === 'edit' ? null : stepBlocker(plan, step, goal)
+
+  function next() {
+    update((p) => settleStep(p, step))
+    if (nextStep) open(nextStep, mode === 'setup' ? goal?.id : undefined, mode === 'setup')
+    else open('summary')
+  }
+
+  function back() {
+    const prev = steps[index - 1]
+    if (prev) open(prev, mode === 'setup' ? goal?.id : undefined, mode === 'setup')
+    else open('summary')
+  }
+
+  // An edit has one way out, Done. The walkthrough's first step has nowhere to go back to.
+  const showBack = mode === 'setup' || index > 0
+  const nextLabel = mode === 'edit' ? 'Done' : nextStep ? 'Next' : 'My cards are written'
 
   return (
-    <Frame year={plan.year}>
-      <ChapterTabs plan={plan} current={current} onPick={(id) => stepTo(id, 'first')} />
+    <Frame>
+      {mode !== 'edit' && <Progress value={track.indexOf(step) / track.length} />}
 
       <div className="zz-stack">
-        <div key={`${current}-${goal?.id ?? ''}-${deal}`} className="zz-card zz-deal rounded-tl-none">
-          <StepRow current={current} plan={plan} onPick={(id) => stepTo(id, 'first')} />
+        <div key={pageKey} ref={cardRef} tabIndex={-1} className="zz-card zz-deal outline-none">
           {resumed && (
             <p className="zz-note mb-5" role="status">
               Picking up where you left off.
             </p>
           )}
-          {entry.perGoal && !goal ? (
-            <NeedsFunding goTo={goTo} />
-          ) : (
-            <>
-              {goal && (
-                <GoalTabs goals={funded} currentId={goal.id} onSelect={(id) => goTo(current, id)} />
-              )}
-              <StepBody id={current} props={stepProps} goal={goal} />
-            </>
+          {mode === 'walkthrough' && step === GOAL_STEPS[0] && funded.length > 1 && (
+            <p className="zz-note mb-5">
+              Let&rsquo;s take your top goal all the way first. The others can wait until it is ready.
+            </p>
           )}
-          {current === 'summary' && (
-            <section className="mt-8 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
-              <h2 className="zz-label mb-2 text-lg">Backup</h2>
-              <BackupTools plan={plan} replace={replace} startOver={startOver} />
-            </section>
+          {perGoal && !goal ? (
+            <PickGoal goals={funded} onPick={(id) => goTo(step, id)} onFund={() => goTo('prioritize')} />
+          ) : (
+            <StepBody
+              id={step}
+              props={stepProps}
+              goal={goal}
+              onNext={() => {
+                if (!blocker) next()
+              }}
+            />
           )}
         </div>
       </div>
 
-      <nav className="zz-footer flex items-center justify-between gap-3" aria-label="Step navigation">
-        <button
-          type="button"
-          className="zz-btn"
-          onClick={back}
-          disabled={index === 0 && goalIndex <= 0}
-        >
-          Back
-        </button>
-        {current !== 'summary' && (
-          <div className="flex items-center gap-1">
-            {current !== 'goals' && (
-              <button type="button" className="zz-btn zz-btn-quiet" onClick={skip}>
-                Skip
-              </button>
-            )}
-            <button
-              type="button"
-              className="zz-btn zz-btn-primary"
-              onClick={next}
-              disabled={needsGoals}
-              title={needsGoals ? 'Add at least one goal first' : undefined}
-            >
-              {nextLabel}
-            </button>
-          </div>
+      <nav className="zz-footer" aria-label="Step navigation">
+        {blocker && (
+          <p id="zz-blocker" className="zz-hint mb-2 text-right">
+            {blocker}
+          </p>
         )}
+        <div className="flex items-center justify-between gap-3">
+          {showBack ? (
+            <button type="button" className="zz-btn" onClick={back}>
+              {index > 0 ? 'Back' : 'Back to your plan'}
+            </button>
+          ) : (
+            <span />
+          )}
+          <button
+            type="button"
+            className="zz-btn zz-btn-primary"
+            onClick={next}
+            disabled={blocker !== null}
+            aria-describedby={blocker ? 'zz-blocker' : undefined}
+          >
+            {nextLabel}
+          </button>
+        </div>
       </nav>
     </Frame>
   )
 }
 
-function StepBody({ id, props, goal }: { id: WizardStepId; props: StepProps; goal?: GoalStepProps['goal'] }) {
+/** How far along, without naming what is ahead. */
+function Progress({ value }: { value: number }) {
+  const percent = Math.round(value * 100)
+  return (
+    <div
+      role="progressbar"
+      aria-label="Setup progress"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={percent}
+      className="zz-progress"
+    >
+      <span style={{ width: `${Math.max(percent, 3)}%` }} />
+    </div>
+  )
+}
+
+function StepBody({
+  id,
+  props,
+  goal,
+  onNext,
+}: {
+  id: StepId
+  props: StepProps
+  goal?: GoalStepProps['goal']
+  onNext: () => void
+}) {
   const g = goal ? { ...props, goal } : null
   switch (id) {
+    case 'first_goal':
+      return <FirstGoalStep {...props} onNext={onNext} />
     case 'wheel':
       return <WheelStep {...props} />
     case 'goals':
@@ -261,105 +295,46 @@ function StepBody({ id, props, goal }: { id: WizardStepId; props: StepProps; goa
       return g && <WorstDayStep {...g} />
     case 'premortem':
       return g && <PremortemStep {...g} />
-    case 'summary':
-      return <SummaryStep {...props} />
+    case 'stamps':
+      return g && <StampsStep {...g} />
+    case 'cards':
+      return g && <CardsStep {...g} />
   }
 }
 
-function NeedsFunding({ goTo }: { goTo: StepProps['goTo'] }) {
-  return (
-    <div className="space-y-3 py-6">
-      <h1 className="zz-title">Fund a goal first.</h1>
-      <p className="zz-lede">
-        This step works on the goals you funded, one at a time. Pick three to five to put your
-        energy into, then come back.
-      </p>
-      <button type="button" className="zz-btn zz-btn-primary" onClick={() => goTo('prioritize')}>
-        Choose what to fund
-      </button>
-    </div>
-  )
-}
-
-/** Card-file dividers: one tab per chapter, plus the plan at the end. */
-function ChapterTabs({
-  plan,
-  current,
+/** A per-goal step opened without saying which goal, e.g. from a check-in. */
+function PickGoal({
+  goals,
   onPick,
+  onFund,
 }: {
-  plan: ZazenPlan
-  current: WizardStepId
-  onPick: (id: WizardStepId) => void
+  goals: Goal[]
+  onPick: (id: string) => void
+  onFund: () => void
 }) {
-  const active = entryFor(current).chapter
+  if (goals.length === 0) {
+    return (
+      <div className="space-y-3">
+        <h1 className="zz-title">Fund a goal first.</h1>
+        <p className="zz-lede">This page works on a goal you funded. Pick at least one, then come back.</p>
+        <button type="button" className="zz-btn" onClick={onFund}>
+          Choose what to fund
+        </button>
+      </div>
+    )
+  }
   return (
-    <nav aria-label="Chapters" className="zz-tabs">
-      {CHAPTERS.map((ch) => {
-        const steps = REGISTRY.filter((s) => s.chapter === ch)
-        const settled = steps.every((s) => stepSettled(plan, s.id))
-        return (
-          <button
-            key={ch}
-            type="button"
-            className={cx('zz-tab', settled && 'zz-tab-done')}
-            aria-current={active === ch ? 'step' : undefined}
-            onClick={() => onPick(steps[0].id)}
-          >
-            {ch}
-            {settled && <span className="sr-only"> (done)</span>}
-          </button>
-        )
-      })}
-      <button
-        type="button"
-        className="zz-tab"
-        aria-current={current === 'summary' ? 'step' : undefined}
-        onClick={() => onPick('summary')}
-      >
-        Plan
-      </button>
-    </nav>
-  )
-}
-
-/** The steps inside the current chapter. */
-function StepRow({
-  current,
-  plan,
-  onPick,
-}: {
-  current: WizardStepId
-  plan: ZazenPlan
-  onPick: (id: WizardStepId) => void
-}) {
-  const chapter = entryFor(current).chapter
-  if (!chapter) return null
-  const steps = REGISTRY.filter((s) => s.chapter === chapter)
-  return (
-    <ol className="mb-5 flex flex-wrap gap-x-4 gap-y-1 text-[0.9rem]">
-      {steps.map((s) => {
-        const isCurrent = s.id === current
-        const status = s.id === 'summary' ? 'todo' : plan.steps[s.id]
-        return (
-          <li key={s.id}>
-            <button
-              type="button"
-              aria-current={isCurrent ? 'step' : undefined}
-              onClick={() => onPick(s.id)}
-              className={cx(
-                'border-b-2 pb-0.5 font-bold',
-                isCurrent
-                  ? 'border-[var(--zz-red)] text-[var(--zz-graphite)]'
-                  : 'border-transparent text-[var(--zz-muted)] hover:text-[var(--zz-graphite)]',
-              )}
-            >
-              {s.title}
-              {status === 'done' && !isCurrent && <span aria-label=" done"> ✓</span>}
-              {status === 'skipped' && !isCurrent && <span className="font-normal"> (skipped)</span>}
+    <div className="space-y-5">
+      <h1 className="zz-title">Which goal is this for?</h1>
+      <ul className="space-y-2">
+        {goals.map((g) => (
+          <li key={g.id}>
+            <button type="button" className="zz-chip w-full" onClick={() => onPick(g.id)}>
+              <span className="zz-hand text-xl leading-snug">{g.title || 'Untitled goal'}</span>
             </button>
           </li>
-        )
-      })}
-    </ol>
+        ))}
+      </ul>
+    </div>
   )
 }

@@ -2,7 +2,7 @@
 
 Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog: 🚧 in progress (name the owner), 📋 up next, 🧊 icebox, ❓ blocked or open, ✅ done (with date).
 
-**Current state (2026-12-23):** M1 and M2 are merged and live at `/zazen`, linked from the landing page. Lint, typecheck, unit tests (62 for Zazen) and the production build pass, and every page was checked by screenshot at phone and desktop width in light and dark mode. The M2 scenarios below that need a person are still open. M3 needs a go-ahead.
+**Current state (2026-12-24):** Live at `/zazen`, linked from the landing page: M1 and M2, the one-step flow, and the paper cards with stamps. The M2 scenarios below that need a person are still open. M3 needs a go-ahead.
 
 ## M1: the onboarding planner
 
@@ -19,13 +19,24 @@ Scenarios. The first two were checked in a headless browser with a seeded plan; 
 - Print preview of `/zazen/deck` lays out 3x5 cards.
 - Export, clear site data, import: the plan comes back intact.
 
+## One-step flow
+
+✅ Live 2026-12-24. Tabs replaced by one page per step; the first walkthrough sets up one goal, then the rest opens up. Reasons: [method.md](method.md). Behavior: [specs/solo-planner.md](specs/solo-planner.md). Checked in a headless browser. More UX sources are coming from Luc and may adjust it.
+
+## Paper cards and stamps
+
+✅ Live 2026-12-24. Luc's direction: the page is a guide, the cards are handwritten, check-ins happen in person, ten stamps earn a group celebration. Built: one goal asked first, deck-wide questions moved to the deck page, a stamp card step, and a closing step for copying the cards by hand.
+
+📋 Still built around solo, on-screen check-ins: the dashboard ticks, `/zazen/check-in` and the calendar file. Decide whether they stay as an optional extra, shrink, or become a guide the group reads at a hangout.
+📋 Try it once with a real group: does ten stamps land at a good time, and who brings the stamp?
+
 ## M3: group research
 
 📋 Needs Luc's go-ahead and a pick of method (the deep-research skill, multi-agent and costlier, or a focused web pass). Output: `group-design.md` in this folder, with decisions for M4. Questions, with leads still to verify:
 
 1. **Effort equivalence.** How does a group agree that goals are equal in effort? Lead: planning-poker-style relative estimation with a simultaneous reveal so nobody anchors; judge effort as how much change a goal forces, not how big the outcome is.
 2. **Share plans or progress?** Leads: Gollwitzer et al. 2009, "When intentions go public" (announcing identity goals can feel like progress and reduce effort); Harkin et al. 2016 meta-analysis (monitoring helps more when reported or recorded); Matthews' weekly-progress-to-a-friend study (weak, not peer reviewed). Likely implication: share milestones reached, not intentions.
-3. **What kind of reward?** Lead: Deci, Koestner and Ryan 1999 (expected tangible rewards can undercut intrinsic motivation; recognition does not). This is in tension with "the group rewards the member", so the answer shapes the design. Also: commitment contracts, temptation bundling.
+3. **What kind of reward?** ✅ First pass 2026-12-24: [group-rewards.md](group-rewards.md). Original lead: Deci, Koestner and Ryan 1999 (expected tangible rewards can undercut intrinsic motivation; recognition does not). This is in tension with "the group rewards the member", so the answer shapes the design. Also: commitment contracts, temptation bundling.
 4. **Group size, cadence, meetup format**, and group norms for misses.
 
 ## M4: group space

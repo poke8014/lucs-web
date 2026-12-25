@@ -1,8 +1,8 @@
 # Zazen - project home
 
-A goal-planning app at `/zazen`: a guided question flow that turns a pile of goals for the year into a few funded goals, each with a why, a future identity, a 90-day target and small weekly habits, then keeps them honest with weekly, monthly, quarterly and half-year check-ins. Written for anyone planning a year, and later for small in-person groups who plan together.
+A goal-planning guide at `/zazen`: guided questions that turn a pile of goals for the year into a few funded goals, each with a why, a future identity, a 90-day target, small weekly habits and a ten-spot stamp card. The person copies the result by hand onto paper index cards. Friends stamp the card at hangouts and celebrate a full one together.
 
-Status: active build. The solo planner (M1, M2) is live at `/zazen` (2026-12-23); groups (M3, M4) follow. Milestones and status: [backlog.md](backlog.md).
+Status: active build. The solo planner (M1, M2) is live at `/zazen` (2026-12-23), with paper cards and stamps since 2026-12-24; groups (M3, M4) follow. Milestones and status: [backlog.md](backlog.md).
 
 Origin: [IDEADUMP.md](IDEADUMP.md) (Luc, 2026-12-23). The method, mapped stage by stage to the techniques it borrows: [method.md](method.md). Build spec for the solo planner: [specs/solo-planner.md](specs/solo-planner.md).
 
@@ -12,10 +12,12 @@ Every place this project lives. Keep this table current: it is the checklist for
 
 | What | Where |
 |---|---|
-| Pages | `src/app/zazen/` (`/zazen` dashboard, `/zazen/plan` wizard, `/zazen/deck`, `/zazen/check-in`) |
+| Pages | `src/app/zazen/` (`/zazen` dashboard, `/zazen/plan` one-step-per-page planner, `/zazen/deck`, `/zazen/check-in`) |
 | Fonts, metadata and theme for this section | `src/app/zazen/layout.tsx`, `src/app/zazen/zazen.css` |
 | Plan data contract, storage, rules, check-in periods, ticks, deck, calendar export | `src/app/zazen/lib/` (pure logic, unit-tested in `zazen-*.test.ts`) |
-| Wizard steps, one file per chapter | `src/app/zazen/plan/steps/` |
+| The stamp card and celebration ideas | `src/app/zazen/lib/stamps.ts`; reasons in [group-rewards.md](group-rewards.md) |
+| Step order, what is open when, required answers | `src/app/zazen/lib/flow.ts` |
+| Planner steps, one file per chapter | `src/app/zazen/plan/steps/` |
 | Link from the landing page | `PROJECTS` in `src/app/page.tsx` |
 | Data the app reads | none at build time. Each person's plan lives in their browser's localStorage under `zazen.plan.v1` |
 | Plans, specs, backlog | this folder |
@@ -29,6 +31,9 @@ Every place this project lives. Keep this table current: it is the checklist for
 - **Our own words, always.** The transcripts in `research/` are input, never copy. App text and docs re-express the ideas; linking to the videos is fine, quoting them is not.
 - **Forgiving tone.** Misses are information, not failure. No streak-shaming, no guilt language, no red "you failed" states. A miss leads to a smaller step, not a scolding.
 - **No em dashes in visible copy.** Carried over from Tang Therapeutics. En dashes in ranges are fine.
+- **One step at a time.** Until the first goal is set up, show only the current step: no tabs, no list of what is ahead, no links to the dashboard, deck or check-ins. Everything opens up afterwards (Luc, 2026-12-24).
+- **The page guides, the paper keeps.** The app asks questions and holds a draft. The real cards are handwritten, stamps go on paper, and group check-ins happen in person. On-screen cards are a copy. Never count stamps in the app (Luc, 2026-12-24).
+- **New ideas go through the idea dump.** Check any new idea, from anyone, against [IDEADUMP.md](IDEADUMP.md) and add it there with a date, who it came from and how it relates. Leave the original text as written (Luc, 2026-12-24).
 - **Guided rules, no LLM.** Suggestions come from the deterministic rules in `src/app/zazen/lib/rules.ts`. Why: [ops/HANDOFF.md](../../ops/HANDOFF.md), decisions table.
 - **Private by default.** A person's goals, whys, identity statements and deck never leave their device. When groups arrive (M4), a card leaves only when its owner shares that card, and why/identity cards are never shared by default.
 - **Local first.** The plan is versioned localStorage (`zazen.plan.v1`); its shape maps onto future Supabase tables. Bump `version` and write a migration for any breaking change to the stored shape.

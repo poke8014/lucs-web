@@ -2,9 +2,10 @@
 // never-miss-twice nudge, check-in records, habit replacement, closing a
 // 90-day target, the card deck, and the half-year wheel comparison.
 
-import { addDays, weekStart } from './dates'
+import { addDays, formatLong, weekStart } from './dates'
 import { activeHabits, fundedGoals, newHabit, updateGoal } from './plan'
 import { describeHabit, formatAmount, formatFrequency } from './rules'
+import { stampLines } from './stamps'
 import type {
   CheckInRecord,
   DateString,
@@ -152,12 +153,16 @@ export interface DeckCard {
   lines: string[]
   /** Which goal a card belongs to, for grouping. */
   goalId?: string
+  /** Draw the ten stamp spots above the lines. */
+  stamps?: boolean
+  /** This is the back of the card before it. */
+  back?: boolean
 }
 
 /**
  * The cards to reread: permanent ones first (why you're here, values, proof),
  * then each funded goal (finish line, why, future self), then the weekly
- * habits with their worst-day versions. Empty cards are left out.
+ * habits with their worst-day versions and the goal's stamp card. Empty cards are left out.
  */
 export function buildDeck(plan: ZazenPlan): DeckCard[] {
   const cards: DeckCard[] = [
@@ -195,18 +200,32 @@ export function buildDeck(plan: ZazenPlan): DeckCard[] {
       })
     }
   }
-  const habits = fundedGoals(plan).flatMap((g) => activeHabits(g))
-  for (const h of habits) {
-    const lines = [`${h.action.trim() || 'Unnamed habit'}${h.amount !== undefined ? `, ${formatAmount(h.amount, h.unit)}` : ''}`]
-    if (h.cue?.trim()) lines.push(`When: ${h.cue.trim()}`)
-    if (h.minimumVersion.trim()) lines.push(`Worst day: ${h.minimumVersion.trim()}`)
-    cards.push({ id: `${h.id}-habit`, head: capitalize(formatFrequency(h.perWeek)), lines })
+  for (const g of fundedGoals(plan)) {
+    const habits = activeHabits(g)
+    for (const h of habits) cards.push(habitCard(h, g.id))
+    if (habits.length === 0) continue
+    cards.push({
+      id: `${g.id}-stamps`,
+      head: `Stamp card: ${g.title}`,
+      lines: [`At ten: ${g.celebration?.trim() || 'celebrate with the group'}`],
+      goalId: g.id,
+      stamps: true,
+    })
+    cards.push({ id: `${g.id}-steps`, head: 'What earns a stamp', lines: stampLines(g), goalId: g.id, back: true })
   }
   return cards
 }
 
+function habitCard(h: Habit, goalId: string): DeckCard {
+  const lines = [`${h.action.trim() || 'Unnamed habit'}${h.amount !== undefined ? `, ${formatAmount(h.amount, h.unit)}` : ''}`]
+  if (h.cue?.trim()) lines.push(`When: ${h.cue.trim()}`)
+  if (h.minimumVersion.trim()) lines.push(`Worst day: ${h.minimumVersion.trim()}`)
+  return { id: `${h.id}-habit`, head: capitalize(formatFrequency(h.perWeek)), lines, goalId }
+}
+
 function targetLine(t: Target): string {
-  return t.amount !== undefined ? `${t.text} (${formatAmount(t.amount, t.unit)})` : t.text
+  const what = t.amount !== undefined ? `${t.text} (${formatAmount(t.amount, t.unit)})` : t.text
+  return `By ${formatLong(t.due)}: ${what}`
 }
 
 /** "Calm" -> "calm" for mid-sentence use; leaves "NYC" and "I" alone. */
