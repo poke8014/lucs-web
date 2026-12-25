@@ -2,8 +2,7 @@
 
 Build spec for the first usable release: the onboarding planner (M1) and living with the plan (M2).
 
-> **Status: LIVE (2026-12-23).** Where the build differs from or adds to the text below:
-> - The Choose chapter's last step is labelled **Prioritize** in the UI (its buttons say Fund; one word for both confused the step row).
+> **Status: LIVE (2026-12-23). One-step flow, paper cards and stamps live 2026-12-24**; the one-step flow replaced the chapter tabs, step row, goal tabs and Skip button. Where the build differs from or adds to the text below:
 > - Life-area scores start at 0, meaning not scored yet, so the wheel never shows a made-up 5.
 > - Shrink needs at least two weekly reviews; one bad week alone is noise.
 > - A check-in opened by hand outside its window records against the current period.
@@ -27,8 +26,8 @@ Build spec for the first usable release: the onboarding planner (M1) and living 
 
 | Route | What it is |
 |---|---|
-| `/zazen` | Intro and start/resume when there is no funded goal; the dashboard once there is |
-| `/zazen/plan` | The wizard. `?step=<id>` deep-links a step; `&goal=<id>` opens a per-goal step on that goal |
+| `/zazen` | Intro and start/resume until the first walkthrough is done; the dashboard after |
+| `/zazen/plan` | The planner, one step per page. `?step=<id>` opens a step (during the walkthrough, only one already reached); `&goal=<id>` picks the goal; `&setup=1` runs the per-goal steps in a row |
 | `/zazen/deck` | The card deck: flip through, or print as 3x5 index cards |
 | `/zazen/check-in` | Reviews. `?type=weekly`, `monthly`, `quarterly` or `halfyear`; with no type it opens whichever is due |
 
@@ -43,24 +42,35 @@ The source of truth is `src/app/zazen/lib/types.ts`. Shape in brief:
 
 ## Wizard steps
 
-Chapters: **Gather** (`wheel`, `goals`), **Choose** (`difficulty`, `synergy`, `prioritize`), **Why** (`why`, `identity`), **Build** (`target`, `habits`, `worst_day`, `premortem`), then `summary`. Every step is skippable except `goals` (at least one goal). The stepper is navigation, not a gate. With no deep link, a plan with progress resumes at the first step that is neither done nor skipped.
+Chapters: **Gather** (`first_goal`, `wheel`, `goals`), **Choose** (`difficulty`, `synergy`, `prioritize`), **Why** (`why`, `identity`), **Build** (`target`, `habits`, `worst_day`, `premortem`, `stamps`, `cards`), then `summary`. Chapter names are for this document; the app doesn't show them.
 
-The Why and Build steps work on funded goals, one at a time, with goal tabs ("Goal 2 of 3"). Before anything is funded they ask the person to fund a goal first.
+One step fills the page. Three modes, decided in `src/app/zazen/lib/flow.ts`:
+
+- **Walkthrough**, until the first pass is done. Steps come in order with Back, Next and an unlabelled progress bar. A step ahead can't be opened, even by URL. The per-goal steps use the top-ranked goal only. `synergy` is left out when there is one goal.
+- **Setup**, for each funded goal after the first, started from the summary: the eight per-goal steps in a row, then back to the summary.
+- **Edit**, once the walkthrough is done: any step opened from the summary, with a single Done button back to it. A per-goal step opened without a goal asks which one.
+
+In the walkthrough and setup, Next waits for: one goal, one funded goal, one why, a target text, one named habit. Everything else can be left blank. There is no Skip button (`skipped` stays in the data for older plans and a dropped `synergy`).
+
+The walkthrough counts as done when every step is settled, or when the plan already has ticks or check-ins (older plans in use). The bar linking dashboard, deck, check-ins and plan is hidden until then.
 
 | Step | Key behavior |
 |---|---|
+| `first_goal` | One line, one goal; Enter moves on. Walkthrough only: afterwards `goals` covers it. |
 | `wheel` | Eight default areas (Health, Work, Money, Family and friends, Love, Growth, Fun, Home), each renamable and removable, more can be added (3 to 10). Rate 1 to 10. A radar chart draws the shape. |
 | `goals` | Add, edit, remove; optional area tag from the wheel. The two lowest-rated areas show as prompts. |
 | `difficulty` | Easy, hard or out of reach. Easy opens a "stretch it" rewrite. Out of reach stores the original text as `moonshot` and asks for the first milestone this year, which becomes the title. |
 | `synergy` | For each goal, toggle which others it makes easier. Clusters (connected components) are listed. "Part of..." merges a goal into another (status `merged`, undoable). |
 | `prioritize` | Tap to fund; at most 5. Funded goals can be reordered. Each goal shows how many others it connects to. Warns when the funded set touches more than 3 areas. Unfunded goals become `parked` when the step is completed. |
 | `why` | Why, then two optional deeper whys, the feeling, and the end result in the present tense. |
-| `identity` | Up to three "I'm someone who..." statements per goal. Deck-wide: values, mission, proof. |
+| `identity` | Up to three "I'm someone who..." statements per goal. Deck-wide values, mission and proof are asked on `/zazen/deck`, open until something is answered. |
 | `target` | The 90-day target (text, optional amount and unit, due date defaulting to start + 90 days) and a milestone list. |
 | `habits` | Habit editor plus the 80% check. Below 80 shows shrink options; picking one updates the habit, logs it in history, clears the rating and rescales the target when the goal has exactly one habit with an amount and the target has an amount. |
 | `worst_day` | Minimum version per habit. |
 | `premortem` | Failure reasons with if-then rules, prompted by three kinds (inside you, what you did, outside your control). Mark one as the biggest risk, then choose the habit that guards against it as this month's focus. |
-| `summary` | Funded goals with targets and habits, the parked shelf, review day and time, .ics download, JSON export, links to the dashboard and deck. |
+| `stamps` | Ten spots. The first is for writing the cards, up to nine are named steps (`stampSteps`), the rest are kept weeks. Warns when the kept weeks don't fit before the target date. A celebration line (`celebration`) with ideas to tap. |
+| `cards` | The goal's cards from `buildDeck`, laid out to copy by hand, and what to do at the next hangout. |
+| `summary` | The hub after the walkthrough. Funded goals with targets, habits and links to each step, a Set it up button on goals that lack a target or habit, links to the plan-wide steps, the parked shelf, review day and time, .ics download, JSON export, links to the dashboard and deck. |
 
 ## Rules and thresholds (`lib/rules.ts`)
 

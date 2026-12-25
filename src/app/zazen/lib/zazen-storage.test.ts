@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 import { buildIcs, escapeText, foldLine } from './ics'
 import {
   emptyPlan,
-  firstUnfinishedStep,
   focusHabit,
   focusMonthFor,
   newHabit,
@@ -129,13 +128,6 @@ describe('plan edits', () => {
     p = unmergeGoal(p, 'a')
     expect(p.goals.find((g) => g.id === 'a')!.status).toBe('candidate')
   })
-
-  it('resumes at the first step neither done nor skipped', () => {
-    const p = fallback()
-    expect(firstUnfinishedStep(p)).toBe('wheel')
-    const q = { ...p, steps: { ...p.steps, wheel: 'skipped' as const, goals: 'done' as const } }
-    expect(firstUnfinishedStep(q)).toBe('difficulty')
-  })
 })
 
 describe('habit changes', () => {
@@ -229,5 +221,22 @@ describe('calendar file', () => {
     const folded = foldLine('X'.repeat(160))
     expect(folded.split('\r\n ').join('')).toBe('X'.repeat(160))
     expect(folded.split('\r\n')[0]).toHaveLength(75)
+  })
+})
+
+describe('plans saved before the opening question and the stamp card', () => {
+  const old = (steps: Record<string, string>) => {
+    const base = emptyPlan('2026-12-24', '2026-12-24T12:00:00.000Z')
+    return parseStoredPlan(JSON.stringify({ ...base, steps }), base)!
+  }
+
+  it('does not send a finished plan back through the walkthrough', () => {
+    const steps = old({ wheel: 'done', goals: 'done', premortem: 'done' }).steps
+    expect([steps.first_goal, steps.stamps, steps.cards]).toEqual(['skipped', 'skipped', 'skipped'])
+  })
+
+  it('still offers the stamp card to someone who was midway', () => {
+    const steps = old({ wheel: 'done', goals: 'done' }).steps
+    expect([steps.first_goal, steps.stamps, steps.cards]).toEqual(['skipped', 'todo', 'todo'])
   })
 })

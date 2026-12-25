@@ -10,6 +10,7 @@ export type DateString = string
 export type Timestamp = string
 
 export type StepId =
+  | 'first_goal'
   | 'wheel'
   | 'goals'
   | 'difficulty'
@@ -21,6 +22,8 @@ export type StepId =
   | 'habits'
   | 'worst_day'
   | 'premortem'
+  | 'stamps'
+  | 'cards'
 
 export type StepStatus = 'todo' | 'done' | 'skipped'
 
@@ -122,6 +125,10 @@ export interface Goal {
   milestones: Milestone[]
   habits: Habit[]
   premortem: PremortemEntry[]
+  /** Named one-off steps that earn a stamp, in order. Unnamed spots go to kept weeks. */
+  stampSteps?: string[]
+  /** What the person would like to do with their group at ten stamps. */
+  celebration?: string
   createdAt: Timestamp
 }
 

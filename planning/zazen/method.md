@@ -10,23 +10,36 @@ The content spine of the app: what each part of the flow asks, which technique i
 | Ira | [I Achieved 22 Goals In a Year](https://www.youtube.com/watch?v=RZlEVwMW1zY) (life by ira, 2026) | The Wheel of Life; focusing on 2 or 3 areas; writing the end result as a feeling; shrinking to 90 days; a weekly process of only controllable actions; the 80% confidence check; a minimum version; the 6-month re-rating with keep, shrink or swap |
 | Lefie | [Better than a vision board!](https://www.youtube.com/watch?v=3mVpSqBpvBA) (Lefie, 2021) | A private, portable index-card deck reviewed daily; values that stay while goal cards rotate; why cards; the ideal future self; proof cards for things already achieved; daily cards |
 
+The order and pacing of the flow, as opposed to its questions, borrow from [The Ultimate Guide to Onboarding in B2C Subscription-Based Apps](https://antoniodesigns.substack.com/p/how-to-design-the-onboarding-in-subscription) (Antonio, 2024):
+
+| Idea | What Zazen does with it |
+|---|---|
+| Onboarding should end at the first moment of value, not as fast as possible | The first walkthrough takes one goal all the way to a weekly habit before touching the others |
+| Split a long process into chunks and show how far along people are | One step per page and a progress bar. The bar names nothing, because Luc wants steps ahead kept out of sight (2026-12-24) |
+| Bring features in when they are needed | Deck, check-ins, dashboard and the list of steps appear only after the first goal is set up |
+| Keep the friction that matters, and don't offer to skip what people must do | No Skip button. Goals, funding, one why, a target and one habit are required; the rest can be left blank |
+| Set expectations for how the product fits into life | The intro says what today takes and what each week looks like after |
+
 ## The flow
 
-The wizard has four chapters plus a summary. Steps in **Why** and **Build** repeat for each funded goal.
+The planner has four chapters plus a summary. Chapters organize this document only; the app never shows them. Steps in **Why** and **Build** repeat for each funded goal, one whole goal at a time.
 
 | Chapter | Step | What it asks | Borrowed from |
 |---|---|---|---|
+| Gather | First goal | One thing the person wants to make happen, before anything else is asked. | UX case studies: start from the need that brought someone in |
 | Gather | Life check (optional) | Rate each area of life 1 to 10, on gut feel. The lopsided shape shows where the year's energy might go. | Ira |
 | Gather | Goals | Write every goal down, no filtering yet. The lowest-rated areas are offered as prompts. | Ira, Sandeep |
 | Choose | Difficulty | Easy (nothing has to change), hard (something has to change) or out of reach (depends on others or needs more than a year). Easy goals get stretched until they force one change. Out-of-reach goals become a moonshot, and the step asks for the first milestone that could land this year. | Sandeep |
 | Choose | Synergy | For each goal: which other goals would it make easier? Goals that feed each other show up as clusters, and two goals that are really one push can be merged. | Ira (life areas are connected) |
 | Choose | Prioritize | Fund 3 to 5 goals, the way a board funds only its top priorities. The rest are parked, not deleted, and can be swapped in at a check-in. Shows how many life areas the funded set touches. | Sandeep, Ira |
 | Why | Why | Why does this matter, then why does *that* matter, up to three levels, to get from the means to the meaning. How you hope to feel. The finish line described in the present tense. | Sandeep, Ira |
-| Why | Future self | Picture the person who already lives this goal: what they do, and how they treat the things you already do. Captured as "I'm someone who..." statements. Once for the whole deck: values, an optional mission line, and proof (things you once doubted you could do, and did). | Lefie |
+| Why | Future self | Picture the person who already lives this goal: what they do, and how they treat the things you already do. Captured as "I'm someone who..." statements. Values, an optional mission line and proof (things you once doubted you could do, and did) are asked on the deck page, not here. | Lefie |
 | Build | 90-day target | A measurable target about 90 days out, plus milestones for the rest of the year. | Ira, Sandeep |
 | Build | Weekly habits | Only actions fully in your control: what, how much, how many times a week, the cue, a way to make it enjoyable, a reward to earn. Then the 80% check: looking at your calendar, budget and energy, how sure are you? Below 80%, the step offers smaller versions and rescales the target to match. | Ira, Sandeep |
 | Build | Worst day | For each habit, the smallest version that still counts on a terrible day, decided now while rested. | Sandeep, Ira |
 | Build | Pre-mortem | Imagine the target date has passed and the goal fell apart. List why. Each reason gets an if-then rule. The biggest risk becomes this month's focus habit, practiced for 30 days. | Sandeep |
+| Build | Stamp card | Which one-off steps earn a stamp. Unnamed spots go to weeks the habits were kept. How to celebrate ten stamps with the group. | Luc; [group-rewards.md](group-rewards.md) |
+| Build | Write the cards | Copy the goal onto paper cards by hand, then bring them to the next hangout. | Luc, Lefie |
 | | Summary | The whole plan, the parked shelf, the check-in schedule as a calendar file, and a backup export. | |
 
 ## After planning
@@ -48,4 +61,4 @@ The wizard has four chapters plus a summary. Steps in **Why** and **Build** repe
 
 ## The group layer (not built yet)
 
-The IDEADUMP's community activity: people plan in person together, agree that their goals are equivalent in effort, share milestones, and the group rewards the member at the next meetup. Luc flagged the group behavior and reward part as needing research. That research is milestone M3 in [backlog.md](backlog.md), and its output will be `group-design.md` in this folder.
+The IDEADUMP's community activity: people plan in person together, agree that their goals are equivalent in effort, share milestones, and the group rewards the member at the next meetup. Luc flagged the group behavior and reward part as needing research. The first pass on rewards is in [group-rewards.md](group-rewards.md). The rest is milestone M3 in [backlog.md](backlog.md), and its output will be `group-design.md` in this folder.

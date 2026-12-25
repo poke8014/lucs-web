@@ -2,6 +2,8 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { walkthroughDone } from './lib/flow'
+import type { ZazenPlan } from './lib/types'
 import { cx } from './ui'
 
 const LINKS = [
@@ -11,15 +13,24 @@ const LINKS = [
   { href: '/zazen/plan?step=summary', label: 'Plan' },
 ]
 
-/** Top bar for the pages you use after planning. */
-export default function LivingNav() {
+/**
+ * Top bar for the pages you use after planning. The links stay out of sight
+ * until the first walkthrough is done; `plan` is null while it loads.
+ */
+export default function LivingNav({ plan }: { plan: ZazenPlan | null }) {
   const path = usePathname()
   return (
     <header className="zz-screen-only mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
       <Link href="/zazen" className="text-lg font-bold no-underline">
         Zazen
       </Link>
-      <nav aria-label="Zazen" className="flex flex-wrap gap-x-4 gap-y-1 text-[0.95rem] font-bold">
+      <nav
+        aria-label="Zazen"
+        className={cx(
+          'flex flex-wrap gap-x-4 gap-y-1 text-[0.95rem] font-bold',
+          (!plan || !walkthroughDone(plan)) && 'invisible',
+        )}
+      >
         {LINKS.map((l) => {
           const base = l.href.split('?')[0]
           const current = base === '/zazen' ? path === '/zazen' : path.startsWith(base)

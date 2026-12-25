@@ -13,3 +13,43 @@ The opposite can be readjusted too if the goal was too easy for the user.
 
 I want this to be a community activity where users plan in person together and collectively decide their goals are equivalent in effort.
 At the end of each major milestone, a member can share with the group and the group will reward the user at the next meeting/get together. (This area of group behavior and reward could use some more research)
+
+---
+
+# Updates
+
+Everything above is the original dump (Luc, 2026-12-23), left as written. New ideas are added below, checked against it.
+
+## 2026-12-24: paper cards and stamps
+
+### From Luc
+
+| New idea | Against the original |
+|---|---|
+| The webpage is a guide. People write everything on their own physical flash cards; on-screen cards can stay as a copy. | **Changes** where the plan lives. The onboarding-like series of questions stays. |
+| Guided questions about why someone wants a goal. | **Same** as the "why is this important" questions and the future identity. |
+| Goals break into actionable, traceable steps, stamped off like a rewards card. | **Extends** "smaller milestones and habits" with a way to see progress. |
+| Around ten stamps, or on reaching the goal or a major milestone, the group celebrates. | **Extends** "at the end of each major milestone" with a concrete trigger. |
+| Check-ins happen in person at group hangouts. | **Changes** the optional weekly/monthly check-ins, which didn't say where they happen. Adjusting steps that were too hard or too easy still applies. |
+| Celebrations: the group cooks dinner, the person picks the next hangout, the person presents the goal to the group. | **Answers part of** "the group will reward the user", which was marked as needing research. |
+
+### From Claude, for Luc to keep or drop
+
+| Idea | Against the original | Status |
+|---|---|---|
+| Ask for one goal first, then the life check, then the rest of the goals. | **Closer to** the original, which starts with entering a goal. | built |
+| Stamp 1 is for writing the cards, so nobody starts from an empty card. | New | built |
+| Up to nine stamps are named steps. The rest are weeks the habits were kept. | **Extends** milestones and habits | built |
+| More celebrations: everyone tries the person's new thing, a toast, a day trip, a traveling trophy, a group photo album. | **Extends** the group reward | built, as suggestions |
+| Group card: each full personal card stamps a shared card, and a full shared card earns something bigger. | **Extends** the community activity | idea |
+| Chore swap: friends take over a dreaded task for a week. | **Extends** the group reward | idea |
+| Letter from the group, written when the card starts and opened when it is full. | **Extends** the group reward | idea |
+| Turn the on-screen reviews into a short guide the group reads together at a hangout. | **Extends** the check-ins and the friction questions | needs Luc's decision |
+
+Sources for the rewards are in group-rewards.md, in this folder.
+
+### Still open from the original
+
+- How a group decides that its goals are equivalent in effort.
+- How the group helps someone adjust steps in person. The app only does this on screen today.
+- Whether ten stamps line up with how often the group meets.

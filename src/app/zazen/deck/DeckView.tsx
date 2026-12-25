@@ -2,29 +2,16 @@
 
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { buildDeck, type DeckCard } from '../lib/living'
+import CardFace from '../CardFace'
+import { buildDeck } from '../lib/living'
 import { fundedGoals } from '../lib/plan'
 import LivingNav from '../LivingNav'
 import { LoadingCard } from '../ui'
 import { usePlan } from '../usePlan'
-
-function CardFace({ card, big }: { card: DeckCard; big?: boolean }) {
-  return (
-    <>
-      <p className={big ? 'zz-card-head font-bold text-lg' : 'zz-card-head font-bold'}>{card.head}</p>
-      <ul className={big ? 'space-y-2' : 'space-y-1'}>
-        {card.lines.map((line, i) => (
-          <li key={i} className={big ? 'zz-hand text-[1.45rem] leading-snug' : 'zz-hand text-[13pt] leading-snug'}>
-            {line}
-          </li>
-        ))}
-      </ul>
-    </>
-  )
-}
+import DeckQuestions from './DeckQuestions'
 
 export default function DeckView() {
-  const { ready, plan } = usePlan()
+  const { ready, plan, update } = usePlan()
   const [index, setIndex] = useState(0)
   const [deal, setDeal] = useState(0)
   const touchX = useRef<number | null>(null)
@@ -61,14 +48,14 @@ export default function DeckView() {
 
   return (
     <main className="mx-auto w-full max-w-[52rem] px-4 pb-16 pt-5 sm:px-6 sm:pt-8">
-      <LivingNav />
+      <LivingNav plan={plan} />
 
       <div className="zz-screen-only">
         <header className="mb-6">
           <h1 className="zz-title">Your deck</h1>
           <p className="zz-lede">
-            Read it through in the morning, one card at a time. It is yours alone: nothing here is
-            shared. Print it to keep a copy in your bag.
+            Your handwritten cards are the real ones: read them through in the morning. This copy is for
+            when they aren&rsquo;t with you, and nothing here is shared.
           </p>
         </header>
 
@@ -121,6 +108,8 @@ export default function DeckView() {
             Edit what&rsquo;s on the cards
           </Link>
         </div>
+
+        <DeckQuestions plan={plan} update={update} />
       </div>
 
       <section className="zz-print-only" aria-hidden="true">

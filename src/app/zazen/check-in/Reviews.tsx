@@ -673,7 +673,7 @@ export function HalfYearReview({ plan, today, update, period }: ReviewProps) {
                 const g = plan.goals.find((x) => x.id === id)
                 return (
                   <li key={id}>
-                    <Link href={`/zazen/plan?step=why&goal=${id}`} className="zz-hand text-lg underline">
+                    <Link href={`/zazen/plan?step=why&goal=${id}&setup=1`} className="zz-hand text-lg underline">
                       {g?.title ?? 'New goal'}
                     </Link>
                   </li>

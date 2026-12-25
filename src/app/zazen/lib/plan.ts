@@ -15,6 +15,7 @@ import type {
 } from './types'
 
 export const STEP_IDS: StepId[] = [
+  'first_goal',
   'wheel',
   'goals',
   'difficulty',
@@ -26,6 +27,8 @@ export const STEP_IDS: StepId[] = [
   'habits',
   'worst_day',
   'premortem',
+  'stamps',
+  'cards',
 ]
 
 export const DEFAULT_AREAS = [
@@ -142,13 +145,6 @@ export function completedStepCount(plan: ZazenPlan): number {
 
 export function hasAnyProgress(plan: ZazenPlan): boolean {
   return plan.goals.length > 0 || STEP_IDS.some((id) => plan.steps[id] !== 'todo')
-}
-
-/** Resume target: the first step neither done nor skipped. */
-export function firstUnfinishedStep(plan: ZazenPlan): StepId | null {
-  return (
-    STEP_IDS.find((id) => plan.steps[id] !== 'done' && plan.steps[id] !== 'skipped') ?? null
-  )
 }
 
 // ---------- edits ----------

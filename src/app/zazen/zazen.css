@@ -32,6 +32,7 @@
 
     flex: 1;
     min-height: 100dvh;
+    overflow-x: clip; /* the tilted card behind a tall stack pokes past a phone's edge */
     background: var(--zz-desk);
     color: var(--zz-graphite);
     font-family: var(--font-zz-print), system-ui, sans-serif;
@@ -125,6 +126,32 @@
     margin-bottom: 1.25rem;
   }
 
+  /* Ten spots to stamp, two rows of five. */
+  .zz-stamps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 3rem));
+    gap: 0.5rem 0.65rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .zz-stamps > span {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border: 1.5px dashed var(--zz-muted);
+    border-radius: 50%;
+    color: var(--zz-muted);
+    font-size: 0.85rem;
+  }
+
+  .zz-stamps > [data-filled] {
+    border: 2px solid var(--zz-red);
+    color: var(--zz-red);
+    font-size: 1.15rem;
+    font-weight: 700;
+    transform: rotate(-8deg);
+  }
+
   /* A smaller card inside a card, e.g. one habit. */
   .zz-subcard {
     border: 1.5px solid var(--zz-rule);
@@ -156,35 +183,22 @@
     opacity: 0.75;
   }
 
-  /* ---------- card-file divider tabs (chapters) ---------- */
+  /* ---------- walkthrough progress: how far, never what is ahead ---------- */
 
-  .zz-tabs {
-    display: flex;
-    gap: 0.25rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .zz-tab {
-    flex: 0 0 auto;
-    border: 0;
+  .zz-progress {
+    height: 0.4rem;
+    margin-bottom: 1.25rem;
+    border-radius: 999px;
     background: var(--zz-desk-deep);
-    color: var(--zz-muted);
-    font: inherit;
-    font-weight: 700;
-    font-size: 0.9rem;
-    padding: 0.45rem 0.95rem 0.5rem;
-    border-radius: 7px 7px 0 0;
-    cursor: pointer;
+    overflow: hidden;
   }
 
-  .zz-tab[aria-current='step'] {
-    background: var(--zz-card);
-    color: var(--zz-graphite);
-  }
-
-  .zz-tab-done {
-    color: var(--zz-graphite);
+  .zz-progress > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--zz-red);
+    transition: width 300ms ease-out;
   }
 
   /* ---------- inputs: writing on the ruled lines ---------- */
@@ -426,13 +440,17 @@
     .zz-deal {
       animation: none;
     }
+
+    .zz-progress > span {
+      transition: none;
+    }
   }
 
   /* Footer nav sits on the desk, sticky on small screens. */
   .zz-footer {
     position: sticky;
     bottom: 0;
-    background: linear-gradient(to top, var(--zz-desk) 70%, transparent);
+    background: linear-gradient(to top, var(--zz-desk) 85%, transparent);
     padding: 1.25rem 0 calc(0.75rem + env(safe-area-inset-bottom));
   }
 

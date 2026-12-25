@@ -45,7 +45,7 @@ export default function Dashboard({ plan, today, update, replace, startOver }: P
 
   return (
     <main className="mx-auto w-full max-w-[52rem] px-4 pb-16 pt-5 sm:px-6 sm:pt-8">
-      <LivingNav />
+      <LivingNav plan={plan} />
 
       <header className="mb-8">
         <h1 className="zz-title">{todayTitle(today)}</h1>
@@ -146,8 +146,15 @@ function GoalWeek({ goal, plan, today, update }: { goal: Goal; plan: ZazenPlan; 
       {habits.length === 0 ? (
         <p className="zz-hint">
           No weekly habits yet.{' '}
-          <Link href={`/zazen/plan?step=habits&goal=${goal.id}`} className="underline">
-            Add one
+          <Link
+            href={
+              goal.target?.text
+                ? `/zazen/plan?step=habits&goal=${goal.id}`
+                : `/zazen/plan?step=why&goal=${goal.id}&setup=1`
+            }
+            className="underline"
+          >
+            {goal.target?.text ? 'Add one' : 'Set this goal up'}
           </Link>
         </p>
       ) : (

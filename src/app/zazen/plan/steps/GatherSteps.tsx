@@ -1,12 +1,12 @@
 'use client'
 
 import { useId } from 'react'
-import { DEFAULT_AREAS, newGoal, removeGoal, updateGoal } from '../../lib/plan'
+import { DEFAULT_AREAS, newGoal, openGoals, removeGoal, updateGoal } from '../../lib/plan'
 import { lowestAreas } from '../../lib/rules'
 import type { WheelSnapshot, ZazenPlan } from '../../lib/types'
 import { CardHead, joinNames, LineInput, NumberPad } from '../../ui'
 import WheelChart from '../../WheelChart'
-import type { StepProps } from '../stepTypes'
+import type { FirstGoalProps, StepProps } from '../stepTypes'
 
 const MIN_AREAS = 3
 const MAX_AREAS = 10
@@ -18,6 +18,38 @@ function defaultSnapshot(): WheelSnapshot {
 /** The baseline wheel, or the unsaved default until the person touches it. */
 export function baselineWheel(plan: ZazenPlan): WheelSnapshot {
   return plan.wheel[0] ?? defaultSnapshot()
+}
+
+/** The opening question: what brought them here, before anything else is asked. */
+export function FirstGoalStep({ plan, update, onNext }: FirstGoalProps) {
+  const id = useId()
+  const write = (title: string) =>
+    update((p) => {
+      const first = openGoals(p)[0]
+      if (first) return updateGoal(p, first.id, { title })
+      return { ...p, goals: [...p.goals, newGoal(title, new Date().toISOString())] }
+    })
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        onNext()
+      }}
+    >
+      <CardHead
+        title={<label htmlFor={id}>What is one thing you want to make happen?</label>}
+        lede="Whatever brought you here. Rough words are fine, and there is room for more goals in a moment."
+      />
+      <LineInput
+        id={id}
+        value={openGoals(plan)[0]?.title ?? ''}
+        maxLength={140}
+        placeholder="Run a half marathon"
+        autoFocus
+        onChange={(e) => write(e.target.value)}
+      />
+    </form>
+  )
 }
 
 export function WheelStep({ plan, update }: StepProps) {
@@ -38,7 +70,7 @@ export function WheelStep({ plan, update }: StepProps) {
     <>
       <CardHead
         title="How is each part of your life going?"
-        lede="Score each area from 1 to 10 on gut feel. The first number that comes to mind is usually the honest one. Rename or remove areas so the list fits your life."
+        lede="Your goal is saved. Before going further, look at the whole picture. Score each area from 1 to 10 on gut feel. The first number that comes to mind is usually the honest one. Rename or remove areas so the list fits your life."
       />
       <div className="grid gap-8 md:grid-cols-[1fr_15rem] md:items-start">
         <ul className="space-y-5">
@@ -118,8 +150,8 @@ export function GoalsStep({ plan, update }: StepProps) {
   return (
     <>
       <CardHead
-        title="Write down every goal you have in mind."
-        lede="For the year or just the next month, big or small. Don't sort or judge them yet. That comes next."
+        title="What other goals do you have in mind?"
+        lede="For the year or just the next month, big or small. Don't sort or judge them yet. If one goal is enough, leave it at that."
       />
       {low.length > 0 && (
         <p className="zz-note mb-6">

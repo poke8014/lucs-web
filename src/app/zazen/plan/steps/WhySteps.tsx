@@ -66,7 +66,7 @@ export function WhyStep({ goal, update }: GoalStepProps) {
   )
 }
 
-export function IdentityStep({ goal, plan, update }: GoalStepProps) {
+export function IdentityStep({ goal, update }: GoalStepProps) {
   return (
     <>
       <CardHead
@@ -82,44 +82,6 @@ export function IdentityStep({ goal, plan, update }: GoalStepProps) {
         placeholder="protects their sleep like it matters"
         onChange={(identity) => update((p) => updateGoal(p, goal.id, { identity }))}
       />
-
-      <section aria-labelledby="deck-h" className="mt-10 space-y-6 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
-        <div>
-          <h2 id="deck-h" className="zz-label text-lg">
-            For your whole deck
-          </h2>
-          <p className="zz-hint">
-            These go on the cards you reread every day, so they are asked once, not per goal.
-          </p>
-        </div>
-        <div className="space-y-2">
-          <p className="zz-label">What do you stand for?</p>
-          <StringList
-            label="Value"
-            items={plan.deck.values}
-            max={6}
-            placeholder="Health first, healthily"
-            onChange={(values) => update((p) => ({ ...p, deck: { ...p.deck, values } }))}
-          />
-        </div>
-        <LineField
-          label="Your mission, in a line (optional)"
-          value={plan.deck.mission}
-          placeholder="Make the people around me braver"
-          onChange={(mission) => update((p) => ({ ...p, deck: { ...p.deck, mission } }))}
-        />
-        <div className="space-y-2">
-          <p className="zz-label">Things you once doubted you could do, and did.</p>
-          <p className="zz-hint">When a goal feels impossible, these are the evidence that it isn&rsquo;t.</p>
-          <StringList
-            label="Something you did"
-            items={plan.deck.proof}
-            max={8}
-            placeholder="Moved cities on my own"
-            onChange={(proof) => update((p) => ({ ...p, deck: { ...p.deck, proof } }))}
-          />
-        </div>
-      </section>
     </>
   )
 }

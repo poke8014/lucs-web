@@ -12,7 +12,7 @@ import {
   periodLabel,
   periodToRecord,
 } from '../lib/periods'
-import type { CheckInType } from '../lib/types'
+import type { CheckInType, ZazenPlan } from '../lib/types'
 import LivingNav from '../LivingNav'
 import { LoadingCard } from '../ui'
 import { usePlan } from '../usePlan'
@@ -37,10 +37,10 @@ export default function CheckInView() {
   )
 }
 
-function Shell({ children }: { children: React.ReactNode }) {
+function Shell({ children, plan = null }: { children: React.ReactNode; plan?: ZazenPlan | null }) {
   return (
     <main className="mx-auto w-full max-w-[52rem] px-4 pb-16 pt-5 sm:px-6 sm:pt-8">
-      <LivingNav />
+      <LivingNav plan={plan} />
       {children}
     </main>
   )
@@ -61,7 +61,7 @@ function Inner() {
 
   if (fundedGoals(plan).length === 0) {
     return (
-      <Shell>
+      <Shell plan={plan}>
         <div className="zz-card space-y-3">
           <h1 className="zz-title">Nothing to check in on yet.</h1>
           <p className="zz-lede">Check-ins look at the goals you funded and their weekly habits.</p>
@@ -77,7 +77,7 @@ function Inner() {
 
   if (!isType(typeParam)) {
     return (
-      <Shell>
+      <Shell plan={plan}>
         <header className="mb-6">
           <h1 className="zz-title">Check-ins</h1>
           <p className="zz-lede">
@@ -122,7 +122,7 @@ function Inner() {
   const props = { plan, today, update, period }
 
   return (
-    <Shell>
+    <Shell plan={plan}>
       <div className="zz-stack">
         <div className="zz-card">
           <header className="zz-card-head">

@@ -62,6 +62,8 @@ function normalizeGoal(g: Obj): Goal | null {
     milestones: Array.isArray(g.milestones) ? (g.milestones as Goal['milestones']) : [],
     premortem: Array.isArray(g.premortem) ? (g.premortem as Goal['premortem']) : [],
     habits,
+    ...(g.stampSteps !== undefined ? { stampSteps: arr(g.stampSteps, isString) } : {}),
+    celebration: isString(g.celebration) ? g.celebration : undefined,
   }
 }
 
@@ -76,6 +78,11 @@ export function normalizePlan(raw: ZazenPlan, fallback: ZazenPlan): ZazenPlan {
     for (const id of STEP_IDS) {
       const s = r.steps[id]
       if (s === 'todo' || s === 'done' || s === 'skipped') steps[id] = s
+    }
+    // Steps added after a plan was saved must not send someone back through the walkthrough.
+    if (!('first_goal' in r.steps) && steps.goals !== 'todo') steps.first_goal = 'skipped'
+    for (const id of ['stamps', 'cards'] as const) {
+      if (!(id in r.steps) && steps.premortem !== 'todo') steps[id] = 'skipped'
     }
   }
   const deck = isObj(r.deck) ? r.deck : {}
