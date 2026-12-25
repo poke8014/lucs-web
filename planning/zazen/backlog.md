@@ -23,6 +23,12 @@ Scenarios. The first two were checked in a headless browser with a seeded plan; 
 
 ✅ Live 2026-12-24. Tabs replaced by one page per step; the first walkthrough sets up one goal, then the rest opens up. Reasons: [method.md](method.md). Behavior: [specs/solo-planner.md](specs/solo-planner.md). Checked in a headless browser. More UX sources are coming from Luc and may adjust it.
 
+## One goal first
+
+🚧 Claude, 2026-12-25, branch `feat/zazen-one-goal-first`. Luc's direction: setting one goal is the main flow; reflection on current life and the previous year waits until one goal is set up (cards written, not achieved). Built: the walkthrough went from up to 14 steps to 10, and the life check and other goals moved to the summary.
+
+❓ The look back at the previous year doesn't exist yet. Needs Luc's pick of questions, then it sits beside the life check on the summary.
+
 ## Paper cards and stamps
 
 ✅ Live 2026-12-24. Luc's direction: the page is a guide, the cards are handwritten, check-ins happen in person, ten stamps earn a group celebration. Built: one goal asked first, deck-wide questions moved to the deck page, a stamp card step, and a closing step for copying the cards by hand.

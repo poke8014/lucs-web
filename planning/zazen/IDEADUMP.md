@@ -53,3 +53,11 @@ Sources for the rewards are in group-rewards.md, in this folder.
 - How a group decides that its goals are equivalent in effort.
 - How the group helps someone adjust steps in person. The app only does this on screen today.
 - Whether ten stamps line up with how often the group meets.
+
+## 2026-12-25: one goal first
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Setting one goal is the main flow. | Luc | **Changes** the opening, which gathered one or more goals and narrowed them down before asking why. Narrowing down and synergy now come after the first goal. | built |
+| Reflection on current life waits until one goal is set up (cards written, not achieved). | Luc | **Changes** the 2026-12-24 order (one goal, life check, other goals). The original has no life check. | built |
+| Reflection on the previous year, also after one goal is set up. | Luc | New | idea: needs questions |
