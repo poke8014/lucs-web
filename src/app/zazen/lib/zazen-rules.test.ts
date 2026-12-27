@@ -90,6 +90,9 @@ describe('habit size', () => {
   })
 
   it('describes a habit in one line', () => {
+    expect(describeHabit({ action: 'Transfer', amount: 75, unit: '$', perWeek: 1 })).toBe(
+      'Transfer, $75 each time, once a week',
+    )
     expect(describeHabit({ action: 'Transfer', amount: 75, unit: '€', perWeek: 1 })).toBe(
       'Transfer, 75 € each time, once a week',
     )

@@ -22,6 +22,8 @@ The order and pacing of the flow, as opposed to its questions, borrow from [The 
 
 ## The flow
 
+While setting up a goal, each card asks one question, and a follow-up appears only when the answer leaves something out (Luc, 2026-12-26). The table lists everything a step can ask.
+
 The planner has four chapters plus a summary. The first time through covers one goal only: First goal, Difficulty, then Why and Build. Life check, Goals, Synergy and Prioritize wait on the summary until that goal is set up (Luc, 2026-12-25). Chapters organize this document only; the app never shows them. Steps in **Why** and **Build** repeat for each funded goal, one whole goal at a time.
 
 | Chapter | Step | What it asks | Borrowed from |

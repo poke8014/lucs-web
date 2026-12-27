@@ -2,6 +2,7 @@
 
 import { useId } from 'react'
 import { formatLong, formatMonth } from '../../lib/dates'
+import { EXAMPLES } from '../../lib/examples'
 import {
   activeHabits,
   defaultTargetDue,
@@ -25,10 +26,10 @@ import {
 } from '../../lib/rules'
 import type { Goal, Habit, Milestone, PremortemEntry, Target } from '../../lib/types'
 import SizeOptions from '../../SizeOptions'
-import { CardHead, Field, LineField, LineInput, NumberPad } from '../../ui'
+import { CardHead, Field, LineField, LineInput, LineText, NumberPad } from '../../ui'
 import type { GoalStepProps } from '../stepTypes'
 
-function parseAmount(v: string): number | undefined {
+export function parseAmount(v: string): number | undefined {
   if (!v.trim()) return undefined
   const n = Number(v.replace(',', '.'))
   return Number.isFinite(n) && n >= 0 ? n : undefined
@@ -56,25 +57,25 @@ export function TargetStep({ goal, plan, update }: GoalStepProps) {
         <LineField
           label="Your 90-day target"
           value={target.text}
-          placeholder="Save toward three months of bills"
+          placeholder={EXAMPLES.target}
           onChange={(text) => setTarget({ text })}
         />
         <div className="flex flex-wrap gap-4">
           <Field label="A number to check (optional)" htmlFor={`${ids}-amt`}>
-            <div className="flex items-end gap-2">
+            <div className="flex items-end gap-2" data-examples-together="">
               <LineInput
                 id={`${ids}-amt`}
                 inputMode="decimal"
                 className="w-28"
                 value={target.amount ?? ''}
-                placeholder="1500"
+                placeholder={EXAMPLES.number}
                 onChange={(e) => setTarget({ amount: parseAmount(e.target.value) })}
               />
               <LineInput
                 aria-label="Unit"
                 className="w-28"
                 value={target.unit ?? ''}
-                placeholder="€, km, books"
+                placeholder={EXAMPLES.unit}
                 maxLength={16}
                 onChange={(e) => setTarget({ unit: e.target.value || undefined })}
               />
@@ -100,7 +101,7 @@ export function TargetStep({ goal, plan, update }: GoalStepProps) {
           <ul className="space-y-3">
             {goal.milestones.map((m, i) => (
               <li key={m.id} className="flex flex-wrap items-end gap-2">
-                <LineInput
+                <LineText
                   aria-label={`Milestone ${i + 1}`}
                   className="min-w-[12rem] flex-1"
                   value={m.title}
@@ -151,6 +152,67 @@ export function TargetStep({ goal, plan, update }: GoalStepProps) {
 
 // ---------- weekly habits ----------
 
+/** The 80% check, with smaller versions to pick from when it comes out low. */
+export function ConfidenceCheck({
+  goal,
+  habit,
+  update,
+  id,
+  label,
+}: {
+  goal: Goal
+  habit: Habit
+  update: GoalStepProps['update']
+  id?: string
+  label?: string
+}) {
+  const verdict = confidenceVerdict(habit.confidence)
+  const options = shrinkOptions(habit)
+  const follows = targetFollowsHabit(goal, habit)
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center gap-3">
+        <input
+          id={id}
+          aria-label={label}
+          type="range"
+          min={0}
+          max={100}
+          step={10}
+          className="zz-range"
+          value={habit.confidence ?? 50}
+          aria-valuetext={habit.confidence === undefined ? 'Not rated yet' : `${habit.confidence}%`}
+          onChange={(e) => update((p) => updateHabit(p, goal.id, habit.id, { confidence: Number(e.target.value) }))}
+        />
+        <span className="w-16 shrink-0 text-right font-bold tabular-nums">
+          {habit.confidence === undefined ? 'unrated' : `${habit.confidence}%`}
+        </span>
+      </div>
+      {verdict === 'ok' && (
+        <p className="zz-note zz-note-ok">That is a plan you can keep.</p>
+      )}
+      {verdict === 'shrink' && (
+        <div className="space-y-2">
+          <p className="zz-note zz-note-warn">
+            Below {CONFIDENCE_LINE}%. A smaller habit you keep beats a big one you drop in
+            February. Pick a smaller version, then rate it again.
+            {follows && ' Your 90-day target shrinks to match.'}
+          </p>
+          <SizeOptions
+            options={options}
+            empty="Nothing smaller to offer yet. Lower the amount or the days, or set a minimum version on the next step."
+            onPick={(o) =>
+              update((p) =>
+                resizeHabit(p, goal.id, habit.id, o.patch, 'shrink', new Date().toISOString(), '80% check'),
+              )
+            }
+          />
+        </div>
+      )}
+    </div>
+  )
+}
+
 function HabitEditor({
   goal,
   habit,
@@ -164,9 +226,6 @@ function HabitEditor({
 }) {
   const ids = useId()
   const set = (patch: Partial<Habit>) => update((p) => updateHabit(p, goal.id, habit.id, patch))
-  const verdict = confidenceVerdict(habit.confidence)
-  const options = shrinkOptions(habit)
-  const follows = targetFollowsHabit(goal, habit)
 
   return (
     <li className="zz-subcard space-y-5">
@@ -187,24 +246,24 @@ function HabitEditor({
       <LineField
         label="What will you do?"
         value={habit.action}
-        placeholder="Auto-transfer to savings"
+        placeholder={EXAMPLES.habit}
         onChange={(action) => set({ action })}
       />
       <Field label="How much each time (optional)" htmlFor={`${ids}-amt`}>
-        <div className="flex items-end gap-2">
+        <div className="flex items-end gap-2" data-examples-together="">
           <LineInput
             id={`${ids}-amt`}
             inputMode="decimal"
             className="w-24"
             value={habit.amount ?? ''}
-            placeholder="125"
+            placeholder={EXAMPLES.habitAmount}
             onChange={(e) => set({ amount: parseAmount(e.target.value) })}
           />
           <LineInput
             aria-label="Unit"
             className="w-28"
             value={habit.unit ?? ''}
-            placeholder="€, minutes"
+            placeholder={EXAMPLES.habitUnit}
             maxLength={16}
             onChange={(e) => set({ unit: e.target.value || undefined })}
           />
@@ -224,19 +283,19 @@ function HabitEditor({
         label="When and where?"
         hint="Tie it to something that already happens."
         value={habit.cue}
-        placeholder="Monday morning, right after payday"
+        placeholder={EXAMPLES.cue}
         onChange={(cue) => set({ cue: cue || undefined })}
       />
       <LineField
         label="How could it be enjoyable?"
         value={habit.enjoyment}
-        placeholder="My favorite podcast, only while I do it"
+        placeholder={EXAMPLES.enjoyment}
         onChange={(enjoyment) => set({ enjoyment: enjoyment || undefined })}
       />
       <LineField
         label="What will you earn for doing it?"
         value={habit.reward}
-        placeholder="A good coffee afterwards"
+        placeholder={EXAMPLES.reward}
         onChange={(reward) => set({ reward: reward || undefined })}
       />
 
@@ -245,43 +304,7 @@ function HabitEditor({
           Looking at your calendar, money and energy right now, how sure are you that you will do
           this every week?
         </label>
-        <div className="flex items-center gap-3">
-          <input
-            id={`${ids}-conf`}
-            type="range"
-            min={0}
-            max={100}
-            step={10}
-            className="zz-range"
-            value={habit.confidence ?? 50}
-            aria-valuetext={habit.confidence === undefined ? 'Not rated yet' : `${habit.confidence}%`}
-            onChange={(e) => set({ confidence: Number(e.target.value) })}
-          />
-          <span className="w-16 shrink-0 text-right font-bold tabular-nums">
-            {habit.confidence === undefined ? 'unrated' : `${habit.confidence}%`}
-          </span>
-        </div>
-        {verdict === 'ok' && (
-          <p className="zz-note zz-note-ok">That is a plan you can keep.</p>
-        )}
-        {verdict === 'shrink' && (
-          <div className="space-y-2">
-            <p className="zz-note zz-note-warn">
-              Below {CONFIDENCE_LINE}%. A smaller habit you keep beats a big one you drop in
-              February. Pick a smaller version, then rate it again.
-              {follows && ' Your 90-day target shrinks to match.'}
-            </p>
-            <SizeOptions
-              options={options}
-              empty="Nothing smaller to offer yet. Lower the amount or the days above, or set a minimum version on the next step."
-              onPick={(o) =>
-                update((p) =>
-                  resizeHabit(p, goal.id, habit.id, o.patch, 'shrink', new Date().toISOString(), '80% check'),
-                )
-              }
-            />
-          </div>
-        )}
+        <ConfidenceCheck goal={goal} habit={habit} update={update} id={`${ids}-conf`} />
       </div>
       {habit.history.length > 0 && (
         <p className="zz-hint">
@@ -352,7 +375,7 @@ export function WorstDayStep({ goal, update, goTo }: GoalStepProps) {
               <LineField
                 label={describeHabit(h)}
                 value={h.minimumVersion}
-                placeholder={h.amount !== undefined ? `A much smaller amount, like ${Math.max(1, Math.round(h.amount / 5))}` : 'Ten minutes instead of an hour'}
+                placeholder={h.amount !== undefined ? `A much smaller amount, like ${Math.max(1, Math.round(h.amount / 5))}` : EXAMPLES.minimum}
                 onChange={(minimumVersion) =>
                   update((p) => updateHabit(p, goal.id, h.id, { minimumVersion }))
                 }
@@ -402,11 +425,11 @@ export function PremortemStep({ goal, plan, update, today }: GoalStepProps) {
         {entries.map((e, i) => (
           <li key={e.id} className="zz-subcard space-y-4">
             <div className="flex items-end gap-2">
-              <LineInput
+              <LineText
                 aria-label={`What went wrong, ${i + 1}`}
                 value={e.failure}
                 maxLength={200}
-                placeholder="Work got busy in February and I stopped"
+                placeholder={EXAMPLES.risk}
                 onChange={(ev) =>
                   set(entries.map((x) => (x.id === e.id ? { ...x, failure: ev.target.value } : x)))
                 }
@@ -422,11 +445,11 @@ export function PremortemStep({ goal, plan, update, today }: GoalStepProps) {
             </div>
             <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:gap-2">
               <span className="shrink-0 text-[0.95rem] font-bold sm:pb-1.5">If that happens, I will</span>
-              <LineInput
+              <LineText
                 aria-label={`If that happens, I will (${i + 1})`}
                 value={e.ifThen ?? ''}
                 maxLength={200}
-                placeholder="switch to the minimum version that week"
+                placeholder={EXAMPLES.response}
                 onChange={(ev) =>
                   set(entries.map((x) => (x.id === e.id ? { ...x, ifThen: ev.target.value } : x)))
                 }

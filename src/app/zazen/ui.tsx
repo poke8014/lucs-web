@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useState, type CSSProperties, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react'
 
 export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')
@@ -48,12 +48,167 @@ export function Field({
   )
 }
 
-export function LineInput(props: InputHTMLAttributes<HTMLInputElement>) {
-  return <input type="text" autoComplete="off" {...props} className={cx('zz-line', props.className)} />
+/** One example, or several that take turns while the field is selected and empty. */
+export type Examples = string | readonly string[]
+
+const EXAMPLE_MS = 5000
+
+/**
+ * Lays examples over a field and rolls to the next one, downwards, every few
+ * seconds while the field has focus. Native placeholder text can't be moved,
+ * so it is kept for assistive tech and drawn here instead (zazen.css hides it).
+ *
+ * Fields inside one [data-examples-together] roll as a pair when either has
+ * focus, so "1500" keeps its "$".
+ */
+function RollingExamples({
+  examples,
+  className,
+  children,
+  after,
+}: {
+  examples: readonly string[]
+  className?: string
+  after?: ReactNode
+  children: (placeholder: string) => ReactNode
+}) {
+  const box = useRef<HTMLSpanElement>(null)
+  const [turn, setTurn] = useState(0)
+  const count = examples.length
+
+  useEffect(() => {
+    const own = box.current
+    if (!own || count < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const pair = own.closest<HTMLElement>('[data-examples-together]')
+    const scope = pair ?? own
+    let timer: ReturnType<typeof setInterval> | undefined
+    const stop = () => clearInterval(timer)
+    const start = () => {
+      stop()
+      timer = setInterval(() => {
+        // A filled field stands still. In a pair it keeps count, unseen, to stay in step.
+        if (pair || own.querySelector(':placeholder-shown')) setTurn((t) => t + 1)
+      }, EXAMPLE_MS)
+    }
+    scope.addEventListener('focusin', start)
+    scope.addEventListener('input', start)
+    scope.addEventListener('focusout', stop)
+    // An autofocused field already has focus by now.
+    if (scope.contains(document.activeElement)) start()
+    return () => {
+      stop()
+      scope.removeEventListener('focusin', start)
+      scope.removeEventListener('input', start)
+      scope.removeEventListener('focusout', stop)
+    }
+  }, [count])
+
+  const current = examples[turn % count]
+  return (
+    <span ref={box} className={cx('zz-examples', className)}>
+      {children(current)}
+      <span className="zz-example-window" aria-hidden="true">
+        {turn > 0 && (
+          <span key={turn - 1} className="zz-example-out">
+            {examples[(turn - 1) % count]}
+          </span>
+        )}
+        <span key={turn} className={turn > 0 ? 'zz-example-in' : undefined}>
+          {current}
+        </span>
+      </span>
+      {after}
+    </span>
+  )
 }
 
-export function LineArea(props: TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea rows={2} {...props} className={cx('zz-area', props.className)} />
+type WithExamples<T> = Omit<T, 'placeholder'> & { placeholder?: Examples }
+
+/** A field that is never more than a few characters: numbers, units, names of areas. */
+export function LineInput({
+  placeholder,
+  className,
+  ...props
+}: WithExamples<InputHTMLAttributes<HTMLInputElement>>) {
+  if (typeof placeholder === 'object') {
+    return (
+      <RollingExamples examples={placeholder} className={className}>
+        {(example) => <input type="text" autoComplete="off" {...props} placeholder={example} className="zz-line" />}
+      </RollingExamples>
+    )
+  }
+  return (
+    <input type="text" autoComplete="off" {...props} placeholder={placeholder} className={cx('zz-line', className)} />
+  )
+}
+
+type TextProps = WithExamples<Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'value'>> & { value: string }
+
+/**
+ * Handwriting that wraps. The box is as tall as its text, and never shorter
+ * than its longest example, so nothing jumps while the examples roll. Hidden
+ * copies of the text do the measuring (.zz-grow in zazen.css).
+ */
+function GrowingText({
+  placeholder,
+  className,
+  multiline,
+  onChange,
+  onKeyDown,
+  ...props
+}: TextProps & { multiline: boolean }) {
+  const examples = typeof placeholder === 'object' ? placeholder : placeholder ? [placeholder] : []
+  const field = (example?: string) => (
+    <textarea
+      rows={1}
+      autoComplete="off"
+      enterKeyHint={multiline ? undefined : 'next'}
+      {...props}
+      placeholder={example}
+      className="zz-area"
+      onChange={(e) => {
+        // Pasted line breaks have no place in a one-line answer.
+        if (!multiline && e.target.value.includes('\n')) e.target.value = e.target.value.replace(/\s*\n\s*/g, ' ')
+        onChange?.(e)
+      }}
+      onKeyDown={(e) => {
+        onKeyDown?.(e)
+        if (multiline || e.key !== 'Enter' || e.nativeEvent.isComposing || e.defaultPrevented) return
+        e.preventDefault()
+        e.currentTarget.form?.requestSubmit()
+      }}
+    />
+  )
+  const sizers = [...examples, props.value].map((text, i) => (
+    <span key={i} className="zz-sizer" aria-hidden="true">
+      {/* The zero-width space gives an empty last line its height. */}
+      {`${text}\u200b`}
+    </span>
+  ))
+  const box = cx('zz-grow', multiline && 'zz-grow-tall', className)
+  if (typeof placeholder === 'object') {
+    return (
+      <RollingExamples examples={placeholder} className={box} after={sizers}>
+        {field}
+      </RollingExamples>
+    )
+  }
+  return (
+    <span className={box}>
+      {field(placeholder)}
+      {sizers}
+    </span>
+  )
+}
+
+/** A short answer: wraps when it has to. Enter submits its form. */
+export function LineText(props: TextProps) {
+  return <GrowingText {...props} multiline={false} />
+}
+
+/** A longer answer: starts at two lines, and Enter makes a new one. */
+export function LineArea(props: TextProps) {
+  return <GrowingText {...props} multiline />
 }
 
 /** A line field with its label wired up. */
@@ -70,7 +225,7 @@ export function LineField({
   hint?: ReactNode
   value: string | undefined
   onChange: (v: string) => void
-  placeholder?: string
+  placeholder?: Examples
   multiline?: boolean
   maxLength?: number
 }) {
@@ -86,7 +241,7 @@ export function LineField({
           onChange={(e) => onChange(e.target.value)}
         />
       ) : (
-        <LineInput
+        <LineText
           id={id}
           value={value ?? ''}
           placeholder={placeholder}
@@ -113,7 +268,7 @@ export function StringList({
 }: {
   items: string[]
   onChange: (items: string[]) => void
-  placeholder?: string
+  placeholder?: Examples
   addLabel?: string
   max?: number
   /** Printed text before each line, e.g. "I'm someone who". */
@@ -132,9 +287,9 @@ export function StringList({
     <div className="space-y-1">
       <ul className="space-y-1">
         {items.map((item, i) => (
-          <li key={i} className="flex items-end gap-2">
-            {prefix && <span className="shrink-0 pb-1.5 text-[0.95rem] font-bold">{prefix}</span>}
-            <LineInput
+          <li key={i} className={cx('flex items-end gap-x-2', prefix && 'flex-wrap sm:flex-nowrap')}>
+            {prefix && <span className="basis-full text-[0.95rem] font-bold sm:shrink-0 sm:basis-auto sm:pb-1.5">{prefix}</span>}
+            <LineText
               aria-label={`${label} ${i + 1}`}
               value={item}
               maxLength={200}
@@ -155,9 +310,9 @@ export function StringList({
         ))}
       </ul>
       {items.length < max && (
-        <div className="flex items-end gap-2">
-          {prefix && <span className="shrink-0 pb-1.5 text-[0.95rem] font-bold">{prefix}</span>}
-          <LineInput
+        <div className={cx('flex items-end gap-x-2', prefix && 'flex-wrap sm:flex-nowrap')}>
+          {prefix && <span className="basis-full text-[0.95rem] font-bold sm:shrink-0 sm:basis-auto sm:pb-1.5">{prefix}</span>}
+          <LineText
             aria-label={label}
             value={draft}
             maxLength={200}
