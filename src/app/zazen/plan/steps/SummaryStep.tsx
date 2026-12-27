@@ -113,6 +113,7 @@ function GoalSummary({
 export function SummaryStep({ plan, update, goTo, onSetUp }: StepProps & { onSetUp: (goalId: string) => void }) {
   const funded = fundedGoals(plan)
   const shelf = parkedGoals(plan)
+  const lookedBack = Object.values(plan.lookBack ?? {}).some((a) => a?.trim())
   const ready = funded.filter(isGoalSetUp).length
   const lede =
     funded.length === 0
@@ -172,6 +173,18 @@ export function SummaryStep({ plan, update, goTo, onSetUp }: StepProps & { onSet
           </button>
         </section>
       )}
+
+      <section className="mt-8 space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
+        <h2 className="zz-label text-lg">Look back at {plan.year - 1}</h2>
+        <p className="zz-hint">
+          {lookedBack
+            ? 'Reread what you wrote, or add to it.'
+            : 'Five short questions about the year behind you, for whenever you feel like it.'}
+        </p>
+        <Link href="/zazen/look-back" className="zz-btn">
+          {lookedBack ? 'Open your look back' : 'Look back'}
+        </Link>
+      </section>
 
       <section className="mt-8 space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
         <h2 className="zz-label text-lg">Look at the bigger picture</h2>

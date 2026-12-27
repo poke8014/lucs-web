@@ -27,7 +27,7 @@ Scenarios. The first two were checked in a headless browser with a seeded plan; 
 
 🚧 Claude, 2026-12-25, branch `feat/zazen-one-goal-first`. Luc's direction: setting one goal is the main flow; reflection on current life and the previous year waits until one goal is set up (cards written, not achieved). Built: the walkthrough went from up to 14 steps to 10, and the life check and other goals moved to the summary.
 
-❓ The look back at the previous year doesn't exist yet. Needs Luc's pick of questions, then it sits beside the life check on the summary.
+🚧 Claude, 2026-12-26, branch `feat/zazen-look-back`. The look back at the previous year: an optional page at `/zazen/look-back` with five questions, linked from the summary once the first goal is set up.
 
 ## Paper cards and stamps
 

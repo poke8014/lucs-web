@@ -29,13 +29,14 @@ Build spec for the first usable release: the onboarding planner (M1) and living 
 | `/zazen` | Intro and start/resume until the first walkthrough is done; the dashboard after |
 | `/zazen/plan` | The planner, one step per page. `?step=<id>` opens a step (during the walkthrough, only one already reached); `&goal=<id>` picks the goal; `&setup=1` runs the per-goal steps in a row |
 | `/zazen/deck` | The card deck: flip through, or print as 3x5 index cards |
+| `/zazen/look-back` | Five optional questions about the year before the plan's. Linked from the summary; until the walkthrough is done it only points back to the planner |
 | `/zazen/check-in` | Reviews. `?type=weekly`, `monthly`, `quarterly` or `halfyear`; with no type it opens whichever is due |
 
 ## Data contract
 
 The source of truth is `src/app/zazen/lib/types.ts`. Shape in brief:
 
-- `ZazenPlan`: `version: 1`, `createdAt`, `updatedAt`, `year`, `startDate`, `steps` (status per wizard step), `wheel` (snapshots; `[0]` is the baseline), `deck` (values, mission, proof), `goals`, `ticks` (daily habit ticks), `checkIns` (completed reviews), `settings` (review weekday and time).
+- `ZazenPlan`: `version: 1`, `createdAt`, `updatedAt`, `year`, `startDate`, `steps` (status per wizard step), `wheel` (snapshots; `[0]` is the baseline), `deck` (values, mission, proof), `lookBack` (optional answers about the previous year), `goals`, `ticks` (daily habit ticks), `checkIns` (completed reviews), `settings` (review weekday and time).
 - `Goal`: title, area, status (`candidate`, `funded`, `parked`, `merged`, `done`, `dropped`), rank, difficulty, moonshot, `helps` (synergy edges), `mergedInto`, the why chain, feeling, end result, identity statements, the current 90-day target and past targets, milestones, habits, pre-mortem entries.
 - `Habit`: action, optional amount and unit (per session), times per week, minimum version, cue, enjoyment pairing, reward, confidence (0 to 100, unset until rated), focus month, retired date, and a history of shrink, grow, replace and keep decisions.
 - Storage key `zazen.plan.v1`. Load falls back to an empty plan on missing, malformed or unknown-version data. Writes are debounced. The export file wraps the plan in `{ app: "zazen", exportVersion: 1, exportedAt, plan }`.
@@ -70,7 +71,7 @@ The walkthrough counts as done when each of its steps is settled, or when the pl
 | `premortem` | Failure reasons with if-then rules, prompted by three kinds (inside you, what you did, outside your control). Mark one as the biggest risk, then choose the habit that guards against it as this month's focus. |
 | `stamps` | Ten spots. The first is for writing the cards, up to nine are named steps (`stampSteps`), the rest are kept weeks. Warns when the kept weeks don't fit before the target date. A celebration line (`celebration`) with ideas to tap. |
 | `cards` | The goal's cards from `buildDeck`, laid out to copy by hand, and what to do at the next hangout. |
-| `summary` | The hub after the walkthrough. Funded goals with targets, habits and links to each step, a Set it up button on goals that lack a target or habit, an invitation to the life check until it has been taken, links to the plan-wide steps, the parked shelf with a link to funding, review day and time, .ics download, JSON export, links to the dashboard and deck. |
+| `summary` | The hub after the walkthrough. Funded goals with targets, habits and links to each step, a Set it up button on goals that lack a target or habit, a link to the look back, an invitation to the life check until it has been taken, links to the plan-wide steps, the parked shelf with a link to funding, review day and time, .ics download, JSON export, links to the dashboard and deck. |
 
 ## Rules and thresholds (`lib/rules.ts`)
 

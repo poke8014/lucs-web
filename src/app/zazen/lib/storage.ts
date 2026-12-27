@@ -3,7 +3,7 @@
 // plan on anything unexpected, never throw into the UI.
 
 import { emptyPlan, STEP_IDS } from './plan'
-import type { Goal, Habit, ZazenPlan } from './types'
+import type { Goal, Habit, LookBack, ZazenPlan } from './types'
 
 export const STORAGE_KEY = 'zazen.plan.v1'
 export const EXPORT_APP = 'zazen'
@@ -67,6 +67,18 @@ function normalizeGoal(g: Obj): Goal | null {
   }
 }
 
+const LOOK_BACK_KEYS: (keyof LookBack)[] = ['proud', 'hard', 'learned', 'leaving', 'movie']
+
+function normalizeLookBack(v: unknown): LookBack | undefined {
+  if (!isObj(v)) return undefined
+  const out: LookBack = {}
+  for (const key of LOOK_BACK_KEYS) {
+    const answer = v[key]
+    if (isString(answer)) out[key] = answer
+  }
+  return out
+}
+
 /**
  * Fill in anything missing so the UI can trust every field. Unknown extra
  * fields are kept as-is (a newer build may have written them).
@@ -97,6 +109,7 @@ export function normalizePlan(raw: ZazenPlan, fallback: ZazenPlan): ZazenPlan {
       proof: arr(deck.proof, isString),
       mission: isString(deck.mission) ? deck.mission : undefined,
     },
+    lookBack: normalizeLookBack(r.lookBack),
     goals: arr(r.goals, isObj)
       .map(normalizeGoal)
       .filter((g): g is Goal => g !== null),

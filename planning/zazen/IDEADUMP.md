@@ -60,4 +60,18 @@ Sources for the rewards are in group-rewards.md, in this folder.
 |---|---|---|---|
 | Setting one goal is the main flow. | Luc | **Changes** the opening, which gathered one or more goals and narrowed them down before asking why. Narrowing down and synergy now come after the first goal. | built |
 | Reflection on current life waits until one goal is set up (cards written, not achieved). | Luc | **Changes** the 2026-12-24 order (one goal, life check, other goals). The original has no life check. | built |
-| Reflection on the previous year, also after one goal is set up. | Luc | New | idea: needs questions |
+| Reflection on the previous year, also after one goal is set up. | Luc | New | built 2026-12-26, questions below |
+
+## 2026-12-26: questions for looking back and planning
+
+Candidates drawn from a year-planning post by Lisa (li.gorbunova on Instagram), reworded. Suggested by Claude. Luc chose to build only the look back page for now (2026-12-26). Saving the proudest answer as a proof card is not built.
+
+| Question | Where it would go | Against the original | Status |
+|---|---|---|---|
+| What are you proudest of, and who helped? | Look back, after the first goal is set up | New. Fills in the 2026-12-25 look back; an answer could become a proof card | built |
+| What was the hardest part, and what got you through it? | Look back | New. **Extends** the friction questions with what has already worked | built |
+| What did you learn about yourself? | Look back | New. Leads into the future identity | built |
+| What are you leaving behind in this year? | Look back | New | built |
+| If the year were a movie, what would it be called? | Look back, as the closer | New. Also an easy opener at a hangout | built |
+| What have you been putting off? | A prompt on the all-goals step | **Extends** entering goals | idea: not for now (Luc) |
+| If only one of these happened this year, which would you want it to be? | A prompt on the funding step | **Extends** prioritizing | idea: not for now (Luc) |
