@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import CardFace from '../CardFace'
 import { buildDeck } from '../lib/living'
+import { cardsWritten, paperReadyGoals } from '../lib/flow'
 import { fundedGoals } from '../lib/plan'
 import LivingNav from '../LivingNav'
 import { LoadingCard } from '../ui'
@@ -54,10 +55,20 @@ export default function DeckView() {
         <header className="mb-6">
           <h1 className="zz-title">Your deck</h1>
           <p className="zz-lede">
-            Your handwritten cards are the real ones: read them through in the morning. This copy is for
-            when they aren&rsquo;t with you, and nothing here is shared.
+            {cardsWritten(plan)
+              ? 'Your handwritten cards are the real ones: read them through in the morning. This copy is for when they aren’t with you, and nothing here is shared.'
+              : 'Your plan as a set of cards, to read through in the morning. Nothing here is shared.'}
           </p>
         </header>
+
+        {!cardsWritten(plan) && paperReadyGoals(plan).length > 0 && (
+          <p className="zz-note mb-6">
+            They stick better on paper.{' '}
+            <Link href="/zazen/plan?step=stamps&paper=1" className="underline">
+              Make your cards by hand
+            </Link>
+          </p>
+        )}
 
         {fundedGoals(plan).length === 0 && (
           <p className="zz-note mb-6">

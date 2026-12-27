@@ -10,7 +10,7 @@ import type { Goal, Target } from '../../lib/types'
 import { CardHead, LineArea, LineInput, LineText, NumberPad, type Examples } from '../../ui'
 import type { GoalStepProps } from '../stepTypes'
 import { ConfidenceCheck, parseAmount } from './BuildSteps'
-import { CelebrationIdeas, StampSteps } from './PaperSteps'
+import { CelebrationIdeas, ShareCards, StampSteps, WriteCards } from './PaperSteps'
 
 export interface AskProps extends GoalStepProps {
   ask: AskId
@@ -264,6 +264,12 @@ export default function AskCard(props: AskProps) {
           <CelebrationIdeas goal={goal} update={update} />
         </Question>
       )
+
+    // ---------- cards ----------
+    case 'write':
+      return <WriteCards goal={goal} plan={plan} />
+    case 'share':
+      return <ShareCards goal={goal} />
   }
 }
 

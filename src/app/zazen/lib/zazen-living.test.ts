@@ -115,7 +115,12 @@ describe('check-ins', () => {
 
 describe('deck', () => {
   it('orders permanent cards, goal cards, then habits, and skips empty ones', () => {
-    const p = { ...plan(), deck: { values: ['Health first'], proof: [] } }
+    const base = plan()
+    const p: ZazenPlan = {
+      ...base,
+      steps: { ...base.steps, stamps: 'done' },
+      deck: { values: ['Health first'], proof: [] },
+    }
     const cards = buildDeck(p)
     expect(cards.map((c) => c.head)).toEqual([
       'Start here',
@@ -131,6 +136,10 @@ describe('deck', () => {
     expect(cards[3].lines).toEqual(['Feel capable', 'I want to feel proud.'])
     expect(cards[5].lines).toEqual(['Run', 'Worst day: Walk 10 minutes'])
     expect(cards[6]).toMatchObject({ stamps: true, lines: ['At ten: celebrate with the group'] })
+  })
+
+  it('leaves the stamp card out until the paper run has started', () => {
+    expect(buildDeck(plan()).some((c) => c.stamps || c.back)).toBe(false)
   })
 })
 

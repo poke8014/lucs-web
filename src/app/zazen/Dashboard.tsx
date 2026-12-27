@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { formatLong, formatMonth, formatShort, weekStart } from './lib/dates'
 import { cycleTick, missNudge, tickOn, ticksInWeek, weekDates } from './lib/living'
+import { cardsWritten, paperReadyGoals } from './lib/flow'
 import { activeHabits, focusHabit, focusMonthFor, fundedGoals } from './lib/plan'
 import { allCheckInStatuses, CHECK_IN_LABELS } from './lib/periods'
 import { formatAmount, formatFrequency } from './lib/rules'
@@ -126,6 +127,11 @@ export default function Dashboard({ plan, today, update, replace, startOver }: P
         <Link href="/zazen/plan?step=summary" className="zz-btn">
           Edit your plan
         </Link>
+        {!cardsWritten(plan) && paperReadyGoals(plan).length > 0 && (
+          <Link href="/zazen/plan?step=stamps&paper=1" className="zz-btn">
+            Make your cards
+          </Link>
+        )}
       </div>
 
       <details className="mt-10">

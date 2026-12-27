@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   frontierStep,
   isGoalSetUp,
+  PAPER_STEPS,
+  paperReadyGoals,
   reachableStep,
   settleStep,
   stepBlocker,
@@ -83,7 +85,14 @@ describe('walkthroughDone', () => {
   it('needs every step, even after a goal is funded', () => {
     const p = settle(withGoals('a'), ...WALKTHROUGH_STEPS.slice(0, -1))
     expect(walkthroughDone(p)).toBe(false)
-    expect(walkthroughDone(settleStep(p, 'cards'))).toBe(true)
+    expect(walkthroughDone(settleStep(p, 'premortem'))).toBe(true)
+  })
+
+  it('ends with the plan: paper cards and sharing are a separate run', () => {
+    for (const id of PAPER_STEPS) expect(WALKTHROUGH_STEPS).not.toContain(id)
+    const p = settle(withGoals('a'), ...WALKTHROUGH_STEPS)
+    expect(walkthroughDone(p)).toBe(true)
+    expect(p.steps).toMatchObject({ stamps: 'todo', cards: 'todo' })
   })
 
   it('accepts older plans that are already in use', () => {
@@ -134,6 +143,14 @@ describe('settleStep', () => {
   it('parks unfunded goals when prioritize is finished', () => {
     const p = settleStep(setFunded(withGoals('a', 'b'), 'a', true), 'prioritize')
     expect(p.goals.map((g) => g.status)).toEqual(['funded', 'parked'])
+  })
+})
+
+describe('paperReadyGoals', () => {
+  it('offers only funded goals that have a plan', () => {
+    let p = setFunded(setFunded(withGoals('a', 'b', 'c'), 'a', true), 'b', true)
+    p = updateGoal(updateGoal(p, 'a', SET_UP), 'c', SET_UP)
+    expect(paperReadyGoals(p).map((g) => g.id)).toEqual(['a'])
   })
 })
 

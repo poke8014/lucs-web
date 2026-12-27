@@ -1,7 +1,8 @@
 // The order the planner asks things in, and what is open to whom. Pure logic.
 // First walkthrough: one step at a time, taking a single goal from an idea to
-// written cards. Everything that looks wider (the life check, more goals, how
-// they connect, what to fund) opens from the plan page afterwards.
+// a weekly plan. Putting it on paper and sharing it with friends is a second,
+// separate run, started from the plan page. So is everything that looks wider
+// (the life check, more goals, how they connect, what to fund).
 
 import { activeHabits, fundedGoals, openGoals, parkUnfunded, setFunded, STEP_IDS } from './plan'
 import type { Goal, StepId, StepStatus, ZazenPlan } from './types'
@@ -14,18 +15,19 @@ export const GOAL_STEPS: StepId[] = [
   'habits',
   'worst_day',
   'premortem',
-  'stamps',
-  'cards',
 ]
 
+/** Putting one planned goal on paper and sharing it with friends, in order. Optional, any time after the walkthrough. */
+export const PAPER_STEPS: StepId[] = ['stamps', 'cards']
+
 /** Steps that look at the whole plan, in order. The opening question is only for the walkthrough: `goals` covers it after. */
-export const PLAN_STEPS: StepId[] = STEP_IDS.filter((id) => id !== 'first_goal' && !GOAL_STEPS.includes(id))
+export const PLAN_STEPS: StepId[] = STEP_IDS.filter((id) => id !== 'first_goal' && !isGoalStep(id))
 
 /** The walkthrough: one goal, start to finish. */
 export const WALKTHROUGH_STEPS: StepId[] = ['first_goal', 'difficulty', ...GOAL_STEPS]
 
 export function isGoalStep(id: StepId): boolean {
-  return GOAL_STEPS.includes(id)
+  return GOAL_STEPS.includes(id) || PAPER_STEPS.includes(id)
 }
 
 /** The goal the walkthrough sets up: the top funded one, or the first written down before any is funded. */
@@ -107,4 +109,14 @@ export function settleStep(plan: ZazenPlan, id: StepId, status: StepStatus = 'do
 /** A goal is set up once it has a target and something to do each week. */
 export function isGoalSetUp(goal: Goal): boolean {
   return !!goal.target?.text.trim() && activeHabits(goal).some((h) => h.action.trim())
+}
+
+/** Goals with enough of a plan to copy onto cards. */
+export function paperReadyGoals(plan: ZazenPlan): Goal[] {
+  return fundedGoals(plan).filter(isGoalSetUp)
+}
+
+/** True once someone has been through the cards for at least one goal. */
+export function cardsWritten(plan: ZazenPlan): boolean {
+  return plan.steps.cards === 'done'
 }

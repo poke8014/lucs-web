@@ -1,6 +1,6 @@
 # Zazen - project home
 
-A goal-planning guide at `/zazen`: guided questions that turn a pile of goals for the year into a few funded goals, each with a why, a future identity, a 90-day target, small weekly habits and a ten-spot stamp card. The person copies the result by hand onto paper index cards. Friends stamp the card at hangouts and celebrate a full one together.
+A goal-planning guide at `/zazen`: guided questions that turn a pile of goals for the year into a few funded goals, each with a why, a future identity, a 90-day target, small weekly habits and a ten-spot stamp card. A separate, optional workflow then helps the person copy the result by hand onto paper index cards. Friends stamp the card at hangouts and celebrate a full one together.
 
 Status: active build. The solo planner (M1, M2) is live at `/zazen` (2026-12-23), with paper cards and stamps since 2026-12-24; groups (M3, M4) follow. Milestones and status: [backlog.md](backlog.md).
 
@@ -34,7 +34,8 @@ Every place this project lives. Keep this table current: it is the checklist for
 - **No em dashes in visible copy.** Carried over from Tang Therapeutics. En dashes in ranges are fine.
 - **One step at a time.** Until the first goal is set up, show only the current step: no tabs, no list of what is ahead, no links to the dashboard, deck or check-ins. Everything opens up afterwards (Luc, 2026-12-24).
 - **One question at a time.** While setting up a goal, a card holds one question. Ask a follow-up only when the answer so far leaves a gap, and let people pass it. The aim is clarity about what they want, not complete forms (Luc, 2026-12-26).
-- **One goal is the main flow.** The first walkthrough covers a single goal and nothing else. Reflection on the rest of life or the past year, and any other goals, are offered only once that goal is set up (Luc, 2026-12-25).
+- **One goal is the main flow.** The first walkthrough covers a single goal and nothing else. Reflection on the rest of life or the past year, and any other goals, are offered only once that goal is set up (Luc, 2026-12-25). Set up means planned: a why, a target and a habit, not written cards.
+- **Paper and sharing are a second workflow.** The stamp card, the celebration, writing the cards and bringing them to the group are never part of setting up a goal. They are offered on the plan page once a goal has a plan, and can be left for another day (Luc, 2026-12-26).
 - **The page guides, the paper keeps.** The app asks questions and holds a draft. The real cards are handwritten, stamps go on paper, and group check-ins happen in person. On-screen cards are a copy. Never count stamps in the app (Luc, 2026-12-24).
 - **New ideas go through the idea dump.** Check any new idea, from anyone, against [IDEADUMP.md](IDEADUMP.md) and add it there with a date, who it came from and how it relates. Leave the original text as written (Luc, 2026-12-24).
 - **Guided rules, no LLM.** Suggestions come from the deterministic rules in `src/app/zazen/lib/rules.ts`. Why: [ops/HANDOFF.md](../../ops/HANDOFF.md), decisions table.
@@ -43,4 +44,4 @@ Every place this project lives. Keep this table current: it is the checklist for
 
 ## Check
 
-After any change: the checks in the [ship](../../.claude/skills/ship/SKILL.md) skill, then open `/zazen` at phone width, run a goal through `/zazen/plan` to the summary, reload mid-flow to confirm it resumes, and tick a habit on the dashboard.
+After any change: the checks in the [ship](../../.claude/skills/ship/SKILL.md) skill, then open `/zazen` at phone width, run a goal through `/zazen/plan` to the summary, make its cards from there, reload mid-flow to confirm it resumes, and tick a habit on the dashboard.

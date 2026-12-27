@@ -203,7 +203,8 @@ export function buildDeck(plan: ZazenPlan): DeckCard[] {
   for (const g of fundedGoals(plan)) {
     const habits = activeHabits(g)
     for (const h of habits) cards.push(habitCard(h, g.id))
-    if (habits.length === 0) continue
+    // The stamp card belongs to the paper run, so it joins the deck once that has been started.
+    if (habits.length === 0 || plan.steps.stamps === 'todo') continue
     cards.push({
       id: `${g.id}-stamps`,
       head: `Stamp card: ${g.title}`,

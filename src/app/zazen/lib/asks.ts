@@ -23,6 +23,7 @@ export type AskId =
   | 'action' | 'times' | 'cue' | 'sure'
   | 'risk' | 'response'
   | 'steps' | 'celebrate'
+  | 'write' | 'share'
 
 /** Every question a step might ask, in order. Steps not listed are one question already. */
 const ASKS: Partial<Record<StepId, AskId[]>> = {
@@ -31,6 +32,7 @@ const ASKS: Partial<Record<StepId, AskId[]>> = {
   habits: ['action', 'times', 'cue', 'sure'],
   premortem: ['risk', 'response'],
   stamps: ['steps', 'celebrate'],
+  cards: ['write', 'share'],
 }
 
 /** At most this many follow-ups to "why", however little was written. */
@@ -103,5 +105,5 @@ export function neighborAsk(step: StepId, ask: AskId, goal: Goal, direction: 1 |
 
 /** Where Back lands when coming from the step after. */
 export function lastAsk(step: StepId, goal: Goal | undefined): AskId | undefined {
-  return goal ? asksFor(step, goal).pop() : undefined
+  return goal ? asksFor(step, goal).at(-1) : undefined
 }

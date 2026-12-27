@@ -92,4 +92,14 @@ describe('moving between questions', () => {
     expect(currentAsk('why', 'cue')).toBe('why')
     expect(currentAsk('identity', null)).toBeNull()
   })
+
+  it('keeps every question after going back to a step', () => {
+    expect(lastAsk('stamps', goal({}))).toBe('celebrate')
+    expect(lastAsk('stamps', goal({}))).toBe('celebrate')
+    expect(asksFor('stamps', goal({}))).toEqual(['steps', 'celebrate'])
+  })
+
+  it('writes the cards before sharing them', () => {
+    expect(asksFor('cards', goal({}))).toEqual(['write', 'share'])
+  })
 })
