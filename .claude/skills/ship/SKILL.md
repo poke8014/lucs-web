@@ -25,6 +25,7 @@ description: Finish and merge a unit of work in this repo — pre-merge checks, 
 ## 3. Commit, PR, merge
 
 - Commit style: `sunshower: <what>` for Sunshower work; plain imperative otherwise. Commit only your task's paths — never `git add -A` around someone else's WIP.
-- Push and open the PR: `gh pr create --base main` with what/why/how-verified in the body.
+- Stop after the commit unless Luc asked for a PR.
+- When asked, push and open the PR: `gh pr create --base main` with what/why/how-verified in the body.
 - Watch CI: `gh run list --limit 5` → `gh run watch <run-id>`. On failure: `gh run view <run-id> --log-failed`, fix locally, re-run the same local checks before pushing again.
-- Merge only after CI is green. If app-facing, spot-check the Vercel deploy after merge.
+- Merge only after a person has reviewed the PR and CI is green. If app-facing, spot-check the Vercel deploy after merge.
