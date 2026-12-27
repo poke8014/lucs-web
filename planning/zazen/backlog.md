@@ -29,6 +29,12 @@ Scenarios. The first two were checked in a headless browser with a seeded plan; 
 
 ❓ The look back at the previous year doesn't exist yet. Needs Luc's pick of questions, then it sits beside the life check on the summary.
 
+## One question at a time
+
+🚧 Claude, 2026-12-26, branch `feat/zazen-step-transitions`. Luc's direction: gentle fades, less on screen, follow-ups only when an answer leaves a gap. Built and checked in a headless browser with brief and detailed answers.
+
+📋 Watch a few real answers and tune the word rules in `src/app/zazen/lib/clarity.ts`.
+
 ## Paper cards and stamps
 
 ✅ Live 2026-12-24. Luc's direction: the page is a guide, the cards are handwritten, check-ins happen in person, ten stamps earn a group celebration. Built: one goal asked first, deck-wide questions moved to the deck page, a stamp card step, and a closing step for copying the cards by hand.

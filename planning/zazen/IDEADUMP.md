@@ -61,3 +61,12 @@ Sources for the rewards are in group-rewards.md, in this folder.
 | Setting one goal is the main flow. | Luc | **Changes** the opening, which gathered one or more goals and narrowed them down before asking why. Narrowing down and synergy now come after the first goal. | built |
 | Reflection on current life waits until one goal is set up (cards written, not achieved). | Luc | **Changes** the 2026-12-24 order (one goal, life check, other goals). The original has no life check. | built |
 | Reflection on the previous year, also after one goal is set up. | Luc | New | idea: needs questions |
+
+## 2026-12-26: moving between questions
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Animated transitions between questions. | Luc | **Extends** the onboarding-like series of questions. A sliding card was tried first; Luc chose a gentle fade, with the answer box arriving just after the question. | built |
+| Show less at once: one question on screen, with follow-ups only when the answer leaves something out. | Luc | **Extends** the series of questions. The aim is that people are clear on what they want, not that they fill in everything. | built |
+| Read answers with simple word rules on the device, not an LLM. | Claude | **Same** as the guided rules decision (2026-12-23) | built; English only, and it can misjudge an answer |
+| Examples in empty fields take turns, rolling downwards, only while the field is selected. A mix of short and long, wrapping onto the next line. Money is in US dollars. | Luc | New. Shows that any kind of goal fits | built |

@@ -13,14 +13,18 @@ import {
   walkthroughGoal,
   WALKTHROUGH_STEPS,
 } from '../lib/flow'
-import { fundedGoals, hasAnyProgress, STEP_IDS } from '../lib/plan'
+import { currentAsk, lastAsk, neighborAsk, type AskId } from '../lib/asks'
+import { readFrequency } from '../lib/clarity'
+import { activeHabits, fundedGoals, hasAnyProgress, STEP_IDS, updateHabit } from '../lib/plan'
 import type { Goal, StepId } from '../lib/types'
 import LivingNav from '../LivingNav'
 import { BackupTools } from '../PlanTools'
 import { LoadingCard } from '../ui'
 import { usePlan } from '../usePlan'
+import CardSwap from './CardSwap'
 import type { GoalStepProps, StepProps } from './stepTypes'
 import { HabitsStep, PremortemStep, TargetStep, WorstDayStep } from './steps/BuildSteps'
+import AskCard from './steps/Asks'
 import { DifficultyStep, PrioritizeStep, SynergyStep } from './steps/ChooseSteps'
 import { FirstGoalStep, GoalsStep, WheelStep } from './steps/GatherSteps'
 import { CardsStep, StampsStep } from './steps/PaperSteps'
@@ -40,10 +44,11 @@ function isStepId(v: string | null): v is StepId {
   return v !== null && (STEP_IDS as string[]).includes(v)
 }
 
-function stepUrl(id: WizardStepId, goalId?: string, setup?: boolean): string {
+function stepUrl(id: WizardStepId, goalId?: string, setup?: boolean, ask?: AskId): string {
   const q = new URLSearchParams({ step: id })
   if (goalId) q.set('goal', goalId)
   if (setup) q.set('setup', '1')
+  if (ask) q.set('ask', ask)
   return `/zazen/plan?${q.toString()}`
 }
 
@@ -95,6 +100,9 @@ function WizardInner() {
   }
   const mode: Mode = walking ? 'walkthrough' : goal && params.get('setup') === '1' ? 'setup' : 'edit'
 
+  // The walkthrough and setup ask one question at a time; an edit shows the whole form.
+  const ask = current !== 'summary' && mode !== 'edit' && goal ? currentAsk(current, params.get('ask')) : null
+
   // Keep the URL on the step being shown, so answers typed into it can't move
   // the page along, and a reload or the back button lands in the right place.
   useEffect(() => {
@@ -107,8 +115,8 @@ function WizardInner() {
     router.replace(stepUrl(current), { scroll: false })
   }, [ready, plan, stepParam, current, walking, router])
 
-  // Each step is its own page: start at the top, with focus on the new card.
-  const pageKey = ready ? `${current}-${goal?.id ?? ''}` : null
+  // Each question is its own page: start at the top, with focus on the new card.
+  const pageKey = ready ? `${current}-${goal?.id ?? ''}-${ask ?? ''}` : null
   useEffect(() => {
     if (pageKey === null) return
     const first = shownKey.current === null
@@ -128,9 +136,9 @@ function WizardInner() {
     )
   }
 
-  function open(id: WizardStepId, goalId?: string, setup?: boolean) {
+  function open(id: WizardStepId, goalId?: string, setup?: boolean, askId?: AskId) {
     setResumed(false)
-    router.push(stepUrl(id, goalId, setup), { scroll: false })
+    router.push(stepUrl(id, goalId, setup, askId), { scroll: false })
   }
 
   /** Links inside a step. A setup run stays a setup run while it is on the same goal. */
@@ -143,17 +151,19 @@ function WizardInner() {
 
   if (current === 'summary') {
     return (
-      <Frame header={<LivingNav plan={plan} />}>
-        <div className="zz-stack mb-16">
-          <div key="summary" ref={cardRef} tabIndex={-1} className="zz-card zz-deal outline-none">
-            <SummaryStep {...stepProps} onSetUp={(id) => open(GOAL_STEPS[0], id, true)} />
-            <section className="mt-8 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
-              <h2 className="zz-label mb-2 text-lg">Backup</h2>
-              <BackupTools plan={plan} replace={replace} startOver={startOver} />
-            </section>
+      <CardSwap cardKey={pageKey ?? ''} cardRef={cardRef}>
+        <Frame header={<LivingNav plan={plan} />}>
+          <div className="zz-stack mb-16">
+            <div key="summary" ref={cardRef} tabIndex={-1} className="zz-card zz-swap outline-none">
+              <SummaryStep {...stepProps} onSetUp={(id) => open(GOAL_STEPS[0], id, true)} />
+              <section className="mt-8 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
+                <h2 className="zz-label mb-2 text-lg">Backup</h2>
+                <BackupTools plan={plan} replace={replace} startOver={startOver} />
+              </section>
+            </div>
           </div>
-        </div>
-      </Frame>
+        </Frame>
+      </CardSwap>
     )
   }
 
@@ -161,17 +171,30 @@ function WizardInner() {
   const steps = mode === 'walkthrough' ? WALKTHROUGH_STEPS : mode === 'setup' ? GOAL_STEPS : [step]
   const index = steps.indexOf(step)
   const nextStep = steps[index + 1]
+  const earlierAsk = ask && goal ? neighborAsk(step, ask, goal, -1) : undefined
   const blocker = mode === 'edit' ? null : stepBlocker(plan, step, goal)
 
+  const setupGoal = mode === 'setup' ? goal?.id : undefined
+  const moveTo = (id: StepId, askId?: AskId) => open(id, setupGoal, mode === 'setup', askId)
+
   function next() {
+    if (ask && goal) {
+      // The habit may already say how often. Keep that as the number, not twice in words.
+      const habit = ask === 'action' ? activeHabits(goal)[0] : undefined
+      const said = habit && readFrequency(habit.action)
+      if (habit && said) update((p) => updateHabit(p, goal.id, habit.id, said))
+      const followUp = neighborAsk(step, ask, goal, 1)
+      if (followUp) return moveTo(step, followUp)
+    }
     update((p) => settleStep(p, step))
-    if (nextStep) open(nextStep, mode === 'setup' ? goal?.id : undefined, mode === 'setup')
+    if (nextStep) moveTo(nextStep)
     else open('summary')
   }
 
   function back() {
+    if (earlierAsk) return moveTo(step, earlierAsk)
     const prev = steps[index - 1]
-    if (prev) open(prev, mode === 'setup' ? goal?.id : undefined, mode === 'setup')
+    if (prev) moveTo(prev, lastAsk(prev, goal))
     else open('summary')
   }
 
@@ -180,57 +203,68 @@ function WizardInner() {
   const nextLabel = mode === 'edit' ? 'Done' : nextStep ? 'Next' : 'My cards are written'
 
   return (
-    <Frame>
-      {mode !== 'edit' && <Progress value={index / steps.length} />}
+    <CardSwap cardKey={pageKey ?? ''} cardRef={cardRef}>
+      <Frame>
+        {mode !== 'edit' && <Progress value={index / steps.length} />}
 
-      <div className="zz-stack">
-        <div key={pageKey} ref={cardRef} tabIndex={-1} className="zz-card zz-deal outline-none">
-          {resumed && (
-            <p className="zz-note mb-5" role="status">
-              Picking up where you left off.
+        <div className="zz-stack">
+          <div key={pageKey} ref={cardRef} tabIndex={-1} className="zz-card zz-swap outline-none">
+            {resumed && (
+              <p className="zz-note mb-5" role="status">
+                Picking up where you left off.
+              </p>
+            )}
+            {perGoal && !goal ? (
+              <PickGoal goals={funded} onPick={(id) => goTo(step, id)} onFund={() => goTo('prioritize')} />
+            ) : ask && goal ? (
+              <AskCard
+                {...stepProps}
+                goal={goal}
+                ask={ask}
+                onNext={() => {
+                  if (!blocker) next()
+                }}
+              />
+            ) : (
+              <StepBody
+                id={step}
+                props={stepProps}
+                goal={goal}
+                onNext={() => {
+                  if (!blocker) next()
+                }}
+              />
+            )}
+          </div>
+        </div>
+
+        <nav className="zz-footer" aria-label="Step navigation">
+          {blocker && (
+            <p id="zz-blocker" className="zz-hint mb-2 text-right">
+              {blocker}
             </p>
           )}
-          {perGoal && !goal ? (
-            <PickGoal goals={funded} onPick={(id) => goTo(step, id)} onFund={() => goTo('prioritize')} />
-          ) : (
-            <StepBody
-              id={step}
-              props={stepProps}
-              goal={goal}
-              onNext={() => {
-                if (!blocker) next()
-              }}
-            />
-          )}
-        </div>
-      </div>
-
-      <nav className="zz-footer" aria-label="Step navigation">
-        {blocker && (
-          <p id="zz-blocker" className="zz-hint mb-2 text-right">
-            {blocker}
-          </p>
-        )}
-        <div className="flex items-center justify-between gap-3">
-          {showBack ? (
-            <button type="button" className="zz-btn" onClick={back}>
-              {index > 0 ? 'Back' : 'Back to your plan'}
+          <div className="flex items-center justify-between gap-3">
+            {showBack ? (
+              <button type="button" className="zz-btn" onClick={back}>
+                {index > 0 || earlierAsk ? 'Back' : 'Back to your plan'}
+              </button>
+            ) : (
+              <span />
+            )}
+            <button
+              type="button"
+              className="zz-btn zz-btn-primary"
+              onClick={next}
+              disabled={blocker !== null}
+              aria-describedby={blocker ? 'zz-blocker' : undefined}
+            >
+              {nextLabel}
             </button>
-          ) : (
-            <span />
-          )}
-          <button
-            type="button"
-            className="zz-btn zz-btn-primary"
-            onClick={next}
-            disabled={blocker !== null}
-            aria-describedby={blocker ? 'zz-blocker' : undefined}
-          >
-            {nextLabel}
-          </button>
-        </div>
-      </nav>
-    </Frame>
+          </div>
+        </nav>
+      </Frame>
+    </CardSwap>
   )
 }
 

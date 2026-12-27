@@ -1,11 +1,12 @@
 'use client'
 
-import { useId } from 'react'
+import { useId, useState } from 'react'
+import { EXAMPLES } from '../../lib/examples'
 import { DEFAULT_AREAS, newGoal, removeGoal, updateGoal } from '../../lib/plan'
 import { walkthroughGoal } from '../../lib/flow'
 import { lowestAreas } from '../../lib/rules'
 import type { WheelSnapshot, ZazenPlan } from '../../lib/types'
-import { CardHead, joinNames, LineInput, NumberPad } from '../../ui'
+import { CardHead, joinNames, LineInput, LineText, NumberPad } from '../../ui'
 import WheelChart from '../../WheelChart'
 import type { FirstGoalProps, StepProps } from '../stepTypes'
 
@@ -41,11 +42,11 @@ export function FirstGoalStep({ plan, update, onNext }: FirstGoalProps) {
         title={<label htmlFor={id}>What is one thing you want to make happen?</label>}
         lede="Whatever brought you here. Rough words are fine. Start with just one; you can add others once it has a plan."
       />
-      <LineInput
+      <LineText
         id={id}
         value={walkthroughGoal(plan)?.title ?? ''}
         maxLength={140}
-        placeholder="Run a half marathon"
+        placeholder={EXAMPLES.goal}
         autoFocus
         onChange={(e) => write(e.target.value)}
       />
@@ -164,7 +165,7 @@ export function GoalsStep({ plan, update }: StepProps) {
         {goals.map((g) => (
           <li key={g.id} className="space-y-1">
             <div className="flex items-end gap-2">
-              <LineInput
+              <LineText
                 aria-label="Goal"
                 value={g.title}
                 maxLength={140}
@@ -213,22 +214,22 @@ export function GoalsStep({ plan, update }: StepProps) {
 }
 
 function NewGoalLine({ onAdd, first }: { onAdd: (t: string) => void; first: boolean }) {
+  const [draft, setDraft] = useState('')
   return (
     <form
       className="mt-5 flex items-end gap-2"
       onSubmit={(e) => {
         e.preventDefault()
-        const input = e.currentTarget.elements.namedItem('goal') as HTMLInputElement
-        onAdd(input.value)
-        input.value = ''
-        input.focus()
+        onAdd(draft)
+        setDraft('')
       }}
     >
-      <LineInput
-        name="goal"
+      <LineText
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
         aria-label="New goal"
         maxLength={140}
-        placeholder={first ? 'Run a half marathon' : 'Another goal'}
+        placeholder={first ? EXAMPLES.goal : 'Another goal'}
         autoFocus={first}
       />
       <button type="submit" className="zz-btn zz-btn-small">

@@ -11,11 +11,11 @@ function SampleStack() {
       </div>
       <div className="zz-card absolute inset-x-3 top-[6rem] rotate-[2.5deg] px-5 py-4">
         <p className="zz-card-head !mb-2 !pb-1.5 text-sm font-bold">Every Monday</p>
-        <p className="zz-hand text-lg leading-snug">Transfer 75 € to savings.</p>
-        <p className="zz-hand text-lg leading-snug">Worst day: 20 €.</p>
+        <p className="zz-hand text-lg leading-snug">Transfer $75 to savings.</p>
+        <p className="zz-hand text-lg leading-snug">Worst day: $20.</p>
       </div>
       <div className="zz-card absolute inset-x-0 top-[12.25rem] rotate-[-0.8deg] px-5 py-4">
-        <p className="zz-card-head !mb-2 !pb-1.5 text-sm font-bold">Stamp card: 900 € by March 31</p>
+        <p className="zz-card-head !mb-2 !pb-1.5 text-sm font-bold">Stamp card: $900 by March 31</p>
         <StampSpots filled={4} />
         <p className="zz-hand text-lg leading-snug">At ten: the group cooks me dinner.</p>
       </div>

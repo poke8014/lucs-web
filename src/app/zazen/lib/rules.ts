@@ -36,6 +36,7 @@ export function roundNice(n: number, mode: 'round' | 'ceil' = 'round'): number {
 }
 
 export function formatAmount(amount: number, unit?: string): string {
+  if (unit?.trim() === '$') return `$${amount}`
   return unit ? `${amount} ${unit}` : String(amount)
 }
 
@@ -45,7 +46,7 @@ export function formatFrequency(perWeek: number): string {
   return `${perWeek} times a week`
 }
 
-/** "Transfer to savings, 75 € each time, once a week" */
+/** "Transfer to savings, $75 each time, once a week" */
 export function describeHabit(h: Pick<Habit, 'action' | 'amount' | 'unit' | 'perWeek'>): string {
   const bits = [h.action.trim() || 'Unnamed habit']
   if (h.amount !== undefined) bits.push(`${formatAmount(h.amount, h.unit)} each time`)
