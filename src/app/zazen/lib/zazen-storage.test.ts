@@ -63,6 +63,20 @@ describe('stored plan', () => {
   })
 })
 
+describe('look back answers', () => {
+  it('survive a reload and a backup', () => {
+    const p: ZazenPlan = { ...withGoals('Run'), lookBack: { proud: 'Moved cities', movie: 'Boxes' } }
+    expect(parseStoredPlan(JSON.stringify(p), fallback())).toEqual(p)
+    expect(importPlanJson(exportPlanJson(p, NOW), fallback())).toEqual({ ok: true, plan: p })
+  })
+
+  it('are optional, and unreadable ones are dropped', () => {
+    expect(parseStoredPlan(JSON.stringify(fallback()), fallback())!.lookBack).toBeUndefined()
+    const raw = { ...fallback(), lookBack: { proud: 3, hard: 'The move' } }
+    expect(parseStoredPlan(JSON.stringify(raw), fallback())!.lookBack).toEqual({ hard: 'The move' })
+  })
+})
+
 describe('backup file', () => {
   it('imports what it exports', () => {
     const p = withGoals('Run')

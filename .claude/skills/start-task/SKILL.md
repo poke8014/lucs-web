@@ -13,6 +13,7 @@ git status && git branch --show-current
 
 - **Never work on `main`.** It auto-deploys to Vercel and must stay shippable.
 - **Never reuse a merged or unrelated branch.** If the current branch isn't *this* task's branch, make a fresh one off up-to-date main: `git fetch origin main && git checkout -b <prefix>/<kebab-slug> origin/main`.
+- **Every new feature request is a new task**, so it gets a new branch, even in the middle of a session.
 - Prefixes: `feat/`, `fix/`, `chore/`, `docs/`.
 - **Uncommitted changes from someone else's task?** Don't stash or discard them. If the current tip equals main's tip, branching in place is safe (the WIP rides along untouched — just never `git add` those paths). Otherwise stop and ask Luc.
 

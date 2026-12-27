@@ -185,6 +185,15 @@ export interface Deck {
   proof: string[]
 }
 
+/** Optional answers about the year before the plan's. */
+export interface LookBack {
+  proud?: string
+  hard?: string
+  learned?: string
+  leaving?: string
+  movie?: string
+}
+
 export interface ZazenPlan {
   version: 1
   createdAt: Timestamp
@@ -197,6 +206,8 @@ export interface ZazenPlan {
   /** `[0]` is the baseline; later snapshots come from half-year check-ins. */
   wheel: WheelSnapshot[]
   deck: Deck
+  /** Absent until something is written on the look back page. */
+  lookBack?: LookBack
   goals: Goal[]
   ticks: Tick[]
   checkIns: CheckInRecord[]

@@ -44,6 +44,8 @@ The planner has four chapters plus a summary. The first time through covers one 
 | Build | Write the cards | Copy the goal onto paper cards by hand, then bring them to the next hangout. | Luc, Lefie |
 | | Summary | The whole plan, the parked shelf, the check-in schedule as a calendar file, and a backup export. | |
 
+The look back at `/zazen/look-back` is optional and also waits until the first goal is set up. It suggests going through the calendar and camera roll, then asks what the person is proudest of and who helped, what was hardest and what got them through, what they learned about themselves, what they are leaving behind, and what the year would be called as a movie. Adapted from a year-planning post by Lisa (li.gorbunova on Instagram).
+
 ## After planning
 
 | Rhythm | What happens | Borrowed from |

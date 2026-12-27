@@ -45,6 +45,7 @@ New project: copy [_templates/project/CONTEXT.md](_templates/project/CONTEXT.md)
 
 ## Conventions
 
+- Every new feature request gets its own new branch, and the finished work is committed there without asking. A PR waits for Luc's request, and merging waits for human review ([ops/CONTEXT.md](ops/CONTEXT.md)).
 - Components PascalCase; tests `feature-name.test.ts` beside the code they test.
 - Wiki file names and frontmatter: [vault/CLAUDE.md](vault/CLAUDE.md).
 

@@ -12,7 +12,7 @@ Every place this project lives. Keep this table current: it is the checklist for
 
 | What | Where |
 |---|---|
-| Pages | `src/app/zazen/` (`/zazen` dashboard, `/zazen/plan` one-step-per-page planner, `/zazen/deck`, `/zazen/check-in`) |
+| Pages | `src/app/zazen/` (`/zazen` dashboard, `/zazen/plan` one-step-per-page planner, `/zazen/deck`, `/zazen/check-in`, `/zazen/look-back`) |
 | Fonts, metadata and theme for this section | `src/app/zazen/layout.tsx`, `src/app/zazen/zazen.css` |
 | Plan data contract, storage, rules, check-in periods, ticks, deck, calendar export | `src/app/zazen/lib/` (pure logic, unit-tested in `zazen-*.test.ts`) |
 | The stamp card and celebration ideas | `src/app/zazen/lib/stamps.ts`; reasons in [group-rewards.md](group-rewards.md) |
