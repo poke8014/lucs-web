@@ -1,8 +1,9 @@
 // The order the planner asks things in, and what is open to whom. Pure logic.
-// First walkthrough: one step at a time, taking the top-ranked goal all the way
-// to weekly habits. After it, every step can be opened from the plan page.
+// First walkthrough: one step at a time, taking a single goal from an idea to
+// written cards. Everything that looks wider (the life check, more goals, how
+// they connect, what to fund) opens from the plan page afterwards.
 
-import { activeHabits, fundedGoals, openGoals, parkUnfunded, STEP_IDS } from './plan'
+import { activeHabits, fundedGoals, openGoals, parkUnfunded, setFunded, STEP_IDS } from './plan'
 import type { Goal, StepId, StepStatus, ZazenPlan } from './types'
 
 /** Steps that work on one funded goal, in order. */
@@ -20,21 +21,16 @@ export const GOAL_STEPS: StepId[] = [
 /** Steps that look at the whole plan, in order. The opening question is only for the walkthrough: `goals` covers it after. */
 export const PLAN_STEPS: StepId[] = STEP_IDS.filter((id) => id !== 'first_goal' && !GOAL_STEPS.includes(id))
 
-/** Steps that come before there is a full list of goals. */
-const BEFORE_LIST: StepId[] = ['first_goal', 'wheel', 'goals']
+/** The walkthrough: one goal, start to finish. */
+export const WALKTHROUGH_STEPS: StepId[] = ['first_goal', 'difficulty', ...GOAL_STEPS]
 
 export function isGoalStep(id: StepId): boolean {
   return GOAL_STEPS.includes(id)
 }
 
-/** The walkthrough's steps. With a single goal there is nothing to connect, so synergy drops out. */
-export function walkthroughSteps(plan: ZazenPlan): StepId[] {
-  return openGoals(plan).length < 2 ? STEP_IDS.filter((id) => id !== 'synergy') : STEP_IDS
-}
-
-/** The goal the walkthrough sets up: the one ranked first. */
+/** The goal the walkthrough sets up: the top funded one, or the first written down before any is funded. */
 export function walkthroughGoal(plan: ZazenPlan): Goal | undefined {
-  return fundedGoals(plan)[0]
+  return fundedGoals(plan)[0] ?? openGoals(plan)[0]
 }
 
 /**
@@ -44,6 +40,8 @@ export function walkthroughGoal(plan: ZazenPlan): Goal | undefined {
 export function stepBlocker(plan: ZazenPlan, id: StepId, goal?: Goal): string | null {
   switch (id) {
     case 'first_goal':
+    case 'difficulty':
+      return walkthroughGoal(plan)?.title.trim() ? null : 'Write one goal to keep going.'
     case 'goals':
       return openGoals(plan).some((g) => g.title.trim()) ? null : 'Write one goal to keep going.'
     case 'prioritize':
@@ -73,25 +71,24 @@ export function walkthroughDone(plan: ZazenPlan): boolean {
   return (
     plan.ticks.length > 0 ||
     plan.checkIns.length > 0 ||
-    walkthroughSteps(plan).every((id) => isSettled(plan, id))
+    WALKTHROUGH_STEPS.every((id) => isSettled(plan, id))
   )
 }
 
 /** The furthest step the walkthrough has reached. */
 export function frontierStep(plan: ZazenPlan): StepId {
-  const steps = walkthroughSteps(plan)
   const goal = walkthroughGoal(plan)
-  // Clearing the list on the goals page is caught by `goals`, not by jumping back to the first question.
-  const blocked = (id: StepId) => id !== 'first_goal' && stepBlocker(plan, id, goal) !== null
+  // A title emptied while rewording it on `difficulty` is caught there, not by jumping back to the first question.
+  const blocked = (id: StepId) => (id === 'first_goal' ? !goal : stepBlocker(plan, id, goal) !== null)
   return (
-    steps.find((id) => !isSettled(plan, id) || blocked(id)) ??
-    steps[steps.length - 1]
+    WALKTHROUGH_STEPS.find((id) => !isSettled(plan, id) || blocked(id)) ??
+    WALKTHROUGH_STEPS[WALKTHROUGH_STEPS.length - 1]
   )
 }
 
 /** The step to show during the walkthrough: the one asked for, unless it is still ahead. */
 export function reachableStep(plan: ZazenPlan, asked: StepId | null): StepId {
-  const steps = walkthroughSteps(plan)
+  const steps = WALKTHROUGH_STEPS
   const frontier = frontierStep(plan)
   if (!asked || !steps.includes(asked)) return frontier
   return steps.indexOf(asked) <= steps.indexOf(frontier) ? asked : frontier
@@ -99,13 +96,12 @@ export function reachableStep(plan: ZazenPlan, asked: StepId | null): StepId {
 
 /** Leave a step: record it, and apply what finishing it means for the plan. */
 export function settleStep(plan: ZazenPlan, id: StepId, status: StepStatus = 'done'): ZazenPlan {
-  const steps = { ...plan.steps, [id]: status }
-  // Record the dropped synergy step, so adding goals later doesn't reopen the walkthrough.
-  if (!BEFORE_LIST.includes(id) && steps.synergy === 'todo' && openGoals(plan).length < 2) {
-    steps.synergy = 'skipped'
-  }
-  const next = { ...plan, steps }
-  return id === 'prioritize' ? parkUnfunded(next) : next
+  const next = { ...plan, steps: { ...plan.steps, [id]: status } }
+  if (id === 'prioritize') return parkUnfunded(next)
+  // The walkthrough never asks what to fund: its one goal is funded by going through it.
+  const goal = walkthroughGoal(plan)
+  if (!walkthroughDone(plan) && goal && goal.status !== 'funded') return setFunded(next, goal.id, true)
+  return next
 }
 
 /** A goal is set up once it has a target and something to do each week. */

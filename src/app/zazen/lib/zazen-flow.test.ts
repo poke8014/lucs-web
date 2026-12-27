@@ -6,9 +6,9 @@ import {
   settleStep,
   stepBlocker,
   walkthroughDone,
-  walkthroughSteps,
+  WALKTHROUGH_STEPS,
 } from './flow'
-import { emptyPlan, newGoal, newHabit, setFunded, STEP_IDS, updateGoal } from './plan'
+import { emptyPlan, newGoal, newHabit, setFunded, updateGoal } from './plan'
 import type { StepId, ZazenPlan } from './types'
 
 const NOW = '2026-12-24T12:00:00.000Z'
@@ -39,30 +39,41 @@ describe('walkthrough order', () => {
   })
 
   it('lets a person go back to a finished step', () => {
-    const p = settle(withGoals('a', 'b'), 'first_goal', 'wheel', 'goals')
-    expect(reachableStep(p, 'wheel')).toBe('wheel')
+    const p = settle(withGoals('a'), 'first_goal')
+    expect(reachableStep(p, 'first_goal')).toBe('first_goal')
     expect(reachableStep(p, 'difficulty')).toBe('difficulty')
-    expect(reachableStep(p, 'synergy')).toBe('difficulty')
+    expect(reachableStep(p, 'why')).toBe('difficulty')
+  })
+
+  it('takes one goal straight through, with nothing about the rest of life or other goals', () => {
+    for (const id of ['wheel', 'goals', 'synergy', 'prioritize'] as const) {
+      expect(WALKTHROUGH_STEPS).not.toContain(id)
+      expect(reachableStep(settle(withGoals('a'), 'first_goal'), id)).toBe('difficulty')
+    }
   })
 
   it('returns to a finished step whose answer was removed', () => {
-    const p = settle(withGoals(), 'first_goal', 'wheel', 'goals')
-    expect(frontierStep(p)).toBe('goals')
+    expect(frontierStep(settle(withGoals(), 'first_goal'))).toBe('first_goal')
+    const p = settle(withGoals('a'), 'first_goal', 'difficulty')
+    expect(frontierStep(updateGoal(p, 'a', { title: '' }))).toBe('difficulty')
+  })
+
+  it('carries on with a plan saved partway through the older, longer walkthrough', () => {
+    const p = settleStep(settle(withGoals('a', 'b'), 'first_goal', 'wheel', 'goals'), 'difficulty')
+    expect(frontierStep(p)).toBe('why')
+    expect(p.goals.map((g) => g.status)).toEqual(['funded', 'candidate'])
   })
 
   it('asks the new top goal for its why when the ranking changed', () => {
-    let p = settle(setFunded(withGoals('a', 'b'), 'a', true), ...STEP_IDS.slice(0, STEP_IDS.indexOf('target')))
+    let p = settle(setFunded(withGoals('a', 'b'), 'a', true), ...WALKTHROUGH_STEPS.slice(0, WALKTHROUGH_STEPS.indexOf('target')))
     p = updateGoal(p, 'a', { why: ['because'] })
     expect(frontierStep(p)).toBe('target')
     p = setFunded(setFunded(p, 'a', false), 'b', true)
     expect(frontierStep(p)).toBe('why')
   })
 
-  it('leaves synergy out with one goal, and keeps it out once passed', () => {
-    let p = setFunded(withGoals('a'), 'a', true)
-    expect(walkthroughSteps(p)).not.toContain('synergy')
-    p = settle(p, ...walkthroughSteps(p))
-    expect(p.steps.synergy).toBe('skipped')
+  it('stays finished when goals are added later', () => {
+    const p = settle(withGoals('a'), ...WALKTHROUGH_STEPS)
     expect(walkthroughDone(p)).toBe(true)
     expect(walkthroughDone({ ...p, goals: [...p.goals, newGoal('b', NOW)] })).toBe(true)
   })
@@ -70,7 +81,7 @@ describe('walkthrough order', () => {
 
 describe('walkthroughDone', () => {
   it('needs every step, even after a goal is funded', () => {
-    const p = settle(setFunded(withGoals('a', 'b'), 'a', true), ...STEP_IDS.slice(0, -1))
+    const p = settle(withGoals('a'), ...WALKTHROUGH_STEPS.slice(0, -1))
     expect(walkthroughDone(p)).toBe(false)
     expect(walkthroughDone(settleStep(p, 'cards'))).toBe(true)
   })
@@ -90,11 +101,13 @@ describe('stepBlocker', () => {
       expect(stepBlocker(p, id, bare)).not.toBeNull()
       expect(stepBlocker(p, id, full)).toBeNull()
     }
-    for (const id of ['wheel', 'difficulty', 'synergy', 'identity', 'worst_day', 'premortem', 'stamps', 'cards'] as const) {
+    for (const id of ['wheel', 'synergy', 'identity', 'worst_day', 'premortem', 'stamps', 'cards'] as const) {
       expect(stepBlocker(p, id, bare)).toBeNull()
     }
     expect(stepBlocker(withGoals(), 'first_goal')).not.toBeNull()
     expect(stepBlocker(withGoals(), 'goals')).not.toBeNull()
+    expect(stepBlocker(withGoals(), 'difficulty')).not.toBeNull()
+    expect(stepBlocker(p, 'difficulty')).toBeNull()
     expect(stepBlocker(p, 'prioritize')).not.toBeNull()
     expect(stepBlocker(setFunded(p, 'a', true), 'prioritize')).toBeNull()
   })
@@ -107,6 +120,17 @@ describe('stepBlocker', () => {
 })
 
 describe('settleStep', () => {
+  it('funds the walkthrough goal without asking', () => {
+    const p = settleStep(withGoals('a'), 'first_goal')
+    expect(p.goals[0]).toMatchObject({ status: 'funded', rank: 0 })
+  })
+
+  it('leaves funding alone once the walkthrough is done', () => {
+    const done = settle(withGoals('a'), ...WALKTHROUGH_STEPS)
+    const p = settleStep(setFunded(done, 'a', false), 'goals')
+    expect(p.goals[0].status).toBe('candidate')
+  })
+
   it('parks unfunded goals when prioritize is finished', () => {
     const p = settleStep(setFunded(withGoals('a', 'b'), 'a', true), 'prioritize')
     expect(p.goals.map((g) => g.status)).toEqual(['funded', 'parked'])

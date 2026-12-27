@@ -1,7 +1,8 @@
 'use client'
 
 import { useId } from 'react'
-import { DEFAULT_AREAS, newGoal, openGoals, removeGoal, updateGoal } from '../../lib/plan'
+import { DEFAULT_AREAS, newGoal, removeGoal, updateGoal } from '../../lib/plan'
+import { walkthroughGoal } from '../../lib/flow'
 import { lowestAreas } from '../../lib/rules'
 import type { WheelSnapshot, ZazenPlan } from '../../lib/types'
 import { CardHead, joinNames, LineInput, NumberPad } from '../../ui'
@@ -25,7 +26,7 @@ export function FirstGoalStep({ plan, update, onNext }: FirstGoalProps) {
   const id = useId()
   const write = (title: string) =>
     update((p) => {
-      const first = openGoals(p)[0]
+      const first = walkthroughGoal(p)
       if (first) return updateGoal(p, first.id, { title })
       return { ...p, goals: [...p.goals, newGoal(title, new Date().toISOString())] }
     })
@@ -38,11 +39,11 @@ export function FirstGoalStep({ plan, update, onNext }: FirstGoalProps) {
     >
       <CardHead
         title={<label htmlFor={id}>What is one thing you want to make happen?</label>}
-        lede="Whatever brought you here. Rough words are fine, and there is room for more goals in a moment."
+        lede="Whatever brought you here. Rough words are fine. Start with just one; you can add others once it has a plan."
       />
       <LineInput
         id={id}
-        value={openGoals(plan)[0]?.title ?? ''}
+        value={walkthroughGoal(plan)?.title ?? ''}
         maxLength={140}
         placeholder="Run a half marathon"
         autoFocus
@@ -70,7 +71,7 @@ export function WheelStep({ plan, update }: StepProps) {
     <>
       <CardHead
         title="How is each part of your life going?"
-        lede="Your goal is saved. Before going further, look at the whole picture. Score each area from 1 to 10 on gut feel. The first number that comes to mind is usually the honest one. Rename or remove areas so the list fits your life."
+        lede="Step back from single goals and look at the whole picture. Score each area from 1 to 10 on gut feel. The first number that comes to mind is usually the honest one. Rename or remove areas so the list fits your life."
       />
       <div className="grid gap-8 md:grid-cols-[1fr_15rem] md:items-start">
         <ul className="space-y-5">

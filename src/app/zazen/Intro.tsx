@@ -39,8 +39,8 @@ export default function Intro({ resume }: { resume: boolean }) {
             Plan the year on a few cards.
           </h1>
           <p className="mt-5 max-w-[34rem] text-lg text-[var(--zz-muted)] text-pretty">
-            Answer one question at a time to work out why a goal matters and which small steps get you
-            there. Then write it on real cards, collect stamps from your friends, and celebrate
+            Start with one goal. Answer one question at a time to work out why it matters and which
+            small steps get you there. Then write it on real cards, collect stamps from your friends, and celebrate
             together at ten.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">

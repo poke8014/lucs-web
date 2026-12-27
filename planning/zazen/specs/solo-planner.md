@@ -46,13 +46,13 @@ Chapters: **Gather** (`first_goal`, `wheel`, `goals`), **Choose** (`difficulty`,
 
 One step fills the page. Three modes, decided in `src/app/zazen/lib/flow.ts`:
 
-- **Walkthrough**, until the first pass is done. Steps come in order with Back, Next and an unlabelled progress bar. A step ahead can't be opened, even by URL. The per-goal steps use the top-ranked goal only. `synergy` is left out when there is one goal.
+- **Walkthrough**, until the first pass is done: `first_goal`, `difficulty`, then the eight per-goal steps, for one goal (since 2026-12-25). Steps come in order with Back, Next and an unlabelled progress bar. A step ahead can't be opened, even by URL. The goal is funded automatically. `wheel`, `goals`, `synergy` and `prioritize` are not part of it; they open from the summary afterwards.
 - **Setup**, for each funded goal after the first, started from the summary: the eight per-goal steps in a row, then back to the summary.
 - **Edit**, once the walkthrough is done: any step opened from the summary, with a single Done button back to it. A per-goal step opened without a goal asks which one.
 
-In the walkthrough and setup, Next waits for: one goal, one funded goal, one why, a target text, one named habit. Everything else can be left blank. There is no Skip button (`skipped` stays in the data for older plans and a dropped `synergy`).
+In the walkthrough and setup, Next waits for: one goal, one why, a target text, one named habit. Everything else can be left blank. There is no Skip button (`skipped` stays in the data for older plans).
 
-The walkthrough counts as done when every step is settled, or when the plan already has ticks or check-ins (older plans in use). The bar linking dashboard, deck, check-ins and plan is hidden until then.
+The walkthrough counts as done when each of its steps is settled, or when the plan already has ticks or check-ins (older plans in use). The bar linking dashboard, deck, check-ins and plan is hidden until then.
 
 | Step | Key behavior |
 |---|---|
@@ -70,7 +70,7 @@ The walkthrough counts as done when every step is settled, or when the plan alre
 | `premortem` | Failure reasons with if-then rules, prompted by three kinds (inside you, what you did, outside your control). Mark one as the biggest risk, then choose the habit that guards against it as this month's focus. |
 | `stamps` | Ten spots. The first is for writing the cards, up to nine are named steps (`stampSteps`), the rest are kept weeks. Warns when the kept weeks don't fit before the target date. A celebration line (`celebration`) with ideas to tap. |
 | `cards` | The goal's cards from `buildDeck`, laid out to copy by hand, and what to do at the next hangout. |
-| `summary` | The hub after the walkthrough. Funded goals with targets, habits and links to each step, a Set it up button on goals that lack a target or habit, links to the plan-wide steps, the parked shelf, review day and time, .ics download, JSON export, links to the dashboard and deck. |
+| `summary` | The hub after the walkthrough. Funded goals with targets, habits and links to each step, a Set it up button on goals that lack a target or habit, an invitation to the life check until it has been taken, links to the plan-wide steps, the parked shelf with a link to funding, review day and time, .ics download, JSON export, links to the dashboard and deck. |
 
 ## Rules and thresholds (`lib/rules.ts`)
 

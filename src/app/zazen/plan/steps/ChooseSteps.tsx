@@ -43,7 +43,7 @@ export function DifficultyStep({ plan, update, goTo }: StepProps) {
   return (
     <>
       <CardHead
-        title="How hard is each one?"
+        title={goals.length > 1 ? 'How hard is each one?' : 'How hard is this goal?'}
         lede="A useful goal makes you change something. Too easy and you coast; out of reach and you stall. Aim for hard."
       />
       {goals.length === 0 && <NoGoals goTo={goTo} />}

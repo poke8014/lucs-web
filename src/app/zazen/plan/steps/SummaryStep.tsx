@@ -159,7 +159,7 @@ export function SummaryStep({ plan, update, goTo, onSetUp }: StepProps & { onSet
       {shelf.length > 0 && (
         <section className="mt-8 space-y-2">
           <h2 className="zz-label">On the shelf</h2>
-          <p className="zz-hint">Not this round. The half-year look back is a good time to swap one in.</p>
+          <p className="zz-hint">Goals waiting their turn. Fund one when you have room for it.</p>
           <ul className="flex flex-wrap gap-2">
             {shelf.map((g) => (
               <li key={g.id} className="zz-hand rounded border-[1.5px] border-[var(--zz-rule)] px-2 py-0.5">
@@ -167,12 +167,27 @@ export function SummaryStep({ plan, update, goTo, onSetUp }: StepProps & { onSet
               </li>
             ))}
           </ul>
+          <button type="button" className="zz-btn zz-btn-small" onClick={() => goTo('prioritize')}>
+            Choose what to fund
+          </button>
         </section>
       )}
 
       <section className="mt-8 space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
-        <h2 className="zz-label text-lg">Rethink the bigger picture</h2>
-        <p className="zz-hint">Add a goal, fund a different one, or score your life again.</p>
+        <h2 className="zz-label text-lg">Look at the bigger picture</h2>
+        {plan.wheel.length === 0 ? (
+          <>
+            <p className="zz-hint">
+              Your first goal has a plan. When you are ready, score each part of your life and see
+              whether another goal belongs next to it. There is no rush.
+            </p>
+            <button type="button" className="zz-btn" onClick={() => goTo('wheel')}>
+              Take the life check
+            </button>
+          </>
+        ) : (
+          <p className="zz-hint">Add a goal, fund a different one, or score your life again.</p>
+        )}
         <StepLinks steps={PLAN_STEPS} label="Change the whole plan" onOpen={(id) => goTo(id)} />
       </section>
 

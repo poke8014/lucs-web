@@ -11,7 +11,7 @@ import {
   stepBlocker,
   walkthroughDone,
   walkthroughGoal,
-  walkthroughSteps,
+  WALKTHROUGH_STEPS,
 } from '../lib/flow'
 import { fundedGoals, hasAnyProgress, STEP_IDS } from '../lib/plan'
 import type { Goal, StepId } from '../lib/types'
@@ -30,7 +30,7 @@ import { IdentityStep, WhyStep } from './steps/WhySteps'
 type WizardStepId = StepId | 'summary'
 
 /**
- * walkthrough: the first pass, one step at a time, nothing ahead is reachable.
+ * walkthrough: the first pass, one goal, one step at a time, nothing ahead is reachable.
  * setup: the per-goal steps in a row, for each goal after the first.
  * edit: one step opened from the plan page, then straight back to it.
  */
@@ -158,11 +158,9 @@ function WizardInner() {
   }
 
   const step = current
-  const steps = mode === 'walkthrough' ? walkthroughSteps(plan) : mode === 'setup' ? GOAL_STEPS : [step]
+  const steps = mode === 'walkthrough' ? WALKTHROUGH_STEPS : mode === 'setup' ? GOAL_STEPS : [step]
   const index = steps.indexOf(step)
   const nextStep = steps[index + 1]
-  // Measured against every step, so the bar never slips back when synergy joins the walkthrough.
-  const track = mode === 'walkthrough' ? STEP_IDS : steps
   const blocker = mode === 'edit' ? null : stepBlocker(plan, step, goal)
 
   function next() {
@@ -183,18 +181,13 @@ function WizardInner() {
 
   return (
     <Frame>
-      {mode !== 'edit' && <Progress value={track.indexOf(step) / track.length} />}
+      {mode !== 'edit' && <Progress value={index / steps.length} />}
 
       <div className="zz-stack">
         <div key={pageKey} ref={cardRef} tabIndex={-1} className="zz-card zz-deal outline-none">
           {resumed && (
             <p className="zz-note mb-5" role="status">
               Picking up where you left off.
-            </p>
-          )}
-          {mode === 'walkthrough' && step === GOAL_STEPS[0] && funded.length > 1 && (
-            <p className="zz-note mb-5">
-              Let&rsquo;s take your top goal all the way first. The others can wait until it is ready.
             </p>
           )}
           {perGoal && !goal ? (
