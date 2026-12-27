@@ -50,6 +50,16 @@ One step fills the page. Three modes, decided in `src/app/zazen/lib/flow.ts`:
 - **Setup**, for each funded goal after the first, started from the summary: the eight per-goal steps in a row, then back to the summary.
 - **Edit**, once the walkthrough is done: any step opened from the summary, with a single Done button back to it. A per-goal step opened without a goal asks which one.
 
+**One question at a time** (since 2026-12-26). In the walkthrough and setup, five steps are split into one-question cards (`&ask=<id>` in the URL). The first is always asked; the rest only when the answers leave a gap, judged by word rules in `src/app/zazen/lib/clarity.ts`. Follow-ups can be left blank. Edit mode keeps the full form described in the table below, which is also where the fields the cards skip live: a third why, milestones, amount per session, enjoyment, reward, more habits, more risks, the focus habit.
+
+| Step | First | Follow-up, and when |
+|---|---|---|
+| `why` | Why do you want this? | Why that matters: the answer is under six words. What is different when done: the goal is open-ended ("get in shape") and no answer describes an outcome. The feeling: none mentioned. At most two of these. |
+| `target` | Where in 90 days? | A number: nothing in the target can be checked. The exact day: the target mentions a date. |
+| `habits` | One weekly habit | Times a week: not stated (when stated, it is read into `perWeek` and lifted out of the text). When and where: not stated. The 80% check: always. |
+| `premortem` | What got in the way? | The response: a risk is named without one. |
+| `stamps` | Which steps? | The celebration: always. |
+
 In the walkthrough and setup, Next waits for: one goal, one why, a target text, one named habit. Everything else can be left blank. There is no Skip button (`skipped` stays in the data for older plans).
 
 The walkthrough counts as done when each of its steps is settled, or when the plan already has ticks or check-ins (older plans in use). The bar linking dashboard, deck, check-ins and plan is hidden until then.

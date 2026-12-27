@@ -253,6 +253,114 @@
     opacity: 0.6;
   }
 
+  /* Text that wraps and grows: see GrowingText in ui.tsx. The field and hidden
+     copies of its text share one grid cell, so the tallest sets the height. */
+  .zz-grow {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .zz-grow > .zz-area,
+  .zz-grow > .zz-sizer {
+    grid-area: 1 / 1;
+    min-height: var(--zz-line);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .zz-grow > .zz-area {
+    height: 100%;
+    overflow: hidden;
+    resize: none;
+  }
+
+  .zz-grow-tall > .zz-area {
+    min-height: calc(var(--zz-line) * 2);
+  }
+
+  .zz-grow > .zz-area:focus-visible {
+    --zz-rule: var(--zz-ink);
+    outline: none;
+  }
+
+  .zz-sizer {
+    visibility: hidden;
+    pointer-events: none;
+    padding: 0 0.15rem;
+    font-family: var(--font-zz-hand), 'Comic Sans MS', cursive;
+    font-size: 1.22rem;
+    line-height: var(--zz-line);
+  }
+
+  /* Examples that take turns: see RollingExamples in ui.tsx. */
+  .zz-examples {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .zz-examples:not(.zz-grow) {
+    display: block;
+  }
+
+  .zz-examples ::placeholder {
+    color: transparent;
+  }
+
+  /* Covers the field. What rolls past the edge is cut off. */
+  .zz-example-window {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    font-family: var(--font-zz-hand), 'Comic Sans MS', cursive;
+    font-size: 1.22rem;
+    line-height: var(--zz-line);
+    color: var(--zz-muted);
+    opacity: 0.6;
+  }
+
+  :not(:placeholder-shown) + .zz-example-window {
+    visibility: hidden;
+  }
+
+  .zz-example-window > span {
+    position: absolute;
+    inset: 0;
+    padding: 0 0.15rem;
+    overflow-wrap: anywhere;
+  }
+
+  .zz-line + .zz-example-window > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @keyframes zz-roll-in {
+    from {
+      transform: translateY(-100%);
+    }
+  }
+
+  @keyframes zz-roll-out {
+    to {
+      transform: translateY(100%);
+    }
+  }
+
+  .zz-example-window > .zz-example-in {
+    animation: zz-roll-in 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .zz-example-window > .zz-example-out {
+    animation: zz-roll-out 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
   .zz-select,
   .zz-small-input {
     font: inherit;
@@ -419,7 +527,40 @@
     color: var(--zz-graphite);
   }
 
-  /* ---------- motion: one move, the card coming off the deck ---------- */
+  /* ---------- motion: one question at a time ----------
+     The card stays put. The old question fades out, the new one fades in, and
+     the place to answer follows a moment later. See plan/CardSwap.tsx. */
+
+  @keyframes zz-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes zz-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  .zz-swap .zz-card-head {
+    animation: zz-fade-in 450ms ease-out 200ms backwards;
+  }
+
+  .zz-swap .zz-card-head ~ * {
+    animation: zz-fade-in 450ms ease-out 600ms backwards;
+  }
+
+  /* The copy of the card being left, pinned to the screen. */
+  .zz-leave {
+    position: fixed;
+    z-index: 3; /* over the footer, so a tall card isn't cut in two */
+    margin: 0;
+    pointer-events: none;
+    animation: zz-fade-out 220ms ease-in forwards;
+  }
+
+  /* On the deck page: one move, the card coming off the deck. */
 
   @keyframes zz-deal {
     from {
@@ -437,7 +578,12 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .zz-deal {
+    .zz-deal,
+    .zz-swap .zz-card-head,
+    .zz-swap .zz-card-head ~ *,
+    .zz-example-in,
+    .zz-example-out,
+    .zz-leave {
       animation: none;
     }
 

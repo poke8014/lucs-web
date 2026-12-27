@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { EXAMPLES } from '../lib/examples'
 import type { ZazenPlan } from '../lib/types'
 import { LineField, StringList } from '../ui'
 import type { PlanUpdate } from '../usePlan'
@@ -24,14 +25,14 @@ export default function DeckQuestions({ plan, update }: { plan: ZazenPlan; updat
             label="Value"
             items={deck.values}
             max={6}
-            placeholder="Health first, healthily"
+            placeholder={EXAMPLES.value}
             onChange={(values) => update((p) => ({ ...p, deck: { ...p.deck, values } }))}
           />
         </div>
         <LineField
           label="Your mission, in a line (optional)"
           value={deck.mission}
-          placeholder="Make the people around me braver"
+          placeholder={EXAMPLES.mission}
           onChange={(mission) => update((p) => ({ ...p, deck: { ...p.deck, mission } }))}
         />
         <div className="space-y-2">
@@ -41,7 +42,7 @@ export default function DeckQuestions({ plan, update }: { plan: ZazenPlan; updat
             label="Something you did"
             items={deck.proof}
             max={8}
-            placeholder="Moved cities on my own"
+            placeholder={EXAMPLES.proof}
             onChange={(proof) => update((p) => ({ ...p, deck: { ...p.deck, proof } }))}
           />
         </div>

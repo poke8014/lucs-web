@@ -1,13 +1,14 @@
 'use client'
 
+import { EXAMPLES } from '../../lib/examples'
 import { updateGoal } from '../../lib/plan'
 import { CardHead, LineField, StringList } from '../../ui'
 import type { GoalStepProps } from '../stepTypes'
 
 const WHY_PROMPTS = [
-  { label: 'Why does this matter to you?', placeholder: 'So I stop dreading the end of the month' },
-  { label: 'And why does that matter?', placeholder: 'Money worry leaks into everything else' },
-  { label: 'And underneath that?', placeholder: 'I want to feel free to say yes to things' },
+  { label: 'Why does this matter to you?', placeholder: EXAMPLES.why },
+  { label: 'And why does that matter?', placeholder: EXAMPLES.deeper },
+  { label: 'And underneath that?', placeholder: EXAMPLES.deepest },
 ]
 
 function Moonshot({ text }: { text?: string }) {
@@ -50,14 +51,14 @@ export function WhyStep({ goal, update }: GoalStepProps) {
         <LineField
           label="How do you hope to feel when you get there?"
           value={goal.feeling}
-          placeholder="Calm, and a little proud"
+          placeholder={EXAMPLES.feeling}
           onChange={(v) => update((p) => updateGoal(p, goal.id, { feeling: v }))}
         />
         <LineField
           label="Describe the finish line as if it already happened."
           hint="Present tense, and what it changes for you. Your brain works harder for a result it can picture than for a routine."
           value={goal.endResult}
-          placeholder="I can cover three months of bills, so a surprise expense is just an errand."
+          placeholder={EXAMPLES.picture}
           multiline
           onChange={(v) => update((p) => updateGoal(p, goal.id, { endResult: v }))}
         />
@@ -79,7 +80,7 @@ export function IdentityStep({ goal, update }: GoalStepProps) {
         prefix="I'm someone who"
         items={goal.identity}
         max={3}
-        placeholder="protects their sleep like it matters"
+        placeholder={EXAMPLES.identity}
         onChange={(identity) => update((p) => updateGoal(p, goal.id, { identity }))}
       />
     </>

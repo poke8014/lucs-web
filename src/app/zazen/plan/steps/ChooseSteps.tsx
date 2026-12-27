@@ -14,7 +14,7 @@ import {
 } from '../../lib/plan'
 import { areasTouched, FOCUS_AREA_LIMIT, synergyClusters, synergyDegree } from '../../lib/rules'
 import type { Difficulty, Goal } from '../../lib/types'
-import { CardHead, Choice, joinNames, LineInput, type ChoiceOption } from '../../ui'
+import { CardHead, Choice, joinNames, LineText, type ChoiceOption } from '../../ui'
 import type { StepProps } from '../stepTypes'
 
 const DIFFICULTY: ChoiceOption<Difficulty>[] = [
@@ -73,7 +73,7 @@ export function DifficultyStep({ plan, update, goTo }: StepProps) {
                   Stretch it. What version would make you change one real thing? Rewrite it, then
                   mark it hard.
                 </p>
-                <LineInput
+                <LineText
                   aria-label="Stretched goal"
                   value={g.title}
                   maxLength={140}
@@ -87,7 +87,7 @@ export function DifficultyStep({ plan, update, goTo }: StepProps) {
                   Keep the dream as a moonshot. What is the first milestone toward it you could
                   reach this year? That becomes the goal.
                 </p>
-                <LineInput
+                <LineText
                   aria-label="First milestone this year"
                   value={g.title === g.moonshot ? '' : g.title}
                   placeholder="First milestone this year"
