@@ -87,3 +87,107 @@ Candidates drawn from a year-planning post by Lisa (li.gorbunova on Instagram), 
 | New idea | From | Against the original | Status |
 |---|---|---|---|
 | Making the physical cards and sharing with the group is a separate workflow, entered after the first goal is created. | Luc | **Changes** the 2026-12-24 flow, where the stamp card and handwriting were the last steps of setting up a goal. The original's community activity and group reward stay, but are opt-in. | built |
+
+## 2026-12-28: game techniques
+
+Luc asked for research on addictive game techniques for breaking down goals and for individual and group progress. Findings and sources are in research/gamification-techniques.md (local only). The ideas below came out of it.
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Two rest passes on each stamp card. Crossing one off keeps a missed week alive. | Claude | **Extends** the friction and readjusting questions | idea |
+| Comeback star: the first stamp after a missed week gets a star. | Claude | **Extends** the same, by rewarding the return | idea |
+| Split the ten stamps into two rows of five, with a small moment at stamp 5. | Claude | **Extends** smaller milestones and the 2026-12-24 stamp card | idea |
+| Celebration jar: the group fills it with ideas the person would like, and they draw one when the card is full. | Claude | **Extends** the group reward | idea |
+| The group tries to fill its shared card sooner than last time, instead of ranking people. | Claude | **Extends** the 2026-12-24 group card | idea |
+
+### Making it as addictive as possible
+
+Luc asked for a deeper look at what successful people and programs have already built, so that people get their goals done. Findings are in research/addictive-systems-in-practice.md (local only).
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Make achieving goals as addictive as possible. | Luc | **Extends** the sustainable system of milestones and habits | changed by Luc later the same day: "easy to come back to" leads |
+| Same-day dots: fill in a dot on the paper card right after doing the habit. Enough dots make a kept week, which earns a stamp. | Claude | **Extends** the 2026-12-24 stamp card, whose stamps wait for a hangout | built as a guide for the paper cards, in three sizes (see the end) |
+| Send the group a photo of the dot, and friends react. | Claude | **Extends** the community activity. Adds a chat between the in-person check-ins of 2026-12-24 | idea: needs Luc's decision |
+| A chain of kept weeks that a rest pass can repair. A break starts a new chain beside the old best. | Claude | New. Has to stay within the forgiving tone, so no guilt over a break | idea: needs Luc's decision |
+| Seasons: the group starts together and ends on a show night 6 to 10 weeks later. | Claude | **Extends** planning in person together and sharing milestones | idea |
+| Save one treat (a show, a playlist, a cafe) for the habit only. | Claude | **Extends** making a habit enjoyable, which the app already asks | idea |
+| Try a six-week season with Luc's own group before building any of this. | Claude | New | idea |
+
+### What keeps people going
+
+Luc asked for a wider look: TED talks, Reddit, learning psychology, addictive games, real tasks turned into games, and what makes people stay. Findings are in research/what-keeps-people-going.md (local only).
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| A dot is for trying, and a missed day is an open circle. Nothing is crossed out and no card restarts. | Claude | **Extends** the same-day dots above | partly built: the smallest dot is for showing up. No open circles yet |
+| Rest passes are earned, one per row of five stamps. | Claude | **Changes** the two passes per card suggested earlier today | idea |
+| When a card is full, the person tells the group the journey: where they started, the hardest part, what changed. | Claude | **Extends** sharing a milestone with the group | idea |
+| Write the first step of the next card before the celebration ends. | Claude | **Extends** the 2026-12-24 stamp card | idea |
+| Keep every card, full or not, in the group album. | Claude | **Extends** the 2026-12-24 group photo album | idea |
+| Let the game fade: daily dots on card one, stamps only on card two, helping someone else start by card three. | Claude | New. Aims at a system that lasts without the app | idea |
+| A shared board at hangouts with the group's total, not each person's rank. | Claude | **Extends** the 2026-12-24 group card | idea |
+| Run the trial for 12 weeks, then ask four weeks later if people are still doing it. | Claude | **Changes** the six-week trial suggested earlier today | idea |
+
+### Fun to use, with moves from keynote slides
+
+Luc asked what makes an interface fun to use, and wants some of the transitions keynote speakers use while keeping the page clean and simple. Findings are in research/fun-ux-and-presentation-motion.md (local only).
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Use some keynote-style transitions, and keep the page clean and simple. | Luc | **Extends** the onboarding-like series of questions and the 2026-12-26 transitions | direction |
+| Magic Move: the answer just written rises to the top of the next card, on cards that quote it. | Claude | **Extends** the 2026-12-26 transitions | idea |
+| Shorten the fade between questions from about 1 second to about half a second. | Claude | **Changes** the 2026-12-26 transitions | idea |
+| One empty beat after the why and after the target, without naming what comes next. | Claude | **Extends** the 2026-12-26 transitions | idea |
+| At the end, zoom out from the last card to all the cards spread on the desk. | Claude | **Extends** the 2026-12-24 closing step | idea |
+| Roll through the examples once, then rest, so nothing moves while someone thinks. | Claude | **Changes** the rolling examples already built | built (Luc agreed) |
+| Keep a short fade for people who ask for reduced motion, and skip anything that travels. | Claude | **Changes** the 2026-12-26 transitions | idea |
+
+### What zazen brings
+
+Luc named zazen as the key theme, inspired by *Zen Mind, Beginner's Mind*: you can meditate anywhere and for as long as you like, as long as you are in posture, which makes it easier to begin. Findings, sources and a check of that idea against the book are in research/zazen-practice.md (local only).
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Build the page around zazen, starting with the low barrier of "just take the posture". | Luc | New. **Extends** the sustainable system of small habits | direction |
+| A posture for each habit: a small physical arrival (shoes on, notebook open) that counts as having shown up and earns the dot. | Claude | **Extends** "a dot is for trying" above | partly built: the posture earns the smallest dot. Asking for each habit's own posture is not built |
+| Arrive before the first question: sit up, pen and cards near, one breath. | Claude | New | idea |
+| A short, honest note on where the name comes from. | Claude | New | built, after the start screen |
+| Tell people one question is enough for today, instead of asking for 30 minutes. | Claude | **Extends** the onboarding-like series of questions | built |
+| The deepest why is the direction to come back to; the goal under it can be finished. | Claude | **Extends** the why questions and future identity | idea |
+| On ordinary days show only today's habit. The target returns at check-ins. | Claude | New | idea |
+| After a miss: "Come back to the posture." | Claude | **Same** as the open circle above, with new words | built on the zazen page, not as a nudge |
+| In a slump, first ask "too big, or too far away?" | Claude | **Extends** the friction questions | idea |
+| Stand up and walk before writing the cards by hand. | Claude | New | idea |
+| A closing that mirrors the opening, with thanks to whoever helped. | Claude | New | idea |
+| An optional quiet minute at the start of a hangout. | Claude | **Extends** the in-person check-ins of 2026-12-24 | idea |
+| Every new card starts with the same small first step, even after a great run. | Claude | **Extends** "write the first step of the next card" above | idea |
+| Aim for "easy to come back to" where that and "as addictive as possible" disagree. | Claude | **Changes** Luc's direction from earlier today | decided by Luc: this is the main idea |
+
+### Phases, and planning only
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Phase one is a very polished version that works for one person. | Luc | **Narrows** the community activity to later | decided |
+| Anything where people interact through the website waits for phase two. | Luc | **Changes** when the group sharing and rewards arrive | decided |
+| Help people plan, not track. Nobody should feel they have to return to the site to benefit. | Luc | **Changes** the optional weekly/monthly check-ins, and the ticks and reviews already built | decided; what happens to the built parts is open, see backlog.md |
+
+What this means for the ideas above:
+
+- **Phase two:** sending the group a photo of a dot, if it happens through the site.
+- **Still possible in phase one:** anything done by hand on paper, such as dots, open circles, rest passes and the next card's first step. The site can explain these once and never count them.
+- **In person, outside the site:** seasons, the celebration jar, the shared board and telling the journey. They don't need phase two, but phase one can't depend on them.
+- **No longer fits:** showing only today's habit on ordinary days, since that assumes daily visits.
+- **"As addictive as possible"** now applies to doing the goal, not to visiting the site.
+
+### Start screen, dots by size, and easy to come back to
+
+Luc's answers to the open questions above.
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| The dot's size depends on what someone accomplished in the session. | Luc | **Extends** the same-day dots and the posture idea above | built: small for the posture, medium for the worst-day version, big for all of it. Drawn by hand on the habit card; the site explains the sizes once and never records them ("plan, not track" above) |
+| The main idea is "easy to come back to". | Luc | **Changes** "as addictive as possible". Fits "plan, not track": it is the goal people come back to, not the site | built into the start screen and the zazen page. Now a rule in CONTEXT.md |
+| A click-to-start screen, then one or two sentences on the name fade in, then the first question comes up. | Luc | **Changes** the opening page. The onboarding-like series of questions stays | built |
+| A separate page to find out more about zazen. | Luc | New | built at /zazen/about. It also took in the sample cards and the group explanation from the old opening page |
+| The examples in empty fields stop after one round. | Luc | **Changes** the rolling examples of 2026-12-26 | built |

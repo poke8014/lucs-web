@@ -39,6 +39,10 @@ Scenarios. The first two were checked in a headless browser with a seeded plan; 
 
 🚧 Claude, 2026-12-26, branch `feat/zazen-cards-and-group`. Luc's direction: physical cards and group sharing are a separate workflow, entered after the first goal is created. Built: setting up a goal ends at the plan; "Make your cards" on the plan page starts a run of stamps, celebration, writing and the hangout guide. Checked in a headless browser with one goal and with several.
 
+## Start screen and dots
+
+🚧 Claude, 2026-12-28, branch `feat/zazen-arrive`, stacked on `feat/zazen-cards-and-group`. Luc's direction: a click-to-start screen, a short note on the name that fades in and leads into the first question, a page about zazen, hand-drawn dots sized by what a session achieved, examples that stop after one round, and "easy to come back to" as the main idea. Built and checked in a headless browser: the note moving on by itself, holding for keyboard users and for reduced motion, and a full first goal. The dots are explained on the page for writing the cards and on `/zazen/about`, and are not on the dashboard.
+
 ## Paper cards and stamps
 
 ✅ Live 2026-12-24. Luc's direction: the page is a guide, the cards are handwritten, check-ins happen in person, ten stamps earn a group celebration. Built: one goal asked first, deck-wide questions moved to the deck page, a stamp card step, and a closing step for copying the cards by hand.

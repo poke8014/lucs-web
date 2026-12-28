@@ -12,7 +12,7 @@ Every place this project lives. Keep this table current: it is the checklist for
 
 | What | Where |
 |---|---|
-| Pages | `src/app/zazen/` (`/zazen` dashboard, `/zazen/plan` one-step-per-page planner, `/zazen/deck`, `/zazen/check-in`, `/zazen/look-back`) |
+| Pages | `src/app/zazen/` (`/zazen` start screen, then the dashboard, `/zazen/about` on zazen and the name, `/zazen/plan` one-step-per-page planner, `/zazen/deck`, `/zazen/check-in`, `/zazen/look-back`) |
 | Fonts, metadata and theme for this section | `src/app/zazen/layout.tsx`, `src/app/zazen/zazen.css` |
 | Plan data contract, storage, rules, check-in periods, ticks, deck, calendar export | `src/app/zazen/lib/` (pure logic, unit-tested in `zazen-*.test.ts`) |
 | The stamp card and celebration ideas | `src/app/zazen/lib/stamps.ts`; reasons in [group-rewards.md](group-rewards.md) |
@@ -30,6 +30,9 @@ Every place this project lives. Keep this table current: it is the checklist for
 ## Rules
 
 - **Our own words, always.** The transcripts in `research/` are input, never copy. App text and docs re-express the ideas; linking to the videos is fine, quoting them is not.
+- **Easy to come back to.** This is the main idea, and it leads wherever it and "addictive" disagree. It is the goal people come back to, not the site. Showing up counts at any size, a miss is an invitation to return, and nothing is lost by stopping (Luc, 2026-12-28).
+- **Dots show how far a session got.** Small for taking the posture (shoes on, notebook open), medium for the worst-day version, big for all of it (Luc, 2026-12-28). People draw them by hand on the habit card. The app explains the sizes and never records them.
+- **Zazen is borrowed, not taught.** The page is named after a religious practice. No Buddha figures, enso circles or "find your zen", no health claims, and no quoting Suzuki without checking the book. What we say about it lives on `/zazen/about`.
 - **Forgiving tone.** Misses are information, not failure. No streak-shaming, no guilt language, no red "you failed" states. A miss leads to a smaller step, not a scolding.
 - **No em dashes in visible copy.** Carried over from Tang Therapeutics. En dashes in ranges are fine.
 - **One step at a time.** Until the first goal is set up, show only the current step: no tabs, no list of what is ahead, no links to the dashboard, deck or check-ins. Everything opens up afterwards (Luc, 2026-12-24).
@@ -44,4 +47,4 @@ Every place this project lives. Keep this table current: it is the checklist for
 
 ## Check
 
-After any change: the checks in the [ship](../../.claude/skills/ship/SKILL.md) skill, then open `/zazen` at phone width, run a goal through `/zazen/plan` to the summary, make its cards from there, reload mid-flow to confirm it resumes, and tick a habit on the dashboard.
+After any change: the checks in the [ship](../../.claude/skills/ship/SKILL.md) skill, then open `/zazen` at phone width, run a goal through `/zazen/plan` to the summary, make its cards from there, reload mid-flow to confirm it resumes, and tick a habit on the dashboard. From a cleared browser, press Start and let the note on the name lead into the first question by itself.

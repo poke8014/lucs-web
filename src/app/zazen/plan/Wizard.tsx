@@ -21,7 +21,7 @@ import { activeHabits, fundedGoals, hasAnyProgress, STEP_IDS, updateHabit } from
 import type { Goal, StepId } from '../lib/types'
 import LivingNav from '../LivingNav'
 import { BackupTools } from '../PlanTools'
-import { LoadingCard } from '../ui'
+import { cx, LoadingCard } from '../ui'
 import { usePlan } from '../usePlan'
 import CardSwap from './CardSwap'
 import type { GoalStepProps, StepProps } from './stepTypes'
@@ -66,9 +66,9 @@ export default function Wizard() {
   )
 }
 
-function Frame({ children, header }: { children: ReactNode; header?: ReactNode }) {
+function Frame({ children, header, arriving }: { children: ReactNode; header?: ReactNode; arriving?: boolean }) {
   return (
-    <main className="mx-auto w-full max-w-[52rem] px-4 pt-5 sm:px-6 sm:pt-8">
+    <main className={cx('mx-auto w-full max-w-[52rem] px-4 pt-5 sm:px-6 sm:pt-8', arriving && 'zz-arrive')}>
       {header ?? (
         <div className="mb-5 flex items-baseline justify-between gap-4">
           <Link href="/zazen" className="text-lg font-bold no-underline">
@@ -89,6 +89,8 @@ function WizardInner() {
   const goalParam = params.get('goal')
   const { ready, plan, today, update, replace, startOver } = usePlan()
   const [resumed, setResumed] = useState(false)
+  // Read once: the first URL clean-up below drops it, and a reload shouldn't replay the entrance.
+  const [arriving] = useState(() => params.get('from') === 'start')
   const cardRef = useRef<HTMLDivElement>(null)
   const shownKey = useRef<string | null>(null)
 
@@ -143,11 +145,7 @@ function WizardInner() {
   }, [pageKey])
 
   if (!ready || !plan || !today) {
-    return (
-      <Frame>
-        <LoadingCard />
-      </Frame>
-    )
+    return <Frame arriving={arriving}>{!arriving && <LoadingCard />}</Frame>
   }
 
   function open(id: WizardStepId, goalId?: string, run?: Run, askId?: AskId) {
@@ -241,7 +239,7 @@ function WizardInner() {
 
   return (
     <CardSwap cardKey={pageKey ?? ''} cardRef={cardRef}>
-      <Frame>
+      <Frame arriving={arriving}>
         {mode !== 'edit' && <Progress value={index / steps.length} />}
 
         <div className="zz-stack">

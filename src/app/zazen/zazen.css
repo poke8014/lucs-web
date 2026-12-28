@@ -152,6 +152,29 @@
     transform: rotate(-8deg);
   }
 
+  /* One session on a paper habit card, bigger the more got done: see Dots.tsx. */
+  .zz-dot {
+    flex: 0 0 auto;
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .zz-dot::before {
+    content: '';
+    display: block;
+    height: 100%;
+    background: var(--zz-ink);
+    border-radius: 47% 53% 55% 45% / 54% 46% 54% 46%; /* pressed by hand, not quite round */
+  }
+
+  .zz-dot[data-size='small']::before {
+    transform: scale(0.36);
+  }
+
+  .zz-dot[data-size='medium']::before {
+    transform: scale(0.66);
+  }
+
   /* A smaller card inside a card, e.g. one habit. */
   .zz-subcard {
     border: 1.5px solid var(--zz-rule);
@@ -296,7 +319,7 @@
     line-height: var(--zz-line);
   }
 
-  /* Examples that take turns: see RollingExamples in ui.tsx. */
+  /* Examples shown one after another, once: see RollingExamples in ui.tsx. */
   .zz-examples {
     position: relative;
     width: 100%;
@@ -560,6 +583,49 @@
     animation: zz-fade-out 220ms ease-in forwards;
   }
 
+  /* Before the first question: a start screen, then a word on the name. One
+     thing on an empty desk at a time, then the first card. See Intro.tsx. */
+
+  .zz-screen {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 100dvh;
+    padding: 1.5rem 1.25rem max(2rem, env(safe-area-inset-bottom));
+  }
+
+  .zz-fade-up {
+    animation: zz-fade-in 700ms ease-out backwards;
+  }
+
+  .zz-fade-away {
+    animation: zz-fade-out 350ms ease-in forwards;
+  }
+
+  .zz-note-line {
+    animation: zz-fade-in 1100ms ease-out 250ms backwards;
+  }
+
+  .zz-note-line + .zz-note-line {
+    animation-delay: 1900ms;
+  }
+
+  div.zz-note-line {
+    animation-delay: 3600ms;
+  }
+
+  @keyframes zz-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  .zz-arrive {
+    animation: zz-arrive 600ms ease-out;
+  }
+
   /* On the deck page: one move, the card coming off the deck. */
 
   @keyframes zz-deal {
@@ -579,6 +645,10 @@
 
   @media (prefers-reduced-motion: reduce) {
     .zz-deal,
+    .zz-fade-up,
+    .zz-fade-away,
+    .zz-note-line,
+    .zz-arrive,
     .zz-swap .zz-card-head,
     .zz-swap .zz-card-head ~ *,
     .zz-example-in,

@@ -26,7 +26,8 @@ Build spec for the first usable release: the onboarding planner (M1) and living 
 
 | Route | What it is |
 |---|---|
-| `/zazen` | Intro and start/resume until the first walkthrough is done; the dashboard after |
+| `/zazen` | Start screen until the first walkthrough is done; the dashboard after. Start fades to two sentences on the name, which lead into the first question after 9 seconds or on Continue. Any key press, or a reduced-motion setting, turns the timer off. Someone with a draft gets Continue where you left off and skips the note |
+| `/zazen/about` | What zazen is, what the planner borrows, where it differs, what happens after planning, and links to the real thing. Linked from the start screen, the note and the dashboard |
 | `/zazen/plan` | The planner, one step per page. `?step=<id>` opens a step (during the walkthrough, only one already reached); `&goal=<id>` picks the goal; `&setup=1` runs the per-goal steps in a row; `&paper=1` runs the paper steps |
 | `/zazen/deck` | The card deck: flip through, or print as 3x5 index cards |
 | `/zazen/look-back` | Five optional questions about the year before the plan's. Linked from the summary; until the walkthrough is done it only points back to the planner |
@@ -52,7 +53,7 @@ One step fills the page. Four modes, decided in `src/app/zazen/lib/flow.ts`:
 - **Paper** (since 2026-12-26), for any funded goal with a target and a habit, started from the summary, dashboard or deck: `stamps`, then `cards`, then back to the summary. With several such goals it asks which one first. The deck leaves out the stamp card, and the summary leaves out the links to these two steps, until the run has been used.
 - **Edit**, once the walkthrough is done: any step opened from the summary, with a single Done button back to it. A per-goal step opened without a goal asks which one.
 
-**One question at a time** (since 2026-12-26). In the walkthrough, setup and paper runs, six steps are split into one-question cards (`&ask=<id>` in the URL). The first is always asked; the rest only when the answers leave a gap, judged by word rules in `src/app/zazen/lib/clarity.ts`. Follow-ups can be left blank. Edit mode keeps the full form described in the table below, which is also where the fields the cards skip live: a third why, milestones, amount per session, enjoyment, reward, more habits, more risks, the focus habit.
+**One question at a time** (since 2026-12-26). In the walkthrough, setup and paper runs, six steps are split into one-question cards (`&ask=<id>` in the URL). The first is always asked; the rest only when the answers leave a gap, judged by word rules in `src/app/zazen/lib/clarity.ts`. Follow-ups can be left blank. Examples in an empty field each show once, then the last one stays (since 2026-12-28). Edit mode keeps the full form described in the table below, which is also where the fields the cards skip live: a third why, milestones, amount per session, enjoyment, reward, more habits, more risks, the focus habit.
 
 | Step | First | Follow-up, and when |
 |---|---|---|

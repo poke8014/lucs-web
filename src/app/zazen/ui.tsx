@@ -48,15 +48,17 @@ export function Field({
   )
 }
 
-/** One example, or several that take turns while the field is selected and empty. */
+/** One example, or several that are each shown once while the field is selected and empty. */
 export type Examples = string | readonly string[]
 
 const EXAMPLE_MS = 5000
 
 /**
  * Lays examples over a field and rolls to the next one, downwards, every few
- * seconds while the field has focus. Native placeholder text can't be moved,
- * so it is kept for assistive tech and drawn here instead (zazen.css hides it).
+ * seconds while the field has focus. After one round it rests on the last, so
+ * nothing moves while someone is thinking. Native placeholder text can't be
+ * moved, so it is kept for assistive tech and drawn here instead (zazen.css
+ * hides it).
  *
  * Fields inside one [data-examples-together] roll as a pair when either has
  * focus, so "1500" keeps its "$".
@@ -81,13 +83,19 @@ function RollingExamples({
     if (!own || count < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const pair = own.closest<HTMLElement>('[data-examples-together]')
     const scope = pair ?? own
+    const last = count - 1
+    let shown = 0
     let timer: ReturnType<typeof setInterval> | undefined
     const stop = () => clearInterval(timer)
     const start = () => {
       stop()
+      if (shown >= last) return
       timer = setInterval(() => {
         // A filled field stands still. In a pair it keeps count, unseen, to stay in step.
-        if (pair || own.querySelector(':placeholder-shown')) setTurn((t) => t + 1)
+        if (!pair && !own.querySelector(':placeholder-shown')) return
+        shown += 1
+        setTurn(shown)
+        if (shown >= last) stop()
       }, EXAMPLE_MS)
     }
     scope.addEventListener('focusin', start)
@@ -103,14 +111,14 @@ function RollingExamples({
     }
   }, [count])
 
-  const current = examples[turn % count]
+  const current = examples[turn]
   return (
     <span ref={box} className={cx('zz-examples', className)}>
       {children(current)}
       <span className="zz-example-window" aria-hidden="true">
         {turn > 0 && (
           <span key={turn - 1} className="zz-example-out">
-            {examples[(turn - 1) % count]}
+            {examples[turn - 1]}
           </span>
         )}
         <span key={turn} className={turn > 0 ? 'zz-example-in' : undefined}>

@@ -134,7 +134,13 @@ export default function Dashboard({ plan, today, update, replace, startOver }: P
         )}
       </div>
 
-      <details className="mt-10">
+      <p className="mt-6">
+        <Link href="/zazen/about" className="zz-hint underline">
+          What is zazen?
+        </Link>
+      </p>
+
+      <details className="mt-8">
         <summary className="cursor-pointer font-bold">Backup and start over</summary>
         <div className="mt-3">
           <BackupTools plan={plan} replace={replace} startOver={startOver} />
@@ -221,7 +227,7 @@ function HabitWeek({ habit, plan, today, update }: { habit: Habit; plan: ZazenPl
         <p className="zz-note zz-note-warn">
           {nudge === 'yesterday'
             ? 'Yesterday got away. Today is the day that counts, and the minimum version is enough.'
-            : 'Last week was a zero. This week is the one that counts, and the minimum version is enough.'}
+            : 'Last week went by. This week is the one that counts, and the minimum version is enough.'}
           {habit.minimumVersion && <span className="zz-hand"> {habit.minimumVersion}</span>}
         </p>
       )}
