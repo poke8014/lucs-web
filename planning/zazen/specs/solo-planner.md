@@ -26,8 +26,8 @@ Build spec for the first usable release: the onboarding planner (M1) and living 
 
 | Route | What it is |
 |---|---|
-| `/zazen` | Start screen until the first walkthrough is done; then on to the finished plan at `/zazen/plan?step=summary`. Start fades to two sentences on the name, which lead into the first question after 9 seconds or on Continue. Any key press, or a reduced-motion setting, turns the timer off. Someone with a draft gets Continue where you left off and skips the note |
-| `/zazen/about` | What zazen is, what the planner borrows, where it differs, what happens after planning, and links to the real thing. Linked from the start screen, the note and the summary |
+| `/zazen` | Start screen until the first walkthrough is done; then on to the finished plan at `/zazen/plan?step=summary`. A click anywhere (or Enter or Space) fades to two sentences on the name, and another goes on to the first question. Nothing moves on by itself. A click while the sentences are still fading in shows them all first. Someone with a draft picks up where they left off and skips the note. No links on either screen |
+| `/zazen/about` | What zazen is, what the planner borrows, where it differs, what happens after planning, and links to the real thing. Linked from the summary only, so it waits until a goal is set up |
 | `/zazen/plan` | The planner, one step per page. `?step=<id>` opens a step (during the walkthrough, only one already reached); `&goal=<id>` picks the goal; `&setup=1` runs the per-goal steps in a row; `&paper=1` runs the paper steps |
 | `/zazen/deck` | The card deck: flip through, or print as 3x5 index cards |
 | `/zazen/look-back` | Five optional questions about the year before the plan's. Linked from the summary; until the walkthrough is done it only points back to the planner |

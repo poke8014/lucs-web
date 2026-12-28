@@ -201,3 +201,18 @@ Luc's answers to the open questions above.
 | "Change my plan": say what gets in the way, then make the habit smaller, bigger or different. Nothing is logged. | Claude, agreed by Luc | **Same** as the original's friction questions, without the check-ins around them | built at /zazen/change |
 | Drop the calendar file. | Luc | **Changes** the reminders built on 2026-12-23 | built |
 | The stamp card works for one person. Friends are optional. | Claude, agreed by Luc | **Changes** the 2026-12-24 stamps, which a friend gave | built |
+
+### A quieter start
+
+Luc's feedback after testing the start screen.
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| A slogan people can repeat to explain the site, in zazen terms, about goals in the plural. | Luc | **Same** as the original's breaking down of goals, and **changes** the start screen's "one goal" | built: "Break big goals into breath-sized steps." |
+| "Breath-sized" comes from walking zazen (kinhin), half a step per breath. | Claude | New | built into the slogan and explained at /zazen/about |
+| Nothing under the start line. | Luc | **Changes** "one question is enough for today" above, which is gone from the start screen | built |
+| Click anywhere to start or continue, with no button. | Luc | **Changes** the click-to-start screen above | built; it says "Tap" on touch screens |
+| The note on the name waits for a click. | Luc | **Changes** the note above, which led into the first question by itself | built |
+| The second sentence fades in 0.25 seconds later. | Luc | **Changes** the note above | built |
+| "What is zazen?" is offered only after a goal is set up. | Luc | **Changes** the links on the first two screens | built on the plan page |
+| No link from Zazen to the home page. Each project stands on its own. | Luc | New | built; now a rule in CONTEXT.md |
