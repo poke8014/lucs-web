@@ -7,10 +7,10 @@ import type { ZazenPlan } from './lib/types'
 import { cx } from './ui'
 
 const LINKS = [
-  { href: '/zazen', label: 'This week' },
-  { href: '/zazen/deck', label: 'Deck' },
-  { href: '/zazen/check-in', label: 'Check-ins' },
   { href: '/zazen/plan?step=summary', label: 'Plan' },
+  { href: '/zazen/deck', label: 'Cards' },
+  { href: '/zazen/notebook', label: 'On paper' },
+  { href: '/zazen/change', label: 'Change' },
 ]
 
 /**
@@ -32,8 +32,7 @@ export default function LivingNav({ plan }: { plan: ZazenPlan | null }) {
         )}
       >
         {LINKS.map((l) => {
-          const base = l.href.split('?')[0]
-          const current = base === '/zazen' ? path === '/zazen' : path.startsWith(base)
+          const current = path.startsWith(l.href.split('?')[0])
           return (
             <Link
               key={l.href}

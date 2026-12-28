@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   GOAL_STEPS,
@@ -83,7 +83,6 @@ function Frame({ children, header, arriving }: { children: ReactNode; header?: R
 }
 
 function WizardInner() {
-  const router = useRouter()
   const params = useSearchParams()
   const stepParam = params.get('step')
   const goalParam = params.get('goal')
@@ -128,8 +127,8 @@ function WizardInner() {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setResumed(true)
     }
-    router.replace(stepUrl(current), { scroll: false })
-  }, [ready, plan, stepParam, current, walking, router])
+    window.history.replaceState(null, '', stepUrl(current))
+  }, [ready, plan, stepParam, current, walking])
 
   // Each question is its own page: start at the top, with focus on the new card.
   const pageKey = ready ? `${current}-${goal?.id ?? ''}-${ask ?? ''}` : null
@@ -150,7 +149,9 @@ function WizardInner() {
 
   function open(id: WizardStepId, goalId?: string, run?: Run, askId?: AskId) {
     setResumed(false)
-    router.push(stepUrl(id, goalId, run, askId), { scroll: false })
+    // Not router.push: in a production build it treats every ?step= as the page first
+    // loaded and goes nowhere. useSearchParams follows the history API just the same.
+    window.history.pushState(null, '', stepUrl(id, goalId, run, askId))
   }
 
   /** Links inside a step. A setup run stays a setup run while it is on the same goal. */
@@ -364,7 +365,7 @@ function StepBody({
   }
 }
 
-/** A per-goal step opened without saying which goal, e.g. from a check-in. */
+/** A per-goal step opened without saying which goal. */
 function PickGoal({
   goals,
   onPick,

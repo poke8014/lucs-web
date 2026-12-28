@@ -1,4 +1,4 @@
-// Pure plan operations: factories and the edits the wizard and check-ins make.
+// Pure plan operations: factories and the edits the planner makes.
 // Every function returns a new plan; nothing here touches storage or the DOM.
 
 import { addDays, monthKey, planStartFor, planYearFor } from './dates'
@@ -131,14 +131,6 @@ export function liveHabits(plan: ZazenPlan): HabitRef[] {
   )
 }
 
-export function findHabit(plan: ZazenPlan, habitId: string): HabitRef | null {
-  for (const goal of plan.goals) {
-    const habit = goal.habits.find((h) => h.id === habitId)
-    if (habit) return { goal, habit }
-  }
-  return null
-}
-
 export function completedStepCount(plan: ZazenPlan): number {
   return STEP_IDS.filter((id) => plan.steps[id] === 'done').length
 }
@@ -264,21 +256,6 @@ export function parkUnfunded(plan: ZazenPlan): ZazenPlan {
   }
 }
 
-/** Swap a funded goal out for a parked one (half-year check-in). */
-export function swapGoals(plan: ZazenPlan, outId: string, inId: string): ZazenPlan {
-  const out = plan.goals.find((g) => g.id === outId)
-  if (!out || out.status !== 'funded') return plan
-  const rank = out.rank
-  return {
-    ...plan,
-    goals: plan.goals.map((g) => {
-      if (g.id === outId) return { ...g, status: 'parked', rank: undefined }
-      if (g.id === inId) return { ...g, status: 'funded', rank }
-      return g
-    }),
-  }
-}
-
 // ---------- habit changes ----------
 
 /**
@@ -309,6 +286,31 @@ export function resizeHabit(
     out = updateGoal(out, goalId, { target: rescaleTarget(goal.target, habit, next) })
   }
   return out
+}
+
+/** Retire a habit and put a new one in its place, keeping the trail. */
+export function replaceHabit(
+  plan: ZazenPlan,
+  goalId: string,
+  habitId: string,
+  action: string,
+  now: Timestamp,
+): ZazenPlan {
+  const goal = plan.goals.find((g) => g.id === goalId)
+  const old = goal?.habits.find((h) => h.id === habitId)
+  if (!goal || !old || !action.trim()) return plan
+  const fresh: Habit = {
+    ...newHabit(action.trim()),
+    perWeek: old.perWeek,
+    focusMonth: old.focusMonth,
+    history: [{ at: now, kind: 'replace', from: describeHabit(old), to: action.trim() }],
+  }
+  return updateGoal(plan, goalId, {
+    habits: [
+      ...goal.habits.map((h) => (h.id === habitId ? { ...h, retiredAt: now, focusMonth: undefined } : h)),
+      fresh,
+    ],
+  })
 }
 
 /** The month a new focus habit is for: this month, or the plan's first month if it hasn't started. */

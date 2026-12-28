@@ -6,21 +6,12 @@ import type {
   FrictionCause,
   Goal,
   Habit,
-  HabitReview,
   Target,
   WheelSnapshot,
-  ZazenPlan,
 } from './types'
 
 /** The 80% check: commit only to what you're at least this sure of. */
 export const CONFIDENCE_LINE = 80
-/** Shrink when the hit rate over the last few weekly reviews drops below this. */
-export const STRUGGLE_HIT_RATE = 0.6
-/** How many recent weekly reviews the hit rate looks at. */
-export const HIT_RATE_WINDOW = 3
-/** Grow after this many weeks in a row at or above plan, the last one easy. */
-export const EASY_STREAK_WEEKS = 3
-
 // ---------- habit size ----------
 
 /** Sessions a week times the per-session amount (1 when there is no amount). */
@@ -165,51 +156,6 @@ export function confidenceVerdict(confidence: number | undefined): ConfidenceVer
   return confidence >= CONFIDENCE_LINE ? 'ok' : 'shrink'
 }
 
-// ---------- weekly reviews ----------
-
-/** This habit's weekly reviews, oldest first. */
-export function reviewsFor(plan: ZazenPlan, habitId: string): HabitReview[] {
-  return plan.checkIns
-    .filter((c) => c.type === 'weekly' && c.habits)
-    .sort((a, b) => a.period.localeCompare(b.period))
-    .flatMap((c) => c.habits!.filter((r) => r.habitId === habitId))
-}
-
-/** Share of planned sessions done over the last few reviews; null with none. */
-export function hitRate(reviews: HabitReview[], window = HIT_RATE_WINDOW): number | null {
-  const recent = reviews.slice(-window)
-  const planned = recent.reduce((s, r) => s + r.planned, 0)
-  if (planned === 0) return null
-  const done = recent.reduce((s, r) => s + Math.min(r.done, r.planned), 0)
-  return done / planned
-}
-
-/** Missing once is noise. The last two reviewed weeks both at zero is a pattern. */
-export function missedTwice(reviews: HabitReview[]): boolean {
-  if (reviews.length < 2) return false
-  return reviews.slice(-2).every((r) => r.done === 0)
-}
-
-export type Adjustment = 'shrink' | 'hold' | 'grow'
-
-/** What to offer for a habit, given its reviews (oldest first, newest included). */
-export function adjustmentSuggestion(reviews: HabitReview[]): Adjustment {
-  if (reviews.length === 0) return 'hold'
-  if (missedTwice(reviews)) return 'shrink'
-  const recent = reviews.slice(-HIT_RATE_WINDOW)
-  const rate = hitRate(recent)
-  if (recent.length >= 2 && rate !== null && rate < STRUGGLE_HIT_RATE) return 'shrink'
-  const streak = reviews.slice(-EASY_STREAK_WEEKS)
-  if (
-    streak.length === EASY_STREAK_WEEKS &&
-    streak.every((r) => r.done >= r.planned) &&
-    streak[streak.length - 1].felt === 'easy'
-  ) {
-    return 'grow'
-  }
-  return 'hold'
-}
-
 // ---------- friction ----------
 
 export interface FrictionInfo {
@@ -255,7 +201,7 @@ export const FRICTION: Record<FrictionCause, FrictionInfo> = {
   too_big: {
     label: 'Felt too big',
     fixes: [
-      'Take a smaller version below and rate it again.',
+      'Take a smaller version below.',
       'Start with a first step that takes two minutes.',
     ],
     offerShrink: true,
@@ -271,8 +217,8 @@ export const FRICTION: Record<FrictionCause, FrictionInfo> = {
   lost_why: {
     label: 'Lost the why',
     fixes: [
-      "Reread this goal's why card in your deck.",
-      'Ask whether this habit still serves the goal. If not, replace it at the monthly check-in.',
+      "Reread this goal's why card.",
+      'Ask whether this habit still serves the goal. If not, replace it below.',
     ],
     offerShrink: false,
   },

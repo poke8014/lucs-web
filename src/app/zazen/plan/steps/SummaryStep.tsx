@@ -6,7 +6,6 @@ import { cardsWritten, GOAL_STEPS, isGoalSetUp, PAPER_STEPS, PLAN_STEPS } from '
 import { activeHabits, fundedGoals, parkedGoals } from '../../lib/plan'
 import { describeHabit, formatAmount } from '../../lib/rules'
 import type { Goal, StepId } from '../../lib/types'
-import { CheckInSchedule } from '../../PlanTools'
 import { CardHead } from '../../ui'
 import type { StepProps } from '../stepTypes'
 
@@ -118,7 +117,7 @@ interface SummaryProps extends StepProps {
   onPaper: () => void
 }
 
-export function SummaryStep({ plan, update, goTo, onSetUp, onPaper }: SummaryProps) {
+export function SummaryStep({ plan, goTo, onSetUp, onPaper }: SummaryProps) {
   const funded = fundedGoals(plan)
   const shelf = parkedGoals(plan)
   const lookedBack = Object.values(plan.lookBack ?? {}).some((a) => a?.trim())
@@ -128,9 +127,9 @@ export function SummaryStep({ plan, update, goTo, onSetUp, onPaper }: SummaryPro
     funded.length === 0
       ? 'Nothing is funded yet. Pick the goals to put your energy into.'
       : ready === funded.length
-        ? 'Here is what you funded and how you will work on it each week. Everything stays editable.'
+        ? 'This is the whole plan. Put it on paper, and you will not need this page to follow it.'
         : ready > 0
-          ? `${ready} of ${funded.length} goals ready to live with. Start with ${ready === 1 ? 'that one' : 'those'} today, or set up the next while you are here.`
+          ? `${ready} of ${funded.length} goals ready. Start with ${ready === 1 ? 'that one' : 'those'}, or set up the next while you are here.`
           : 'Your goals are funded. Set one up to get started.'
   return (
     <>
@@ -159,24 +158,26 @@ export function SummaryStep({ plan, update, goTo, onSetUp, onPaper }: SummaryPro
       {ready > 0 && (
         <>
           <div className="mt-6 flex flex-wrap gap-2">
-            <Link href="/zazen" className="zz-btn zz-btn-primary">
-              Go to this week
-            </Link>
+            <button type="button" className="zz-btn zz-btn-primary" onClick={onPaper}>
+              {written ? 'Make more cards' : 'Make your cards'}
+            </button>
             <Link href="/zazen/deck" className="zz-btn">
-              Open your deck
+              Print it as cards
+            </Link>
+            <Link href="/zazen/change" className="zz-btn">
+              Change my plan
             </Link>
           </div>
 
           <section className="mt-8 space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
-            <h2 className="zz-label text-lg">Put it on paper and share it</h2>
+            <h2 className="zz-label text-lg">Keep it going on paper</h2>
             <p className="zz-hint">
-              {written
-                ? 'Write cards for another goal, or start a fresh stamp card.'
-                : 'Copy your goal onto index cards by hand, with a stamp card your friends fill in when you meet. Bring a pen and a few blank cards, today or another day.'}
+              One notebook page and a dot for each session is enough to follow your plan. Nothing to
+              log here.
             </p>
-            <button type="button" className="zz-btn" onClick={onPaper}>
-              {written ? 'Make more cards' : 'Make your cards'}
-            </button>
+            <Link href="/zazen/notebook" className="zz-btn">
+              Set up a notebook page
+            </Link>
           </section>
         </>
       )}
@@ -228,10 +229,11 @@ export function SummaryStep({ plan, update, goTo, onSetUp, onPaper }: SummaryPro
         <StepLinks steps={PLAN_STEPS} label="Change the whole plan" onOpen={(id) => goTo(id)} />
       </section>
 
-      <section className="mt-8 space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
-        <h2 className="zz-label text-lg">Check-ins</h2>
-        <CheckInSchedule plan={plan} update={update} />
-      </section>
+      <p className="mt-8">
+        <Link href="/zazen/about" className="zz-hint underline">
+          What is zazen?
+        </Link>
+      </p>
     </>
   )
 }

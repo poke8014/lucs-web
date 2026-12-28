@@ -2,7 +2,25 @@
 
 Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog: 🚧 in progress (name the owner), 📋 up next, 🧊 icebox, ❓ blocked or open, ✅ done (with date).
 
-**Current state (2026-12-24):** Live at `/zazen`, linked from the landing page: M1 and M2, the one-step flow, and the paper cards with stamps. The M2 scenarios below that need a person are still open. M3 needs a go-ahead.
+**Current state (2026-12-28):** Live at `/zazen`: the solo planner, the one-step flow and the paper cards. Tracking has been removed on `feat/zazen-plan-only`, waiting for review. M3 and M4 are phase two.
+
+## Phase one: plan, not track
+
+🚧 Claude, 2026-12-28, branch `feat/zazen-plan-only`, stacked on `feat/zazen-arrive`. Luc's direction: phase one is a very polished planner for one person, and it only plans. The full rule is in [CONTEXT.md](CONTEXT.md), under Phases. Luc agreed to all five changes:
+
+| Before | Now |
+|---|---|
+| Dashboard with daily ticks and a missed-day nudge | Gone. `/zazen` opens the finished plan |
+| Four on-screen check-ins | Gone. "Change my plan" asks what gets in the way and offers a smaller, bigger or different habit, without logging anything. Old links redirect there |
+| Calendar file | Dropped |
+| Dots | By hand only. `/zazen/notebook` shows how to set up a page |
+| Stamp card that needs a friend | Works alone; friends are optional |
+
+Ticks and reviews already saved in a browser are kept in the stored plan, just not shown.
+
+Also fixed there: in a production build, every button that opened a step from the plan page did nothing (the Next.js router kept the first `?step=` it loaded). It was live on lucttang.dev on 2026-12-28 and doesn't show up in `npm run dev`. The planner now uses the history API.
+
+📋 Phase two, with groups: decide whether dots are recorded on the site, so a group can see each other's progress.
 
 ## M1: the onboarding planner
 
@@ -12,10 +30,7 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 
 ✅ Live 2026-12-23. Dashboard with daily ticks and the never-miss-twice nudge, the card deck with print layout, and the four check-ins with friction diagnosis and shrink/grow suggestions. JSON backup and restore.
 
-Scenarios. The first two were checked in a headless browser with a seeded plan; the rest need a person:
-- Two weekly reviews in a row with zero sessions for a habit: the second offers the friction picker and shrink options.
-- Three weekly reviews at or above plan, the last marked easy: grow options appear.
-- The downloaded .ics imports into Apple Calendar as four recurring events.
+The dashboard, ticks and check-ins were removed on 2026-12-28 (see above). Scenarios that still need a person:
 - Print preview of `/zazen/deck` lays out 3x5 cards.
 - Export, clear site data, import: the plan comes back intact.
 
@@ -47,19 +62,18 @@ Scenarios. The first two were checked in a headless browser with a seeded plan; 
 
 ✅ Live 2026-12-24. Luc's direction: the page is a guide, the cards are handwritten, check-ins happen in person, ten stamps earn a group celebration. Built: one goal asked first, deck-wide questions moved to the deck page, a stamp card step, and a closing step for copying the cards by hand.
 
-📋 Still built around solo, on-screen check-ins: the dashboard ticks, `/zazen/check-in` and the calendar file. Decide whether they stay as an optional extra, shrink, or become a guide the group reads at a hangout.
 📋 Try it once with a real group: does ten stamps land at a good time, and who brings the stamp?
 
-## M3: group research
+## M3: group research (phase two)
 
-📋 Needs Luc's go-ahead and a pick of method (the deep-research skill, multi-agent and costlier, or a focused web pass). Output: `group-design.md` in this folder, with decisions for M4. Questions, with leads still to verify:
+🧊 After phase one. Needs Luc's go-ahead and a pick of method (the deep-research skill, multi-agent and costlier, or a focused web pass). Output: `group-design.md` in this folder, with decisions for M4. Questions, with leads still to verify:
 
 1. **Effort equivalence.** How does a group agree that goals are equal in effort? Lead: planning-poker-style relative estimation with a simultaneous reveal so nobody anchors; judge effort as how much change a goal forces, not how big the outcome is.
 2. **Share plans or progress?** Leads: Gollwitzer et al. 2009, "When intentions go public" (announcing identity goals can feel like progress and reduce effort); Harkin et al. 2016 meta-analysis (monitoring helps more when reported or recorded); Matthews' weekly-progress-to-a-friend study (weak, not peer reviewed). Likely implication: share milestones reached, not intentions.
 3. **What kind of reward?** ✅ First pass 2026-12-24: [group-rewards.md](group-rewards.md). Original lead: Deci, Koestner and Ryan 1999 (expected tangible rewards can undercut intrinsic motivation; recognition does not). This is in tension with "the group rewards the member", so the answer shapes the design. Also: commitment contracts, temptation bundling.
 4. **Group size, cadence, meetup format**, and group norms for misses.
 
-## M4: group space
+## M4: group space (phase two)
 
 🧊 After M3. Needs Luc to create a Supabase project and add its env vars in Vercel. The repo's first Supabase wiring: magic-link sign-in, invite-only groups, row-level security so members read only their group's shared rows. Sketch of tables: `profiles`, `groups`, `group_members`, `invites`, `shared_goals`, `effort_votes`, `meetings`, `milestone_shares`, `rewards`. Meetup "table mode" (each member presents a goal card, everyone votes effort at once, the group adjusts until goals are equivalent). Milestone shares queue for the next meetup's agenda; the organizer marks rewards given. One-time move of the local plan into the account. Gets its own spec after M3, and a HANDOFF invariant for the privacy contract.
 

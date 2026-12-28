@@ -1,11 +1,6 @@
-import type { Metadata } from 'next'
-import CheckInView from './CheckInView'
+import { redirect } from 'next/navigation'
 
-export const metadata: Metadata = {
-  title: 'Check-ins | Zazen',
-  description: 'Weekly, monthly, quarterly and half-year reviews that shrink what slips and grow what is easy.',
-}
-
+/** The check-ins are gone, but calendar files saved before 2026-12-28 still link here. */
 export default function CheckInPage() {
-  return <CheckInView />
+  redirect('/zazen/change')
 }

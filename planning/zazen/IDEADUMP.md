@@ -170,7 +170,7 @@ Luc named zazen as the key theme, inspired by *Zen Mind, Beginner's Mind*: you c
 |---|---|---|---|
 | Phase one is a very polished version that works for one person. | Luc | **Narrows** the community activity to later | decided |
 | Anything where people interact through the website waits for phase two. | Luc | **Changes** when the group sharing and rewards arrive | decided |
-| Help people plan, not track. Nobody should feel they have to return to the site to benefit. | Luc | **Changes** the optional weekly/monthly check-ins, and the ticks and reviews already built | decided; what happens to the built parts is open, see backlog.md |
+| Help people plan, not track. Nobody should feel they have to return to the site to benefit. | Luc | **Changes** the optional weekly/monthly check-ins, and the ticks and reviews already built | built: ticks, check-ins and the calendar file are gone, see backlog.md |
 
 What this means for the ideas above:
 
@@ -191,3 +191,13 @@ Luc's answers to the open questions above.
 | A click-to-start screen, then one or two sentences on the name fade in, then the first question comes up. | Luc | **Changes** the opening page. The onboarding-like series of questions stays | built |
 | A separate page to find out more about zazen. | Luc | New | built at /zazen/about. It also took in the sample cards and the group explanation from the old opening page |
 | The examples in empty fields stop after one round. | Luc | **Changes** the rolling examples of 2026-12-26 | built |
+
+### Not everything has to be digital
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| The dot system is an information page. People set it up themselves in a notebook. | Luc | **Extends** the dots by size above | built at /zazen/notebook |
+| Recording dots on the site waits for phase two, where progress between people in a group matters more. | Luc | **Extends** the community activity | phase two |
+| "Change my plan": say what gets in the way, then make the habit smaller, bigger or different. Nothing is logged. | Claude, agreed by Luc | **Same** as the original's friction questions, without the check-ins around them | built at /zazen/change |
+| Drop the calendar file. | Luc | **Changes** the reminders built on 2026-12-23 | built |
+| The stamp card works for one person. Friends are optional. | Claude, agreed by Luc | **Changes** the 2026-12-24 stamps, which a friend gave | built |

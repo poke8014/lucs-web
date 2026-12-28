@@ -255,7 +255,7 @@ export default function AskCard(props: AskProps) {
         <Question
           subject={goal.title}
           title="How would you like to celebrate a full card?"
-          lede="A first idea is enough. Settle it with your group when you meet."
+          lede="A first idea is enough. On your own or with others."
           value={goal.celebration}
           placeholder={EXAMPLES.celebration}
           onChange={(celebration) => set({ celebration })}
@@ -297,7 +297,7 @@ function DateQuestion({
       <CardHead
         subject={subject}
         title={<label htmlFor={id}>Which day is that, exactly?</label>}
-        lede="You mentioned a date. Your check-ins count toward this one."
+        lede="You mentioned a date. The plan counts toward this one."
       />
       <input
         id={id}

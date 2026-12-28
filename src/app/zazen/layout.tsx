@@ -19,7 +19,7 @@ const hand = Kalam({
 export const metadata: Metadata = {
   title: 'Zazen | Plan your year on a few cards',
   description:
-    'Guided questions to find out why a goal matters and break it into small steps. Write them on real index cards, collect stamps from friends, and celebrate together at ten.',
+    'Guided questions to find out why a goal matters and break it into small steps. Write the plan on paper, and follow it without coming back.',
 }
 
 export default function ZazenLayout({ children }: { children: React.ReactNode }) {

@@ -1,6 +1,6 @@
 // The order the planner asks things in, and what is open to whom. Pure logic.
 // First walkthrough: one step at a time, taking a single goal from an idea to
-// a weekly plan. Putting it on paper and sharing it with friends is a second,
+// a weekly plan. Putting it on paper is a second,
 // separate run, started from the plan page. So is everything that looks wider
 // (the life check, more goals, how they connect, what to fund).
 
@@ -17,7 +17,7 @@ export const GOAL_STEPS: StepId[] = [
   'premortem',
 ]
 
-/** Putting one planned goal on paper and sharing it with friends, in order. Optional, any time after the walkthrough. */
+/** Putting one planned goal on paper, in order. Optional, any time after the walkthrough. */
 export const PAPER_STEPS: StepId[] = ['stamps', 'cards']
 
 /** Steps that look at the whole plan, in order. The opening question is only for the walkthrough: `goals` covers it after. */

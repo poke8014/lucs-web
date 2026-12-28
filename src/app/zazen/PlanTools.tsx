@@ -1,77 +1,10 @@
 'use client'
 
-import { useId, useRef, useState } from 'react'
-import { WEEKDAY_NAMES } from './lib/dates'
-import { buildIcs } from './lib/ics'
+import { useRef, useState } from 'react'
 import { emptyPlan } from './lib/plan'
 import { exportPlanJson, IMPORT_ERRORS, importPlanJson } from './lib/storage'
 import type { ZazenPlan } from './lib/types'
 import { downloadText } from './download'
-import type { PlanUpdate } from './usePlan'
-
-/** Review day and time, plus the calendar file for all four check-ins. */
-export function CheckInSchedule({ plan, update }: { plan: ZazenPlan; update: PlanUpdate }) {
-  const ids = useId()
-  const download = () =>
-    downloadText(
-      'zazen-check-ins.ics',
-      buildIcs({
-        startDate: plan.startDate,
-        settings: plan.settings,
-        origin: window.location.origin,
-        now: new Date().toISOString(),
-      }),
-      'text/calendar',
-    )
-  return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-end gap-4">
-        <div className="space-y-1">
-          <label className="zz-label" htmlFor={`${ids}-day`}>
-            Weekly review on
-          </label>
-          <select
-            id={`${ids}-day`}
-            className="zz-select"
-            value={plan.settings.reviewDay}
-            onChange={(e) =>
-              update((p) => ({ ...p, settings: { ...p.settings, reviewDay: Number(e.target.value) } }))
-            }
-          >
-            {WEEKDAY_NAMES.map((d, i) => (
-              <option key={d} value={i}>
-                {d}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="space-y-1">
-          <label className="zz-label" htmlFor={`${ids}-time`}>
-            At
-          </label>
-          <input
-            id={`${ids}-time`}
-            type="time"
-            className="zz-small-input"
-            value={plan.settings.reviewTime}
-            onChange={(e) =>
-              e.target.value &&
-              update((p) => ({ ...p, settings: { ...p.settings, reviewTime: e.target.value } }))
-            }
-          />
-        </div>
-      </div>
-      <p className="zz-hint">
-        The calendar file adds four repeating events: a 15-minute review every{' '}
-        {WEEKDAY_NAMES[plan.settings.reviewDay]}, then a check-in on the last day of each month,
-        each quarter, and each half of the year. Each one links back here.
-      </p>
-      <button type="button" className="zz-btn" onClick={download}>
-        Add check-ins to your calendar
-      </button>
-    </div>
-  )
-}
 
 /** Backup, restore and start over. The plan lives only in this browser. */
 export function BackupTools({

@@ -1,0 +1,215 @@
+'use client'
+
+import Link from 'next/link'
+import { useState } from 'react'
+import { liveHabits, replaceHabit, resizeHabit, type HabitRef } from '../lib/plan'
+import { describeHabit, FRICTION, FRICTION_CAUSES, growOptions, shrinkOptions, type SizeOption } from '../lib/rules'
+import type { FrictionCause } from '../lib/types'
+import LivingNav from '../LivingNav'
+import SizeOptions from '../SizeOptions'
+import { Choice, LineInput, LoadingCard } from '../ui'
+import { usePlan, type PlanUpdate } from '../usePlan'
+
+type Reason = FrictionCause | 'too_easy'
+
+const REASONS: { value: Reason; label: string }[] = [
+  ...FRICTION_CAUSES.map((value) => ({ value, label: FRICTION[value].label })),
+  { value: 'too_easy', label: 'It is too easy now' },
+]
+
+/** For when a plan stops fitting. Asks what is wrong now; keeps no record of how things went. */
+export default function ChangeView() {
+  const { ready, plan, update } = usePlan()
+  const [picked, setPicked] = useState<string>()
+  const [changed, setChanged] = useState<string | null>(null)
+  const habits = plan ? liveHabits(plan).filter(({ habit }) => habit.action.trim()) : []
+  const current = habits.length === 1 ? habits[0] : habits.find(({ habit }) => habit.id === picked)
+
+  return (
+    <main className="mx-auto w-full max-w-[52rem] px-4 pb-16 pt-5 sm:px-6 sm:pt-8">
+      <LivingNav plan={plan} />
+      {!ready || !plan ? (
+        <LoadingCard />
+      ) : (
+        <div className="zz-card">
+          <header className="zz-card-head">
+            <h1 className="zz-title">Change my plan</h1>
+            <p className="zz-lede">
+              If something keeps slipping, the plan needs to change, not you. Come here only when you
+              want to.
+            </p>
+          </header>
+
+          <div className="space-y-8">
+          {habits.length === 0 ? (
+            <div className="space-y-3">
+              <p>There is no weekly habit to change yet.</p>
+              <Link href="/zazen/plan" className="zz-btn zz-btn-primary">
+                Go to your plan
+              </Link>
+            </div>
+          ) : changed ? (
+            <div className="space-y-4" role="status">
+              <p className="zz-note zz-note-ok">
+                Changed to: <span className="zz-hand">{changed}</span>
+              </p>
+              <p>Write the new version on your paper card, and carry on from there.</p>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/zazen/plan?step=summary" className="zz-btn zz-btn-primary">
+                  See your plan
+                </Link>
+                <button
+                  type="button"
+                  className="zz-btn"
+                  onClick={() => {
+                    setChanged(null)
+                    setPicked(undefined)
+                  }}
+                >
+                  Change something else
+                </button>
+              </div>
+            </div>
+          ) : (
+            <>
+              {habits.length > 1 && (
+                <section className="space-y-3">
+                  <h2 className="zz-label text-lg">Which habit?</h2>
+                  <Choice
+                    label="Which habit?"
+                    options={habits.map(({ goal, habit }) => ({
+                      value: habit.id,
+                      label: describeHabit(habit),
+                      hint: goal.title,
+                    }))}
+                    value={picked}
+                    onChange={setPicked}
+                    stacked
+                  />
+                </section>
+              )}
+              {current && <HabitChange key={current.habit.id} {...current} update={update} onChanged={setChanged} />}
+            </>
+          )}
+
+          {habits.length > 0 && !changed && (
+            <p className="zz-hint border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
+              Is it the goal or the target that changed? Edit any part of it from{' '}
+              <Link href="/zazen/plan?step=summary" className="underline">
+                your plan
+              </Link>
+              .
+            </p>
+          )}
+          </div>
+        </div>
+      )}
+    </main>
+  )
+}
+
+function HabitChange({
+  goal,
+  habit,
+  update,
+  onChanged,
+}: HabitRef & { update: PlanUpdate; onChanged: (to: string) => void }) {
+  const [reason, setReason] = useState<Reason>()
+  const [replacement, setReplacement] = useState('')
+  const friction = reason && reason !== 'too_easy' ? FRICTION[reason] : null
+
+  const resize = (o: SizeOption, kind: 'shrink' | 'grow') => {
+    const now = new Date().toISOString()
+    update((p) => resizeHabit(p, goal.id, habit.id, o.patch, kind, now, reason))
+    onChanged(describeHabit({ ...habit, ...o.patch }))
+  }
+
+  return (
+    <>
+      <section className="space-y-3">
+        <div>
+          <p className="zz-hand text-xl leading-snug">{describeHabit(habit)}</p>
+          <p className="zz-hint">For {goal.title}</p>
+        </div>
+        <h2 className="zz-label text-lg">What gets in the way?</h2>
+        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="What gets in the way?">
+          {REASONS.map((r) => (
+            <button
+              key={r.value}
+              type="button"
+              role="radio"
+              aria-checked={reason === r.value}
+              className="zz-chip"
+              onClick={() => setReason(r.value)}
+            >
+              {r.label}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {friction && (
+        <section className="space-y-4">
+          <h2 className="zz-label text-lg">What might help</h2>
+          <ul className="zz-note list-none space-y-1">
+            {friction.fixes.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+          {friction.offerShrink && (
+            <div className="space-y-2">
+              <p className="zz-label">Make it smaller</p>
+              <SizeOptions
+                options={shrinkOptions(habit)}
+                empty="It is already as small as it goes. Try a different time or place instead."
+                onPick={(o) => resize(o, 'shrink')}
+              />
+            </div>
+          )}
+          <Link href={`/zazen/plan?step=habits&goal=${goal.id}`} className="zz-btn">
+            Edit when, where or how often
+          </Link>
+        </section>
+      )}
+
+      {reason === 'too_easy' && (
+        <section className="space-y-2">
+          <h2 className="zz-label text-lg">Make it a little bigger</h2>
+          {growOptions(habit).length === 0 && (
+            <p className="zz-hint">You already do this every day. A harder version may be a new habit.</p>
+          )}
+          <SizeOptions options={growOptions(habit)} onPick={(o) => resize(o, 'grow')} />
+        </section>
+      )}
+
+      {reason && (
+        <form
+          className="space-y-2"
+          onSubmit={(e) => {
+            e.preventDefault()
+            const action = replacement.trim()
+            if (!action) return
+            const now = new Date().toISOString()
+            update((p) => replaceHabit(p, goal.id, habit.id, action, now))
+            onChanged(action)
+          }}
+        >
+          <label className="zz-label block" htmlFor="zz-replacement">
+            Or swap it for a different habit
+          </label>
+          <div className="flex items-end gap-2">
+            <LineInput
+              id="zz-replacement"
+              value={replacement}
+              placeholder="Something you would rather do"
+              onChange={(e) => setReplacement(e.target.value)}
+            />
+            <button type="submit" className="zz-btn zz-btn-small" disabled={!replacement.trim()}>
+              Swap
+            </button>
+          </div>
+        </form>
+      )}
+    </>
+  )
+}

@@ -73,7 +73,7 @@ export default function LookBackView() {
               />
               <LineField
                 label={`If ${year} were a movie, what would it be called?`}
-                hint="A good one to share at your next hangout."
+                hint="A good one to tell a friend."
                 placeholder="The Year of Cardboard Boxes"
                 {...field('movie')}
               />

@@ -16,7 +16,7 @@ The order and pacing of the flow, as opposed to its questions, borrow from [The 
 |---|---|
 | Onboarding should end at the first moment of value, not as fast as possible | The first walkthrough takes one goal all the way to a weekly plan. Paper cards, other goals and the life check come after |
 | Split a long process into chunks and show how far along people are | One step per page and a progress bar. The bar names nothing, because Luc wants steps ahead kept out of sight (2026-12-24) |
-| Bring features in when they are needed | Deck, check-ins, dashboard and the list of steps appear only after the first goal is set up |
+| Bring features in when they are needed | The deck, the other pages and the list of steps appear only after the first goal is set up |
 | Keep the friction that matters, and don't offer to skip what people must do | No Skip button. One goal, one why, a target and one habit are required; the rest can be left blank |
 | Set expectations for how the product fits into life | The start screen says one question is enough for today. `/zazen/about` says what happens after planning |
 
@@ -46,35 +46,37 @@ The planner has four chapters plus a summary, and a separate Paper run for the h
 | Gather | Goals | Write every goal down, no filtering yet. The lowest-rated areas are offered as prompts. | Ira, Sandeep |
 | Choose | Difficulty | Easy (nothing has to change), hard (something has to change) or out of reach (depends on others or needs more than a year). Easy goals get stretched until they force one change. Out-of-reach goals become a moonshot, and the step asks for the first milestone that could land this year. | Sandeep |
 | Choose | Synergy | For each goal: which other goals would it make easier? Goals that feed each other show up as clusters, and two goals that are really one push can be merged. | Ira (life areas are connected) |
-| Choose | Prioritize | Fund 3 to 5 goals, the way a board funds only its top priorities. The rest are parked, not deleted, and can be swapped in at a check-in. Shows how many life areas the funded set touches. | Sandeep, Ira |
+| Choose | Prioritize | Fund 3 to 5 goals, the way a board funds only its top priorities. The rest are parked, not deleted, and can be swapped in any time. Shows how many life areas the funded set touches. | Sandeep, Ira |
 | Why | Why | Why does this matter, then why does *that* matter, up to three levels, to get from the means to the meaning. How you hope to feel. The finish line described in the present tense. | Sandeep, Ira |
 | Why | Future self | Picture the person who already lives this goal: what they do, and how they treat the things you already do. Captured as "I'm someone who..." statements. Values, an optional mission line and proof (things you once doubted you could do, and did) are asked on the deck page, not here. | Lefie |
 | Build | 90-day target | A measurable target about 90 days out, plus milestones for the rest of the year. | Ira, Sandeep |
 | Build | Weekly habits | Only actions fully in your control: what, how much, how many times a week, the cue, a way to make it enjoyable, a reward to earn. Then the 80% check: looking at your calendar, budget and energy, how sure are you? Below 80%, the step offers smaller versions and rescales the target to match. | Ira, Sandeep |
 | Build | Worst day | For each habit, the smallest version that still counts on a terrible day, decided now while rested. | Sandeep, Ira |
 | Build | Pre-mortem | Imagine the target date has passed and the goal fell apart. List why. Each reason gets an if-then rule. The biggest risk becomes this month's focus habit, practiced for 30 days. | Sandeep |
-| Paper | Stamp card | Which one-off steps earn a stamp. Unnamed spots go to weeks the habits were kept. How to celebrate ten stamps with the group. | Luc; [group-rewards.md](group-rewards.md) |
-| Paper | Write the cards | Copy the goal onto paper cards by hand, then bring them to the next hangout. | Luc, Lefie |
-| | Summary | The whole plan, the parked shelf, the check-in schedule as a calendar file, and a backup export. | |
+| Paper | Stamp card | Which one-off steps earn a stamp. Unnamed spots go to weeks the habits were kept. How to celebrate ten stamps. | Luc; [group-rewards.md](group-rewards.md) |
+| Paper | Write the cards | Copy the goal onto paper cards by hand, and how to use them after. | Luc, Lefie |
+| | Summary | The whole plan, the parked shelf, and a backup export. | |
 
 The look back at `/zazen/look-back` is optional and also waits until the first goal is set up. It suggests going through the calendar and camera roll, then asks what the person is proudest of and who helped, what was hardest and what got them through, what they learned about themselves, what they are leaving behind, and what the year would be called as a movie. Adapted from a year-planning post by Lisa (li.gorbunova on Instagram).
 
 ## After planning
 
-| Rhythm | What happens | Borrowed from |
+The site is done once the plan is on paper (Luc, 2026-12-28). Nothing below needs it.
+
+| When | What happens | Borrowed from |
 |---|---|---|
-| Daily | The dashboard shows this week's habits with one-tap ticks (full or minimum). If a daily habit was missed yesterday, it says today is the day that counts and the minimum version is fine. On the paper habit card, a dot for each session, sized by how far it got. The deck holds the cards to reread. | Sandeep, Lefie |
-| Weekly | A short review: what did I commit to, what did I miss twice, what needs to change. Habits that keep missing get a friction question (no time, low energy, no cue, environment, too big, unclear, lost the why, life event) and a matching fix. Habits that were easy three weeks running get a bigger version. Long-horizon goals get a reminder that results lag effort. | Sandeep, Ira |
-| Monthly | The focus habit: keep, adjust or replace. Then pick next month's focus from the pre-mortem risks. | Sandeep |
-| Quarterly | Score the 90-day target, set the next one, run a fresh pre-mortem. | Sandeep, Ira |
-| Half-year | Re-rate the life areas against the baseline: what grew, what dropped, is the focus still right. Each goal gets keep, shrink or swap. | Ira |
+| Each session | A dot on the habit card or in a notebook, sized by how far it got. `/zazen/notebook` shows how to set up a page. | Luc, Sandeep |
+| A step done or a week kept | A stamp on the card, from the person or a friend. Ten earn a celebration. | Luc; [group-rewards.md](group-rewards.md) |
+| Two empty weeks in a row | Write a smaller habit. `/zazen/change` helps if wanted: it asks what gets in the way (no time, low energy, no cue, environment, too big, unclear, lost the why, life event) and offers a fix. | Sandeep, Ira |
+
+The weekly, monthly, quarterly and half-year check-ins from the videos were built on 2026-12-23 and removed on 2026-12-28, because they needed people to keep coming back.
 
 ## Why these rules (and the numbers behind them)
 
-- **80% confidence before committing.** Ira borrows this from a learning study (a "best when you succeed about 85% of the time" result) and rounds down for real life. The app uses 80 as its line and treats 100% for three straight easy weeks as a sign the step is too small. Tunable in `src/app/zazen/lib/rules.ts`.
+- **80% confidence before committing.** Ira borrows this from a learning study (a "best when you succeed about 85% of the time" result) and rounds down for real life. The app uses 80 as its line. Tunable in `src/app/zazen/lib/rules.ts`.
 - **Never miss twice.** Missing once is noise; missing twice starts a new habit you didn't want. Both Sandeep and Ira lean on it (Ira credits James Clear's *Atomic Habits*). It is why every habit carries a minimum version.
 - **One habit a month for about 30 days.** Habit formation varies a lot between people (Sandeep cites an average around two months with a wide spread), so the month is a checkpoint, not a deadline.
-- **Fresh starts help.** Ira cites Wharton research on fresh-start dates. The new year, a new month and a new quarter are all built into the rhythm.
+- **Fresh starts help.** Ira cites Wharton research on fresh-start dates.
 
 ## The group layer (not built yet)
 

@@ -96,7 +96,7 @@ export function TargetStep({ goal, plan, update }: GoalStepProps) {
         <div className="space-y-2 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
           <p className="zz-label">Milestones for the rest of {plan.year}</p>
           <p className="zz-hint">
-            Checkpoints after this target. Rough is fine; the quarterly check-in revisits them.
+            Checkpoints after this target. Rough is fine.
           </p>
           <ul className="space-y-3">
             {goal.milestones.map((m, i) => (
@@ -480,8 +480,7 @@ export function PremortemStep({ goal, plan, update, today }: GoalStepProps) {
           <h2 className="zz-label text-lg">Your focus for {formatMonth(month)}</h2>
           <p className="zz-hint">
             Pick the one habit that guards against &ldquo;{biggest.failure || 'the biggest risk'}&rdquo; and
-            practice it for the whole month. One focus at a time, across all your goals; the
-            monthly check-in picks the next one.
+            practice it for the whole month. One focus at a time, across all your goals.
           </p>
           {habits.length === 0 ? (
             <p className="zz-hint">Add a habit to this goal first.</p>

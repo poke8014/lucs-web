@@ -1,9 +1,9 @@
 /**
- * The dots someone draws on their paper habit card, one per session, bigger the
+ * The dots someone draws on their paper habit card or in a notebook, one per session, bigger the
  * more they got done. The app explains them and shows samples. It never records
  * or counts them.
  */
-type DotSize = 'small' | 'medium' | 'big'
+export type DotSize = 'small' | 'medium' | 'big'
 
 const DOTS: { size: DotSize; name: string; earned: string }[] = [
   { size: 'small', name: 'Small dot', earned: 'You took the posture: shoes on, notebook open.' },

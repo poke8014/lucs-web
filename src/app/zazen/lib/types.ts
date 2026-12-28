@@ -32,7 +32,7 @@ export type Difficulty = 'easy' | 'hard' | 'impossible'
 /**
  * candidate: written down, not yet prioritized
  * funded: one of the 3-5 goals the year's energy goes to
- * parked: kept on the shelf, can be swapped in at a check-in
+ * parked: kept on the shelf, can be swapped in at any time
  * merged: folded into another goal (`mergedInto`)
  */
 export type GoalStatus = 'candidate' | 'funded' | 'parked' | 'merged' | 'done' | 'dropped'
@@ -53,7 +53,7 @@ export interface Target {
   amount?: number
   unit?: string
   due: DateString
-  /** Set when a quarterly check-in scores it. */
+  /** Only in plans from before 2026-12-28, when check-ins scored it. */
   result?: 'hit' | 'partly' | 'missed'
 }
 
@@ -127,7 +127,7 @@ export interface Goal {
   premortem: PremortemEntry[]
   /** Named one-off steps that earn a stamp, in order. Unnamed spots go to kept weeks. */
   stampSteps?: string[]
-  /** What the person would like to do with their group at ten stamps. */
+  /** How the person would like to celebrate ten stamps. */
   celebration?: string
   createdAt: Timestamp
 }
@@ -200,15 +200,17 @@ export interface ZazenPlan {
   updatedAt: Timestamp
   /** The year being planned. */
   year: number
-  /** First day the plan runs; periods that end before it never open a check-in. */
+  /** First day the plan runs; 90-day targets count from here. */
   startDate: DateString
   steps: Record<StepId, StepStatus>
-  /** `[0]` is the baseline; later snapshots come from half-year check-ins. */
+  /** `[0]` is the baseline. */
   wheel: WheelSnapshot[]
   deck: Deck
   /** Absent until something is written on the look back page. */
   lookBack?: LookBack
   goals: Goal[]
+  // The site plans, it does not track. These three are no longer written or shown,
+  // only kept so an older plan or backup loses nothing.
   ticks: Tick[]
   checkIns: CheckInRecord[]
   settings: PlanSettings

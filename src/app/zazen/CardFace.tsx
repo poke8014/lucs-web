@@ -1,4 +1,4 @@
-import type { DeckCard } from './lib/living'
+import type { DeckCard } from './lib/deck'
 import { STAMP_COUNT } from './lib/stamps'
 import { cx } from './ui'
 
