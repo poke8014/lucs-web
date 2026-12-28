@@ -23,7 +23,7 @@ Every task gets its own feature branch off `main`. No direct commits to `main`.
 1. Branch from `main` for any change (feature, fix, doc, refactor).
 2. Run the pre-deploy checks below locally before committing finished work.
 3. Commit the finished work to that branch without waiting to be asked, once the checks pass.
-4. Open a PR only when Luc asks for one.
+4. When the feature is finished and its checks pass, push it and open a PR to `main` without asking (Luc, 2026-12-28).
 5. Merge to `main` only after a person has reviewed the PR and CI is green.
 
 `main` is what Vercel auto-deploys, so it should always be in a shippable state.
