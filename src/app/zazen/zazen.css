@@ -588,11 +588,28 @@
 
   .zz-screen {
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: 1fr auto;
     align-items: center;
     gap: 1.5rem;
     min-height: 100dvh;
-    padding: 1.5rem 1.25rem max(2rem, env(safe-area-inset-bottom));
+    padding: 4rem 1.25rem max(3.5rem, env(safe-area-inset-bottom));
+    cursor: pointer; /* the whole screen is the button */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .zz-screen:focus {
+    outline: none;
+  }
+
+  .zz-screen-hint {
+    justify-self: center;
+    padding: 0.5rem 1rem;
+    border: 0;
+    background: transparent;
+    color: var(--zz-graphite);
+    font: inherit;
+    font-size: 1.1rem;
+    cursor: inherit;
   }
 
   .zz-fade-up {
@@ -608,11 +625,15 @@
   }
 
   .zz-note-line + .zz-note-line {
-    animation-delay: 1900ms;
+    animation-delay: 2150ms;
   }
 
-  div.zz-note-line {
-    animation-delay: 3600ms;
+  .zz-screen-hint.zz-note-line {
+    animation-delay: 3850ms;
+  }
+
+  .zz-note-shown .zz-note-line {
+    animation: none;
   }
 
   @keyframes zz-arrive {

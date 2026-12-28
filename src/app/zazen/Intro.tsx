@@ -1,8 +1,7 @@
 'use client'
 
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
 import { cx } from './ui'
 
 /** Tells the planner to bring its first card in gently. */
@@ -11,14 +10,69 @@ const FIRST_CARD = '/zazen/plan?from=start'
 /** Time for one screen to fade out before the next: matches .zz-fade-away. */
 const FADE_OUT_MS = 350
 
-/** How long the note stays before the first question comes up by itself. */
-const NOTE_MS = 9_000
-
 function prefersStill(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-/** Fade a screen out, then do something. */
+/** Start screen, then a word on the name, then the first question. Someone coming back skips the word. */
+export default function Intro({ resume }: { resume: boolean }) {
+  const router = useRouter()
+  const [started, setStarted] = useState(false)
+  useEffect(() => router.prefetch(FIRST_CARD), [router])
+
+  const toPlanner = () => router.push(FIRST_CARD)
+  if (started) return <NameNote onDone={toPlanner} />
+  return <StartScreen resume={resume} onDone={resume ? toPlanner : () => setStarted(true)} />
+}
+
+/**
+ * A screen with one way forward: a click anywhere, or Enter or Space. It waits
+ * for that however long it takes. The hint is a real button, so the keyboard
+ * and screen readers have something to land on.
+ */
+function ClickThrough({
+  hint,
+  hintClass,
+  className,
+  onHintShown,
+  onClickThrough,
+  children,
+}: {
+  /** Finishes "Click anywhere to ...". */
+  hint: string
+  hintClass?: string
+  className?: string
+  onHintShown?: () => void
+  onClickThrough: () => void
+  children: ReactNode
+}) {
+  const screen = useRef<HTMLElement>(null)
+  useEffect(() => screen.current?.focus({ preventScroll: true }), [])
+
+  function click(e: MouseEvent) {
+    // The second half of a double click, or the end of selecting some text.
+    if (e.detail > 1 || window.getSelection()?.toString()) return
+    onClickThrough()
+  }
+
+  function press(e: KeyboardEvent) {
+    if (e.repeat || (e.key !== 'Enter' && e.key !== ' ')) return
+    e.preventDefault() // or the button would count the same press as a click too
+    onClickThrough()
+  }
+
+  return (
+    <main ref={screen} tabIndex={-1} className={cx('zz-screen', className)} onClick={click} onKeyDown={press}>
+      {children}
+      <button type="button" className={cx('zz-screen-hint', hintClass)} onAnimationEnd={onHintShown}>
+        <span className="pointer-coarse:hidden">Click</span>
+        <span className="hidden pointer-coarse:inline">Tap</span> anywhere to {hint}
+      </button>
+    </main>
+  )
+}
+
+/** Fade a screen out, then move on. */
 function useFadeOut(then: () => void): [leaving: boolean, leave: () => void] {
   const [leaving, setLeaving] = useState(false)
   const after = useRef(then)
@@ -33,99 +87,48 @@ function useFadeOut(then: () => void): [leaving: boolean, leave: () => void] {
   return [leaving, () => setLeaving(true)]
 }
 
-/** Start screen, then a word on the name, then the first question. Someone coming back skips the word. */
-export default function Intro({ resume }: { resume: boolean }) {
-  const [started, setStarted] = useState(false)
-  return started ? <NameNote /> : <StartScreen resume={resume} onStart={() => setStarted(true)} />
-}
-
-function StartScreen({ resume, onStart }: { resume: boolean; onStart: () => void }) {
-  const [leaving, leave] = useFadeOut(onStart)
+function StartScreen({ resume, onDone }: { resume: boolean; onDone: () => void }) {
+  const [leaving, leave] = useFadeOut(onDone)
   return (
-    <main className={cx('zz-screen', leaving && 'zz-fade-away')}>
-      <Link href="/" className="zz-hint justify-self-start no-underline hover:underline">
-        lucttang.dev
-      </Link>
-
-      <div className="zz-fade-up space-y-8 text-center">
-        <div>
-          <h1 className="text-[clamp(4rem,2rem+11vw,8.5rem)] font-bold leading-none tracking-[-0.045em]">Zazen</h1>
-          <p className="mt-4 text-xl text-[var(--zz-muted)] text-balance sm:text-2xl">
-            Turn one goal into small steps you can come back to.
-          </p>
-        </div>
-        <Link
-          href="/zazen/plan"
-          className="zz-btn zz-btn-primary min-w-[11rem] text-lg"
-          onClick={(e) => {
-            // Opening it in a new tab goes straight to the planner.
-            if (resume || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-            e.preventDefault()
-            leave()
-          }}
-        >
-          {resume ? 'Continue where you left off' : 'Start'}
-        </Link>
-        <p className="zz-hint mx-auto max-w-[24rem] text-balance">
-          One question is enough for today. Your answers stay in this browser, and so does your place.
+    <ClickThrough
+      hint={resume ? 'continue' : 'start'}
+      hintClass="zz-fade-up"
+      className={cx(leaving && 'zz-fade-away')}
+      onClickThrough={leave}
+    >
+      <div className="zz-fade-up text-center">
+        <h1 className="text-[clamp(4rem,2rem+11vw,8.5rem)] font-bold leading-none tracking-[-0.045em]">Zazen</h1>
+        <p className="mt-5 text-xl text-[var(--zz-muted)] text-balance sm:text-2xl">
+          Break big goals into breath-sized steps.
         </p>
       </div>
-
-      <Link href="/zazen/about" className="zz-hint justify-self-center underline">
-        What is zazen?
-      </Link>
-    </main>
+    </ClickThrough>
   )
 }
 
 /**
- * Where the name comes from, in two sentences. The first question follows by
- * itself, unless someone is using the keyboard (or asked for less motion):
- * then the page waits for them, so nobody loses the text halfway through.
+ * Where the name comes from, in two sentences. A click while they are still
+ * fading in brings up the rest, so nobody skips a sentence they haven't seen.
  */
-function NameNote() {
-  const router = useRouter()
-  const [leaving, leave] = useFadeOut(() => router.push(FIRST_CARD))
-  const screen = useRef<HTMLElement>(null)
-  const onward = useRef(leave)
-  useEffect(() => {
-    onward.current = leave
-  })
-
-  useEffect(() => {
-    router.prefetch(FIRST_CARD)
-    screen.current?.focus({ preventScroll: true })
-    if (prefersStill()) return
-    const timer = setTimeout(() => onward.current(), NOTE_MS)
-    const wait = (e: KeyboardEvent) => {
-      if (!e.repeat) clearTimeout(timer)
-    }
-    window.addEventListener('keydown', wait)
-    return () => {
-      clearTimeout(timer)
-      window.removeEventListener('keydown', wait)
-    }
-  }, [router])
-
+function NameNote({ onDone }: { onDone: () => void }) {
+  const [leaving, leave] = useFadeOut(onDone)
+  const [shown, setShown] = useState(prefersStill)
   return (
-    <main ref={screen} tabIndex={-1} className={cx('zz-screen outline-none', leaving && 'zz-fade-away')}>
-      <span />
+    <ClickThrough
+      hint="continue"
+      hintClass="zz-note-line"
+      className={cx(shown && 'zz-note-shown', leaving && 'zz-fade-away')}
+      onHintShown={() => setShown(true)}
+      onClickThrough={shown ? leave : () => setShown(true)}
+    >
       <div className="mx-auto max-w-[38rem] space-y-6 text-[clamp(1.45rem,1.1rem+1.7vw,2.1rem)] leading-snug text-pretty">
         <p className="zz-note-line">
           Zazen is seated meditation in Zen Buddhism, where taking the posture is already the practice.
         </p>
         <p className="zz-note-line">
-          This page borrows that idea: show up for your goal, even for a minute, and you have begun.
+          This page borrows that idea: show up for your goals, even for a minute, and you have begun.
         </p>
       </div>
-      <div className="zz-note-line flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-        <button type="button" className="zz-btn" onClick={leave}>
-          Continue
-        </button>
-        <Link href="/zazen/about" className="zz-hint underline">
-          More about zazen
-        </Link>
-      </div>
-    </main>
+    </ClickThrough>
   )
 }

@@ -229,11 +229,13 @@ export function SummaryStep({ plan, goTo, onSetUp, onPaper }: SummaryProps) {
         <StepLinks steps={PLAN_STEPS} label="Change the whole plan" onOpen={(id) => goTo(id)} />
       </section>
 
-      <p className="mt-8">
-        <Link href="/zazen/about" className="zz-hint underline">
-          What is zazen?
+      <section className="mt-8 space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
+        <h2 className="zz-label text-lg">What is zazen?</h2>
+        <p className="zz-hint">Where the name comes from, and what this planner borrows from the practice.</p>
+        <Link href="/zazen/about" className="zz-btn">
+          Learn more
         </Link>
-      </p>
+      </section>
     </>
   )
 }

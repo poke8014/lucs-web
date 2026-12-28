@@ -18,7 +18,7 @@ The order and pacing of the flow, as opposed to its questions, borrow from [The 
 | Split a long process into chunks and show how far along people are | One step per page and a progress bar. The bar names nothing, because Luc wants steps ahead kept out of sight (2026-12-24) |
 | Bring features in when they are needed | The deck, the other pages and the list of steps appear only after the first goal is set up |
 | Keep the friction that matters, and don't offer to skip what people must do | No Skip button. One goal, one why, a target and one habit are required; the rest can be left blank |
-| Set expectations for how the product fits into life | The start screen says one question is enough for today. `/zazen/about` says what happens after planning |
+| Set expectations for how the product fits into life | The start screen says what the page does in one line and nothing else (Luc, 2026-12-28). `/zazen/about` says what happens after planning, and is offered once a goal is set up |
 
 ## What it takes from zazen
 
@@ -28,6 +28,7 @@ The name was inspired by *Zen Mind, Beginner's Mind* (Shunryu Suzuki). The full 
 |---|---|---|
 | Taking the posture is already the practice | [Posture](https://www.lionsroar.com/the-enduring-teachings-of-suzuki-roshi/), a chapter of the book | Getting into position earns a dot on the paper card |
 | Practice isn't measured in hours; a wholehearted moment counts | [The talk behind "No Trace"](https://shunryusuzuki.com/suzuki/transcripts-pdf/66-pdf/66-06-23U.pdf) | One question is enough for today, and the smallest dot counts |
+| Walking between sittings (kinhin) takes half a step per breath | [Soto school practice leaflet](https://www.sotozen.com/eng/library/leaflet/practice/pdf/practice_of_zazen.pdf) | The slogan: "Break big goals into breath-sized steps." |
 | When the mind wanders, return to the posture | [Soto school instructions](https://www.sotozen.com/eng/zazen/howto/) | A miss is an invitation to come back |
 | Zazen isn't a means to a goal. Vows give a direction that is never finished | [Soto school](https://www.sotozen.com/eng/zazen/school/index.html), [Norman Fischer](https://www.lionsroar.com/intention-is-the-practice/) | The goal gives a direction; the practice is what someone does today |
 

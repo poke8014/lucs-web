@@ -2,11 +2,11 @@
 
 Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog: 🚧 in progress (name the owner), 📋 up next, 🧊 icebox, ❓ blocked or open, ✅ done (with date).
 
-**Current state (2026-12-28):** Live at `/zazen`: the solo planner, the one-step flow and the paper cards. Tracking has been removed on `feat/zazen-plan-only`, waiting for review. M3 and M4 are phase two.
+**Current state (2026-12-28):** Live at `/zazen`: the solo planner, the one-step flow and the paper cards. Tracking was removed on 2026-12-28 (PR #48). A quieter start screen is on `feat/zazen-quiet-start`, waiting for review. M3 and M4 are phase two.
 
 ## Phase one: plan, not track
 
-🚧 Claude, 2026-12-28, branch `feat/zazen-plan-only`, stacked on `feat/zazen-arrive`. Luc's direction: phase one is a very polished planner for one person, and it only plans. The full rule is in [CONTEXT.md](CONTEXT.md), under Phases. Luc agreed to all five changes:
+✅ Merged 2026-12-28 (PR #48). Luc's direction: phase one is a very polished planner for one person, and it only plans. The full rule is in [CONTEXT.md](CONTEXT.md), under Phases. Luc agreed to all five changes:
 
 | Before | Now |
 |---|---|
@@ -57,6 +57,10 @@ The dashboard, ticks and check-ins were removed on 2026-12-28 (see above). Scena
 ## Start screen and dots
 
 🚧 Claude, 2026-12-28, branch `feat/zazen-arrive`, stacked on `feat/zazen-cards-and-group`. Luc's direction: a click-to-start screen, a short note on the name that fades in and leads into the first question, a page about zazen, hand-drawn dots sized by what a session achieved, examples that stop after one round, and "easy to come back to" as the main idea. Built and checked in a headless browser: the note moving on by itself, holding for keyboard users and for reduced motion, and a full first goal. The dots are explained on the page for writing the cards and on `/zazen/about`, and are not on the dashboard.
+
+## Quieter start
+
+🚧 Claude, 2026-12-28, branch `feat/zazen-quiet-start`. Luc's feedback after testing the start screen. Built: a slogan that covers more than one goal, no text under it, a click anywhere instead of buttons, a note on the name that waits for a click, 0.25 s more before its second sentence, "What is zazen?" offered only on the plan page, and no link to the lucttang.dev home page.
 
 ## Paper cards and stamps
 
