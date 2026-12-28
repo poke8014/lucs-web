@@ -1,4 +1,4 @@
-// The paper stamp card: ten spots, stamped by a friend at a hangout. The app
+// The paper stamp card: ten spots, stamped by the person or a friend. The app
 // helps fill it in; it never counts the stamps. Pure logic.
 // Reasons and sources: planning/zazen/group-rewards.md
 
@@ -38,14 +38,14 @@ export function weeksUntil(start: DateString, due: DateString): number {
   return Math.max(0, Math.floor(daysBetween(start, due) / 7))
 }
 
-/** Things to do together, not prizes. */
+/** Things to do, not prizes. The first half works alone. */
 export const CELEBRATION_IDEAS = [
-  'The group cooks me dinner',
-  'I pick the next hangout',
-  'I show the group what I made or learned',
+  'Dinner at my favorite place',
+  'A whole day with no plans',
+  'A day trip somewhere new',
+  'I frame the full card',
+  'My friends cook me dinner',
+  'I show friends what I made or learned',
   'Everyone tries my new thing for an evening',
   'A toast: each person says what they saw me do',
-  'A day trip together',
-  'I keep the group trophy until the next full card',
-  'We add a photo to the group album',
 ]

@@ -65,7 +65,7 @@ function SampleStack() {
       <div className="zz-card absolute inset-x-0 top-[14.25rem] rotate-[-0.8deg] px-5 py-4">
         <p className="zz-card-head !mb-2 !pb-1.5 text-sm font-bold">Stamp card: $900 by March 31</p>
         <StampSpots filled={4} />
-        <p className="zz-hand text-lg leading-snug">At ten: the group cooks me dinner.</p>
+        <p className="zz-hand text-lg leading-snug">At ten: dinner by the water.</p>
       </div>
     </div>
   )
@@ -143,8 +143,11 @@ export default function AboutPage() {
           need, so there is no reason to keep checking this page.
         </p>
         <p>
-          If you have friends who plan too, bring your cards when you meet. Say what you did, and a friend
-          stamps your card. At ten stamps, you celebrate together.
+          A dot for each session and a stamp for each step is all there is to keep.{' '}
+          <Link href="/zazen/notebook" className="underline">
+            How to set it up in a notebook
+          </Link>
+          . If you have friends who plan too, bring your cards when you meet and stamp them for each other.
         </p>
         <div className="pt-4">
           <SampleStack />

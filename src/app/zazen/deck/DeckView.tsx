@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import CardFace from '../CardFace'
-import { buildDeck } from '../lib/living'
+import { buildDeck } from '../lib/deck'
 import { cardsWritten, paperReadyGoals } from '../lib/flow'
 import { fundedGoals } from '../lib/plan'
 import LivingNav from '../LivingNav'

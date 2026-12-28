@@ -4,7 +4,7 @@ import CardFace, { StampSpots } from '../../CardFace'
 import { DotGuide } from '../../Dots'
 import { formatLong } from '../../lib/dates'
 import { EXAMPLES } from '../../lib/examples'
-import { buildDeck } from '../../lib/living'
+import { buildDeck } from '../../lib/deck'
 import { updateGoal } from '../../lib/plan'
 import { CELEBRATION_IDEAS, keptWeekSpots, OPEN_SPOTS, weeksUntil } from '../../lib/stamps'
 import { CardHead, LineField, StringList } from '../../ui'
@@ -68,7 +68,7 @@ export function StampSteps(props: GoalStepProps) {
       <CardHead
         subject={props.goal.title}
         title="Which steps will move this forward?"
-        lede="Things you do once and can show a friend. Each one earns a stamp on a paper card with ten spots, and a full card means it is time to celebrate."
+        lede="Things you do once and can point to when they are done. Each one earns a stamp on a paper card with ten spots, and a full card means it is time to celebrate."
       />
       <div className="space-y-2">
         <StampFields {...props} />
@@ -84,7 +84,7 @@ export function StampsStep(props: GoalStepProps) {
       <CardHead
         subject={goal.title}
         title="What will earn you a stamp?"
-        lede="Your goal gets a paper card with ten spots, like the one from a coffee shop. A friend stamps it when you meet, and a full card means it is time to celebrate."
+        lede="Your goal gets a paper card with ten spots, like the one from a coffee shop. Stamp it yourself or ask a friend to. A full card means it is time to celebrate."
       />
       <div className="space-y-8">
         <div className="space-y-2">
@@ -95,7 +95,7 @@ export function StampsStep(props: GoalStepProps) {
         <div className="space-y-2">
           <p className="zz-label">Which steps will move this goal forward?</p>
           <p className="zz-hint">
-            Things you do once and can show or tell a friend. If one would take more than a couple of
+            Things you do once and can point to when they are done. If one would take more than a couple of
             weeks, what is the first piece of it?
           </p>
           <StampFields {...props} />
@@ -104,7 +104,7 @@ export function StampsStep(props: GoalStepProps) {
         <div className="space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
           <LineField
             label="How would you like to celebrate a full card?"
-            hint="Reach your goal or a big milestone sooner? Celebrate then. A first idea is enough: settle it with your group when you meet."
+            hint="Reach your goal or a big milestone sooner? Celebrate then. A first idea is enough, on your own or with others."
             value={goal.celebration}
             placeholder={EXAMPLES.celebration}
             onChange={(celebration) => update((p) => updateGoal(p, goal.id, { celebration }))}
@@ -157,27 +157,33 @@ export function WriteCards({ goal, plan }: CardsProps) {
   )
 }
 
-function HangoutGuide() {
+function CardGuide() {
   return (
-    <ol className="list-decimal space-y-2 pl-5">
-      <li>Show the group your goal. The why can stay private.</li>
-      <li>Say what you did since last time. A friend stamps the card for each step or kept week.</li>
-      <li>If something got in the way, ask the group to help you find a smaller next step.</li>
-      <li>At ten stamps, choose the celebration together. Then start a new card.</li>
-    </ol>
+    <div className="space-y-4">
+      <ol className="list-decimal space-y-2 pl-5">
+        <li>After each session, draw a dot on the habit card.</li>
+        <li>Stamp, sign or draw a star for each step you finish and each week you keep.</li>
+        <li>If something keeps slipping, write a smaller version of the habit.</li>
+        <li>At ten stamps, celebrate. Then start a new card.</li>
+      </ol>
+      <p className="zz-hint">
+        Planning with friends? Bring the cards when you meet, and let a friend do the stamping. Your why
+        can stay private.
+      </p>
+    </div>
   )
 }
 
-/** What to do with the cards when the group meets. */
+/** How the cards are used, alone or with friends. */
 export function ShareCards({ goal }: Pick<GoalStepProps, 'goal'>) {
   return (
     <>
       <CardHead
         subject={goal.title}
-        title="Bring your cards to the next hangout."
-        lede="Sharing happens in person. Nothing is sent from here."
+        title="Your cards take it from here."
+        lede="Keep them where you will see them. You can close this site now."
       />
-      <HangoutGuide />
+      <CardGuide />
     </>
   )
 }
@@ -188,8 +194,8 @@ export function CardsStep({ goal, plan }: GoalStepProps) {
     <>
       <WriteCards goal={goal} plan={plan} />
       <section className="mt-8 space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
-        <h2 className="zz-label text-lg">Bring them to your next hangout</h2>
-        <HangoutGuide />
+        <h2 className="zz-label text-lg">Using your cards</h2>
+        <CardGuide />
       </section>
     </>
   )

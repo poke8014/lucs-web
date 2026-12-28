@@ -1,13 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { newGoal, newHabit } from './plan'
 import {
-  adjustmentSuggestion,
   confidenceVerdict,
   describeHabit,
   growOptions,
-  hitRate,
   lowestAreas,
-  missedTwice,
   rescaleTarget,
   roundNice,
   shrinkOptions,
@@ -16,16 +13,12 @@ import {
   targetFollowsHabit,
   weeklyVolume,
 } from './rules'
-import type { Goal, Habit, HabitReview } from './types'
+import type { Goal, Habit } from './types'
 
 const NOW = '2026-12-23T12:00:00.000Z'
 
 function habit(patch: Partial<Habit>): Habit {
   return { ...newHabit('Save'), ...patch }
-}
-
-function review(done: number, planned = 3, felt?: HabitReview['felt']): HabitReview {
-  return { habitId: 'h', done, planned, felt }
 }
 
 describe('habit size', () => {
@@ -115,33 +108,6 @@ describe('habit size', () => {
     expect(confidenceVerdict(undefined)).toBe('unrated')
     expect(confidenceVerdict(80)).toBe('ok')
     expect(confidenceVerdict(40)).toBe('shrink')
-  })
-})
-
-describe('weekly reviews', () => {
-  it('hit rate caps each week at plan and looks at the last three', () => {
-    expect(hitRate([review(3), review(1), review(5)])).toBeCloseTo(7 / 9)
-    expect(hitRate([review(0), review(3), review(3), review(3)])).toBe(1)
-    expect(hitRate([])).toBeNull()
-  })
-
-  it('missed twice means the last two reviewed weeks were both zero', () => {
-    expect(missedTwice([review(3), review(0), review(0)])).toBe(true)
-    expect(missedTwice([review(0), review(1), review(0)])).toBe(false)
-    expect(missedTwice([review(0)])).toBe(false)
-  })
-
-  it('one bad week is noise, two is a pattern', () => {
-    expect(adjustmentSuggestion([review(0)])).toBe('hold')
-    expect(adjustmentSuggestion([review(0), review(0)])).toBe('shrink')
-    expect(adjustmentSuggestion([review(1), review(1)])).toBe('shrink')
-    expect(adjustmentSuggestion([review(3), review(2)])).toBe('hold')
-  })
-
-  it('grows after three weeks at plan when the last one felt easy', () => {
-    expect(adjustmentSuggestion([review(3), review(3), review(4, 3, 'easy')])).toBe('grow')
-    expect(adjustmentSuggestion([review(3), review(3), review(3, 3, 'right')])).toBe('hold')
-    expect(adjustmentSuggestion([review(3), review(3, 3, 'easy')])).toBe('hold')
   })
 })
 

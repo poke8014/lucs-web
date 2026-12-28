@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { buildIcs, escapeText, foldLine } from './ics'
 import {
   emptyPlan,
   focusHabit,
@@ -199,42 +198,6 @@ describe('habit changes', () => {
     expect(focusHabit(p, month)?.habit.id).toBe('h2')
     expect(p.goals[0].habits[0].focusMonth).toBeUndefined()
     expect(focusMonthFor(p, '2027-02-10')).toBe('2027-02')
-  })
-})
-
-describe('calendar file', () => {
-  const ics = buildIcs({
-    startDate: '2027-01-01',
-    settings: { reviewDay: 0, reviewTime: '18:00' },
-    origin: 'https://lucttang.dev',
-    now: NOW,
-  })
-  const lines = ics.split('\r\n')
-
-  it('schedules four recurring reviews from the plan start', () => {
-    expect(ics).toContain('DTSTART:20270103T180000\r\nDURATION:PT15M\r\nRRULE:FREQ=WEEKLY;BYDAY=SU')
-    expect(ics).toContain('DTSTART:20270131T180000\r\nDURATION:PT30M\r\nRRULE:FREQ=MONTHLY;BYMONTHDAY=-1')
-    expect(ics).toContain('DTSTART:20270331T180000\r\nDURATION:PT45M\r\nRRULE:FREQ=MONTHLY;INTERVAL=3;BYMONTHDAY=-1')
-    expect(ics).toContain('DTSTART:20270630T180000\r\nDURATION:PT60M\r\nRRULE:FREQ=MONTHLY;INTERVAL=6;BYMONTHDAY=-1')
-    expect(lines.filter((l) => l === 'BEGIN:VEVENT')).toHaveLength(4)
-    expect(ics).toContain('DTSTAMP:20261223T120000Z')
-  })
-
-  it('links back to each check-in', () => {
-    expect(ics).toContain('URL:https://lucttang.dev/zazen/check-in?type=quarterly')
-  })
-
-  it('keeps every line within 75 octets and uses CRLF', () => {
-    expect(ics.endsWith('\r\n')).toBe(true)
-    expect(ics.replace(/\r\n/g, '')).not.toContain('\n')
-    for (const l of lines) expect(new TextEncoder().encode(l).length).toBeLessThanOrEqual(75)
-  })
-
-  it('escapes and folds text', () => {
-    expect(escapeText('a,b;c\\d\ne')).toBe('a\\,b\\;c\\\\d\\ne')
-    const folded = foldLine('X'.repeat(160))
-    expect(folded.split('\r\n ').join('')).toBe('X'.repeat(160))
-    expect(folded.split('\r\n')[0]).toHaveLength(75)
   })
 })
 

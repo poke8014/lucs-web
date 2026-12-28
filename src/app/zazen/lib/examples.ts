@@ -103,8 +103,8 @@ export const EXAMPLES = {
     'Book a trial lesson',
   ],
   celebration: [
-    'The group cooks me dinner',
-    'I pick our next hangout and everyone has to come along',
+    'Dinner at the noodle place',
+    'A Saturday with no plans and no alarm',
     'A picnic',
     'We all try the thing I learned, and I get to be the teacher',
   ],
