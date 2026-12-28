@@ -1,6 +1,7 @@
 'use client'
 
 import CardFace, { StampSpots } from '../../CardFace'
+import { DotGuide } from '../../Dots'
 import { formatLong } from '../../lib/dates'
 import { EXAMPLES } from '../../lib/examples'
 import { buildDeck } from '../../lib/living'
@@ -146,6 +147,12 @@ export function WriteCards({ goal, plan }: CardsProps) {
           )
         })}
       </ol>
+
+      <section className="mt-8 space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
+        <h2 className="zz-label text-lg">After each session, draw a dot on the habit card</h2>
+        <p className="zz-hint">Same day, by hand. Its size is how far you got, and every size counts.</p>
+        <DotGuide />
+      </section>
     </>
   )
 }

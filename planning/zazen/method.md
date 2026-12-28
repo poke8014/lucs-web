@@ -18,7 +18,20 @@ The order and pacing of the flow, as opposed to its questions, borrow from [The 
 | Split a long process into chunks and show how far along people are | One step per page and a progress bar. The bar names nothing, because Luc wants steps ahead kept out of sight (2026-12-24) |
 | Bring features in when they are needed | Deck, check-ins, dashboard and the list of steps appear only after the first goal is set up |
 | Keep the friction that matters, and don't offer to skip what people must do | No Skip button. One goal, one why, a target and one habit are required; the rest can be left blank |
-| Set expectations for how the product fits into life | The intro says what today takes and what each week looks like after |
+| Set expectations for how the product fits into life | The start screen says one question is enough for today. `/zazen/about` says what happens after planning |
+
+## What it takes from zazen
+
+The name was inspired by *Zen Mind, Beginner's Mind* (Shunryu Suzuki). The full note is local only, in `research/zazen-practice.md`.
+
+| Zen teaching | Where it comes from | What Zazen does with it |
+|---|---|---|
+| Taking the posture is already the practice | [Posture](https://www.lionsroar.com/the-enduring-teachings-of-suzuki-roshi/), a chapter of the book | Getting into position earns a dot on the paper card |
+| Practice isn't measured in hours; a wholehearted moment counts | [The talk behind "No Trace"](https://shunryusuzuki.com/suzuki/transcripts-pdf/66-pdf/66-06-23U.pdf) | One question is enough for today, and the smallest dot counts |
+| When the mind wanders, return to the posture | [Soto school instructions](https://www.sotozen.com/eng/zazen/howto/) | A miss is an invitation to come back |
+| Zazen isn't a means to a goal. Vows give a direction that is never finished | [Soto school](https://www.sotozen.com/eng/zazen/school/index.html), [Norman Fischer](https://www.lionsroar.com/intention-is-the-practice/) | The goal gives a direction; the practice is what someone does today |
+
+Using these for goals is our inference, not a Zen teaching, and `/zazen/about` says so.
 
 ## The flow
 
@@ -50,7 +63,7 @@ The look back at `/zazen/look-back` is optional and also waits until the first g
 
 | Rhythm | What happens | Borrowed from |
 |---|---|---|
-| Daily | The dashboard shows this week's habits with one-tap ticks (full or minimum). If a daily habit was missed yesterday, it says today is the day that counts and the minimum version is fine. The deck holds the cards to reread. | Sandeep, Lefie |
+| Daily | The dashboard shows this week's habits with one-tap ticks (full or minimum). If a daily habit was missed yesterday, it says today is the day that counts and the minimum version is fine. On the paper habit card, a dot for each session, sized by how far it got. The deck holds the cards to reread. | Sandeep, Lefie |
 | Weekly | A short review: what did I commit to, what did I miss twice, what needs to change. Habits that keep missing get a friction question (no time, low energy, no cue, environment, too big, unclear, lost the why, life event) and a matching fix. Habits that were easy three weeks running get a bigger version. Long-horizon goals get a reminder that results lag effort. | Sandeep, Ira |
 | Monthly | The focus habit: keep, adjust or replace. Then pick next month's focus from the pre-mortem risks. | Sandeep |
 | Quarterly | Score the 90-day target, set the next one, run a fresh pre-mortem. | Sandeep, Ira |

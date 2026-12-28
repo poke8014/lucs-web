@@ -1,4 +1,4 @@
-// Example answers shown in empty fields, taking turns (see RollingExamples in ui.tsx).
+// Example answers shown in empty fields, each one once (see RollingExamples in ui.tsx).
 // Mix short and long, so a few words and a full thought both look welcome; about
 // 80 characters at most, which wraps to three lines on a phone. Mix the subjects
 // too: money, moving, making, learning, people. Money is in US dollars.

@@ -1,68 +1,131 @@
-import Link from 'next/link'
-import { StampSpots } from './CardFace'
+'use client'
 
-/** The sample stack: what a finished goal looks like on cards. */
-function SampleStack() {
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useEffect, useRef, useState } from 'react'
+import { cx } from './ui'
+
+/** Tells the planner to bring its first card in gently. */
+const FIRST_CARD = '/zazen/plan?from=start'
+
+/** Time for one screen to fade out before the next: matches .zz-fade-away. */
+const FADE_OUT_MS = 350
+
+/** How long the note stays before the first question comes up by itself. */
+const NOTE_MS = 9_000
+
+function prefersStill(): boolean {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+/** Fade a screen out, then do something. */
+function useFadeOut(then: () => void): [leaving: boolean, leave: () => void] {
+  const [leaving, setLeaving] = useState(false)
+  const after = useRef(then)
+  useEffect(() => {
+    after.current = then
+  })
+  useEffect(() => {
+    if (!leaving) return
+    const timer = setTimeout(() => after.current(), prefersStill() ? 0 : FADE_OUT_MS)
+    return () => clearTimeout(timer)
+  }, [leaving])
+  return [leaving, () => setLeaving(true)]
+}
+
+/** Start screen, then a word on the name, then the first question. Someone coming back skips the word. */
+export default function Intro({ resume }: { resume: boolean }) {
+  const [started, setStarted] = useState(false)
+  return started ? <NameNote /> : <StartScreen resume={resume} onStart={() => setStarted(true)} />
+}
+
+function StartScreen({ resume, onStart }: { resume: boolean; onStart: () => void }) {
+  const [leaving, leave] = useFadeOut(onStart)
   return (
-    <div aria-hidden="true" className="relative mx-auto h-[24rem] w-full max-w-[22rem]">
-      <div className="zz-card absolute inset-x-6 top-0 rotate-[-4deg] px-5 py-4">
-        <p className="zz-card-head !mb-2 !pb-1.5 text-sm font-bold">Why</p>
-        <p className="zz-hand text-lg leading-snug">So bills stop scaring me.</p>
+    <main className={cx('zz-screen', leaving && 'zz-fade-away')}>
+      <Link href="/" className="zz-hint justify-self-start no-underline hover:underline">
+        lucttang.dev
+      </Link>
+
+      <div className="zz-fade-up space-y-8 text-center">
+        <div>
+          <h1 className="text-[clamp(4rem,2rem+11vw,8.5rem)] font-bold leading-none tracking-[-0.045em]">Zazen</h1>
+          <p className="mt-4 text-xl text-[var(--zz-muted)] text-balance sm:text-2xl">
+            Turn one goal into small steps you can come back to.
+          </p>
+        </div>
+        <Link
+          href="/zazen/plan"
+          className="zz-btn zz-btn-primary min-w-[11rem] text-lg"
+          onClick={(e) => {
+            // Opening it in a new tab goes straight to the planner.
+            if (resume || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+            e.preventDefault()
+            leave()
+          }}
+        >
+          {resume ? 'Continue where you left off' : 'Start'}
+        </Link>
+        <p className="zz-hint mx-auto max-w-[24rem] text-balance">
+          One question is enough for today. Your answers stay in this browser, and so does your place.
+        </p>
       </div>
-      <div className="zz-card absolute inset-x-3 top-[6rem] rotate-[2.5deg] px-5 py-4">
-        <p className="zz-card-head !mb-2 !pb-1.5 text-sm font-bold">Every Monday</p>
-        <p className="zz-hand text-lg leading-snug">Transfer $75 to savings.</p>
-        <p className="zz-hand text-lg leading-snug">Worst day: $20.</p>
-      </div>
-      <div className="zz-card absolute inset-x-0 top-[12.25rem] rotate-[-0.8deg] px-5 py-4">
-        <p className="zz-card-head !mb-2 !pb-1.5 text-sm font-bold">Stamp card: $900 by March 31</p>
-        <StampSpots filled={4} />
-        <p className="zz-hand text-lg leading-snug">At ten: the group cooks me dinner.</p>
-      </div>
-    </div>
+
+      <Link href="/zazen/about" className="zz-hint justify-self-center underline">
+        What is zazen?
+      </Link>
+    </main>
   )
 }
 
-export default function Intro({ resume }: { resume: boolean }) {
+/**
+ * Where the name comes from, in two sentences. The first question follows by
+ * itself, unless someone is using the keyboard (or asked for less motion):
+ * then the page waits for them, so nobody loses the text halfway through.
+ */
+function NameNote() {
+  const router = useRouter()
+  const [leaving, leave] = useFadeOut(() => router.push(FIRST_CARD))
+  const screen = useRef<HTMLElement>(null)
+  const onward = useRef(leave)
+  useEffect(() => {
+    onward.current = leave
+  })
+
+  useEffect(() => {
+    router.prefetch(FIRST_CARD)
+    screen.current?.focus({ preventScroll: true })
+    if (prefersStill()) return
+    const timer = setTimeout(() => onward.current(), NOTE_MS)
+    const wait = (e: KeyboardEvent) => {
+      if (!e.repeat) clearTimeout(timer)
+    }
+    window.addEventListener('keydown', wait)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('keydown', wait)
+    }
+  }, [router])
+
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 pb-16 pt-6 sm:px-6 sm:pt-10">
-      <div className="mb-10 flex items-baseline justify-between gap-4">
-        <Link href="/" className="zz-hint no-underline hover:underline">
-          lucttang.dev
+    <main ref={screen} tabIndex={-1} className={cx('zz-screen outline-none', leaving && 'zz-fade-away')}>
+      <span />
+      <div className="mx-auto max-w-[38rem] space-y-6 text-[clamp(1.45rem,1.1rem+1.7vw,2.1rem)] leading-snug text-pretty">
+        <p className="zz-note-line">
+          Zazen is seated meditation in Zen Buddhism, where taking the posture is already the practice.
+        </p>
+        <p className="zz-note-line">
+          This page borrows that idea: show up for your goal, even for a minute, and you have begun.
+        </p>
+      </div>
+      <div className="zz-note-line flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+        <button type="button" className="zz-btn" onClick={leave}>
+          Continue
+        </button>
+        <Link href="/zazen/about" className="zz-hint underline">
+          More about zazen
         </Link>
       </div>
-
-      <section className="grid items-center gap-10 md:grid-cols-[1.1fr_1fr]">
-        <div>
-          <p className="mb-3 text-lg font-bold">Zazen</p>
-          <h1 className="text-[clamp(2.2rem,1.6rem+3vw,3.6rem)] font-bold leading-[1.05] tracking-[-0.02em] text-balance">
-            Plan the year on a few cards.
-          </h1>
-          <p className="mt-5 max-w-[34rem] text-lg text-[var(--zz-muted)] text-pretty">
-            Start with one goal. Answer one question at a time to work out why it matters and which
-            small steps get you there. When you are ready, write it on real cards, collect stamps from your
-            friends, and celebrate together at ten.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Link href="/zazen/plan" className="zz-btn zz-btn-primary">
-              {resume ? 'Continue where you left off' : 'Start planning'}
-            </Link>
-            <span className="zz-hint">Set aside up to 30 minutes. Your answers stay in this browser, no account.</span>
-          </div>
-        </div>
-        <SampleStack />
-      </section>
-
-      <section aria-labelledby="how-h" className="mt-16 max-w-[40rem]">
-        <h2 id="how-h" className="zz-title">
-          After planning, it happens in person
-        </h2>
-        <p className="mt-3 text-[var(--zz-muted)] text-pretty">
-          Once your goal has a plan, copy it onto a few index cards and bring them when the group meets. Say what you did, and a friend stamps it. If something
-          keeps slipping, work out a smaller step together. Change comes slowly at first, so the plan
-          is built to survive your bad weeks too.
-        </p>
-      </section>
     </main>
   )
 }
