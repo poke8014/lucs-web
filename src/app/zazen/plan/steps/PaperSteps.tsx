@@ -60,7 +60,7 @@ export function CelebrationIdeas({ goal, update }: Pick<GoalStepProps, 'goal' | 
   )
 }
 
-/** The stamp card without the celebration, which gets its own card in the walkthrough. */
+/** The stamp card without the celebration, which gets its own card in the paper run. */
 export function StampSteps(props: GoalStepProps) {
   return (
     <>
@@ -117,14 +117,17 @@ export function StampsStep(props: GoalStepProps) {
 
 // ---------- write the cards ----------
 
-export function CardsStep({ goal, plan }: GoalStepProps) {
+type CardsProps = Pick<GoalStepProps, 'goal' | 'plan'>
+
+/** The goal's cards, laid out to copy. */
+export function WriteCards({ goal, plan }: CardsProps) {
   const cards = buildDeck(plan).filter((c) => c.goalId === goal.id)
   const paper = cards.filter((c) => !c.back).length
   return (
     <>
       <CardHead
         subject={goal.title}
-        title="Now write it by hand."
+        title="Write it by hand."
         lede={`Take ${paper} blank ${paper === 1 ? 'card' : 'cards'} and a pen. What you typed was the draft, so change any words that don't sound like you. The paper cards are the ones you keep.`}
       />
       <ol className="space-y-5">
@@ -143,15 +146,43 @@ export function CardsStep({ goal, plan }: GoalStepProps) {
           )
         })}
       </ol>
+    </>
+  )
+}
 
+function HangoutGuide() {
+  return (
+    <ol className="list-decimal space-y-2 pl-5">
+      <li>Show the group your goal. The why can stay private.</li>
+      <li>Say what you did since last time. A friend stamps the card for each step or kept week.</li>
+      <li>If something got in the way, ask the group to help you find a smaller next step.</li>
+      <li>At ten stamps, choose the celebration together. Then start a new card.</li>
+    </ol>
+  )
+}
+
+/** What to do with the cards when the group meets. */
+export function ShareCards({ goal }: Pick<GoalStepProps, 'goal'>) {
+  return (
+    <>
+      <CardHead
+        subject={goal.title}
+        title="Bring your cards to the next hangout."
+        lede="Sharing happens in person. Nothing is sent from here."
+      />
+      <HangoutGuide />
+    </>
+  )
+}
+
+/** Both cards on one page, when opened from the plan. */
+export function CardsStep({ goal, plan }: GoalStepProps) {
+  return (
+    <>
+      <WriteCards goal={goal} plan={plan} />
       <section className="mt-8 space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
         <h2 className="zz-label text-lg">Bring them to your next hangout</h2>
-        <ol className="list-decimal space-y-2 pl-5">
-          <li>Show the group your goal. The why can stay private.</li>
-          <li>Say what you did since last time. A friend stamps the card for each step or kept week.</li>
-          <li>If something got in the way, ask the group to help you find a smaller next step.</li>
-          <li>At ten stamps, choose the celebration together. Then start a new card.</li>
-        </ol>
+        <HangoutGuide />
       </section>
     </>
   )

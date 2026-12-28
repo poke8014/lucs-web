@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { formatLong, formatMonth } from '../../lib/dates'
-import { GOAL_STEPS, isGoalSetUp, PLAN_STEPS } from '../../lib/flow'
+import { cardsWritten, GOAL_STEPS, isGoalSetUp, PAPER_STEPS, PLAN_STEPS } from '../../lib/flow'
 import { activeHabits, fundedGoals, parkedGoals } from '../../lib/plan'
 import { describeHabit, formatAmount } from '../../lib/rules'
 import type { Goal, StepId } from '../../lib/types'
@@ -48,10 +48,12 @@ function StepLinks({ steps, label, onOpen }: { steps: StepId[]; label: string; o
 
 function GoalSummary({
   goal,
+  steps,
   onEdit,
   onSetUp,
 }: {
   goal: Goal
+  steps: StepId[]
   onEdit: (step: StepId) => void
   onSetUp: () => void
 }) {
@@ -104,16 +106,23 @@ function GoalSummary({
         </p>
       )}
       <div className="border-t border-[var(--zz-rule)] pt-2">
-        <StepLinks steps={GOAL_STEPS} label={`Change ${goal.title}`} onOpen={onEdit} />
+        <StepLinks steps={steps} label={`Change ${goal.title}`} onOpen={onEdit} />
       </div>
     </li>
   )
 }
 
-export function SummaryStep({ plan, update, goTo, onSetUp }: StepProps & { onSetUp: (goalId: string) => void }) {
+interface SummaryProps extends StepProps {
+  onSetUp: (goalId: string) => void
+  /** Start the run that puts a planned goal on paper. */
+  onPaper: () => void
+}
+
+export function SummaryStep({ plan, update, goTo, onSetUp, onPaper }: SummaryProps) {
   const funded = fundedGoals(plan)
   const shelf = parkedGoals(plan)
   const lookedBack = Object.values(plan.lookBack ?? {}).some((a) => a?.trim())
+  const written = cardsWritten(plan)
   const ready = funded.filter(isGoalSetUp).length
   const lede =
     funded.length === 0
@@ -139,6 +148,7 @@ export function SummaryStep({ plan, update, goTo, onSetUp }: StepProps & { onSet
             <GoalSummary
               key={g.id}
               goal={g}
+              steps={written ? [...GOAL_STEPS, ...PAPER_STEPS] : GOAL_STEPS}
               onEdit={(step) => goTo(step, g.id)}
               onSetUp={() => onSetUp(g.id)}
             />
@@ -147,14 +157,28 @@ export function SummaryStep({ plan, update, goTo, onSetUp }: StepProps & { onSet
       )}
 
       {ready > 0 && (
-        <div className="mt-6 flex flex-wrap gap-2">
-          <Link href="/zazen" className="zz-btn zz-btn-primary">
-            Go to this week
-          </Link>
-          <Link href="/zazen/deck" className="zz-btn">
-            Open your deck
-          </Link>
-        </div>
+        <>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <Link href="/zazen" className="zz-btn zz-btn-primary">
+              Go to this week
+            </Link>
+            <Link href="/zazen/deck" className="zz-btn">
+              Open your deck
+            </Link>
+          </div>
+
+          <section className="mt-8 space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
+            <h2 className="zz-label text-lg">Put it on paper and share it</h2>
+            <p className="zz-hint">
+              {written
+                ? 'Write cards for another goal, or start a fresh stamp card.'
+                : 'Copy your goal onto index cards by hand, with a stamp card your friends fill in when you meet. Bring a pen and a few blank cards, today or another day.'}
+            </p>
+            <button type="button" className="zz-btn" onClick={onPaper}>
+              {written ? 'Make more cards' : 'Make your cards'}
+            </button>
+          </section>
+        </>
       )}
 
       {shelf.length > 0 && (

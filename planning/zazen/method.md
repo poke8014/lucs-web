@@ -14,7 +14,7 @@ The order and pacing of the flow, as opposed to its questions, borrow from [The 
 
 | Idea | What Zazen does with it |
 |---|---|
-| Onboarding should end at the first moment of value, not as fast as possible | The first walkthrough takes one goal all the way to written cards. Other goals and the life check come after |
+| Onboarding should end at the first moment of value, not as fast as possible | The first walkthrough takes one goal all the way to a weekly plan. Paper cards, other goals and the life check come after |
 | Split a long process into chunks and show how far along people are | One step per page and a progress bar. The bar names nothing, because Luc wants steps ahead kept out of sight (2026-12-24) |
 | Bring features in when they are needed | Deck, check-ins, dashboard and the list of steps appear only after the first goal is set up |
 | Keep the friction that matters, and don't offer to skip what people must do | No Skip button. One goal, one why, a target and one habit are required; the rest can be left blank |
@@ -24,7 +24,7 @@ The order and pacing of the flow, as opposed to its questions, borrow from [The 
 
 While setting up a goal, each card asks one question, and a follow-up appears only when the answer leaves something out (Luc, 2026-12-26). The table lists everything a step can ask.
 
-The planner has four chapters plus a summary. The first time through covers one goal only: First goal, Difficulty, then Why and Build. Life check, Goals, Synergy and Prioritize wait on the summary until that goal is set up (Luc, 2026-12-25). Chapters organize this document only; the app never shows them. Steps in **Why** and **Build** repeat for each funded goal, one whole goal at a time.
+The planner has four chapters plus a summary, and a separate Paper run for the handwritten cards and the group, offered once a goal has a plan (Luc, 2026-12-26). The first time through covers one goal only: First goal, Difficulty, then Why and Build. Life check, Goals, Synergy and Prioritize wait on the summary until that goal is set up (Luc, 2026-12-25). Chapters organize this document only; the app never shows them. Steps in **Why** and **Build** repeat for each funded goal, one whole goal at a time.
 
 | Chapter | Step | What it asks | Borrowed from |
 |---|---|---|---|
@@ -40,8 +40,8 @@ The planner has four chapters plus a summary. The first time through covers one 
 | Build | Weekly habits | Only actions fully in your control: what, how much, how many times a week, the cue, a way to make it enjoyable, a reward to earn. Then the 80% check: looking at your calendar, budget and energy, how sure are you? Below 80%, the step offers smaller versions and rescales the target to match. | Ira, Sandeep |
 | Build | Worst day | For each habit, the smallest version that still counts on a terrible day, decided now while rested. | Sandeep, Ira |
 | Build | Pre-mortem | Imagine the target date has passed and the goal fell apart. List why. Each reason gets an if-then rule. The biggest risk becomes this month's focus habit, practiced for 30 days. | Sandeep |
-| Build | Stamp card | Which one-off steps earn a stamp. Unnamed spots go to weeks the habits were kept. How to celebrate ten stamps with the group. | Luc; [group-rewards.md](group-rewards.md) |
-| Build | Write the cards | Copy the goal onto paper cards by hand, then bring them to the next hangout. | Luc, Lefie |
+| Paper | Stamp card | Which one-off steps earn a stamp. Unnamed spots go to weeks the habits were kept. How to celebrate ten stamps with the group. | Luc; [group-rewards.md](group-rewards.md) |
+| Paper | Write the cards | Copy the goal onto paper cards by hand, then bring them to the next hangout. | Luc, Lefie |
 | | Summary | The whole plan, the parked shelf, the check-in schedule as a calendar file, and a backup export. | |
 
 The look back at `/zazen/look-back` is optional and also waits until the first goal is set up. It suggests going through the calendar and camera roll, then asks what the person is proudest of and who helped, what was hardest and what got them through, what they learned about themselves, what they are leaving behind, and what the year would be called as a movie. Adapted from a year-planning post by Lisa (li.gorbunova on Instagram).

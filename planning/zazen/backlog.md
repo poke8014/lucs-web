@@ -35,6 +35,10 @@ Scenarios. The first two were checked in a headless browser with a seeded plan; 
 
 📋 Watch a few real answers and tune the word rules in `src/app/zazen/lib/clarity.ts`.
 
+## Cards and sharing as their own workflow
+
+🚧 Claude, 2026-12-26, branch `feat/zazen-cards-and-group`. Luc's direction: physical cards and group sharing are a separate workflow, entered after the first goal is created. Built: setting up a goal ends at the plan; "Make your cards" on the plan page starts a run of stamps, celebration, writing and the hangout guide. Checked in a headless browser with one goal and with several.
+
 ## Paper cards and stamps
 
 ✅ Live 2026-12-24. Luc's direction: the page is a guide, the cards are handwritten, check-ins happen in person, ten stamps earn a group celebration. Built: one goal asked first, deck-wide questions moved to the deck page, a stamp card step, and a closing step for copying the cards by hand.

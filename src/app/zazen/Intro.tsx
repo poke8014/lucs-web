@@ -40,14 +40,14 @@ export default function Intro({ resume }: { resume: boolean }) {
           </h1>
           <p className="mt-5 max-w-[34rem] text-lg text-[var(--zz-muted)] text-pretty">
             Start with one goal. Answer one question at a time to work out why it matters and which
-            small steps get you there. Then write it on real cards, collect stamps from your friends, and celebrate
-            together at ten.
+            small steps get you there. When you are ready, write it on real cards, collect stamps from your
+            friends, and celebrate together at ten.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link href="/zazen/plan" className="zz-btn zz-btn-primary">
               {resume ? 'Continue where you left off' : 'Start planning'}
             </Link>
-            <span className="zz-hint">Bring a pen, about six blank index cards and 30 minutes. Your drafts stay in this browser, no account.</span>
+            <span className="zz-hint">Set aside up to 30 minutes. Your answers stay in this browser, no account.</span>
           </div>
         </div>
         <SampleStack />
@@ -55,10 +55,10 @@ export default function Intro({ resume }: { resume: boolean }) {
 
       <section aria-labelledby="how-h" className="mt-16 max-w-[40rem]">
         <h2 id="how-h" className="zz-title">
-          After today, it happens in person
+          After planning, it happens in person
         </h2>
         <p className="mt-3 text-[var(--zz-muted)] text-pretty">
-          Bring your cards when the group meets. Say what you did, and a friend stamps it. If something
+          Once your goal has a plan, copy it onto a few index cards and bring them when the group meets. Say what you did, and a friend stamps it. If something
           keeps slipping, work out a smaller step together. Change comes slowly at first, so the plan
           is built to survive your bad weeks too.
         </p>

@@ -27,7 +27,7 @@ Build spec for the first usable release: the onboarding planner (M1) and living 
 | Route | What it is |
 |---|---|
 | `/zazen` | Intro and start/resume until the first walkthrough is done; the dashboard after |
-| `/zazen/plan` | The planner, one step per page. `?step=<id>` opens a step (during the walkthrough, only one already reached); `&goal=<id>` picks the goal; `&setup=1` runs the per-goal steps in a row |
+| `/zazen/plan` | The planner, one step per page. `?step=<id>` opens a step (during the walkthrough, only one already reached); `&goal=<id>` picks the goal; `&setup=1` runs the per-goal steps in a row; `&paper=1` runs the paper steps |
 | `/zazen/deck` | The card deck: flip through, or print as 3x5 index cards |
 | `/zazen/look-back` | Five optional questions about the year before the plan's. Linked from the summary; until the walkthrough is done it only points back to the planner |
 | `/zazen/check-in` | Reviews. `?type=weekly`, `monthly`, `quarterly` or `halfyear`; with no type it opens whichever is due |
@@ -43,15 +43,16 @@ The source of truth is `src/app/zazen/lib/types.ts`. Shape in brief:
 
 ## Wizard steps
 
-Chapters: **Gather** (`first_goal`, `wheel`, `goals`), **Choose** (`difficulty`, `synergy`, `prioritize`), **Why** (`why`, `identity`), **Build** (`target`, `habits`, `worst_day`, `premortem`, `stamps`, `cards`), then `summary`. Chapter names are for this document; the app doesn't show them.
+Chapters: **Gather** (`first_goal`, `wheel`, `goals`), **Choose** (`difficulty`, `synergy`, `prioritize`), **Why** (`why`, `identity`), **Build** (`target`, `habits`, `worst_day`, `premortem`), then `summary`. **Paper** (`stamps`, `cards`) is a separate run started from the summary. Chapter names are for this document; the app doesn't show them.
 
-One step fills the page. Three modes, decided in `src/app/zazen/lib/flow.ts`:
+One step fills the page. Four modes, decided in `src/app/zazen/lib/flow.ts`:
 
-- **Walkthrough**, until the first pass is done: `first_goal`, `difficulty`, then the eight per-goal steps, for one goal (since 2026-12-25). Steps come in order with Back, Next and an unlabelled progress bar. A step ahead can't be opened, even by URL. The goal is funded automatically. `wheel`, `goals`, `synergy` and `prioritize` are not part of it; they open from the summary afterwards.
-- **Setup**, for each funded goal after the first, started from the summary: the eight per-goal steps in a row, then back to the summary.
+- **Walkthrough**, until the first pass is done: `first_goal`, `difficulty`, then the six per-goal steps, for one goal (since 2026-12-25). Steps come in order with Back, Next and an unlabelled progress bar. A step ahead can't be opened, even by URL. The goal is funded automatically. `wheel`, `goals`, `synergy` and `prioritize` are not part of it; they open from the summary afterwards.
+- **Setup**, for each funded goal after the first, started from the summary: the six per-goal steps in a row, then back to the summary.
+- **Paper** (since 2026-12-26), for any funded goal with a target and a habit, started from the summary, dashboard or deck: `stamps`, then `cards`, then back to the summary. With several such goals it asks which one first. The deck leaves out the stamp card, and the summary leaves out the links to these two steps, until the run has been used.
 - **Edit**, once the walkthrough is done: any step opened from the summary, with a single Done button back to it. A per-goal step opened without a goal asks which one.
 
-**One question at a time** (since 2026-12-26). In the walkthrough and setup, five steps are split into one-question cards (`&ask=<id>` in the URL). The first is always asked; the rest only when the answers leave a gap, judged by word rules in `src/app/zazen/lib/clarity.ts`. Follow-ups can be left blank. Edit mode keeps the full form described in the table below, which is also where the fields the cards skip live: a third why, milestones, amount per session, enjoyment, reward, more habits, more risks, the focus habit.
+**One question at a time** (since 2026-12-26). In the walkthrough, setup and paper runs, six steps are split into one-question cards (`&ask=<id>` in the URL). The first is always asked; the rest only when the answers leave a gap, judged by word rules in `src/app/zazen/lib/clarity.ts`. Follow-ups can be left blank. Edit mode keeps the full form described in the table below, which is also where the fields the cards skip live: a third why, milestones, amount per session, enjoyment, reward, more habits, more risks, the focus habit.
 
 | Step | First | Follow-up, and when |
 |---|---|---|
@@ -60,6 +61,7 @@ One step fills the page. Three modes, decided in `src/app/zazen/lib/flow.ts`:
 | `habits` | One weekly habit | Times a week: not stated (when stated, it is read into `perWeek` and lifted out of the text). When and where: not stated. The 80% check: always. |
 | `premortem` | What got in the way? | The response: a risk is named without one. |
 | `stamps` | Which steps? | The celebration: always. |
+| `cards` | The cards to copy | What to do at the next hangout: always. |
 
 In the walkthrough and setup, Next waits for: one goal, one why, a target text, one named habit. Everything else can be left blank. There is no Skip button (`skipped` stays in the data for older plans).
 
@@ -81,7 +83,7 @@ The walkthrough counts as done when each of its steps is settled, or when the pl
 | `premortem` | Failure reasons with if-then rules, prompted by three kinds (inside you, what you did, outside your control). Mark one as the biggest risk, then choose the habit that guards against it as this month's focus. |
 | `stamps` | Ten spots. The first is for writing the cards, up to nine are named steps (`stampSteps`), the rest are kept weeks. Warns when the kept weeks don't fit before the target date. A celebration line (`celebration`) with ideas to tap. |
 | `cards` | The goal's cards from `buildDeck`, laid out to copy by hand, and what to do at the next hangout. |
-| `summary` | The hub after the walkthrough. Funded goals with targets, habits and links to each step, a Set it up button on goals that lack a target or habit, a link to the look back, an invitation to the life check until it has been taken, links to the plan-wide steps, the parked shelf with a link to funding, review day and time, .ics download, JSON export, links to the dashboard and deck. |
+| `summary` | The hub after the walkthrough. Funded goals with targets, habits and links to each step, a Set it up button on goals that lack a target or habit, the way into the paper run, a link to the look back, an invitation to the life check until it has been taken, links to the plan-wide steps, the parked shelf with a link to funding, review day and time, .ics download, JSON export, links to the dashboard and deck. |
 
 ## Rules and thresholds (`lib/rules.ts`)
 

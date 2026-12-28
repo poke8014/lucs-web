@@ -62,7 +62,13 @@ Sources for the rewards are in group-rewards.md, in this folder.
 | Reflection on current life waits until one goal is set up (cards written, not achieved). | Luc | **Changes** the 2026-12-24 order (one goal, life check, other goals). The original has no life check. | built |
 | Reflection on the previous year, also after one goal is set up. | Luc | New | built 2026-12-26, questions below |
 
-## 2026-12-26: questions for looking back and planning
+## 2026-12-26: moving between questions
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Animated transitions between questions. | Luc | **Extends** the onboarding-like series of questions. Next slides the answered card off the deck; Back slides the earlier one in on top. | built |
+
+### Questions for looking back and planning
 
 Candidates drawn from a year-planning post by Lisa (li.gorbunova on Instagram), reworded. Suggested by Claude. Luc chose to build only the look back page for now (2026-12-26). Saving the proudest answer as a proof card is not built.
 
@@ -75,3 +81,9 @@ Candidates drawn from a year-planning post by Lisa (li.gorbunova on Instagram), 
 | If the year were a movie, what would it be called? | Look back, as the closer | New. Also an easy opener at a hangout | built |
 | What have you been putting off? | A prompt on the all-goals step | **Extends** entering goals | idea: not for now (Luc) |
 | If only one of these happened this year, which would you want it to be? | A prompt on the funding step | **Extends** prioritizing | idea: not for now (Luc) |
+
+### Paper cards and sharing as their own workflow
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Making the physical cards and sharing with the group is a separate workflow, entered after the first goal is created. | Luc | **Changes** the 2026-12-24 flow, where the stamp card and handwriting were the last steps of setting up a goal. The original's community activity and group reward stay, but are opt-in. | built |
