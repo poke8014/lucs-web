@@ -133,4 +133,11 @@ describe('choosing', () => {
     expect(lowestAreas(snap)).toEqual(['Money', 'Health'])
     expect(lowestAreas(undefined)).toEqual([])
   })
+
+  it('calls nothing low when only one area is scored, or all are the same', () => {
+    const rate = (...scores: number[]) => ({ takenAt: NOW, ratings: scores.map((score, i) => ({ area: `${i}`, score })) })
+    expect(lowestAreas(rate(9, 0, 0))).toEqual([])
+    expect(lowestAreas(rate(7, 7, 7))).toEqual([])
+    expect(lowestAreas(rate(7, 7, 8))).toEqual(['0', '1'])
+  })
 })

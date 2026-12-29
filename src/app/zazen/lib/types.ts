@@ -12,6 +12,7 @@ export type Timestamp = string
 export type StepId =
   | 'company'
   | 'first_goal'
+  /** Only in plans from before 2026-12-29. The life check is part of the look ahead now. */
   | 'wheel'
   | 'goals'
   | 'synergy'
@@ -45,6 +46,8 @@ export interface WheelRating {
   area: string
   /** 1-10, gut feel; 0 = not scored yet. */
   score: number
+  /** A pillar in the person's own words, kept apart from the listed ones even while it is typed ("Home" on the way to "Homework"). */
+  own?: boolean
 }
 
 export interface WheelSnapshot {
@@ -246,7 +249,7 @@ export interface ZazenPlan {
   steps: Record<StepId, StepStatus>
   /** Who is planning. Friends share a room, not data: it only changes what the planner says. */
   company?: 'solo' | 'friends'
-  /** `[0]` is the baseline. */
+  /** `[0]` holds the pillars the person chose, with their life check scores: see lib/pillars.ts. */
   wheel: WheelSnapshot[]
   deck: Deck
   /** Absent until something is written on the look back page. */

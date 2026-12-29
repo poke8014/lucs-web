@@ -191,4 +191,6 @@ export const AREA_EXAMPLES: Record<string, string | undefined> = {
   Growth: 'Finish the photography course I paid for',
   Fun: 'One concert every season',
   Home: 'A kitchen table with nothing stored on it',
+  Community: 'Know three neighbors by name',
+  Meaning: 'Ten quiet minutes before the house wakes up',
 }

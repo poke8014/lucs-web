@@ -1,5 +1,6 @@
 'use client'
 
+import { lookAheadStart } from '../lib/ahead'
 import type { LookBack } from '../lib/types'
 import LookPage from '../LookPage'
 import { CardHead, LineField } from '../ui'
@@ -9,7 +10,7 @@ export default function LookBackView() {
   return (
     <LookPage
       closed="Looking back opens once your first goal has a plan."
-      next={(plan) => ({ href: '/zazen/look-ahead', label: `Look ahead to ${plan.year}` })}
+      next={(plan) => ({ href: lookAheadStart(plan), label: `Look ahead to ${plan.year}` })}
     >
       {(plan, update) => {
         const year = plan.year - 1

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { AREA_EXAMPLES, exampleMs } from './examples'
-import { DEFAULT_AREAS } from './plan'
+import { LIFE_AREAS } from './pillars'
 
 describe('exampleMs', () => {
   it('goes around once, rests 30 seconds, then goes around at half the speed', () => {
@@ -11,6 +11,6 @@ describe('exampleMs', () => {
 
 describe('AREA_EXAMPLES', () => {
   it('has one for every part of life offered from the start', () => {
-    expect(Object.keys(AREA_EXAMPLES)).toEqual(DEFAULT_AREAS)
+    expect(Object.keys(AREA_EXAMPLES)).toEqual(LIFE_AREAS.map((a) => a.name))
   })
 })

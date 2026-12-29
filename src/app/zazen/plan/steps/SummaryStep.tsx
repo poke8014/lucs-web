@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { formatLong, formatMonth } from '../../lib/dates'
-import { hasLookedAhead } from '../../lib/ahead'
+import { hasLookedAhead, lookAheadStart } from '../../lib/ahead'
 import { finishLine, firstTimeLine, ifThenLine } from '../../lib/card'
 import { EXTRA_GOAL_STEPS, GOAL_STEPS, isGoalSetUp, PLAN_STEPS } from '../../lib/flow'
 import { activeHabits, fundedGoals, parkedGoals } from '../../lib/plan'
@@ -202,8 +202,6 @@ export function SummaryStep({ plan, goTo, onSetUp, onStamps, onMore }: SummaryPr
   const shelf = parkedGoals(plan)
   const lookedBack = Object.values(plan.lookBack ?? {}).some((a) => a?.trim())
   const last = plan.year - 1
-  // The life check made way for the look ahead. Whoever scored their life before can still open it.
-  const wholePlanSteps = PLAN_STEPS.filter((id) => id !== 'wheel' || plan.wheel.length > 0)
   const ready = funded.filter(isGoalSetUp).length
   const lede =
     funded.length === 0
@@ -272,9 +270,9 @@ export function SummaryStep({ plan, goTo, onSetUp, onStamps, onMore }: SummaryPr
           </Stop>
           <Stop
             title={`Look ahead to ${plan.year}`}
-            text="What you want from the year in front of you, in six short questions. Some answers become ideas for goals."
+            text="A short read about the parts of a life, a check on the ones that matter to you, then six short questions about the year. Some answers become ideas for goals."
           >
-            <Link href="/zazen/look-ahead" className="zz-btn">
+            <Link href={lookAheadStart(plan)} className="zz-btn">
               {hasLookedAhead(plan.lookAhead) ? 'Open your look ahead' : 'Look ahead'}
             </Link>
           </Stop>
@@ -289,7 +287,7 @@ export function SummaryStep({ plan, goTo, onSetUp, onStamps, onMore }: SummaryPr
             </Stop>
           )}
         </ol>
-        <StepLinks steps={wholePlanSteps} label="Change the whole plan" onOpen={(id) => goTo(id)} />
+        <StepLinks steps={PLAN_STEPS} label="Change the whole plan" onOpen={(id) => goTo(id)} />
       </section>
 
       <section className="mt-8 space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">

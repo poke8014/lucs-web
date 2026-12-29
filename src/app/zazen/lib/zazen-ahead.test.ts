@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { goalIdeas, hasLookedAhead, toggleArea } from './ahead'
+import { areaChoices, goalIdeas, hasLookedAhead, lookAheadStart, toggleArea } from './ahead'
+import { setPillars } from './pillars'
 import { emptyPlan, mergeGoal, newGoal } from './plan'
 import type { AreaWish, LookAhead, ZazenPlan } from './types'
 
@@ -61,5 +62,20 @@ describe('hasLookedAhead', () => {
     expect(hasLookedAhead({ proud: ' ', areas: [] })).toBe(false)
     expect(hasLookedAhead({ movie: 'Slow Mornings' })).toBe(true)
     expect(hasLookedAhead({ areas: [{ area: 'Fun', wish: '' }] })).toBe(true)
+  })
+})
+
+describe('areaChoices', () => {
+  it('offers the pillars, and still shows a picked part that is no longer one', () => {
+    const p = setPillars(plan({ areas: [{ area: 'Home', wish: 'Fix the kitchen' }] }), [{ area: 'Fun', score: 0 }], NOW)
+    expect(areaChoices(p)).toEqual(['Fun', 'Home'])
+  })
+})
+
+describe('lookAheadStart', () => {
+  it('starts with the parts of a life, and goes to the questions after that', () => {
+    expect(lookAheadStart(plan())).toBe('/zazen/look-ahead/pillars')
+    expect(lookAheadStart(setPillars(plan(), [{ area: 'Fun', score: 0 }], NOW))).toBe('/zazen/look-ahead')
+    expect(lookAheadStart(plan({ movie: 'Slow Mornings' }))).toBe('/zazen/look-ahead')
   })
 })

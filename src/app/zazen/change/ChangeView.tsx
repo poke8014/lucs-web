@@ -6,6 +6,7 @@ import { DEFAULT_PER_WEEK, liveHabits, newHabit, replaceHabit, resizeHabit } fro
 import { describeHabit, FRICTION, FRICTION_CAUSES, growOptions, shrinkOptions, type SizeOption } from '../lib/rules'
 import type { FrictionCause, Goal, Habit } from '../lib/types'
 import LivingNav from '../LivingNav'
+import StepLink from '../StepLink'
 import SizeOptions from '../SizeOptions'
 import { Choice, LineField, LineInput, LoadingCard, NumberPad } from '../ui'
 import { usePlan, type PlanUpdate } from '../usePlan'
@@ -191,9 +192,9 @@ function HabitChange({
             </div>
           )}
           {goal && (
-            <Link href={`/zazen/plan?step=habits&goal=${goal.id}`} className="zz-btn">
+            <StepLink href={`/zazen/plan?step=habits&goal=${goal.id}`} className="zz-btn">
               Edit when, where or how often
-            </Link>
+            </StepLink>
           )}
         </section>
       )}

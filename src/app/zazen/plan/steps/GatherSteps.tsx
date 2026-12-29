@@ -3,25 +3,12 @@
 import { useId, useState } from 'react'
 import { goalIdeas, type GoalIdea } from '../../lib/ahead'
 import { EXAMPLES } from '../../lib/examples'
-import { DEFAULT_AREAS, newGoal, removeGoal, updateGoal } from '../../lib/plan'
+import { newGoal, removeGoal, updateGoal } from '../../lib/plan'
 import { walkthroughGoal } from '../../lib/flow'
+import { areaNames } from '../../lib/pillars'
 import { lowestAreas } from '../../lib/rules'
-import type { WheelSnapshot, ZazenPlan } from '../../lib/types'
-import { CardHead, Choice, joinNames, LineInput, LineText, NumberPad } from '../../ui'
-import WheelChart from '../../WheelChart'
+import { CardHead, Choice, joinNames, LineText } from '../../ui'
 import type { StepProps } from '../stepTypes'
-
-const MIN_AREAS = 3
-const MAX_AREAS = 10
-
-function defaultSnapshot(): WheelSnapshot {
-  return { takenAt: '', ratings: DEFAULT_AREAS.map((area) => ({ area, score: 0 })) }
-}
-
-/** The baseline wheel, or the unsaved default until the person touches it. */
-export function baselineWheel(plan: ZazenPlan): WheelSnapshot {
-  return plan.wheel[0] ?? defaultSnapshot()
-}
 
 /** Friends plan in the same room, each on their own phone. Nothing is shared through the site. */
 export function CompanyStep({ plan, update }: StepProps) {
@@ -83,93 +70,11 @@ export function FirstGoalStep({ plan, update }: StepProps) {
   )
 }
 
-export function WheelStep({ plan, update }: StepProps) {
-  const snap = baselineWheel(plan)
-
-  const write = (ratings: WheelSnapshot['ratings']) =>
-    update((p) => {
-      const first: WheelSnapshot = {
-        takenAt: p.wheel[0]?.takenAt || new Date().toISOString(),
-        ratings,
-      }
-      return { ...p, wheel: [first, ...p.wheel.slice(1)] }
-    })
-
-  const low = lowestAreas(snap)
-
-  return (
-    <>
-      <CardHead
-        title="How is each part of your life going?"
-        lede="Step back from single goals and look at the whole picture. Score each area from 1 to 10 on gut feel. The first number that comes to mind is usually the honest one. Rename or remove areas so the list fits your life."
-      />
-      <div className="grid gap-8 md:grid-cols-[1fr_15rem] md:items-start">
-        <ul className="space-y-5">
-          {snap.ratings.map((r, i) => (
-            <li key={i} className="space-y-2">
-              <div className="flex items-end gap-2">
-                <LineInput
-                  aria-label={`Area ${i + 1} name`}
-                  value={r.area}
-                  maxLength={40}
-                  onChange={(e) =>
-                    write(snap.ratings.map((x, j) => (j === i ? { ...x, area: e.target.value } : x)))
-                  }
-                />
-                {snap.ratings.length > MIN_AREAS && (
-                  <button
-                    type="button"
-                    className="zz-x"
-                    aria-label={`Remove ${r.area || 'this area'}`}
-                    onClick={() => write(snap.ratings.filter((_, j) => j !== i))}
-                  >
-                    ×
-                  </button>
-                )}
-              </div>
-              <NumberPad
-                from={1}
-                to={10}
-                label={`Score for ${r.area || 'this area'}`}
-                value={r.score || undefined}
-                onChange={(score) =>
-                  write(snap.ratings.map((x, j) => (j === i ? { ...x, score } : x)))
-                }
-              />
-            </li>
-          ))}
-          {snap.ratings.length < MAX_AREAS && (
-            <li>
-              <button
-                type="button"
-                className="zz-btn zz-btn-small"
-                onClick={() => write([...snap.ratings, { area: 'New area', score: 0 }])}
-              >
-                Add an area
-              </button>
-            </li>
-          )}
-        </ul>
-        <div className="space-y-4 md:sticky md:top-6">
-          <WheelChart ratings={snap.ratings} />
-          {low.length > 0 ? (
-            <p className="zz-note">
-              Lowest right now: {joinNames(low)}. A weak spot often holds the others back, so
-              keep these in mind when you write your goals.
-            </p>
-          ) : (
-            <p className="zz-note">If this wheel were on a bike, how smoothly would it roll?</p>
-          )}
-        </div>
-      </div>
-    </>
-  )
-}
-
 export function GoalsStep({ plan, update }: StepProps) {
   const areaId = useId()
-  const areas = baselineWheel(plan).ratings.map((r) => r.area).filter(Boolean)
-  const low = plan.wheel.length > 0 ? lowestAreas(plan.wheel[0]) : []
+  const areas = areaNames(plan)
+  // The look ahead already asked what would make a part of life better.
+  const low = plan.lookAhead?.areas?.length ? [] : lowestAreas(plan.wheel[0])
   const goals = plan.goals.filter((g) => g.status !== 'merged')
   const [adding, setAdding] = useState(false)
   // The blank line at the end becomes a goal with its first letter, so leaving never loses one.
@@ -250,7 +155,8 @@ export function GoalsStep({ plan, update }: StepProps) {
                   }
                 >
                   <option value="">None</option>
-                  {areas.map((a) => (
+                  {/* A goal keeps its area when that stops being a pillar. */}
+                  {(g.area && !areas.includes(g.area) ? [...areas, g.area] : areas).map((a) => (
                     <option key={a} value={a}>
                       {a}
                     </option>

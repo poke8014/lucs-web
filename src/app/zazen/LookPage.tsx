@@ -5,12 +5,13 @@ import type { ReactNode } from 'react'
 import { walkthroughDone } from './lib/flow'
 import type { ZazenPlan } from './lib/types'
 import LivingNav from './LivingNav'
+import StepLink from './StepLink'
 import { CardHead, LoadingCard } from './ui'
 import { usePlan, type PlanUpdate } from './usePlan'
 
 /**
- * The shell of the two pages about a whole year: the one behind and the one
- * ahead. Both open once the first goal is set up, and both lead on somewhere.
+ * The shell of the pages about a whole year: the one behind, and the ones that
+ * look ahead. All open once the first goal is set up, and all lead on somewhere.
  */
 export default function LookPage({
   closed,
@@ -33,6 +34,7 @@ export default function LookPage({
   }
 
   const onward = next(plan)
+  const Onward = onward.href.startsWith('/zazen/plan?') ? StepLink : Link
   return (
     <main className="mx-auto w-full max-w-[52rem] px-4 pb-16 pt-5 sm:px-6 sm:pt-8">
       <LivingNav plan={plan} />
@@ -48,9 +50,9 @@ export default function LookPage({
           <>
             {children(plan, update)}
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href={onward.href} className="zz-btn zz-btn-primary">
+              <Onward href={onward.href} className="zz-btn zz-btn-primary">
                 {onward.label}
-              </Link>
+              </Onward>
               <Link href="/zazen/plan?step=summary" className="zz-btn">
                 Back to your plan
               </Link>

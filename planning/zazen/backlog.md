@@ -41,9 +41,9 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 - `/zazen/look-ahead`: six optional questions, each quoting the look back where it fits.
 - The plan page has one section for the bigger picture with three stops, in place of three separate sections.
 - Answers become ideas on the list of other goals, and come back while choosing and when a goal asks what will get in the way.
-- The life check is off the plan page, except for people who already have scores.
+- The life check stays (Luc, 2026-12-29), now as part of the look ahead: a short read about the parts of a life, choosing pillars, scoring them, then the questions. The first question asks which pillars should get more energy, and names the lowest scores.
 
-❓ Luc decides: delete the life check for good after the trial with friends?
+📋 At the trial with friends, watch whether people read the whole page or jump to the choices, and whether the scores change what they pick.
 
 ## Weekly goals
 

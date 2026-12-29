@@ -6,6 +6,7 @@
 //   movie                -> the name of the year, on the plan page
 // Pure logic.
 
+import { areaNames, hasPillars } from './pillars'
 import { FOCUS_AREA_LIMIT } from './rules'
 import type { AreaWish, LookAhead, ZazenPlan } from './types'
 
@@ -40,6 +41,17 @@ export function goalIdeas(plan: ZazenPlan): GoalIdea[] {
 export function toggleArea(areas: AreaWish[], area: string, wish = ''): AreaWish[] {
   if (areas.some((a) => a.area === area)) return areas.filter((a) => a.area !== area)
   return areas.length < FOCUS_AREA_LIMIT ? [...areas, { area, wish }] : areas
+}
+
+/** What to offer when asking where the energy should go. One already picked stays, even if it is no longer a pillar. */
+export function areaChoices(plan: ZazenPlan): string[] {
+  const picked = (plan.lookAhead?.areas ?? []).map((a) => a.area)
+  return [...new Set([...areaNames(plan), ...picked])]
+}
+
+/** Where the look ahead begins: with the parts of a life, unless they have been there already. */
+export function lookAheadStart(plan: ZazenPlan): string {
+  return hasPillars(plan) || hasLookedAhead(plan.lookAhead) ? '/zazen/look-ahead' : '/zazen/look-ahead/pillars'
 }
 
 /** Whether there is anything to come back to. */
