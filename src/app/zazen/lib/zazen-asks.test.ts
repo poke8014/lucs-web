@@ -46,10 +46,18 @@ describe('goals to stop something', () => {
 })
 
 describe('the first time', () => {
-  it('asks for a witness, stamps and a celebration only when planning with friends', () => {
+  it('asks for a witness only when planning with friends', () => {
     expect(asksFor('first_time', goal({}))).toEqual(['first'])
-    expect(asksFor('first_time', goal({}), true)).toEqual(['first', 'witness', 'steps', 'celebrate'])
+    expect(asksFor('first_time', goal({}), true)).toEqual(['first', 'witness'])
     expect(neighborAsk('first_time', 'first', goal({}), 1, true)).toBe('witness')
+  })
+})
+
+describe('the stamp card', () => {
+  it('asks for the first and the halfway milestone before the whole list', () => {
+    expect(asksFor('stamps', goal({}))).toEqual(['first_milestone', 'halfway', 'milestones', 'celebrate'])
+    expect(currentAsk('stamps', null, goal({}))).toBe('first_milestone')
+    expect(lastAsk('stamps', goal({}))).toBe('celebrate')
   })
 })
 

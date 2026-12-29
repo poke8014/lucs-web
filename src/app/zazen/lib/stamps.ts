@@ -1,29 +1,59 @@
-// The paper stamp card: ten spots, stamped by the person or a friend. The app
-// helps fill it in; it never counts the stamps. Pure logic.
-// Reasons and sources: planning/zazen/group-rewards.md
+// The paper stamp card: one spot for each milestone on the way to the goal,
+// stamped by a friend once it is reached. The app helps plan it and never counts
+// the stamps. Pure logic. Reasons and sources: planning/zazen/group-rewards.md
 
-import { daysBetween } from './dates'
-import type { DateString, Goal } from './types'
+import type { Goal } from './types'
 
+/** What people aim for. */
 export const STAMP_COUNT = 10
+/** For a goal that doesn't break into ten. */
+export const FEWER_STAMPS = 5
 
-/** Spots left for named steps and kept weeks. The first is for writing the card, so nobody starts from an empty one. */
-export const OPEN_SPOTS = STAMP_COUNT - 1
+export type StampCount = NonNullable<Goal['stampCount']>
 
-export const KEPT_WEEK = 'A week I kept my habits'
+/** Short enough to copy, and for ten to fit on an index card. */
+export const MILESTONE_LENGTH = 60
 
-export function namedSteps(goal: Goal): string[] {
-  return (goal.stampSteps ?? []).map((s) => s.trim()).filter(Boolean).slice(0, OPEN_SPOTS)
+export function stampCount(goal: Goal): StampCount {
+  return goal.stampCount ?? STAMP_COUNT
 }
 
-/** How many spots are left for kept weeks. */
-export function keptWeekSpots(goal: Goal): number {
-  return OPEN_SPOTS - namedSteps(goal).length
+/** Every spot on the card in order, blank ones included. */
+export function milestoneSpots(goal: Goal): string[] {
+  return Array.from({ length: stampCount(goal) }, (_, i) => goal.stampSteps?.[i] ?? '')
 }
 
-/** Whole weeks between starting and the target date, to see if the kept weeks fit. */
-export function weeksUntil(start: DateString, due: DateString): number {
-  return Math.max(0, Math.floor(daysBetween(start, due) / 7))
+export function namedMilestones(goal: Goal): string[] {
+  return milestoneSpots(goal).filter((m) => m.trim())
+}
+
+/** Where the halfway milestone sits: the 5th of ten, the 3rd of five. */
+export function halfwaySpot(count: number): number {
+  return Math.ceil(count / 2) - 1
+}
+
+export function writeMilestone(goal: Goal, spot: number, text: string): Pick<Goal, 'stampSteps'> {
+  return { stampSteps: milestoneSpots(goal).map((m, i) => (i === spot ? text : m)) }
+}
+
+/** Five loses nothing only while no more than five are named. */
+export function canHaveFewer(goal: Goal): boolean {
+  return namedMilestones(goal).length <= FEWER_STAMPS
+}
+
+/** Switch between ten and five. The first and the halfway milestone keep their places when there is room. */
+export function resizeStampCard(goal: Goal, count: StampCount): Pick<Goal, 'stampCount' | 'stampSteps'> {
+  if (count < stampCount(goal) && !canHaveFewer(goal)) return { stampCount: goal.stampCount, stampSteps: goal.stampSteps }
+  const spots = milestoneSpots(goal)
+  const half = halfwaySpot(spots.length)
+  const named = (list: string[]) => list.filter((m) => m.trim())
+  const before = named(spots.slice(0, half))
+  const after = named(spots.slice(half))
+  const newHalf = halfwaySpot(count)
+  const roomy = before.length <= newHalf && after.length <= count - newHalf
+  const gap = roomy && after.length > 0 ? newHalf - before.length : 0
+  const packed = [...before, ...Array<string>(gap).fill(''), ...after]
+  return { stampCount: count, stampSteps: Array.from({ length: count }, (_, i) => packed[i] ?? '') }
 }
 
 /** Things to do, not prizes. The first half works alone. */

@@ -44,6 +44,13 @@ describe('deck', () => {
     expect(buildDeck({ ...one, goals: [second, ...one.goals] }).map((c) => c.id)).toEqual(['g', 'g2'])
   })
 
+  it('puts a stamp card after its goal once a milestone is named', () => {
+    const one = plan()
+    const named = { ...one.goals[0], stampSteps: ['', 'Run 5 km'] }
+    expect(buildDeck({ ...one, goals: [named, second] }).map((c) => c.id)).toEqual(['g', 'g-stamps', 'g2'])
+    expect(buildDeck({ ...one, goals: [{ ...named, stampSteps: ['', ' '] }] }).map((c) => c.id)).toEqual(['g'])
+  })
+
   it('keeps what older plans wrote about the person, after the goals', () => {
     const p: ZazenPlan = { ...plan(), deck: { values: ['Health first'], proof: ['Learned to swim'] } }
     expect(buildDeck(p).map((c) => c.id)).toEqual(['g', 'values', 'proof'])

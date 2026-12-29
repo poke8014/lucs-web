@@ -252,7 +252,7 @@ Luc asked for an audit from the idea to the live page, and said it could go agai
 | Write one name on the card: the person who will see it and ask about it. | Claude | **Extends** sharing a milestone with the group | built for people planning with friends; optional on the plan page |
 | Before the evening ends, set one session to do together. Meet again at week 7, halfway through the card. | Claude | **Extends** planning in person together | built as prompts on the first-time and card screens |
 | Ask what just showing up looks like, in place of the worst-day version. | Claude | **Extends** "a posture for each habit" above | built |
-| Finish by setting the first time. The first mark is for showing up, not for writing the cards. | Claude | **Changes** stamp 1 of 2026-12-24 | partly built: the flow ends by setting the first time. Stamp 1 is still for writing the card |
+| Finish by setting the first time. The first mark is for showing up, not for writing the cards. | Claude | **Changes** stamp 1 of 2026-12-24 | partly built: the flow ends by setting the first time. What earns a stamp was decided on 2026-12-29, below |
 | One goal until it is going, instead of funding three to five. | Claude | **Changes** prioritizing several goals | dropped: Luc wants other goals listed, ranked and connected after the first |
 | When a goal is to stop something, ask what the person will do instead. | Claude | **Extends** entering goals | built (Luc agreed) |
 | Ask people whether their target can be checked, instead of guessing from their words. | Claude | **Changes** the follow-up questions of 2026-12-26 | built |
@@ -293,6 +293,26 @@ The first tester wanted to hike more this year, by going once a week on the week
 | Offer "This weekend" for the first time. | Claude | **Extends** the first time of 2026-12-28 | idea |
 | For something done once or twice a week, suggest a small step earlier in the week that gets it ready, such as picking the trail on Wednesday. | Claude | **Extends** up to three weekly steps | idea |
 | Allow goals that happen less than once a week, such as a monthly trip. | Claude | **Changes** the weekly step and the kept-week stamps | idea: wait until a tester needs it |
+
+## 2026-12-29: a card for every day, and a card for milestones
+
+Luc's answer to what the audit left open about dots and stamps. The stamps go back to his idea of 2026-12-24: stamping off the steps a goal breaks into. Stamp 1 for writing the card, and stamps for kept weeks, were Claude's additions, and they blurred it.
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| The plan card is also the daily tracker. People draw their dots on it if they don't have a notebook for that. | Luc | **Same** as the dots by size of 2026-12-28, which go on the habit card. **Changes** the ten stamp spots on the front of it | built |
+| The stamp card breaks the big goal into smaller milestones. A buddy stamps each one once it is achieved. | Luc | **Same** as "smaller milestones" and the rewards card of 2026-12-24. **Changes** stamp 1 and the stamps for kept weeks | built |
+| That needs extra planning steps, which the flow doesn't have. | Luc | **Extends** breaking the goal down into milestones and habits | built: the first milestone, the halfway one, then the rest |
+| Index cards are easy to carry, and easy to replace when a new goal comes up or a goal needs a redesign. | Luc, from the video "Better than a vision board!" | **Same** as the deck in method.md, where some cards stay and the current ones rotate | direction for both cards |
+| Say "redesign" instead of "change". | Luc | **Extends** goal readjustments | built: "Redesign my plan" |
+| Make them two cards. The milestone card stays for the whole goal. The daily card covers what someone is doing now, and gets replaced when the plan is redesigned. | Claude | **Changes** "the flow ends on one card" of 2026-12-28 | built (Luc agreed) |
+| Plan the milestones in a short run of their own, right after the daily card. Friends at the same table go straight into it. | Claude | **Extends** the row above | built for friends (Luc). Alone, it is a button on the plan page |
+| Draw one spot per milestone, up to ten, so a card can always be filled. | Claude | **Changes** "ten stamps" of 2026-12-24 | dropped: Luc wants people to try for ten, or go down to five |
+| Ask for the first milestone, then the halfway point, then what comes between, then whether a buddy could tell when each one is done. | Claude | **Extends** the one question about stamp steps that friends got before | built. The last one is a question for the group |
+| For a goal that is all habit, a milestone can be a number of dots, such as the first 20. | Claude | **Changes** the stamps for kept weeks | built as an example answer |
+| Try for ten milestones. Someone who gets stuck asks the group and agrees on a compromise, or goes down to five. | Luc | **Same** as ten stamps, and as adjusting steps with the group | built |
+| Questions for the group stay hidden until Next. Then one fades in and waits for a tap anywhere. | Luc | **Extends** planning in person together. **Changes** the "Together" line that sat under each question | built |
+| After that, the question is behind a "?" on the card, and Next goes straight on. | Luc | **Extends** the row above | built |
 
 ## 2026-12-29: look ahead, and one path for the bigger picture
 

@@ -73,6 +73,8 @@ function normalizeGoal(g: Obj): Goal | null {
     premortem: Array.isArray(g.premortem) ? (g.premortem as Goal['premortem']) : [],
     habits,
     ...(g.stampSteps !== undefined ? { stampSteps: arr(g.stampSteps, isString) } : {}),
+    stampCount: g.stampCount === 5 || g.stampCount === 10 ? g.stampCount : undefined,
+    ...(g.groupAsked !== undefined ? { groupAsked: arr(g.groupAsked, isString) } : {}),
     celebration: isString(g.celebration) ? g.celebration : undefined,
     instead: isString(g.instead) ? g.instead : undefined,
     witness: isString(g.witness) ? g.witness : undefined,

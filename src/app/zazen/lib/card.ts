@@ -1,10 +1,11 @@
-// The one index card a goal ends on: what to do on the front, why on the back.
-// Copied by hand, so it holds only what someone needs on an ordinary day. Pure logic.
+// The index cards a goal ends on. The daily card has what to do on the front, with
+// room for dots, and why on the back. The stamp card has the milestones. Copied by
+// hand, so each holds only what it needs. Pure logic.
 
 import { formatDay, formatLong } from './dates'
 import { activeHabits } from './plan'
 import { formatAmount, formatFrequency } from './rules'
-import { KEPT_WEEK, keptWeekSpots, namedSteps } from './stamps'
+import { milestoneSpots } from './stamps'
 import type { FirstTime, Goal, Habit, Target } from './types'
 
 /** Tapped more than typed, so they have to read well after "If". */
@@ -31,9 +32,13 @@ export interface CardContent {
   why?: string
   by?: string
   witness?: string
-  /** What earns a stamp, once someone has named steps for it. */
-  stamps?: string
-  /** What happens at ten. */
+}
+
+export interface StampCardContent {
+  goal: string
+  /** One for each spot. Blank ones get named later, on paper. */
+  spots: string[]
+  witness?: string
   celebration?: string
 }
 
@@ -79,13 +84,6 @@ export function ifThenLine(failure: string, response: string): string {
   return `If ${softCase(bare(failure).replace(/^if /i, ''))}: ${softCase(bare(response).replace(/^i(?: will|'ll|’ll) /i, ''))}.`
 }
 
-/** "Open an account; Book a lesson; A week I kept my habits" */
-function stampLine(goal: Goal): string | undefined {
-  const steps = namedSteps(goal)
-  if (steps.length === 0) return undefined
-  return [...steps, ...(keptWeekSpots(goal) > 0 ? [KEPT_WEEK] : [])].join('; ')
-}
-
 export function cardFor(goal: Goal): CardContent {
   // The risk someone marked as the biggest, or else the first one with a way back.
   const risks = goal.premortem.filter((e) => e.failure.trim() && e.ifThen?.trim())
@@ -105,7 +103,14 @@ export function cardFor(goal: Goal): CardContent {
     why: [...goal.why].reverse().find((w) => w.trim())?.trim(),
     by: goal.target?.text.trim() ? targetLine(goal.target) : undefined,
     witness: goal.witness?.trim() || undefined,
-    stamps: stampLine(goal),
+  }
+}
+
+export function stampCardFor(goal: Goal): StampCardContent {
+  return {
+    goal: goal.title.trim(),
+    spots: milestoneSpots(goal).map((m) => m.trim()),
+    witness: goal.witness?.trim() || undefined,
     celebration: goal.celebration?.trim() || undefined,
   }
 }

@@ -45,9 +45,9 @@ export function CompanyStep({ plan, update }: StepProps) {
             <p className="zz-label">How it works</p>
             <ul className="list-disc space-y-1.5 pl-5">
               <li>Everyone opens this page on their own phone and picks their own goal.</li>
-              <li>Answer one question at a time. Read your answers out loud before you all go on.</li>
-              <li>Ask questions rather than giving advice. Anyone can pass.</li>
-              <li>Have an index card and a pen each. Nothing you type is shared by the site.</li>
+              <li>Answer each question for yourself first. After it, a question for the group comes up.</li>
+              <li>Talk it over for as long as you like. Ask rather than advise, and anyone can pass.</li>
+              <li>Have two index cards and a pen each. Nothing you type is shared by the site.</li>
             </ul>
           </div>
         )}
