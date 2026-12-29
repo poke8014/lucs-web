@@ -341,3 +341,16 @@ Luc: the life check can stay, but it needs a flow that makes sense for users. Th
 | Ask where the energy should go first, right after the life check. | Claude | **Changes** the order of the look ahead questions | built |
 | Score the pillars again later in the year and compare. | The article | **Same** as the half-year check-in removed on 2026-12-28 | left out: phase one doesn't track |
 | Friends read the page together, and each says which pillar surprised them. | Claude | **Extends** the community activity | idea |
+
+## 2026-12-29: a calmer page after the first goal
+
+Luc: the page feels cluttered once the first goal is set up, with separate blocks under the goals and tabs on top. Luc chose the card as the page the same day. Nothing is built yet. The findings, with pictures of similar apps, are in research/plan-page-clutter.md (local only).
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Declutter the page that comes after the first goal, starting from how similar apps and sites do it. | Luc | **Extends** the page as a guide of 2026-12-24 | researched |
+| Make the card the page. One card that turns over takes the place of the Plan and Cards tabs and the goal box, which all show the same plan. | Claude | **Extends** "the flow ends on one card" of 2026-12-28. **Same** as "less tab based" of 2026-12-24 | decided (Luc), not built |
+| After the first goal, show the card and one way to plan another goal. The rest becomes a quiet row of links. | Claude | **Same** as Luc's request of 2026-12-24: a single page, fewer tabs, and other steps kept back until a goal is set up. "Everything opens up afterwards" in CONTEXT.md was Claude's wording, not his | decided (Luc), not built |
+| "Edit" opens a list of the answers, each with "Change" beside it. Skipped questions say so, and the "Once it is done" answers get a place. | Claude | **Extends** editing from the plan page. Also solves an open point in the audit | idea |
+| Offer the redesign as a question under the card, "Keeps slipping?", instead of a tab. | Claude | **Extends** goal readjustments | idea |
+| Put other goals, the shelf and the life check behind "Plan another goal". The life check becomes a way to find one. | Claude | **Same** as other goals being their own run, **changes** where the life check is offered | idea |
