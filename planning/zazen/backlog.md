@@ -8,7 +8,13 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 
 ✅ Claude, 2026-12-28. All eleven bugs are fixed (PR #52 and PR #53). Trimmed on 2026-12-29 to what is still open: [audit-2026-12-28.md](audit-2026-12-28.md).
 
-❓ Ten open questions for Luc, near the end of it.
+❓ Nine open questions for Luc, near the end of it.
+
+## Daily card and milestone card
+
+📋 Luc, 2026-12-29. The card for ordinary days holds the dots, for people without a notebook. Stamps are for milestones on the way to the big goal, stamped by a buddy once each is achieved. The flow needs new steps to plan those milestones: today it has one question about stamp steps, asked only when friends plan together, plus a milestone list in the full form of the target step.
+
+❓ Before building, Luc decides: one card or two, whether milestones are planned in the main flow or in a run right after it, and one spot per milestone or always ten. Suggestions are in [IDEADUMP.md](IDEADUMP.md), under 2026-12-29.
 
 ## One card
 
