@@ -336,7 +336,7 @@
     line-height: var(--zz-line);
   }
 
-  /* Examples shown one after another, once: see RollingExamples in ui.tsx. */
+  /* Examples shown one after another: see RollingExamples in ui.tsx. */
   .zz-examples {
     position: relative;
     width: 100%;

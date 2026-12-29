@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type InputHTMLAttributes, type KeyboardEvent, type ReactNode, type TextareaHTMLAttributes } from 'react'
+import { exampleMs } from './lib/examples'
 
 export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')
@@ -60,17 +61,15 @@ export function Field({
   )
 }
 
-/** One example, or several that are each shown once while the field is selected and empty. */
+/** One example, or several that take turns while the field is selected and empty. */
 export type Examples = string | readonly string[]
-
-const EXAMPLE_MS = 5000
 
 /**
  * Lays examples over a field and rolls to the next one, downwards, every few
  * seconds while the cursor is in that field. Only that one: every other field
- * stands still (a rule in planning/zazen/CONTEXT.md). After one round it rests
- * on the last, so nothing moves while someone is thinking. Native placeholder
- * text can't be moved, so it is kept for assistive tech and drawn here instead
+ * stands still (a rule in planning/zazen/CONTEXT.md). After one round it rests,
+ * then goes around again at half the speed (exampleMs). Native placeholder text
+ * can't be moved, so it is kept for assistive tech and drawn here instead
  * (zazen.css hides it).
  */
 function RollingExamples({
@@ -91,20 +90,19 @@ function RollingExamples({
   useEffect(() => {
     const own = box.current
     if (!own || count < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const last = count - 1
     let shown = 0
-    let timer: ReturnType<typeof setInterval> | undefined
-    const stop = () => clearInterval(timer)
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const stop = () => clearTimeout(timer)
     const start = () => {
       stop()
-      if (shown >= last) return
-      timer = setInterval(() => {
+      timer = setTimeout(() => {
         // A filled field stands still.
-        if (!own.querySelector(':placeholder-shown')) return
-        shown += 1
-        setTurn(shown)
-        if (shown >= last) stop()
-      }, EXAMPLE_MS)
+        if (own.querySelector(':placeholder-shown')) {
+          shown += 1
+          setTurn(shown)
+        }
+        start()
+      }, exampleMs(shown, count))
     }
     own.addEventListener('focusin', start)
     own.addEventListener('input', start)
@@ -119,14 +117,14 @@ function RollingExamples({
     }
   }, [count])
 
-  const current = examples[turn]
+  const current = examples[turn % count]
   return (
     <span ref={box} className={cx('zz-examples', className)}>
       {children(current)}
       <span className="zz-example-window" aria-hidden="true">
         {turn > 0 && (
           <span key={turn - 1} className="zz-example-out">
-            {examples[turn - 1]}
+            {examples[(turn - 1) % count]}
           </span>
         )}
         <span key={turn} className={turn > 0 ? 'zz-example-in' : undefined}>

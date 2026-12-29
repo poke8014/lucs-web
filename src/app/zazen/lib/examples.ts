@@ -1,8 +1,21 @@
-// Example answers shown in empty fields, each one once (see RollingExamples in ui.tsx).
+// Example answers shown in empty fields, one at a time (see RollingExamples in ui.tsx).
 // Mix short and long, so a few words and a full thought both look welcome; about
 // 80 characters at most, which wraps to three lines on a phone. Mix the subjects
 // too: money, moving, making, learning, people. Mix how often as well: some things
 // happen most days, others once a week. Money is in US dollars.
+
+const EXAMPLE_MS = 5000
+const REST_MS = 30_000
+
+/**
+ * How long an example stays before the next one. `shown` counts up from 0 and
+ * keeps counting past the first round. The last of that round rests, so people
+ * can think; every example after it stays twice as long.
+ */
+export function exampleMs(shown: number, count: number): number {
+  if (shown < count - 1) return EXAMPLE_MS
+  return shown === count - 1 ? REST_MS : EXAMPLE_MS * 2
+}
 
 export const EXAMPLES = {
   goal: [
