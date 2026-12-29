@@ -7,10 +7,7 @@ import type { DateString, Goal } from './types'
 
 export const STAMP_COUNT = 10
 
-/** The first stamp is for writing the cards, so nobody starts from an empty card. */
-export const FIRST_STAMP = 'Wrote my cards'
-
-/** Spots left for the person's own steps and kept weeks. */
+/** Spots left for named steps and kept weeks. The first is for writing the card, so nobody starts from an empty one. */
 export const OPEN_SPOTS = STAMP_COUNT - 1
 
 export const KEPT_WEEK = 'A week I kept my habits'
@@ -22,15 +19,6 @@ export function namedSteps(goal: Goal): string[] {
 /** How many spots are left for kept weeks. */
 export function keptWeekSpots(goal: Goal): number {
   return OPEN_SPOTS - namedSteps(goal).length
-}
-
-/** What each stamp is for, numbered, with the kept weeks folded into one line. */
-export function stampLines(goal: Goal): string[] {
-  const lines = [FIRST_STAMP, ...namedSteps(goal)].map((s, i) => `${i + 1}. ${s}`)
-  const from = lines.length + 1
-  if (from > STAMP_COUNT) return lines
-  const spots = from === STAMP_COUNT ? `${from}` : `${from} to ${STAMP_COUNT}`
-  return [...lines, `${spots}. ${KEPT_WEEK}`]
 }
 
 /** Whole weeks between starting and the target date, to see if the kept weeks fit. */

@@ -2,6 +2,16 @@
 
 Build spec for the first usable release: the onboarding planner (M1) and living with the plan (M2).
 
+> **2026-12-28: ends on one card.** This replaces what the text below says about the walkthrough, the `identity` step and the paper run.
+> - Walkthrough: `company`, `first_goal`, `why`, `target`, `habits`, `worst_day`, `premortem`, `first_time`, then `card`. `identity` opens from the summary only.
+> - Follow-ups: `instead` (the goal is to stop something), `deeper` (a brief why), `proof` (the person says a friend couldn't check the target), `cue` (the step has no when), `response` (always), `witness`, `steps` and `celebrate` (planning with friends, all in `first_time`).
+> - **More** run (`&more=1`): `goals`, `synergy`, `prioritize`, then the summary, where each newly funded goal can be set up and ends on its own card.
+> - The target is 13 weeks from the first time. It moves when the first time changes, unless someone picked the date (`dueAuto`).
+> - New fields: `company` on the plan; `instead`, `firstTime` and `witness` on a goal; `checkable`, `proof` and `dueAuto` on a target. All optional, so the stored version stays 1. Finished older plans stay finished (`normalizePlan`).
+> - The card has ten stamp spots. `stamps` opens from the summary as a full form. The paper run is gone, and `?step=cards` opens the card.
+> - `/zazen/deck` shows one card per planned goal, front and back, in funded order. Values and proof show only in plans that already wrote them.
+> - `/zazen/change` works without a saved plan: people copy the habit from their card, and nothing is saved.
+>
 > **2026-12-28: three parts.** Setting up a goal was reordered, the difficulty step was removed, and the weekly step and its frequency share a card.
 >
 > **2026-12-28: tracking removed.** The dashboard, ticks, check-ins and calendar file are gone; the site plans and doesn't track. See Phases in [../CONTEXT.md](../CONTEXT.md).

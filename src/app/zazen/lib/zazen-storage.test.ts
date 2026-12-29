@@ -13,10 +13,14 @@ import {
   newGoal,
   parkUnfunded,
   removeGoal,
+  setFirstTime,
+  newTarget,
+  updateGoal,
   setFunded,
   toggleHelps,
   unmergeGoal,
 } from './plan'
+import { walkthroughDone } from './flow'
 import { exportPlanJson, importPlanJson, parseStoredPlan } from './storage'
 import type { ZazenPlan } from './types'
 
@@ -192,12 +196,61 @@ describe('habit changes', () => {
     const second = { ...newHabit('Cook at home'), id: 'h2' }
     p = { ...p, goals: [{ ...p.goals[0], habits: [...p.goals[0].habits, second] }] }
     const month = focusMonthFor(p, '2026-12-23')
-    expect(month).toBe('2027-01')
+    expect(month).toBe('2026-12')
     p = setFocusHabit(p, 'h', month)
     p = setFocusHabit(p, 'h2', month)
     expect(focusHabit(p, month)?.habit.id).toBe('h2')
     expect(p.goals[0].habits[0].focusMonth).toBeUndefined()
     expect(focusMonthFor(p, '2027-02-10')).toBe('2027-02')
+  })
+})
+
+describe('the first time', () => {
+  const planned = () => {
+    const p = withGoals('a')
+    return updateGoal(p, 'a', { target: { ...newTarget(p.goals[0], '2026-12-28'), text: 'Save $1,500' } })
+  }
+
+  it('starts the 13 weeks, so the target date moves with it', () => {
+    expect(planned().goals[0].target?.due).toBe('2027-03-29')
+    expect(setFirstTime(planned(), 'a', { date: '2027-01-04' }).goals[0].target?.due).toBe('2027-04-05')
+  })
+
+  it('leaves a date someone picked alone', () => {
+    const p = planned()
+    const target = { ...p.goals[0].target!, due: '2027-06-01', dueAuto: false }
+    expect(setFirstTime(updateGoal(p, 'a', { target }), 'a', { date: '2027-01-04' }).goals[0].target?.due).toBe('2027-06-01')
+  })
+
+  it('survives a reload, and drops what it cannot read', () => {
+    const load = (firstTime: unknown) =>
+      parseStoredPlan(JSON.stringify({ ...planned(), goals: [{ ...planned().goals[0], firstTime }] }), fallback())!.goals[0].firstTime
+    expect(load({ date: '2027-01-04', time: '07:00' })).toEqual({ date: '2027-01-04', time: '07:00' })
+    expect(load({ date: '2027-01-04', time: 7 })).toEqual({ date: '2027-01-04' })
+    expect(load({ date: 'soon' })).toBeUndefined()
+  })
+})
+
+describe('plans saved before the walkthrough ended on one card', () => {
+  const old = (done: string[]) => {
+    const base = emptyPlan('2026-12-28', NOW)
+    const steps = Object.fromEntries(
+      ['first_goal', 'why', 'target', 'habits', 'worst_day', 'identity', 'premortem', 'stamps', 'cards'].map((id) => [
+        id,
+        done.includes(id) ? 'done' : 'todo',
+      ]),
+    )
+    return parseStoredPlan(JSON.stringify({ ...base, steps }), base)!
+  }
+
+  it('keeps a finished plan finished', () => {
+    expect(walkthroughDone(old(['first_goal', 'why', 'target', 'habits', 'worst_day', 'identity', 'premortem']))).toBe(true)
+  })
+
+  it('carries someone midway on to the new ending, without asking who is planning', () => {
+    const p = old(['first_goal', 'why'])
+    expect([p.steps.company, p.steps.first_time, p.steps.card]).toEqual(['skipped', 'todo', 'todo'])
+    expect(old([]).steps.company).toBe('todo')
   })
 })
 

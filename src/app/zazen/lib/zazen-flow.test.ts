@@ -2,8 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   frontierStep,
   isGoalSetUp,
-  PAPER_STEPS,
-  paperReadyGoals,
+  plannedGoals,
   PARTS,
   reachableStep,
   settleStep,
@@ -24,6 +23,11 @@ function withGoals(...ids: string[]): ZazenPlan {
   }
 }
 
+/** Past the opening question about who is planning. */
+function begin(plan: ZazenPlan): ZazenPlan {
+  return settleStep(plan, 'company')
+}
+
 function settle(plan: ZazenPlan, ...ids: StepId[]): ZazenPlan {
   return ids.reduce((p, id) => settleStep(p, id), plan)
 }
@@ -37,13 +41,13 @@ const SET_UP = {
 describe('walkthrough order', () => {
   it('starts at the first step and never opens one that is still ahead', () => {
     const p = withGoals()
-    expect(frontierStep(p)).toBe('first_goal')
-    expect(reachableStep(p, null)).toBe('first_goal')
-    expect(reachableStep(p, 'premortem')).toBe('first_goal')
+    expect(frontierStep(p)).toBe('company')
+    expect(reachableStep(p, null)).toBe('company')
+    expect(reachableStep(p, 'premortem')).toBe('company')
   })
 
   it('lets a person go back to a finished step', () => {
-    const p = settle(withGoals('a'), 'first_goal')
+    const p = settle(begin(withGoals('a')), 'first_goal')
     expect(reachableStep(p, 'first_goal')).toBe('first_goal')
     expect(reachableStep(p, 'why')).toBe('why')
     expect(reachableStep(p, 'target')).toBe('why')
@@ -51,34 +55,34 @@ describe('walkthrough order', () => {
 
   it('goes from the goal and its why, to breaking it down, to looking ahead', () => {
     expect(PARTS.map((p) => p.steps)).toEqual([
-      ['first_goal', 'why'],
+      ['company', 'first_goal', 'why'],
       ['target', 'habits'],
-      ['worst_day', 'identity', 'premortem'],
+      ['worst_day', 'premortem', 'first_time'],
     ])
-    expect(WALKTHROUGH_STEPS).toEqual(PARTS.flatMap((p) => p.steps))
+    expect(WALKTHROUGH_STEPS).toEqual([...PARTS.flatMap((p) => p.steps), 'card'])
   })
 
   it('takes one goal straight through, with nothing about the rest of life or other goals', () => {
     for (const id of ['wheel', 'goals', 'synergy', 'prioritize'] as const) {
       expect(WALKTHROUGH_STEPS).not.toContain(id)
-      expect(reachableStep(settle(withGoals('a'), 'first_goal'), id)).toBe('why')
+      expect(reachableStep(settle(begin(withGoals('a')), 'first_goal'), id)).toBe('why')
     }
   })
 
   it('returns to a finished step whose answer was removed', () => {
-    expect(frontierStep(settle(withGoals(), 'first_goal'))).toBe('first_goal')
-    const p = settle(withGoals('a'), 'first_goal')
+    expect(frontierStep(settle(begin(withGoals()), 'first_goal'))).toBe('first_goal')
+    const p = settle(begin(withGoals('a')), 'first_goal')
     expect(frontierStep(updateGoal(p, 'a', { title: '' }))).toBe('first_goal')
   })
 
   it('carries on with a plan saved partway through the older, longer walkthrough', () => {
-    const p = settle(withGoals('a', 'b'), 'first_goal', 'wheel', 'goals')
+    const p = settle(begin(withGoals('a', 'b')), 'first_goal', 'wheel', 'goals')
     expect(frontierStep(p)).toBe('why')
     expect(p.goals.map((g) => g.status)).toEqual(['funded', 'candidate'])
   })
 
   it('carries on with a plan saved when the future self came before the target', () => {
-    const p = updateGoal(settle(withGoals('a'), 'first_goal', 'why', 'identity'), 'a', { why: ['because'] })
+    const p = updateGoal(settle(begin(withGoals('a')), 'first_goal', 'why', 'identity'), 'a', { why: ['because'] })
     expect(frontierStep(p)).toBe('target')
   })
 
@@ -104,8 +108,8 @@ describe('walkthroughDone', () => {
     expect(walkthroughDone(settleStep(p, WALKTHROUGH_STEPS[WALKTHROUGH_STEPS.length - 1]))).toBe(true)
   })
 
-  it('ends with the plan: paper cards and sharing are a separate run', () => {
-    for (const id of PAPER_STEPS) expect(WALKTHROUGH_STEPS).not.toContain(id)
+  it('ends on the one card, without the older set of cards', () => {
+    for (const id of ['stamps', 'cards'] as const) expect(WALKTHROUGH_STEPS).not.toContain(id)
     const p = settle(withGoals('a'), ...WALKTHROUGH_STEPS)
     expect(walkthroughDone(p)).toBe(true)
     expect(p.steps).toMatchObject({ stamps: 'todo', cards: 'todo' })
@@ -178,11 +182,11 @@ describe('tidyWeeklySteps', () => {
   })
 })
 
-describe('paperReadyGoals', () => {
+describe('plannedGoals', () => {
   it('offers only funded goals that have a plan', () => {
     let p = setFunded(setFunded(withGoals('a', 'b', 'c'), 'a', true), 'b', true)
     p = updateGoal(updateGoal(p, 'a', SET_UP), 'c', SET_UP)
-    expect(paperReadyGoals(p).map((g) => g.id)).toEqual(['a'])
+    expect(plannedGoals(p).map((g) => g.id)).toEqual(['a'])
   })
 })
 

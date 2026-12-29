@@ -28,11 +28,11 @@ function SamplePage() {
   return (
     <div
       role="img"
-      aria-label="A sample notebook page: the habit and its worst-day version at the top, then one line for each week with a dot for each session."
+      aria-label="A sample notebook page: the habit and its rough-day version at the top, then one line for each week with a dot for each session."
       className="zz-card mx-auto w-full max-w-[24rem] !py-5"
     >
       <p className="zz-hand zz-card-head !mb-3 !pb-2 text-xl leading-snug">Run, 3 times a week</p>
-      <p className="zz-hand mb-3 text-lg leading-snug">Worst day: walk 10 minutes</p>
+      <p className="zz-hand mb-3 text-lg leading-snug">Rough day: walk 10 minutes</p>
       {WEEKS.map((w) => (
         <div key={w.week} className="flex min-h-11 items-center gap-4 border-b border-[var(--zz-rule)]">
           <span className="zz-hand w-16 text-lg">{w.week}</span>
@@ -58,13 +58,12 @@ export default function NotebookPage() {
         Keep it going on paper
       </h1>
       <p className="mt-5 text-xl text-[var(--zz-muted)]">
-        A notebook and a pen are all you need from here. Set up one page, and you can leave this site
-        closed.
+        Your card is enough. If you would rather have more room, a notebook page works the same way.
       </p>
 
       <Part title="Set up the page">
         <ol className="list-decimal space-y-2 pl-5">
-          <li>Write your habit at the top, with your worst-day version under it.</li>
+          <li>Write your habit at the top, with your rough-day version under it.</li>
           <li>Give each week its own line, and write the date it starts.</li>
           <li>Keep the notebook open where the habit happens, with a pen on it.</li>
         </ol>
@@ -105,7 +104,7 @@ export default function NotebookPage() {
       <Part title="When something keeps slipping">
         <p>
           Two empty lines in a row usually mean the habit is too big for your life right now. Cross it out
-          and write a smaller one: fewer days, less time, or your worst-day version as the whole plan.
+          and write a smaller one: fewer days, less time, or your rough-day version as the whole plan.
         </p>
         <p>
           If you want help choosing, <Link href="/zazen/change" className="underline">Change my plan</Link>{' '}

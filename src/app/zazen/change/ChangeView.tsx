@@ -2,12 +2,12 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { liveHabits, replaceHabit, resizeHabit, type HabitRef } from '../lib/plan'
+import { DEFAULT_PER_WEEK, liveHabits, newHabit, replaceHabit, resizeHabit } from '../lib/plan'
 import { describeHabit, FRICTION, FRICTION_CAUSES, growOptions, shrinkOptions, type SizeOption } from '../lib/rules'
-import type { FrictionCause } from '../lib/types'
+import type { FrictionCause, Goal, Habit } from '../lib/types'
 import LivingNav from '../LivingNav'
 import SizeOptions from '../SizeOptions'
-import { Choice, LineInput, LoadingCard } from '../ui'
+import { Choice, LineField, LineInput, LoadingCard, NumberPad } from '../ui'
 import { usePlan, type PlanUpdate } from '../usePlan'
 
 type Reason = FrictionCause | 'too_easy'
@@ -22,6 +22,8 @@ export default function ChangeView() {
   const { ready, plan, update } = usePlan()
   const [picked, setPicked] = useState<string>()
   const [changed, setChanged] = useState<string | null>(null)
+  // Copied off a paper card when this browser has no plan. Never saved.
+  const [copied, setCopied] = useState<Habit>(() => ({ ...newHabit(), id: 'copied' }))
   const habits = plan ? liveHabits(plan).filter(({ habit }) => habit.action.trim()) : []
   const current = habits.length === 1 ? habits[0] : habits.find(({ habit }) => habit.id === picked)
 
@@ -41,23 +43,18 @@ export default function ChangeView() {
           </header>
 
           <div className="space-y-8">
-          {habits.length === 0 ? (
-            <div className="space-y-3">
-              <p>There is no weekly habit to change yet.</p>
-              <Link href="/zazen/plan" className="zz-btn zz-btn-primary">
-                Go to your plan
-              </Link>
-            </div>
-          ) : changed ? (
+          {changed ? (
             <div className="space-y-4" role="status">
               <p className="zz-note zz-note-ok">
                 Changed to: <span className="zz-hand">{changed}</span>
               </p>
               <p>Write the new version on your paper card, and carry on from there.</p>
               <div className="flex flex-wrap gap-2">
-                <Link href="/zazen/plan?step=summary" className="zz-btn zz-btn-primary">
-                  See your plan
-                </Link>
+                {habits.length > 0 && (
+                  <Link href="/zazen/plan?step=summary" className="zz-btn zz-btn-primary">
+                    See your plan
+                  </Link>
+                )}
                 <button
                   type="button"
                   className="zz-btn"
@@ -70,6 +67,38 @@ export default function ChangeView() {
                 </button>
               </div>
             </div>
+          ) : habits.length === 0 ? (
+            <>
+              <section className="space-y-5">
+                <p>
+                  This browser has no plan saved, and that is fine. Copy the habit from your card, and
+                  nothing you type here is kept.
+                </p>
+                <LineField
+                  label="I will"
+                  value={copied.action}
+                  placeholder="run for 20 minutes"
+                  onChange={(action) => setCopied({ ...copied, action })}
+                />
+                <div className="space-y-2">
+                  <p className="zz-label">How many times a week?</p>
+                  <NumberPad
+                    from={1}
+                    to={7}
+                    label="Times a week"
+                    value={copied.perWeek ?? DEFAULT_PER_WEEK}
+                    onChange={(perWeek) => setCopied({ ...copied, perWeek })}
+                  />
+                </div>
+                <LineField
+                  label="On a rough day, it is enough to"
+                  value={copied.minimumVersion}
+                  placeholder="walk around the block"
+                  onChange={(minimumVersion) => setCopied({ ...copied, minimumVersion })}
+                />
+              </section>
+              {copied.action.trim() && <HabitChange habit={copied} onChanged={setChanged} />}
+            </>
           ) : (
             <>
               {habits.length > 1 && (
@@ -113,39 +142,34 @@ function HabitChange({
   habit,
   update,
   onChanged,
-}: HabitRef & { update: PlanUpdate; onChanged: (to: string) => void }) {
+}: {
+  habit: Habit
+  /** Both missing for a habit copied off a card: then there is no plan to write the change to. */
+  goal?: Goal
+  update?: PlanUpdate
+  onChanged: (to: string) => void
+}) {
   const [reason, setReason] = useState<Reason>()
   const [replacement, setReplacement] = useState('')
   const friction = reason && reason !== 'too_easy' ? FRICTION[reason] : null
 
   const resize = (o: SizeOption, kind: 'shrink' | 'grow') => {
     const now = new Date().toISOString()
-    update((p) => resizeHabit(p, goal.id, habit.id, o.patch, kind, now, reason))
+    if (goal) update?.((p) => resizeHabit(p, goal.id, habit.id, o.patch, kind, now, reason))
     onChanged(describeHabit({ ...habit, ...o.patch }))
   }
 
   return (
     <>
       <section className="space-y-3">
-        <div>
-          <p className="zz-hand text-xl leading-snug">{describeHabit(habit)}</p>
-          <p className="zz-hint">For {goal.title}</p>
-        </div>
+        {goal && (
+          <div>
+            <p className="zz-hand text-xl leading-snug">{describeHabit(habit)}</p>
+            <p className="zz-hint">For {goal.title}</p>
+          </div>
+        )}
         <h2 className="zz-label text-lg">What gets in the way?</h2>
-        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="What gets in the way?">
-          {REASONS.map((r) => (
-            <button
-              key={r.value}
-              type="button"
-              role="radio"
-              aria-checked={reason === r.value}
-              className="zz-chip"
-              onClick={() => setReason(r.value)}
-            >
-              {r.label}
-            </button>
-          ))}
-        </div>
+        <Choice label="What gets in the way?" options={REASONS} value={reason} onChange={setReason} />
       </section>
 
       {friction && (
@@ -166,9 +190,11 @@ function HabitChange({
               />
             </div>
           )}
-          <Link href={`/zazen/plan?step=habits&goal=${goal.id}`} className="zz-btn">
-            Edit when, where or how often
-          </Link>
+          {goal && (
+            <Link href={`/zazen/plan?step=habits&goal=${goal.id}`} className="zz-btn">
+              Edit when, where or how often
+            </Link>
+          )}
         </section>
       )}
 
@@ -190,7 +216,7 @@ function HabitChange({
             const action = replacement.trim()
             if (!action) return
             const now = new Date().toISOString()
-            update((p) => replaceHabit(p, goal.id, habit.id, action, now))
+            if (goal) update?.((p) => replaceHabit(p, goal.id, habit.id, action, now))
             onChanged(action)
           }}
         >

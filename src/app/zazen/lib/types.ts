@@ -10,6 +10,7 @@ export type DateString = string
 export type Timestamp = string
 
 export type StepId =
+  | 'company'
   | 'first_goal'
   | 'wheel'
   | 'goals'
@@ -21,7 +22,10 @@ export type StepId =
   | 'worst_day'
   | 'identity'
   | 'premortem'
+  | 'first_time'
+  | 'card'
   | 'stamps'
+  /** Only in plans from before 2026-12-28, when a goal was copied onto several cards. */
   | 'cards'
 
 export type StepStatus = 'todo' | 'done' | 'skipped'
@@ -52,6 +56,12 @@ export interface Target {
   amount?: number
   unit?: string
   due: DateString
+  /** The due date still follows the first time, because nobody picked it by hand. */
+  dueAuto?: boolean
+  /** Whether a friend could say yes or no that day, by the person's own judgment. */
+  checkable?: boolean
+  /** What a friend could look at or count, when the text alone is hard to check. */
+  proof?: string
   /** Only in plans from before 2026-12-28, when check-ins scored it. */
   result?: 'hit' | 'partly' | 'missed'
 }
@@ -102,9 +112,18 @@ export interface PremortemEntry {
   biggest?: boolean
 }
 
+/** The first session, picked while planning. */
+export interface FirstTime {
+  date: DateString
+  /** `HH:MM`, 24-hour. */
+  time?: string
+}
+
 export interface Goal {
   id: string
   title: string
+  /** For a goal to stop or cut down on something: what to do in its place. */
+  instead?: string
   area?: string
   status: GoalStatus
   /** Order among funded goals, 0 first. */
@@ -125,6 +144,9 @@ export interface Goal {
   milestones: Milestone[]
   habits: Habit[]
   premortem: PremortemEntry[]
+  firstTime?: FirstTime
+  /** The person who will see the card and ask about it. */
+  witness?: string
   /** Named one-off steps that earn a stamp, in order. Unnamed spots go to kept weeks. */
   stampSteps?: string[]
   /** How the person would like to celebrate ten stamps. */
@@ -200,9 +222,11 @@ export interface ZazenPlan {
   updatedAt: Timestamp
   /** The year being planned. */
   year: number
-  /** First day the plan runs; 90-day targets count from here. */
+  /** The day the plan was begun. In plans from before 2026-12-29, January 1 for one made in December. */
   startDate: DateString
   steps: Record<StepId, StepStatus>
+  /** Who is planning. Friends share a room, not data: it only changes what the planner says. */
+  company?: 'solo' | 'friends'
   /** `[0]` is the baseline. */
   wheel: WheelSnapshot[]
   deck: Deck

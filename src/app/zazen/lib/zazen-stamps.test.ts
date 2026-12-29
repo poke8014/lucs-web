@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { newGoal } from './plan'
-import { keptWeekSpots, STAMP_COUNT, stampLines, weeksUntil } from './stamps'
+import { keptWeekSpots, weeksUntil } from './stamps'
 
 const goal = (n: number) => ({
   ...newGoal('Save', '2026-12-24T12:00:00.000Z'),
@@ -8,15 +8,11 @@ const goal = (n: number) => ({
 })
 
 describe('stamp card', () => {
-  it('starts with the cards themselves and leaves the rest to kept weeks', () => {
-    expect(stampLines(goal(0))).toEqual(['1. Wrote my cards', '2 to 10. A week I kept my habits'])
+  it('leaves every spot after the first to kept weeks', () => {
     expect(keptWeekSpots(goal(0))).toBe(9)
   })
 
-  it('numbers the last single spot and drops the line when every spot is named', () => {
-    expect(stampLines(goal(8)).at(-1)).toBe('10. A week I kept my habits')
-    expect(stampLines(goal(9))).toHaveLength(STAMP_COUNT)
-    expect(stampLines(goal(12))).toHaveLength(STAMP_COUNT)
+  it('leaves none when every spot is named', () => {
     expect(keptWeekSpots(goal(12))).toBe(0)
   })
 

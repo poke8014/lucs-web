@@ -16,7 +16,7 @@ export default function DeckQuestions({ plan, update }: { plan: ZazenPlan; updat
     <details className="zz-card mx-auto mt-10 max-w-[36rem]" open={startOpen}>
       <summary className="zz-label cursor-pointer text-lg">Two more cards, about you</summary>
       <p className="zz-hint mt-1">
-        These sit on top of every goal. Answer when you feel like it, then write them on paper too.
+        These go with every goal. Clear them all to take the cards away.
       </p>
       <div className="mt-6 space-y-6">
         <div className="space-y-2">

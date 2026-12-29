@@ -152,6 +152,23 @@
     transform: rotate(-8deg);
   }
 
+  /* The same ten in one row, under the plan on the one card. See OneCard.tsx. */
+  .zz-stamp-row {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 2.5rem));
+    gap: clamp(0.15rem, 1vw, 0.4rem);
+  }
+
+  .zz-stamp-row > span {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border: 1.5px dashed var(--zz-muted);
+    border-radius: 50%;
+    color: var(--zz-muted);
+    font-size: 0.75rem;
+  }
+
   /* One session on a paper habit card, bigger the more got done: see Dots.tsx. */
   .zz-dot {
     flex: 0 0 auto;
@@ -293,7 +310,7 @@
   .zz-line::placeholder,
   .zz-area::placeholder {
     color: var(--zz-muted);
-    opacity: 0.6;
+    opacity: 1;
   }
 
   /* Text that wraps and grows: see GrowingText in ui.tsx. The field and hidden
@@ -364,7 +381,6 @@
     font-size: 1.22rem;
     line-height: var(--zz-line);
     color: var(--zz-muted);
-    opacity: 0.6;
   }
 
   :not(:placeholder-shown) + .zz-example-window {
@@ -414,6 +430,10 @@
     border-radius: 4px;
     padding: 0.35rem 0.5rem;
     min-height: 2.5rem;
+  }
+
+  .zz-small-input {
+    color-scheme: light dark; /* the calendar and clock icons follow the theme */
   }
 
   .zz-select option {
@@ -548,6 +568,33 @@
   }
 
   /* ---------- notes ---------- */
+
+  .zz-tip {
+    max-width: 34rem;
+  }
+
+  .zz-tip > summary {
+    width: fit-content;
+    padding: 0.35rem 0;
+    color: var(--zz-muted);
+    font-size: 0.95rem;
+    text-decoration: underline dotted;
+    text-underline-offset: 4px;
+    cursor: help;
+    list-style: none;
+  }
+
+  .zz-tip > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .zz-tip > p {
+    margin-top: 0.35rem;
+    border-radius: 4px;
+    background: var(--zz-ink-soft);
+    padding: 0.75rem 0.9rem;
+    font-size: 0.95rem;
+  }
 
   .zz-note {
     border-left: 3px solid var(--zz-rule);
@@ -725,6 +772,17 @@
 
     .zz-print-only {
       display: block;
+    }
+
+    /* The planner's own card is only a frame around the ones to print. */
+    .zz-stack::before {
+      display: none;
+    }
+
+    .zz-card:has(> .zz-print-only) {
+      padding: 0;
+      background: none;
+      box-shadow: none;
     }
 
     .zz-print-grid {

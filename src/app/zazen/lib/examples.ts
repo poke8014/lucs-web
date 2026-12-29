@@ -45,6 +45,18 @@ export const EXAMPLES = {
     'writes a little, even when it comes out bad',
     'says hello first',
   ],
+  instead: [
+    'Have fruit after dinner',
+    'Read in bed, with my phone charging in the kitchen',
+    'Text a friend',
+    'Go for a short walk when I want a cigarette',
+  ],
+  check: [
+    '$1,500 in the account',
+    'I run 5 km without stopping, and they can come along',
+    'The printed draft in their hands',
+  ],
+  witness: ['Sam', 'My sister', 'Everyone at this table'],
   target: [
     'Save $1,500',
     'Run 5 km without stopping, at a pace where I can still talk',
@@ -55,20 +67,21 @@ export const EXAMPLES = {
   // `number` and `unit` are read together as pairs: $ 1500, 5 km, 20 pages, 10 chats.
   number: ['1500', '5', '20', '10'],
   unit: ['$', 'km', 'pages', 'chats'],
-  habit: [
-    'Run for 20 minutes before work',
-    'Move $25 to savings',
-    'Write one page at the kitchen table before anyone else is awake',
-    'Speak Spanish with my neighbor for 15 minutes after dinner',
+  // `when` and `doing` finish one sentence, in pairs: "When ___, I will ___."
+  when: [
+    "I pour Monday's coffee in the kitchen",
+    'I get home from work, before I sit down',
+    'the house is still quiet, at the kitchen table',
+    'the dinner dishes are done, on the couch',
+  ],
+  doing: [
+    'move $125 to savings',
+    'run for 20 minutes around the park',
+    'write one page',
+    'call my neighbor and speak Spanish for 15 minutes',
   ],
   habitAmount: ['20', '25', '1', '15'],
   habitUnit: ['minutes', '$', 'page', 'minutes'],
-  cue: [
-    'Monday morning, right after payday',
-    'Before work, from my front door, with my shoes already laid out',
-    'At the kitchen table',
-    'After dinner on the couch, once the dishes are done',
-  ],
   enjoyment: [
     'My favorite podcast, but only while I do it',
     'With a friend',
@@ -80,16 +93,16 @@ export const EXAMPLES = {
     'An episode of my show',
   ],
   minimum: [
-    'Ten minutes instead of an hour',
-    'Move $5 instead of $50',
-    'One sentence',
-    'Put my shoes on and walk around the block once',
+    'open the app and move $5',
+    'put my shoes on and walk around the block once',
+    'write one sentence',
+    'send my neighbor one message in Spanish',
   ],
   risk: [
-    'Work got busy in February and I never picked it back up',
-    'A surprise bill ate my savings',
-    'I got sick',
-    'I went too hard in the first two weeks and started to dread it',
+    'Work gets busy and I never pick it back up',
+    'A surprise bill eats my savings',
+    'I get sick',
+    'I go too hard in the first two weeks and start to dread it',
   ],
   response: [
     'Move my runs to Saturday mornings until work calms down',

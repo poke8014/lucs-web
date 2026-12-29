@@ -1,9 +1,10 @@
 'use client'
 
 import { useId, type ReactNode } from 'react'
-import { needsCue, weeklySteps, type AskId } from '../../lib/asks'
+import { weeklySteps, type AskId } from '../../lib/asks'
 import { readFrequency } from '../../lib/clarity'
 import { formatLong } from '../../lib/dates'
+import { COMMON_RISKS } from '../../lib/card'
 import { EXAMPLES } from '../../lib/examples'
 import {
   activeHabits,
@@ -11,13 +12,16 @@ import {
   defaultTargetDue,
   newHabit,
   newId,
+  newTarget,
   updateGoal,
   updateHabit,
 } from '../../lib/plan'
+import { TIPS } from '../../lib/tips'
 import type { Goal, Habit, Target } from '../../lib/types'
-import { CardHead, LineArea, LineField, LineText, NumberPad, type Examples } from '../../ui'
+import { CardHead, Choice, LineArea, LineField, LineText, NumberPad, type Examples, WhyTip } from '../../ui'
 import type { GoalStepProps } from '../stepTypes'
-import { CelebrationIdeas, ShareCards, StampSteps, WriteCards } from './PaperSteps'
+import { FirstTimeFields, WitnessLine } from './FirstTimeStep'
+import { CelebrationIdeas, StampSteps } from './PaperSteps'
 import { IdentityLines } from './WhySteps'
 
 export interface AskProps extends GoalStepProps {
@@ -30,6 +34,7 @@ function Question({
   title,
   lede,
   optional,
+  tip,
   value,
   onChange,
   placeholder,
@@ -42,6 +47,8 @@ function Question({
   lede?: ReactNode
   /** A follow-up: fine to pass over. */
   optional?: boolean
+  /** The question whose psychology to explain. Only for follow-ups. */
+  tip?: AskId
   value: string | undefined
   onChange: (v: string) => void
   placeholder?: Examples
@@ -63,11 +70,17 @@ function Question({
           autoFocus
           onChange={(e) => onChange(e.target.value)}
         />
-        {optional && <PassHint />}
         {children}
+        {optional && <PassHint />}
+        {tip && <Tip ask={tip} />}
       </div>
     </>
   )
+}
+
+function Tip({ ask }: { ask: AskId }) {
+  const tip = TIPS[ask]
+  return tip ? <WhyTip {...tip} /> : null
 }
 
 function PassHint() {
@@ -76,11 +89,24 @@ function PassHint() {
 
 /** One question at a time, for the steps that have follow-ups. See lib/asks.ts. */
 export default function AskCard(props: AskProps) {
-  const { ask, goal, plan, update } = props
+  const { ask, goal, today, update } = props
   const set = (patch: Partial<Goal>) => update((p) => updateGoal(p, goal.id, patch))
 
   switch (ask) {
     // ---------- why ----------
+    case 'instead':
+      return (
+        <Question
+          subject={goal.title}
+          title="What will you do instead?"
+          lede="Something to have, or do, or do more of, at the moments you would usually reach for it."
+          optional
+          tip={ask}
+          value={goal.instead}
+          placeholder={EXAMPLES.instead}
+          onChange={(instead) => set({ instead })}
+        />
+      )
     case 'why':
     case 'deeper': {
       const i = ask === 'why' ? 0 : 1
@@ -93,7 +119,7 @@ export default function AskCard(props: AskProps) {
       return ask === 'why' ? (
         <Question
           subject={goal.title}
-          title="Why do you want this?"
+          title="Why does it matter to you?"
           lede="Your own reason, in your own words."
           value={goal.why[0]}
           placeholder={EXAMPLES.why}
@@ -103,8 +129,9 @@ export default function AskCard(props: AskProps) {
       ) : (
         <Question
           subject={goal.why[0]}
-          title="And why does that matter to you?"
+          title="And why does that matter?"
           optional
+          tip={ask}
           value={goal.why[1]}
           placeholder={EXAMPLES.deeper}
           long
@@ -113,18 +140,47 @@ export default function AskCard(props: AskProps) {
       )
     }
 
-    // ---------- 90-day target ----------
-    case 'target': {
-      const target: Target = goal.target ?? { text: '', due: defaultTargetDue(plan) }
+    // ---------- the target ----------
+    case 'target':
+    case 'proof': {
+      const target: Target = goal.target ?? newTarget(goal, today)
+      const setTarget = (patch: Partial<Target>) => set({ target: { ...target, ...patch } })
+      if (ask === 'proof' && target.text.trim()) {
+        return (
+          <Question
+            subject={target.text}
+            title="What could you show a friend that day?"
+            lede="Something they could look at, count or try."
+            optional
+            tip={ask}
+            value={target.proof}
+            placeholder={EXAMPLES.check}
+            onChange={(proof) => setTarget({ proof })}
+          />
+        )
+      }
       return (
         <Question
           subject={goal.title}
-          title="Where will this be in 90 days?"
-          lede={`That is ${formatLong(target.due)}. If your goal has a number, use it. If not, name something you could show a friend.`}
+          title="What will be true 13 weeks from now?"
+          lede={`That is around ${formatLong(target.due)}. If your goal has a number, use it.`}
           value={target.text}
           placeholder={EXAMPLES.target}
-          onChange={(text) => set({ target: { ...target, text } })}
-        />
+          onChange={(text) => setTarget({ text })}
+        >
+          <div className="space-y-2 pt-2">
+            <p className="zz-label">Could a friend say yes or no to it that day?</p>
+            <Choice
+              label="Could a friend say yes or no to it that day?"
+              options={[
+                { value: 'yes', label: 'Yes, easily' },
+                { value: 'no', label: 'Not really' },
+              ]}
+              value={target.checkable === undefined ? undefined : target.checkable ? 'yes' : 'no'}
+              onChange={(v) => setTarget({ checkable: v === 'yes' })}
+            />
+          </div>
+        </Question>
       )
     }
 
@@ -183,8 +239,8 @@ export default function AskCard(props: AskProps) {
         return (
           <Question
             subject={goal.title}
-            title="Now imagine you didn't stick to the plan. What got in the way?"
-            lede="Not one bad day, but weeks without it. Name the likeliest reason."
+            title="What will most likely get in the way?"
+            lede="Not one bad day, but the thing that could stop you for weeks."
             optional
             value={first?.failure}
             placeholder={EXAMPLES.risk}
@@ -193,7 +249,14 @@ export default function AskCard(props: AskProps) {
               const entry = { ...(first ?? { id: newId() }), failure }
               set({ premortem: failure.trim() || entry.ifThen ? [entry, ...others] : others })
             }}
-          />
+          >
+            <Choice
+              label="Common reasons"
+              options={COMMON_RISKS.map((risk) => ({ value: risk, label: risk }))}
+              value={first?.failure}
+              onChange={(failure) => set({ premortem: [{ ...(first ?? { id: newId() }), failure }, ...others] })}
+            />
+          </Question>
         )
       }
       return (
@@ -202,6 +265,7 @@ export default function AskCard(props: AskProps) {
           title="If that happens, how will you get back to it?"
           lede="Something you would change, or how you would start again."
           optional
+          tip={ask}
           value={first.ifThen}
           placeholder={EXAMPLES.response}
           maxLength={200}
@@ -209,6 +273,33 @@ export default function AskCard(props: AskProps) {
         />
       )
     }
+
+    // ---------- the first time ----------
+    case 'first':
+      return (
+        <>
+          <CardHead
+            subject={goal.title}
+            title="When is the first time?"
+            lede="Your 13 weeks start with it. An exact time makes it easier to keep."
+          />
+          <FirstTimeFields {...props} />
+        </>
+      )
+    case 'witness':
+      return (
+        <>
+          <CardHead
+            subject={goal.title}
+            title="Who will ask you how it is going?"
+            lede="Pick someone here. Once a week, in person or by text, they ask. That is all they have to do."
+          />
+          <div className="space-y-4">
+            <WitnessLine {...props} autoFocus />
+            <PassHint />
+          </div>
+        </>
+      )
 
     // ---------- stamp card ----------
     case 'steps':
@@ -218,7 +309,7 @@ export default function AskCard(props: AskProps) {
         <Question
           subject={goal.title}
           title="How would you like to celebrate a full card?"
-          lede="A first idea is enough. On your own or with others."
+          lede="Ten stamps, and you all celebrate. A first idea is enough."
           value={goal.celebration}
           placeholder={EXAMPLES.celebration}
           onChange={(celebration) => set({ celebration })}
@@ -226,12 +317,6 @@ export default function AskCard(props: AskProps) {
           <CelebrationIdeas goal={goal} update={update} />
         </Question>
       )
-
-    // ---------- cards ----------
-    case 'write':
-      return <WriteCards goal={goal} plan={plan} />
-    case 'share':
-      return <ShareCards goal={goal} />
   }
 }
 
@@ -243,7 +328,7 @@ function SmartGuide({ due }: { due: string }) {
     ['Specific', 'one clear action'],
     ['Measurable', 'you can tell if you did it'],
     ['Achievable', 'it fits the weeks you have now'],
-    ['Relevant', 'it leads to your 90-day target'],
+    ['Relevant', 'it leads to your 13-week target'],
     ['Time-bound', `every week until ${due}`],
   ]
   return (
@@ -259,7 +344,7 @@ function SmartGuide({ due }: { due: string }) {
 }
 
 /** The steps, each with how often right under it, so the two can't disagree. */
-function WeeklySteps({ goal, plan, update }: AskProps) {
+function WeeklySteps({ goal, today, update }: AskProps) {
   const id = useId()
   const steps = activeHabits(goal)
   // The first line is there before anything is written. It becomes a step with its first letter or tap.
@@ -273,36 +358,48 @@ function WeeklySteps({ goal, plan, update }: AskProps) {
         : updateGoal(p, goal.id, { habits: [...goal.habits, { ...newHabit(), ...patch }] }),
     )
   // "Twice a week" in the words sets the number. A number tapped afterwards stays.
-  const writeAction = (step: Habit | undefined, action: string) => {
-    const said = readFrequency(action)?.perWeek
-    const before = readFrequency(step?.action ?? '')?.perWeek
-    write(step, said !== undefined && said !== before ? { action, perWeek: said } : { action })
+  const writeWords = (step: Habit | undefined, field: 'action' | 'cue', words: string) => {
+    const said = readFrequency(words)?.perWeek
+    const before = readFrequency(step?.[field] ?? '')?.perWeek
+    write(step, { [field]: words, ...(said !== undefined && said !== before ? { perWeek: said } : {}) })
   }
 
   return (
     <>
       <CardHead
         subject={goal.target?.text || goal.title}
-        title={many ? 'Which steps will you take each week?' : 'What is one step you will take each week?'}
-        lede={many ? 'Things you can repeat. Make each one SMART.' : 'Something you can repeat. Make it SMART.'}
+        title="When and where, and what will you do?"
+        lede={many ? 'Steps you can repeat each week. Make each one SMART.' : 'One step you can repeat each week. Make it SMART.'}
       />
-      <SmartGuide due={formatLong(goal.target?.due ?? defaultTargetDue(plan))} />
+      <SmartGuide due={formatLong(goal.target?.due ?? defaultTargetDue(goal, today))} />
       <ul className="mt-6 space-y-7">
         {rows.map((step, i) => (
           <li key={i} className="space-y-4">
-            <div className="space-y-1">
-              <label className="zz-label" htmlFor={`${id}-${i}`}>
-                {many ? `Step ${i + 1}` : 'Your step'}
+            <div className="space-y-3" data-examples-together="">
+              <div className="space-y-1">
+                <label className="zz-label" htmlFor={`${id}-${i}-when`}>
+                  When
+                </label>
+                <LineText
+                  id={`${id}-${i}-when`}
+                  value={step?.cue ?? ''}
+                  // One short example for the later ones: the box is as tall as its longest.
+                  placeholder={i === 0 ? EXAMPLES.when : 'I wake up, next to the bed'}
+                  maxLength={200}
+                  autoFocus
+                  onChange={(e) => writeWords(step, 'cue', e.target.value)}
+                />
+              </div>
+              <label className="zz-label !mb-1" htmlFor={`${id}-${i}`}>
+                I will
               </label>
-              <div className="flex items-end gap-2">
+              <div className="!mt-0 flex items-end gap-2">
                 <LineText
                   id={`${id}-${i}`}
                   value={step?.action ?? ''}
-                  // One short example for the later ones: the box is as tall as its longest.
-                  placeholder={i === 0 ? EXAMPLES.habit : 'Stretch for five minutes'}
+                  placeholder={i === 0 ? EXAMPLES.doing : 'stretch for five minutes'}
                   maxLength={280}
-                  autoFocus
-                  onChange={(e) => writeAction(step, e.target.value)}
+                  onChange={(e) => writeWords(step, 'action', e.target.value)}
                 />
                 {step && many && (
                   <button
@@ -348,20 +445,20 @@ function WeeklySteps({ goal, plan, update }: AskProps) {
 
 function WhenAndWhere({ goal, update }: AskProps) {
   const steps = weeklySteps(goal)
-  const open = steps.some(needsCue) ? steps.filter(needsCue) : steps
-  const lede = 'Tie it to something that already happens.'
+  const lede = 'Tie it to something that already happens. It finishes “When ...”'
   const write = (step: Habit, cue: string) =>
     update((p) => updateHabit(p, goal.id, step.id, { cue: cue || undefined }))
-  if (open.length === 1) {
+  if (steps.length === 1) {
     return (
       <Question
-        subject={open[0].action}
+        subject={steps[0].action}
         title="When and where will you do it?"
         lede={lede}
         optional
-        value={open[0].cue}
-        placeholder={EXAMPLES.cue}
-        onChange={(cue) => write(open[0], cue)}
+        tip="cue"
+        value={steps[0].cue}
+        placeholder={EXAMPLES.when}
+        onChange={(cue) => write(steps[0], cue)}
       />
     )
   }
@@ -369,17 +466,18 @@ function WhenAndWhere({ goal, update }: AskProps) {
     <>
       <CardHead subject={goal.title} title="When and where will you do each one?" lede={lede} />
       <div className="space-y-6">
-        {open.map((step, i) => (
+        {steps.map((step, i) => (
           <LineField
             key={step.id}
             label={step.action}
             value={step.cue}
-            placeholder={EXAMPLES.cue}
+            placeholder={EXAMPLES.when}
             autoFocus={i === 0}
             onChange={(cue) => write(step, cue)}
           />
         ))}
         <PassHint />
+        <Tip ask="cue" />
       </div>
     </>
   )

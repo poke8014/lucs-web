@@ -17,9 +17,10 @@ const hand = Kalam({
 })
 
 export const metadata: Metadata = {
-  title: 'Zazen | Plan your year on a few cards',
+  metadataBase: new URL('https://lucttang.dev'),
+  title: 'Zazen | Plan a goal on one card',
   description:
-    'Consistent effort, lasting momentum. Guided questions break your goals into small steps, and the plan goes on paper, so you can follow it without coming back.',
+    'Consistent effort, lasting momentum. A few questions turn a goal into small steps, and the plan goes on one index card, so you can follow it without coming back.',
 }
 
 export default function ZazenLayout({ children }: { children: React.ReactNode }) {

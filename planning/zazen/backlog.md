@@ -2,7 +2,26 @@
 
 Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog: 🚧 in progress (name the owner), 📋 up next, 🧊 icebox, ❓ blocked or open, ✅ done (with date).
 
-**Current state (2026-12-28):** Live at `/zazen`: the solo planner, the one-step flow and the paper cards. Tracking was removed on 2026-12-28 (PR #48). The quieter start screen was merged the same day (PR #49). A new slogan is on `feat/zazen-slogan`, waiting for review. M3 and M4 are phase two.
+**Current state (2026-12-28):** Live at `/zazen`: the solo planner, the one-step flow and the paper cards. Tracking was removed on 2026-12-28 (PR #48). The quieter start screen (PR #49), a new slogan (PR #50) and goals in three parts (PR #52) were merged the same day. A flow that ends on one card is in review. M3 and M4 are phase two.
+
+## Audit
+
+✅ Claude, 2026-12-28. Findings, bugs and suggested changes: [audit-2026-12-28.md](audit-2026-12-28.md). All eleven bugs are fixed (PR #52 and the branch below), and Luc's decisions are near the end of it.
+
+## One card
+
+🚧 Claude, 2026-12-28, branch `feat/zazen-one-card`. Luc's direction after the audit. Built:
+- The flow asks the audit's questions and ends on one index card with ten spots to stamp.
+- "Who is planning today?" comes first. With friends, each question adds something to do together, and three more ask who will check in on them, which steps earn a stamp, and how to celebrate ten.
+- Follow-ups explain the psychology behind them under "Why this question?".
+- Other goals are a separate run from the plan page: list them, see how they help each other, choose. Each chosen goal gets its own card.
+- The rest of the audit's bugs.
+- The deck shows one card per goal, front and back.
+- The older run that copied a goal onto several cards is gone.
+
+📋 Try it with three to five friends around New Year's, and watch without helping.
+
+"How sure are you?" stays out (Luc, 2026-12-28).
 
 ## Phase one: plan, not track
 
@@ -31,8 +50,8 @@ Also fixed there: in a production build, every button that opened a step from th
 ✅ Live 2026-12-23. Dashboard with daily ticks and the never-miss-twice nudge, the card deck with print layout, and the four check-ins with friction diagnosis and shrink/grow suggestions. JSON backup and restore.
 
 The dashboard, ticks and check-ins were removed on 2026-12-28 (see above). Scenarios that still need a person:
-- Print preview of `/zazen/deck` lays out 3x5 cards.
-- Export, clear site data, import: the plan comes back intact.
+- Print preview of `/zazen/deck` lays out 3x5 cards. Checked in headless Chrome on 2026-12-28, three to a letter page. Not tried on a real printer.
+- Export, start over, import: the plan comes back intact. Checked on the live site on 2026-12-28.
 
 ## One-step flow
 
@@ -62,11 +81,11 @@ The dashboard, ticks and check-ins were removed on 2026-12-28 (see above). Scena
 
 ✅ Merged 2026-12-28 (PR #49). Luc's feedback after testing the start screen. Built: a slogan that covers more than one goal, no text under it, a click anywhere instead of buttons, a note on the name that waits for a click, 0.25 s more before its second sentence, "What is zazen?" offered only on the plan page, and no link to the lucttang.dev home page.
 
-🚧 Claude, 2026-12-28, branch `feat/zazen-slogan`. The slogan is now Luc's own: "Consistent effort, lasting momentum."
+✅ Merged 2026-12-28 (PR #50). The slogan is now Luc's own: "Consistent effort, lasting momentum."
 
 ## Setting a goal in three parts
 
-🚧 Claude, 2026-12-28, branch `feat/zazen-goal-phases`. Luc's feedback after going through the questions. Built:
+✅ Merged 2026-12-28 (PR #52). Luc's feedback after going through the questions. Built:
 - The difficulty page is gone. How hard a goal feels is a question for the first few dots, on paper.
 - One card asks for a weekly step, says what makes it SMART, and has how many times a week right under it. The question about a number is gone.
 - Enter goes to the next screen everywhere in the planner. That needed lists to save as people type, so a line can no longer be lost by pressing Next.

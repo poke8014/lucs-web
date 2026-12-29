@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { asksFor, currentAsk, lastAsk, neighborAsk } from './asks'
-import { mentionsWhenOrWhere, readFrequency } from './clarity'
+import { isAboutStopping, mentionsWhenOrWhere, readFrequency } from './clarity'
 import { newGoal, newHabit } from './plan'
 import type { Goal } from './types'
 
@@ -18,11 +18,38 @@ describe('why follow-ups', () => {
 })
 
 describe('target', () => {
-  it('is one question, whatever the answer', () => {
-    for (const text of ['Save some money', 'Save more by March 2027']) {
-      expect(asksFor('target', goal({ target: { text, due: '2027-03-26' } }))).toEqual(['target'])
+  const target = (checkable?: boolean) => goal({ target: { text: 'Get fitter', due: '2027-03-26', checkable } })
+  it('asks what a friend could see only when the person says it is hard to check', () => {
+    expect(asksFor('target', target())).toEqual(['target'])
+    expect(asksFor('target', target(true))).toEqual(['target'])
+    expect(asksFor('target', target(false))).toEqual(['target', 'proof'])
+    expect(currentAsk('target', null, goal({}))).toBe('target')
+  })
+})
+
+describe('goals to stop something', () => {
+  it('asks what to do instead, before the why', () => {
+    const g = goal({ title: 'Eat less sugar', why: ['For my health'] })
+    expect(asksFor('why', g)).toEqual(['instead', 'why', 'deeper'])
+    expect(currentAsk('why', null, g)).toBe('instead')
+    expect(currentAsk('why', null, goal({}))).toBe('why')
+  })
+
+  it('tells stopping from starting', () => {
+    for (const t of ['Eat less sugar', 'Quit smoking', 'Stop scrolling in bed', 'Cut down on coffee', 'No more takeout', 'Kick my nail habit']) {
+      expect(isAboutStopping(t), t).toBe(true)
     }
-    expect(currentAsk('target', null)).toBe('target')
+    for (const t of ['Run 5 km without stopping', 'Run 5k in less than 30 minutes', 'Swim non-stop for an hour', 'Learn Spanish', 'Save $5,000']) {
+      expect(isAboutStopping(t), t).toBe(false)
+    }
+  })
+})
+
+describe('the first time', () => {
+  it('asks for a witness, stamps and a celebration only when planning with friends', () => {
+    expect(asksFor('first_time', goal({}))).toEqual(['first'])
+    expect(asksFor('first_time', goal({}), true)).toEqual(['first', 'witness', 'steps', 'celebrate'])
+    expect(neighborAsk('first_time', 'first', goal({}), 1, true)).toBe('witness')
   })
 })
 
@@ -48,6 +75,10 @@ describe('habit follow-ups', () => {
     const steps = (...actions: string[]) => asksFor('habits', goal({ habits: actions.map(newHabit) }))
     expect(steps('Run before work', 'Stretch')).toEqual(['action', 'cue'])
     expect(steps('Run before work', 'Stretch after dinner', '')).toEqual(['action'])
+  })
+
+  it('does not ask again once the first card has a when', () => {
+    expect(asksFor('habits', goal({ habits: [{ ...newHabit('Run'), cue: 'I get home' }] }))).toEqual(['action'])
   })
 
   it('takes the lower end of a range', () => {
@@ -92,18 +123,8 @@ describe('moving between questions', () => {
   })
 
   it('falls back to the first question, and leaves one-question steps alone', () => {
-    expect(currentAsk('why', 'nonsense')).toBe('why')
-    expect(currentAsk('why', 'cue')).toBe('why')
-    expect(currentAsk('worst_day', null)).toBeNull()
-  })
-
-  it('keeps every question after going back to a step', () => {
-    expect(lastAsk('stamps', goal({}))).toBe('celebrate')
-    expect(lastAsk('stamps', goal({}))).toBe('celebrate')
-    expect(asksFor('stamps', goal({}))).toEqual(['steps', 'celebrate'])
-  })
-
-  it('writes the cards before sharing them', () => {
-    expect(asksFor('cards', goal({}))).toEqual(['write', 'share'])
+    expect(currentAsk('why', 'nonsense', goal({}))).toBe('why')
+    expect(currentAsk('why', 'cue', goal({}))).toBe('why')
+    expect(currentAsk('worst_day', null, goal({}))).toBeNull()
   })
 })

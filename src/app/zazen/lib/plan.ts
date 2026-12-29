@@ -1,20 +1,23 @@
 // Pure plan operations: factories and the edits the planner makes.
 // Every function returns a new plan; nothing here touches storage or the DOM.
 
-import { addDays, monthKey, planStartFor, planYearFor } from './dates'
+import { addDays, monthKey, planYearFor } from './dates'
 import { describeHabit, rescaleTarget, targetFollowsHabit } from './rules'
 import type {
   DateString,
+  FirstTime,
   Goal,
   Habit,
   HabitChangeKind,
   StepId,
   StepStatus,
+  Target,
   Timestamp,
   ZazenPlan,
 } from './types'
 
 export const STEP_IDS: StepId[] = [
+  'company',
   'first_goal',
   'wheel',
   'goals',
@@ -26,6 +29,8 @@ export const STEP_IDS: StepId[] = [
   'worst_day',
   'identity',
   'premortem',
+  'first_time',
+  'card',
   'stamps',
   'cards',
 ]
@@ -42,7 +47,8 @@ export const DEFAULT_AREAS = [
 ]
 
 export const MAX_FUNDED = 5
-export const TARGET_DAYS = 90
+/** Thirteen weeks: room for ten stamps, with a few weeks to spare. */
+export const TARGET_DAYS = 91
 /** How often a new weekly step starts out, until the person picks. */
 export const DEFAULT_PER_WEEK = 3
 
@@ -61,7 +67,7 @@ export function emptyPlan(today: DateString, now: Timestamp): ZazenPlan {
     createdAt: now,
     updatedAt: now,
     year: planYearFor(today),
-    startDate: planStartFor(today),
+    startDate: today,
     steps,
     wheel: [],
     deck: { values: [], proof: [] },
@@ -93,8 +99,13 @@ export function newHabit(action = ''): Habit {
   return { id: newId(), action, perWeek: DEFAULT_PER_WEEK, minimumVersion: '', history: [] }
 }
 
-export function defaultTargetDue(plan: ZazenPlan): DateString {
-  return addDays(plan.startDate, TARGET_DAYS)
+/** Thirteen weeks from the first time, or from today until that is picked. */
+export function defaultTargetDue(goal: Goal, today: DateString): DateString {
+  return addDays(goal.firstTime?.date ?? today, TARGET_DAYS)
+}
+
+export function newTarget(goal: Goal, today: DateString): Target {
+  return { text: '', due: defaultTargetDue(goal, today), dueAuto: true }
 }
 
 // ---------- queries ----------
@@ -157,6 +168,15 @@ export function removeGoal(plan: ZazenPlan, id: string): ZazenPlan {
         ...(g.mergedInto === id ? { mergedInto: undefined, status: 'candidate' as const } : {}),
       })),
   }
+}
+
+/** Pick the first session. The target date moves with it, unless someone chose that date themselves. */
+export function setFirstTime(plan: ZazenPlan, id: string, firstTime: FirstTime | undefined): ZazenPlan {
+  const target = plan.goals.find((g) => g.id === id)?.target
+  return updateGoal(plan, id, {
+    firstTime,
+    ...(firstTime && target?.dueAuto ? { target: { ...target, due: addDays(firstTime.date, TARGET_DAYS) } } : {}),
+  })
 }
 
 export function updateHabit(
@@ -262,7 +282,7 @@ export function parkUnfunded(plan: ZazenPlan): ZazenPlan {
 /**
  * Resize or reshape a habit: apply the patch, log the change in its history,
  * clear a confidence rating left by an older plan, and let
- * the 90-day target follow when this is the goal's one sized habit.
+ * the target follow when this is the goal's one sized habit.
  */
 export function resizeHabit(
   plan: ZazenPlan,

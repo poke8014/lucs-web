@@ -22,6 +22,13 @@ export function isBrief(text: string): boolean {
   return words > 0 && words < 6
 }
 
+/** A goal to stop or cut down on something, which leaves open what to do in its place. */
+export function isAboutStopping(goal: string): boolean {
+  return /(?<!non[- ])\b(?:stop|quit|quitting|avoid|reduce|limit|never|cut|less(?! than)|fewer(?! than)|no more|no longer|give up|giving up|(?:break|kick) (?:the|my|a) (?:\w+ )?habit)\b/i.test(
+    goal,
+  )
+}
+
 export function mentionsFeeling(text: string): boolean {
   return /\b(feel|feels|feeling|felt|happy|happier|happiness|joy|proud|pride|calm|calmer|peace|peaceful|relaxed|relieved|relief|confident|confidence|free|freedom|energy|energetic|energized|excited|strong|stronger|safe|secure|content|fulfilled|love|enjoy|stress|stressed|anxious|anxiety|worry|worried|worrying|dread|dreading|tired|ashamed|guilt|guilty|lonely)\b/i.test(
     text,

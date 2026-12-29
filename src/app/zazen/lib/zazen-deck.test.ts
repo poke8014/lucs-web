@@ -35,31 +35,17 @@ describe('changing a habit', () => {
 })
 
 describe('deck', () => {
-  it('orders permanent cards, goal cards, then habits, and skips empty ones', () => {
-    const base = plan()
-    const p: ZazenPlan = {
-      ...base,
-      steps: { ...base.steps, stamps: 'done' },
-      deck: { values: ['Health first'], proof: [] },
-    }
-    const cards = buildDeck(p)
-    expect(cards.map((c) => c.head)).toEqual([
-      'Start here',
-      'What I stand for',
-      'Half marathon',
-      'Why: Half marathon',
-      'Who I am becoming',
-      '3 times a week',
-      'Stamp card: Half marathon',
-      'What earns a stamp',
-    ])
-    expect(cards[2].lines).toEqual(['I finished in October.', 'By April 1, 2027: Run 10k (10 km)'])
-    expect(cards[3].lines).toEqual(['Feel capable', 'I want to feel proud.'])
-    expect(cards[5].lines).toEqual(['Run', 'Worst day: Walk 10 minutes'])
-    expect(cards[6]).toMatchObject({ stamps: true, lines: ['At ten: celebrate'] })
+  const second = { ...plan().goals[0], id: 'g2', title: 'Save $5,000', rank: 1 }
+
+  it('is one card until another goal has a plan, with the first goal on top', () => {
+    const one = plan()
+    expect(buildDeck(one).map((c) => c.id)).toEqual(['g'])
+    expect(buildDeck({ ...one, goals: [...one.goals, { ...second, habits: [] }] }).map((c) => c.id)).toEqual(['g'])
+    expect(buildDeck({ ...one, goals: [second, ...one.goals] }).map((c) => c.id)).toEqual(['g', 'g2'])
   })
 
-  it('leaves the stamp card out until the paper run has started', () => {
-    expect(buildDeck(plan()).some((c) => c.stamps || c.back)).toBe(false)
+  it('keeps what older plans wrote about the person, after the goals', () => {
+    const p: ZazenPlan = { ...plan(), deck: { values: ['Health first'], proof: ['Learned to swim'] } }
+    expect(buildDeck(p).map((c) => c.id)).toEqual(['g', 'values', 'proof'])
   })
 })
