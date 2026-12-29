@@ -79,8 +79,8 @@ Candidates drawn from a year-planning post by Lisa (li.gorbunova on Instagram), 
 | What did you learn about yourself? | Look back | New. Leads into the future identity | built |
 | What are you leaving behind in this year? | Look back | New | built |
 | If the year were a movie, what would it be called? | Look back, as the closer | New. Also an easy opener at a hangout | built |
-| What have you been putting off? | A prompt on the all-goals step | **Extends** entering goals | idea: not for now (Luc) |
-| If only one of these happened this year, which would you want it to be? | A prompt on the funding step | **Extends** prioritizing | idea: not for now (Luc) |
+| What have you been putting off? | A prompt on the all-goals step | **Extends** entering goals | built 2026-12-29 on the look ahead; the answer becomes an idea on the all-goals step |
+| If only one of these happened this year, which would you want it to be? | A prompt on the funding step | **Extends** prioritizing | partly built 2026-12-29: the look ahead asks for the one thing they would be proudest of |
 
 ### Paper cards and sharing as their own workflow
 
@@ -313,3 +313,31 @@ Luc's answer to what the audit left open about dots and stamps. The stamps go ba
 | Try for ten milestones. Someone who gets stuck asks the group and agrees on a compromise, or goes down to five. | Luc | **Same** as ten stamps, and as adjusting steps with the group | built |
 | Questions for the group stay hidden until Next. Then one fades in and waits for a tap anywhere. | Luc | **Extends** planning in person together. **Changes** the "Together" line that sat under each question | built |
 | After that, the question is behind a "?" on the card, and Next goes straight on. | Luc | **Extends** the row above | built |
+
+## 2026-12-29: look ahead, and one path for the bigger picture
+
+Luc asked for a set of questions about the future, drawn from the year-planning post in research/procrastination-plan and the other research notes (local only). He also said the bigger picture questions don't serve much purpose, and asked how to make it all more cohesive.
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| A look ahead at the coming year, next to the look back. | Luc | New. **Extends** the look back of 2026-12-26 | built at /zazen/look-ahead, six optional questions |
+| Make the bigger picture one path: look back, look ahead, other goals. Each stop picks up what was written at the one before. | Claude, for Luc's "more cohesive" | **Changes** the three separate sections on the plan page | built |
+| Every look ahead answer is used somewhere. Three become ideas to tap onto the list of other goals. The rest come back while choosing goals, when a goal asks what will get in the way, and as the name of the year on the plan page. | Claude | **Extends** entering, prioritizing and the friction questions | built |
+| Instead of scoring eight parts of life, pick up to three that should get more energy, and say what would make each a little better. | Claude | **Changes** the life check of 2026-12-23 | built, and changed the same day: the life check stays, as part of the look ahead (below) |
+| Ask for the obstacle and the answer to it right after what they want, because picturing success on its own can lower the drive to act. | Claude, from the post and one-session-plans.md | **Same** as the order inside "Look ahead" of 2026-12-28 | built |
+| Leave out the long lists from the post: groups of three things to love, visit or let go of, a word for the year, a secret wish. | Claude | New | left out: they have nowhere to go, and long lists get thin answers |
+| Use the look back and look ahead as an opener for an evening with friends, read out loud. | Claude | **Extends** the community activity | idea |
+
+### The life check finds its place
+
+Luc: the life check can stay, but it needs a flow that makes sense for users. The idea is to make people aware of the different areas in their life. He shared [one take on the wheel of life](https://minimalism.co/articles/wheel-of-life).
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Keep the life check, and give it a place in a flow. | Luc | New to the original. **Changes** "the life check is off the plan page" above | built: it comes after choosing pillars, and its lowest scores are named when the look ahead asks where the energy should go |
+| As part of the look ahead, people read an article about the core areas of life. | Luc | New. **Extends** the look ahead above | built at /zazen/look-ahead/pillars, a two-minute read in our own words |
+| Then they choose the pillars that work for them. | Luc | New. **Changes** the fixed list of eight areas | built: ten to choose from, up to ten in all, or their own words |
+| Add Community and Meaning to the eight areas. | Claude, from Luc's article and a wellbeing survey | **Extends** the row above | built |
+| Ask where the energy should go first, right after the life check. | Claude | **Changes** the order of the look ahead questions | built |
+| Score the pillars again later in the year and compare. | The article | **Same** as the half-year check-in removed on 2026-12-28 | left out: phase one doesn't track |
+| Friends read the page together, and each says which pillar surprised them. | Claude | **Extends** the community activity | idea |

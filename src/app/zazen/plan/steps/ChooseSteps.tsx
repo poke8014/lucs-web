@@ -152,6 +152,8 @@ export function PrioritizeStep({ plan, update, goTo }: StepProps) {
   const rest = goals.filter((g) => g.status !== 'funded')
   const full = funded.length >= MAX_FUNDED
   const areas = areasTouched(funded)
+  const wanted = (plan.lookAhead?.areas ?? []).map((a) => a.area)
+  const sayNo = plan.lookAhead?.sayNo?.trim()
 
   if (goals.length === 0) {
     return (
@@ -168,6 +170,18 @@ export function PrioritizeStep({ plan, update, goTo }: StepProps) {
         title="Which goals get your energy?"
         lede="Your first goal stays on top unless you move it. Fund the ones you have room for next to it, up to five. The rest go on the shelf, not in the bin, and can be swapped in later."
       />
+
+      {(wanted.length > 0 || sayNo) && (
+        <div className="zz-note mb-6 space-y-1">
+          <p className="font-bold">From your look ahead</p>
+          {wanted.length > 0 && <p>More energy for {joinNames(wanted)}.</p>}
+          {sayNo && (
+            <p>
+              Saying no to: <span className="zz-hand text-lg">{sayNo}</span>
+            </p>
+          )}
+        </div>
+      )}
 
       <section aria-labelledby="funded-h" className="space-y-3">
         <h2 id="funded-h" className="zz-label">

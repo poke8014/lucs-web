@@ -36,17 +36,6 @@ export const STEP_IDS: StepId[] = [
   'cards',
 ]
 
-export const DEFAULT_AREAS = [
-  'Health',
-  'Work',
-  'Money',
-  'Family and friends',
-  'Love',
-  'Growth',
-  'Fun',
-  'Home',
-]
-
 export const MAX_FUNDED = 5
 /** Thirteen weeks. */
 export const TARGET_DAYS = 91

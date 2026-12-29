@@ -91,6 +91,24 @@ describe('look back answers', () => {
   })
 })
 
+describe('look ahead answers', () => {
+  it('survive a reload and a backup', () => {
+    const lookAhead = { proud: 'Run', areas: [{ area: 'Fun', wish: 'Dance' }], sayNo: 'Sundays', movie: 'Slow' }
+    const p: ZazenPlan = { ...withGoals('Run'), lookAhead }
+    expect(parseStoredPlan(JSON.stringify(p), fallback())).toEqual(p)
+    expect(importPlanJson(exportPlanJson(p, NOW), fallback())).toEqual({ ok: true, plan: p })
+  })
+
+  it('are optional, and unreadable ones are dropped', () => {
+    expect(parseStoredPlan(JSON.stringify(fallback()), fallback())!.lookAhead).toBeUndefined()
+    const raw = { ...fallback(), lookAhead: { proud: 3, obstacle: 'Work', areas: ['Fun', { area: 'Home' }, { wish: 'x' }] } }
+    expect(parseStoredPlan(JSON.stringify(raw), fallback())!.lookAhead).toEqual({
+      obstacle: 'Work',
+      areas: [{ area: 'Home', wish: '' }],
+    })
+  })
+})
+
 describe('backup file', () => {
   it('imports what it exports', () => {
     const p = withGoals('Run')
