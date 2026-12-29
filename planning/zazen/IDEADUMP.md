@@ -220,7 +220,7 @@ Luc's feedback after going through the questions.
 | Don't ask how sure someone is. | Luc | **Changes** the 80% check built on 2026-12-23 | built: gone from the cards and the full form. "Achievable" in the SMART list and the first check-in cover it |
 | Tell the smallest version apart from the plan for trouble. The smallest version is the same step on one bad day. The plan for trouble is how to come back after weeks without it. | Luc asked, Claude's answer | **Extends** the friction questions | built, in the wording and the examples |
 | How to get back to it is defined on the screen right after the what-if. | Luc | **Same** as the friction questions, asked in advance | built: always asked once something is named |
-| Put the way back on the habit card, under the worst-day version. Today it isn't shown anywhere after it is written. | Claude | **Extends** the row above; also in the 2026-12-28 audit | idea: not built |
+| Put the way back on the habit card, under the worst-day version. Today it isn't shown anywhere after it is written. | Claude | **Extends** the row above; also in the 2026-12-28 audit | built: on the one card and the plan page |
 
 ### A quieter start
 
@@ -240,7 +240,7 @@ Luc's feedback after testing the start screen.
 
 ### Audit of the whole app
 
-Luc asked for an audit from the idea to the live page, and said it could go against the original. The reasons and the bugs found are in [audit-2026-12-28.md](audit-2026-12-28.md). The research behind it is in research/ (local only): one-session-plans.md, how-many-goals.md, screen-to-paper.md, question-flows.md, similar-tools.md and planning-together.md.
+Luc asked for an audit from the idea to the live page, and said it could go against the original. What is still open is in [audit-2026-12-28.md](audit-2026-12-28.md), which also says how to see the full version. The research behind it is in research/ (local only): one-session-plans.md, how-many-goals.md, screen-to-paper.md, question-flows.md, similar-tools.md and planning-together.md.
 
 | New idea | From | Against the original | Status |
 |---|---|---|---|
@@ -252,7 +252,7 @@ Luc asked for an audit from the idea to the live page, and said it could go agai
 | Write one name on the card: the person who will see it and ask about it. | Claude | **Extends** sharing a milestone with the group | built for people planning with friends; optional on the plan page |
 | Before the evening ends, set one session to do together. Meet again at week 7, halfway through the card. | Claude | **Extends** planning in person together | built as prompts on the first-time and card screens |
 | Ask what just showing up looks like, in place of the worst-day version. | Claude | **Extends** "a posture for each habit" above | built |
-| Finish by setting the first time. The first mark is for showing up, not for writing the cards. | Claude | **Changes** stamp 1 of 2026-12-24 | built |
+| Finish by setting the first time. The first mark is for showing up, not for writing the cards. | Claude | **Changes** stamp 1 of 2026-12-24 | partly built: the flow ends by setting the first time. Stamp 1 is still for writing the card |
 | One goal until it is going, instead of funding three to five. | Claude | **Changes** prioritizing several goals | dropped: Luc wants other goals listed, ranked and connected after the first |
 | When a goal is to stop something, ask what the person will do instead. | Claude | **Extends** entering goals | built (Luc agreed) |
 | Ask people whether their target can be checked, instead of guessing from their words. | Claude | **Changes** the follow-up questions of 2026-12-26 | built |

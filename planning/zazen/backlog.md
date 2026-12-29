@@ -6,7 +6,9 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 
 ## Audit
 
-✅ Claude, 2026-12-28. Findings, bugs and suggested changes: [audit-2026-12-28.md](audit-2026-12-28.md). All eleven bugs are fixed (PR #52 and the branch below), and Luc's decisions are near the end of it.
+✅ Claude, 2026-12-28. All eleven bugs are fixed (PR #52 and PR #53). Trimmed on 2026-12-29 to what is still open: [audit-2026-12-28.md](audit-2026-12-28.md).
+
+❓ Ten open questions for Luc, near the end of it.
 
 ## One card
 
