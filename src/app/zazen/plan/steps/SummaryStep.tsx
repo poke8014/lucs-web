@@ -6,6 +6,7 @@ import { finishLine, firstTimeLine, ifThenLine } from '../../lib/card'
 import { EXTRA_GOAL_STEPS, GOAL_STEPS, isGoalSetUp, PLAN_STEPS } from '../../lib/flow'
 import { activeHabits, fundedGoals, parkedGoals } from '../../lib/plan'
 import { describeHabit } from '../../lib/rules'
+import { namedMilestones } from '../../lib/stamps'
 import type { Goal, StepId } from '../../lib/types'
 import { CardHead } from '../../ui'
 import type { StepProps } from '../stepTypes'
@@ -23,7 +24,8 @@ const STEP_NAMES: Record<StepId, string> = {
   worst_day: 'Rough day',
   premortem: 'What could go wrong',
   identity: 'Once it is done',
-  stamps: 'Stamps',
+  stamps: 'Milestones',
+  stamp_card: 'Stamp card',
   cards: 'Cards to write',
   first_time: 'First time',
   card: 'The card',
@@ -57,22 +59,26 @@ function Written({ label, text }: { label: string; text: string }) {
   )
 }
 
-const EDITABLE = [...GOAL_STEPS.filter((id) => id !== 'card'), ...EXTRA_GOAL_STEPS]
+/** The two cards have buttons of their own. */
+const EDITABLE = [...GOAL_STEPS, ...EXTRA_GOAL_STEPS].filter((id) => id !== 'card' && id !== 'stamp_card')
 
 function GoalSummary({
   goal,
   steps,
   onEdit,
   onSetUp,
+  onStamps,
 }: {
   goal: Goal
   steps: StepId[]
   onEdit: (step: StepId) => void
   onSetUp: () => void
+  onStamps: () => void
 }) {
   const deepestWhy = [...goal.why].reverse().find((w) => w.trim())
   const habits = activeHabits(goal)
-  const milestones = goal.milestones.filter((m) => m.title.trim())
+  const checkpoints = goal.milestones.filter((m) => m.title.trim())
+  const milestones = namedMilestones(goal)
   if (!isGoalSetUp(goal)) {
     return (
       <li className="zz-subcard flex flex-wrap items-center justify-between gap-3">
@@ -127,9 +133,21 @@ function GoalSummary({
         )}
       {milestones.length > 0 && (
         <div>
-          <p className="font-bold">On the way there</p>
+          <p className="font-bold">Milestones</p>
           <ul>
-            {milestones.map((m) => (
+            {milestones.map((m, i) => (
+              <li key={i} className="zz-hand text-lg">
+                {m}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {checkpoints.length > 0 && (
+        <div>
+          <p className="font-bold">Later checkpoints</p>
+          <ul>
+            {checkpoints.map((m) => (
               <li key={m.id} className="zz-hand text-lg">
                 {m.title}
                 {m.due && `, by ${formatLong(m.due)}`}
@@ -140,10 +158,15 @@ function GoalSummary({
       )}
       {goal.firstTime && <Written label="First time" text={firstTimeLine(goal.firstTime)} />}
       {goal.witness?.trim() && <Written label="Showing it to" text={goal.witness} />}
-      {goal.celebration?.trim() && <Written label="At ten stamps" text={goal.celebration} />}
-      <button type="button" className="zz-btn zz-btn-primary" onClick={() => onEdit('card')}>
-        See the card
-      </button>
+      {goal.celebration?.trim() && <Written label="When the stamp card is full" text={goal.celebration} />}
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className="zz-btn zz-btn-primary" onClick={() => onEdit('card')}>
+          See the card
+        </button>
+        <button type="button" className="zz-btn" onClick={milestones.length > 0 ? () => onEdit('stamp_card') : onStamps}>
+          {milestones.length > 0 ? 'See the stamp card' : 'Make a stamp card'}
+        </button>
+      </div>
       <div className="border-t border-[var(--zz-rule)] pt-2">
         <StepLinks steps={steps} label={`Change ${goal.title}`} onOpen={onEdit} />
       </div>
@@ -153,11 +176,13 @@ function GoalSummary({
 
 interface SummaryProps extends StepProps {
   onSetUp: (goalId: string) => void
+  /** Break a goal into milestones, for its stamp card. */
+  onStamps: (goalId: string) => void
   /** Start the run for other goals: list, connect, choose. */
   onMore: () => void
 }
 
-export function SummaryStep({ plan, goTo, onSetUp, onMore }: SummaryProps) {
+export function SummaryStep({ plan, goTo, onSetUp, onStamps, onMore }: SummaryProps) {
   const funded = fundedGoals(plan)
   const shelf = parkedGoals(plan)
   const lookedBack = Object.values(plan.lookBack ?? {}).some((a) => a?.trim())
@@ -189,6 +214,7 @@ export function SummaryStep({ plan, goTo, onSetUp, onMore }: SummaryProps) {
               steps={EDITABLE}
               onEdit={(step) => goTo(step, g.id)}
               onSetUp={() => onSetUp(g.id)}
+              onStamps={() => onStamps(g.id)}
             />
           ))}
         </ol>

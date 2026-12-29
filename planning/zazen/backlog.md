@@ -10,11 +10,15 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 
 ❓ Nine open questions for Luc, near the end of it.
 
-## Daily card and milestone card
+## Daily card and stamp card
 
-📋 Luc, 2026-12-29. The card for ordinary days holds the dots, for people without a notebook. Stamps are for milestones on the way to the big goal, stamped by a buddy once each is achieved. The flow needs new steps to plan those milestones: today it has one question about stamp steps, asked only when friends plan together, plus a milestone list in the full form of the target step.
+🚧 Claude, 2026-12-29, PR #62. Luc's direction. Built:
+- The daily card has room for dots in place of the ten stamp spots, so it can be the tracker for people without a notebook.
+- The stamp card is a second card: ten milestones, or five, each stamped by a friend once it is reached. It asks for the first milestone, the halfway one, then the rest, and how to celebrate.
+- Planning with friends goes straight on to it after the daily card. Alone, it is a button on the plan page.
+- Questions for the group are hidden until Next, fade in on their own screen, wait for a tap, and are behind a "?" afterwards.
 
-❓ Before building, Luc decides: one card or two, whether milestones are planned in the main flow or in a run right after it, and one spot per milestone or always ten. Suggestions are in [IDEADUMP.md](IDEADUMP.md), under 2026-12-29.
+📋 At the trial with friends, watch whether ten milestones is too many to name in one sitting, and whether a question after nearly every card slows the evening down.
 
 ## One card
 

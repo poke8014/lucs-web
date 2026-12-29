@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cardFor, COMMON_RISKS, ifThenLine, planSentence } from './card'
+import { cardFor, COMMON_RISKS, ifThenLine, planSentence, stampCardFor } from './card'
 import { newGoal, newHabit } from './plan'
 import type { Goal } from './types'
 
@@ -44,8 +44,6 @@ describe('cardFor', () => {
         ],
         firstTime: { date: '2027-01-04' },
         witness: 'Sam',
-        stampSteps: ['Open the account', ' '],
-        celebration: 'Dinner by the water',
       }),
     )
     expect(card).toEqual({
@@ -57,8 +55,6 @@ describe('cardFor', () => {
       why: 'So a car repair is an errand',
       by: 'By April 5, 2027: $1,500 in the account',
       witness: 'Sam',
-      stamps: 'Open the account; A week I kept my habits',
-      celebration: 'Dinner by the water',
     })
   })
 
@@ -66,5 +62,19 @@ describe('cardFor', () => {
     const card = cardFor(goal({ habits: [newHabit('Run')] }))
     expect(card.steps[0].rough).toBeUndefined()
     expect([card.ifThen, card.firstTime, card.why, card.by, card.witness]).toEqual(Array(5).fill(undefined))
+  })
+})
+
+describe('stampCardFor', () => {
+  it('keeps a spot for every milestone, blank ones too', () => {
+    const card = stampCardFor(
+      goal({ stampCount: 5, stampSteps: ['Open the account', ' ', '$2,500 saved'], witness: 'Sam', celebration: 'Dinner by the water' }),
+    )
+    expect(card).toEqual({
+      goal: 'Save $5,000',
+      spots: ['Open the account', '', '$2,500 saved', '', ''],
+      witness: 'Sam',
+      celebration: 'Dinner by the water',
+    })
   })
 })

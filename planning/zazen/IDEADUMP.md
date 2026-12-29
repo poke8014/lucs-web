@@ -300,13 +300,16 @@ Luc's answer to what the audit left open about dots and stamps. The stamps go ba
 
 | New idea | From | Against the original | Status |
 |---|---|---|---|
-| The plan card is also the daily tracker. People draw their dots on it if they don't have a notebook for that. | Luc | **Same** as the dots by size of 2026-12-28, which go on the habit card. **Changes** the ten stamp spots now on the front of it | not built |
-| The stamp card breaks the big goal into smaller milestones. A buddy stamps each one once it is achieved. | Luc | **Same** as "smaller milestones" and the rewards card of 2026-12-24. **Changes** stamp 1 and the stamps for kept weeks | not built |
-| That needs extra planning steps, which the flow doesn't have. | Luc | **Extends** breaking the goal down into milestones and habits | not built |
+| The plan card is also the daily tracker. People draw their dots on it if they don't have a notebook for that. | Luc | **Same** as the dots by size of 2026-12-28, which go on the habit card. **Changes** the ten stamp spots on the front of it | built |
+| The stamp card breaks the big goal into smaller milestones. A buddy stamps each one once it is achieved. | Luc | **Same** as "smaller milestones" and the rewards card of 2026-12-24. **Changes** stamp 1 and the stamps for kept weeks | built |
+| That needs extra planning steps, which the flow doesn't have. | Luc | **Extends** breaking the goal down into milestones and habits | built: the first milestone, the halfway one, then the rest |
 | Index cards are easy to carry, and easy to replace when a new goal comes up or a goal needs a redesign. | Luc, from the video "Better than a vision board!" | **Same** as the deck in method.md, where some cards stay and the current ones rotate | direction for both cards |
 | Say "redesign" instead of "change". | Luc | **Extends** goal readjustments | built: "Redesign my plan" |
-| Make them two cards. The milestone card stays for the whole goal. The daily card covers what someone is doing now, and gets replaced when the plan is redesigned. | Claude | **Changes** "the flow ends on one card" of 2026-12-28 | idea: needs Luc's decision |
-| Plan the milestones in a short run of their own, right after the daily card. Friends at the same table go straight into it. | Claude | **Extends** the row above | idea: needs Luc's decision |
-| Draw one spot per milestone, up to ten, so a card can always be filled. | Claude | **Changes** "ten stamps" of 2026-12-24 | idea: needs Luc's decision |
-| Ask for the first milestone, then the halfway point, then what comes between, then whether a buddy could tell when each one is done. | Claude | **Extends** the one question about stamp steps that friends get today | idea |
-| For a goal that is all habit, a milestone can be a number of dots, such as the first 20. | Claude | **Changes** the stamps for kept weeks | idea |
+| Make them two cards. The milestone card stays for the whole goal. The daily card covers what someone is doing now, and gets replaced when the plan is redesigned. | Claude | **Changes** "the flow ends on one card" of 2026-12-28 | built (Luc agreed) |
+| Plan the milestones in a short run of their own, right after the daily card. Friends at the same table go straight into it. | Claude | **Extends** the row above | built for friends (Luc). Alone, it is a button on the plan page |
+| Draw one spot per milestone, up to ten, so a card can always be filled. | Claude | **Changes** "ten stamps" of 2026-12-24 | dropped: Luc wants people to try for ten, or go down to five |
+| Ask for the first milestone, then the halfway point, then what comes between, then whether a buddy could tell when each one is done. | Claude | **Extends** the one question about stamp steps that friends got before | built. The last one is a question for the group |
+| For a goal that is all habit, a milestone can be a number of dots, such as the first 20. | Claude | **Changes** the stamps for kept weeks | built as an example answer |
+| Try for ten milestones. Someone who gets stuck asks the group and agrees on a compromise, or goes down to five. | Luc | **Same** as ten stamps, and as adjusting steps with the group | built |
+| Questions for the group stay hidden until Next. Then one fades in and waits for a tap anywhere. | Luc | **Extends** planning in person together. **Changes** the "Together" line that sat under each question | built |
+| After that, the question is behind a "?" on the card, and Next goes straight on. | Luc | **Extends** the row above | built |
