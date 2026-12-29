@@ -126,7 +126,7 @@ function NameNote({ onDone }: { onDone: () => void }) {
           Zazen is seated meditation in Zen Buddhism, where taking the posture is already the practice.
         </p>
         <p className="zz-note-line">
-          This page borrows that idea: show up for your goals, even for a minute, and you have begun.
+          We&rsquo;ll transfer this idea to your goals: show up, even for a minute, and you have begun.
         </p>
       </div>
     </ClickThrough>
