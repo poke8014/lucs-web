@@ -23,6 +23,10 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 
 "How sure are you?" stays out (Luc, 2026-12-28).
 
+## Weekly goals
+
+🚧 Claude, 2026-12-28, branch `feat/zazen-weekly-rhythm`. The first user test: someone who wants to hike once a week, on the weekend, in a flow that reads as daily. Built: weekend examples across the questions, and examples that go around again, slower, after a 30-second rest. The other ideas are in [IDEADUMP.md](IDEADUMP.md), under "First user test".
+
 ## Phase one: plan, not track
 
 ✅ Merged 2026-12-28 (PR #48). Luc's direction: phase one is a very polished planner for one person, and it only plans. The full rule is in [CONTEXT.md](CONTEXT.md), under Phases. Luc agreed to all five changes:

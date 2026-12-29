@@ -69,7 +69,7 @@ One step fills the page. Four modes, decided in `src/app/zazen/lib/flow.ts`:
 
 **Enter goes to the next screen** on every planner screen (since 2026-12-28), whatever has focus: `useEnterForNext.ts` presses the Next or Done button. It keeps its usual meaning on other buttons, links and unselected choices, and a held key moves one screen. Lists save as people type.
 
-**One question at a time** (since 2026-12-26). In the walkthrough, setup and paper runs, seven steps are split into one-question cards (`&ask=<id>` in the URL). The first is always asked; the rest only when the answers leave a gap, judged by word rules in `src/app/zazen/lib/clarity.ts`. Follow-ups can be left blank. Examples in an empty field each show once, then the last one stays (since 2026-12-28). Edit mode keeps the full form described in the table below, which is also where the fields the cards skip live: a third why, milestones, amount per session, enjoyment, reward, more habits, more risks, the focus habit.
+**One question at a time** (since 2026-12-26). In the walkthrough, setup and paper runs, seven steps are split into one-question cards (`&ask=<id>` in the URL). The first is always asked; the rest only when the answers leave a gap, judged by word rules in `src/app/zazen/lib/clarity.ts`. Follow-ups can be left blank. Examples in an empty field each show for 5 seconds. The last one stays for 30, then they go around again at 10 seconds each (since 2026-12-28). Edit mode keeps the full form described in the table below, which is also where the fields the cards skip live: a third why, milestones, amount per session, enjoyment, reward, more habits, more risks, the focus habit.
 
 | Step | First | Follow-up, and when |
 |---|---|---|

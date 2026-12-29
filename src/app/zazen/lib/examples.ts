@@ -1,23 +1,40 @@
-// Example answers shown in empty fields, each one once (see RollingExamples in ui.tsx).
+// Example answers shown in empty fields, one at a time (see RollingExamples in ui.tsx).
 // Mix short and long, so a few words and a full thought both look welcome; about
 // 80 characters at most, which wraps to three lines on a phone. Mix the subjects
-// too: money, moving, making, learning, people. Money is in US dollars.
+// too: money, moving, making, learning, people. Mix how often as well: some things
+// happen most days, others once a week. Money is in US dollars.
+
+const EXAMPLE_MS = 5000
+const REST_MS = 30_000
+
+/**
+ * How long an example stays before the next one. `shown` counts up from 0 and
+ * keeps counting past the first round. The last of that round rests, so people
+ * can think; every example after it stays twice as long.
+ */
+export function exampleMs(shown: number, count: number): number {
+  if (shown < count - 1) return EXAMPLE_MS
+  return shown === count - 1 ? REST_MS : EXAMPLE_MS * 2
+}
 
 export const EXAMPLES = {
   goal: [
     'Run a half marathon',
+    'Hike more this year',
     "Save $5,000 so a surprise bill doesn't ruin my month",
     'Finish my short story',
     'Hold a real conversation in Spanish with my neighbor by summer',
   ],
   why: [
     'So I stop dreading the end of the month',
+    'I always feel better after a day outside, and I keep putting it off',
     'I get winded playing with my kids, and I want to be the one who tires them out',
     'I miss making things',
     'My grandmother tells her best stories in a language I only half understand',
   ],
   deeper: [
     'Money worry leaks into everything else, even the good days',
+    'I spend all week indoors, and I miss the person I am out there',
     'I want to be around for a long time',
     'It is when I feel most like myself, and I have gone years without it',
     'I want to know her while I still can',
@@ -29,6 +46,7 @@ export const EXAMPLES = {
   ],
   picture: [
     'A $1,000 car repair is an errand, not a crisis',
+    'I have a favorite trail, and I know it well enough to show someone',
     'I climb the stairs without stopping',
     'My story is printed, stapled and sitting on a friend’s shelf',
     'I order dinner in Spanish and nobody switches to English to help me',
@@ -53,12 +71,14 @@ export const EXAMPLES = {
   ],
   check: [
     '$1,500 in the account',
+    'Ten photos, one from each hike',
     'I run 5 km without stopping, and they can come along',
     'The printed draft in their hands',
   ],
   witness: ['Sam', 'My sister', 'Everyone at this table'],
   target: [
     'Save $1,500',
+    'Go on ten hikes, one of them longer than any I have done',
     'Run 5 km without stopping, at a pace where I can still talk',
     'Finish the first draft',
     'Have ten Spanish chats of at least fifteen minutes each',
@@ -72,12 +92,13 @@ export const EXAMPLES = {
   // its own, so any `when` has to make sense with any `doing`.
   when: [
     "I pour Monday's coffee in the kitchen",
+    'it is Saturday morning, right after breakfast',
     'I get home from work, before I sit down',
     'the house is still quiet, at the kitchen table',
-    'the dinner dishes are done, on the couch',
   ],
   doing: [
     'move $125 to savings',
+    'hike 3 miles on a trail nearby',
     'run for 20 minutes around the park',
     'write one page',
     'call my neighbor and speak Spanish for 15 minutes',
@@ -96,24 +117,28 @@ export const EXAMPLES = {
   ],
   minimum: [
     'open the app and move $5',
+    'walk for 30 minutes in the closest park',
     'put my shoes on and walk around the block once',
     'write one sentence',
     'send my neighbor one message in Spanish',
   ],
   risk: [
     'Work gets busy and I never pick it back up',
+    'It rains two weekends in a row and I drop it',
     'A surprise bill eats my savings',
     'I get sick',
     'I go too hard in the first two weeks and start to dread it',
   ],
   response: [
     'Move my runs to Saturday mornings until work calms down',
+    'Pick a short trail close to home for the next dry weekend',
     'Start again at $10 on the next payday',
     'Text a friend the day I feel better, and go for a walk together',
     'Take a week off, then come back for one easy day a week',
   ],
   step: [
     'Open a savings account',
+    'Pick three trails less than an hour from home',
     'Get fitted for running shoes and go for one slow test run',
     'Show a friend my first page',
     'Book a trial lesson',
