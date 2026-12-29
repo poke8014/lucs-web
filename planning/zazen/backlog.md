@@ -64,6 +64,18 @@ The dashboard, ticks and check-ins were removed on 2026-12-28 (see above). Scena
 
 🚧 Claude, 2026-12-28, branch `feat/zazen-slogan`. The slogan is now Luc's own: "Consistent effort, lasting momentum."
 
+## Setting a goal in three parts
+
+🚧 Claude, 2026-12-28, branch `feat/zazen-goal-phases`. Luc's feedback after going through the questions. Built:
+- The difficulty page is gone. How hard a goal feels is a question for the first few dots, on paper.
+- One card asks for a weekly step, says what makes it SMART, and has how many times a week right under it. The question about a number is gone.
+- Enter goes to the next screen everywhere in the planner. That needed lists to save as people type, so a line can no longer be lost by pressing Next.
+- Setting up a goal has three named parts: Your goal, Break it down, Look ahead.
+- After Luc's review: no question about the exact day or how sure someone is, and Look ahead goes from the smallest version, to the goal being done, to what got in the way and how to get back.
+- How to get back to it is always asked right after someone names what got in the way.
+
+📋 Watch whether people read the SMART list or skip it.
+
 ## Paper cards and stamps
 
 ✅ Live 2026-12-24. Luc's direction: the page is a guide, the cards are handwritten, check-ins happen in person, ten stamps earn a group celebration. Built: one goal asked first, deck-wide questions moved to the deck page, a stamp card step, and a closing step for copying the cards by hand.

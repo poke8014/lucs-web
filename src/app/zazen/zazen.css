@@ -188,6 +188,26 @@
     }
   }
 
+  /* What each letter of SMART asks for, small enough to read before writing. */
+  .zz-smart {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.1rem 0.9rem;
+    color: var(--zz-muted);
+    font-size: 0.95rem;
+  }
+
+  .zz-smart > div {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .zz-smart dt {
+    font-weight: 700;
+    color: var(--zz-graphite);
+  }
+
   /* The deck peeking out behind the working card. */
   .zz-stack {
     position: relative;
@@ -399,11 +419,6 @@
   .zz-select option {
     background: var(--zz-card);
     color: var(--zz-graphite);
-  }
-
-  .zz-range {
-    width: 100%;
-    accent-color: var(--zz-ink);
   }
 
   /* ---------- buttons and chips ---------- */

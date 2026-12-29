@@ -23,6 +23,7 @@ export default function LookBackView() {
   const field = (key: keyof LookBack) => ({
     value: plan.lookBack?.[key],
     maxLength: 600,
+    enterKeyHint: 'enter' as const,
     onChange: (v: string) => update((p) => ({ ...p, lookBack: { ...p.lookBack, [key]: v } })),
   })
 

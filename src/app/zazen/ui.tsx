@@ -170,7 +170,7 @@ function GrowingText({
     <textarea
       rows={1}
       autoComplete="off"
-      enterKeyHint={multiline ? undefined : 'next'}
+      enterKeyHint="next"
       {...props}
       placeholder={example}
       className="zz-area"
@@ -181,9 +181,7 @@ function GrowingText({
       }}
       onKeyDown={(e) => {
         onKeyDown?.(e)
-        if (multiline || e.key !== 'Enter' || e.nativeEvent.isComposing || e.defaultPrevented) return
-        e.preventDefault()
-        e.currentTarget.form?.requestSubmit()
+        if (!multiline && e.key === 'Enter' && !e.nativeEvent.isComposing) e.preventDefault()
       }}
     />
   )
@@ -209,12 +207,12 @@ function GrowingText({
   )
 }
 
-/** A short answer: wraps when it has to. Enter submits its form. */
+/** A short answer: wraps when it has to, and never holds a line break. */
 export function LineText(props: TextProps) {
   return <GrowingText {...props} multiline={false} />
 }
 
-/** A longer answer: starts at two lines, and Enter makes a new one. */
+/** A longer answer: starts at two lines. Enter makes a new one, except in the planner (plan/useEnterForNext.ts). */
 export function LineArea(props: TextProps) {
   return <GrowingText {...props} multiline />
 }
@@ -228,6 +226,8 @@ export function LineField({
   placeholder,
   multiline,
   maxLength = 280,
+  autoFocus,
+  enterKeyHint,
 }: {
   label: ReactNode
   hint?: ReactNode
@@ -236,43 +236,41 @@ export function LineField({
   placeholder?: Examples
   multiline?: boolean
   maxLength?: number
+  autoFocus?: boolean
+  /** What the Enter key of a phone's keyboard says. "next" unless told otherwise. */
+  enterKeyHint?: 'next' | 'enter'
 }) {
   const id = useId()
+  const Line = multiline ? LineArea : LineText
   return (
     <Field label={label} hint={hint} htmlFor={id}>
-      {multiline ? (
-        <LineArea
-          id={id}
-          value={value ?? ''}
-          placeholder={placeholder}
-          maxLength={maxLength}
-          onChange={(e) => onChange(e.target.value)}
-        />
-      ) : (
-        <LineText
-          id={id}
-          value={value ?? ''}
-          placeholder={placeholder}
-          maxLength={maxLength}
-          onChange={(e) => onChange(e.target.value)}
-        />
-      )}
+      <Line
+        id={id}
+        value={value ?? ''}
+        placeholder={placeholder}
+        maxLength={maxLength}
+        autoFocus={autoFocus}
+        {...(enterKeyHint && { enterKeyHint })}
+        onChange={(e) => onChange(e.target.value)}
+      />
     </Field>
   )
 }
 
 /**
- * An editable list of short lines. Existing lines edit in place; the blank
- * line at the bottom adds a new one on Enter or with the Add button.
+ * An editable list of short lines. Every line is saved as it is typed, the
+ * newest one included, so leaving the page by any route keeps it.
  */
 export function StringList({
   items,
   onChange,
   placeholder,
-  addLabel = 'Add',
+  addLabel = 'Add another',
   max = 12,
   prefix,
   label,
+  autoFocus,
+  enterAdds,
 }: {
   items: string[]
   onChange: (items: string[]) => void
@@ -281,62 +279,58 @@ export function StringList({
   max?: number
   /** Printed text before each line, e.g. "I'm someone who". */
   prefix?: string
-  /** Accessible name for the new-line input. */
+  /** Accessible name for each line. */
   label: string
+  /** Start in the first line. */
+  autoFocus?: boolean
+  /** For a page with no next step to go to: Enter opens another line instead. */
+  enterAdds?: boolean
 }) {
-  const [draft, setDraft] = useState('')
-  const add = () => {
-    const v = draft.trim()
-    if (!v || items.length >= max) return
+  const [adding, setAdding] = useState(false)
+  const rows = items.length === 0 || adding ? [...items, ''] : items
+  const canAdd = rows.length < max && !!rows[rows.length - 1].trim()
+  const write = (i: number, v: string) => {
+    if (i < items.length) return onChange(items.map((x, j) => (j === i ? v : x)))
+    // The first letter turns the blank line into a real one.
+    setAdding(false)
     onChange([...items, v])
-    setDraft('')
+  }
+  const remove = (i: number) => {
+    if (i < items.length) onChange(items.filter((_, j) => j !== i))
+    else setAdding(false)
   }
   return (
-    <div className="space-y-1">
+    <div className="space-y-3">
       <ul className="space-y-1">
-        {items.map((item, i) => (
+        {rows.map((row, i) => (
           <li key={i} className={cx('flex items-end gap-x-2', prefix && 'flex-wrap sm:flex-nowrap')}>
             {prefix && <span className="basis-full text-[0.95rem] font-bold sm:shrink-0 sm:basis-auto sm:pb-1.5">{prefix}</span>}
             <LineText
-              aria-label={`${label} ${i + 1}`}
-              value={item}
+              aria-label={rows.length > 1 ? `${label} ${i + 1}` : label}
+              value={row}
               maxLength={200}
-              onChange={(e) => onChange(items.map((x, j) => (j === i ? e.target.value : x)))}
-              onBlur={(e) => {
-                if (!e.target.value.trim()) onChange(items.filter((_, j) => j !== i))
+              placeholder={placeholder}
+              autoFocus={i === 0 ? autoFocus : adding}
+              onChange={(e) => write(i, e.target.value)}
+              onKeyDown={(e) => {
+                if (enterAdds && canAdd && e.key === 'Enter' && !e.nativeEvent.isComposing) setAdding(true)
               }}
             />
             <button
               type="button"
-              className="zz-x"
-              aria-label={`Remove "${item}"`}
-              onClick={() => onChange(items.filter((_, j) => j !== i))}
+              className={cx('zz-x', !row && rows.length === 1 && 'invisible')}
+              aria-label={row ? `Remove "${row}"` : 'Remove the empty line'}
+              onClick={() => remove(i)}
             >
               ×
             </button>
           </li>
         ))}
       </ul>
-      {items.length < max && (
-        <div className={cx('flex items-end gap-x-2', prefix && 'flex-wrap sm:flex-nowrap')}>
-          {prefix && <span className="basis-full text-[0.95rem] font-bold sm:shrink-0 sm:basis-auto sm:pb-1.5">{prefix}</span>}
-          <LineText
-            aria-label={label}
-            value={draft}
-            maxLength={200}
-            placeholder={placeholder}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                e.preventDefault()
-                add()
-              }
-            }}
-          />
-          <button type="button" className="zz-btn zz-btn-small" onClick={add} disabled={!draft.trim()}>
-            {addLabel}
-          </button>
-        </div>
+      {rows.length < max && (
+        <button type="button" className="zz-btn zz-btn-small" onClick={() => setAdding(true)} disabled={!canAdd}>
+          {addLabel}
+        </button>
       )}
     </div>
   )

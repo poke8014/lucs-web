@@ -2,6 +2,8 @@
 
 Build spec for the first usable release: the onboarding planner (M1) and living with the plan (M2).
 
+> **2026-12-28: three parts.** Setting up a goal was reordered, the difficulty step was removed, and the weekly step and its frequency share a card.
+>
 > **2026-12-28: tracking removed.** The dashboard, ticks, check-ins and calendar file are gone; the site plans and doesn't track. See Phases in [../CONTEXT.md](../CONTEXT.md).
 >
 > **Status: LIVE (2026-12-23). One-step flow, paper cards and stamps live 2026-12-24**; the one-step flow replaced the chapter tabs, step row, goal tabs and Skip button. Where the build differs from or adds to the text below:
@@ -40,33 +42,36 @@ Build spec for the first usable release: the onboarding planner (M1) and living 
 The source of truth is `src/app/zazen/lib/types.ts`. Shape in brief:
 
 - `ZazenPlan`: `version: 1`, `createdAt`, `updatedAt`, `year`, `startDate`, `steps` (status per wizard step), `wheel` (snapshots; `[0]` is the baseline), `deck` (values, mission, proof), `lookBack` (optional answers about the previous year), `goals`, and `ticks`, `checkIns` and `settings`, which are no longer written but are kept so older plans lose nothing.
-- `Goal`: title, area, status (`candidate`, `funded`, `parked`, `merged`, `done`, `dropped`), rank, difficulty, moonshot, `helps` (synergy edges), `mergedInto`, the why chain, feeling, end result, identity statements, the current 90-day target and past targets, milestones, habits, pre-mortem entries.
-- `Habit`: action, optional amount and unit (per session), times per week, minimum version, cue, enjoyment pairing, reward, confidence (0 to 100, unset until rated), focus month, retired date, and a history of shrink, grow, replace and keep decisions.
+- `Goal`: title, area, status (`candidate`, `funded`, `parked`, `merged`, `done`, `dropped`), rank, `helps` (synergy edges), `mergedInto`, the why chain, feeling, end result, identity statements, the current 90-day target and past targets, milestones, habits, pre-mortem entries. `difficulty` and `moonshot` are only in plans from before 2026-12-28.
+- `Habit`: action, optional amount and unit (per session), times per week, minimum version, cue, enjoyment pairing, reward, confidence (only in plans from before 2026-12-28), focus month, retired date, and a history of shrink, grow, replace and keep decisions.
 - Storage key `zazen.plan.v1`. Load falls back to an empty plan on missing, malformed or unknown-version data. Writes are debounced. The export file wraps the plan in `{ app: "zazen", exportVersion: 1, exportedAt, plan }`.
 
 ## Wizard steps
 
-Chapters: **Gather** (`first_goal`, `wheel`, `goals`), **Choose** (`difficulty`, `synergy`, `prioritize`), **Why** (`why`, `identity`), **Build** (`target`, `habits`, `worst_day`, `premortem`), then `summary`. **Paper** (`stamps`, `cards`) is a separate run started from the summary. Chapter names are for this document; the app doesn't show them.
+Setting up a goal has three parts (since 2026-12-28; `PARTS` in `flow.ts`): **Your goal** (`first_goal`, `why`), **Break it down** (`target`, `habits`), **Look ahead** (`worst_day`, `identity`, `premortem`), then `summary`. The progress bar has one stretch for each part and names only the current one. Steps about the whole plan (`wheel`, `goals`, `synergy`, `prioritize`) open from the summary, and so does the **Paper** run (`stamps`, `cards`).
 
 One step fills the page. Four modes, decided in `src/app/zazen/lib/flow.ts`:
 
-- **Walkthrough**, until the first pass is done: `first_goal`, `difficulty`, then the six per-goal steps, for one goal (since 2026-12-25). Steps come in order with Back, Next and an unlabelled progress bar. A step ahead can't be opened, even by URL. The goal is funded automatically. `wheel`, `goals`, `synergy` and `prioritize` are not part of it; they open from the summary afterwards.
+- **Walkthrough**, until the first pass is done: `first_goal`, then the six per-goal steps, for one goal (since 2026-12-25). Steps come in order with Back, Next and the progress bar. A step ahead can't be opened, even by URL. The goal is funded automatically. `wheel`, `goals`, `synergy` and `prioritize` are not part of it; they open from the summary afterwards.
 - **Setup**, for each funded goal after the first, started from the summary: the six per-goal steps in a row, then back to the summary.
 - **Paper** (since 2026-12-26), for any funded goal with a target and a habit, started from the summary or deck: `stamps`, then `cards`, then back to the summary. With several such goals it asks which one first. The deck leaves out the stamp card, and the summary leaves out the links to these two steps, until the run has been used.
 - **Edit**, once the walkthrough is done: any step opened from the summary, with a single Done button back to it. A per-goal step opened without a goal asks which one.
 
-**One question at a time** (since 2026-12-26). In the walkthrough, setup and paper runs, six steps are split into one-question cards (`&ask=<id>` in the URL). The first is always asked; the rest only when the answers leave a gap, judged by word rules in `src/app/zazen/lib/clarity.ts`. Follow-ups can be left blank. Examples in an empty field each show once, then the last one stays (since 2026-12-28). Edit mode keeps the full form described in the table below, which is also where the fields the cards skip live: a third why, milestones, amount per session, enjoyment, reward, more habits, more risks, the focus habit.
+**Enter goes to the next screen** on every planner screen (since 2026-12-28), whatever has focus: `useEnterForNext.ts` presses the Next or Done button. It keeps its usual meaning on other buttons, links and unselected choices, and a held key moves one screen. Lists save as people type.
+
+**One question at a time** (since 2026-12-26). In the walkthrough, setup and paper runs, seven steps are split into one-question cards (`&ask=<id>` in the URL). The first is always asked; the rest only when the answers leave a gap, judged by word rules in `src/app/zazen/lib/clarity.ts`. Follow-ups can be left blank. Examples in an empty field each show once, then the last one stays (since 2026-12-28). Edit mode keeps the full form described in the table below, which is also where the fields the cards skip live: a third why, milestones, amount per session, enjoyment, reward, more habits, more risks, the focus habit.
 
 | Step | First | Follow-up, and when |
 |---|---|---|
-| `why` | Why do you want this? | Why that matters: the answer is under six words. What is different when done: the goal is open-ended ("get in shape") and no answer describes an outcome. The feeling: none mentioned. At most two of these. |
-| `target` | Where in 90 days? | A number: nothing in the target can be checked. The exact day: the target mentions a date. |
-| `habits` | One weekly habit | Times a week: not stated (when stated, it is read into `perWeek` and lifted out of the text). When and where: not stated. The 80% check: always. |
-| `premortem` | What got in the way? | The response: a risk is named without one. |
+| `why` | Why do you want this? | Why that matters: the answer is under six words. |
+| `target` | Where in 90 days? | None. The day is named under the question and can be changed in the full form. |
+| `habits` | One to three weekly steps, the SMART list, and times a week under each. Words that say how often set the number as they are typed (the lower end of a range), a tapped number wins, and Next lifts the words out | When and where: any step that doesn't say. |
+| `identity` | What is different once it is done? | The feeling: none mentioned here or in the why. Who they have become: always. |
+| `premortem` | You didn't stick to the plan. What got in the way? | How to get back to it: whenever a reason is named. |
 | `stamps` | Which steps? | The celebration: always. |
 | `cards` | The cards to copy | How to use them: always. |
 
-In the walkthrough and setup, Next waits for: one goal, one why, a target text, one named habit. Everything else can be left blank. There is no Skip button (`skipped` stays in the data for older plans).
+In the walkthrough and setup, Next waits for: one goal, one why, a target text, one named step. Everything else can be left blank. There is no Skip button (`skipped` stays in the data for older plans).
 
 The walkthrough counts as done when each of its steps is settled, or when the plan already has ticks or check-ins (older plans in use). The bar linking plan, cards, On paper and Change is hidden until then.
 
@@ -75,15 +80,14 @@ The walkthrough counts as done when each of its steps is settled, or when the pl
 | `first_goal` | One line, one goal; Enter moves on. Walkthrough only: afterwards `goals` covers it. |
 | `wheel` | Eight default areas (Health, Work, Money, Family and friends, Love, Growth, Fun, Home), each renamable and removable, more can be added (3 to 10). Rate 1 to 10. A radar chart draws the shape. |
 | `goals` | Add, edit, remove; optional area tag from the wheel. The two lowest-rated areas show as prompts. |
-| `difficulty` | Easy, hard or out of reach. Easy opens a "stretch it" rewrite. Out of reach stores the original text as `moonshot` and asks for the first milestone this year, which becomes the title. |
 | `synergy` | For each goal, toggle which others it makes easier. Clusters (connected components) are listed. "Part of..." merges a goal into another (status `merged`, undoable). |
 | `prioritize` | Tap to fund; at most 5. Funded goals can be reordered. Each goal shows how many others it connects to. Warns when the funded set touches more than 3 areas. Unfunded goals become `parked` when the step is completed. |
-| `why` | Why, then two optional deeper whys, the feeling, and the end result in the present tense. |
-| `identity` | Up to three "I'm someone who..." statements per goal. Deck-wide values, mission and proof are asked on `/zazen/deck`, open until something is answered. |
+| `why` | Why, then two optional deeper whys. |
 | `target` | The 90-day target (text, optional amount and unit, due date defaulting to start + 90 days) and a milestone list. |
-| `habits` | Habit editor plus the 80% check. Below 80 shows shrink options; picking one updates the habit, logs it in history, clears the rating and rescales the target when the goal has exactly one habit with an amount and the target has an amount. |
+| `habits` | Habit editor: action, amount, times a week, when and where, enjoyment, reward. |
 | `worst_day` | Minimum version per habit. |
 | `premortem` | Failure reasons with if-then rules, prompted by three kinds (inside you, what you did, outside your control). Mark one as the biggest risk, then choose the habit that guards against it as this month's focus. |
+| `identity` | What is different once the goal is done, the feeling, and up to three "I'm someone who..." statements. Deck-wide values, mission and proof are asked on `/zazen/deck`, open until something is answered. |
 | `stamps` | Ten spots. The first is for writing the cards, up to nine are named steps (`stampSteps`), the rest are kept weeks. Warns when the kept weeks don't fit before the target date. A celebration line (`celebration`) with ideas to tap. |
 | `cards` | The goal's cards from `buildDeck`, laid out to copy by hand, and how to use them, alone or with friends. |
 | `summary` | The hub after the walkthrough. Funded goals with targets, habits and links to each step, a Set it up button on goals that lack a target or habit, the way into the paper run, a link to the look back, an invitation to the life check until it has been taken, links to the plan-wide steps, the parked shelf with a link to funding, JSON export, links to the deck, `/zazen/notebook` and `/zazen/change`. |
@@ -93,7 +97,6 @@ The walkthrough counts as done when each of its steps is settled, or when the pl
 | Constant | Value | Used for |
 |---|---|---|
 | `MAX_FUNDED` | 5 | Prioritize cap |
-| `CONFIDENCE_LINE` | 80 | The 80% check |
 
 - Weekly volume = (amount, or 1 when unset) x times per week. Rescaling the target uses the ratio of new to old weekly volume. Test case from the method: 125 a week toward 1500, shrunk to 75 a week, gives 900.
 - Shrink options: amount at 75% and 50%, times per week minus one and halved, and "make the minimum version the plan" when one exists. Rounded to whole units, to the nearest 5 above 20. Only options strictly smaller than today's plan are offered.

@@ -51,17 +51,18 @@ export const EXAMPLES = {
     'Finish the first draft',
     'Have ten Spanish chats of at least fifteen minutes each',
   ],
-  // Read together as pairs: $ 1500, 5 km, 20 pages, 10 chats.
+  // How often is picked under the step, so these leave it out.
+  // `number` and `unit` are read together as pairs: $ 1500, 5 km, 20 pages, 10 chats.
   number: ['1500', '5', '20', '10'],
   unit: ['$', 'km', 'pages', 'chats'],
   habit: [
-    'Move $125 to savings every Monday',
-    'Run',
-    'Write one page on Sunday mornings before anyone else is awake',
-    'Practice Spanish with my neighbor after dinner, twice a week',
+    'Run for 20 minutes before work',
+    'Move $25 to savings',
+    'Write one page at the kitchen table before anyone else is awake',
+    'Speak Spanish with my neighbor for 15 minutes after dinner',
   ],
-  habitAmount: ['125', '20', '300', '10'],
-  habitUnit: ['$', 'minutes', 'words', 'minutes'],
+  habitAmount: ['20', '25', '1', '15'],
+  habitUnit: ['minutes', '$', 'page', 'minutes'],
   cue: [
     'Monday morning, right after payday',
     'Before work, from my front door, with my shoes already laid out',
@@ -91,10 +92,10 @@ export const EXAMPLES = {
     'I went too hard in the first two weeks and started to dread it',
   ],
   response: [
-    'Switch to the smallest version that week',
-    'Save $10 that week, then go back up the week after',
-    'Text a friend',
-    'Pick one easy day to start again and tell someone which day it is',
+    'Move my runs to Saturday mornings until work calms down',
+    'Start again at $10 on the next payday',
+    'Text a friend the day I feel better, and go for a walk together',
+    'Take a week off, then come back for one easy day a week',
   ],
   step: [
     'Open a savings account',

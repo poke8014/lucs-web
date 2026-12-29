@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { newGoal, newHabit } from './plan'
 import {
-  confidenceVerdict,
   describeHabit,
   growOptions,
   lowestAreas,
@@ -102,12 +101,6 @@ describe('habit size', () => {
     expect(targetFollowsHabit(goal, h)).toBe(true)
     expect(targetFollowsHabit({ ...goal, habits: [h, habit({})] }, h)).toBe(false)
     expect(targetFollowsHabit({ ...goal, target: { text: 'x', due: '2027-03-31' } }, h)).toBe(false)
-  })
-
-  it('reads the 80% check', () => {
-    expect(confidenceVerdict(undefined)).toBe('unrated')
-    expect(confidenceVerdict(80)).toBe('ok')
-    expect(confidenceVerdict(40)).toBe('shrink')
   })
 })
 

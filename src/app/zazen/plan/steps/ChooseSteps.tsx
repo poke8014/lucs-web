@@ -10,22 +10,11 @@ import {
   setFunded,
   toggleHelps,
   unmergeGoal,
-  updateGoal,
 } from '../../lib/plan'
 import { areasTouched, FOCUS_AREA_LIMIT, synergyClusters, synergyDegree } from '../../lib/rules'
-import type { Difficulty, Goal } from '../../lib/types'
-import { CardHead, Choice, joinNames, LineText, type ChoiceOption } from '../../ui'
+import type { Goal } from '../../lib/types'
+import { CardHead, joinNames } from '../../ui'
 import type { StepProps } from '../stepTypes'
-
-const DIFFICULTY: ChoiceOption<Difficulty>[] = [
-  { value: 'easy', label: 'Easy', hint: "I'd get there without changing anything." },
-  { value: 'hard', label: 'Hard', hint: "I'd have to change how my weeks go." },
-  {
-    value: 'impossible',
-    label: 'Out of reach',
-    hint: 'It depends on other people or luck, or needs more than a year.',
-  },
-]
 
 function NoGoals({ goTo }: { goTo: StepProps['goTo'] }) {
   return (
@@ -35,75 +24,6 @@ function NoGoals({ goTo }: { goTo: StepProps['goTo'] }) {
         Write your goals
       </button>
     </div>
-  )
-}
-
-export function DifficultyStep({ plan, update, goTo }: StepProps) {
-  const goals = openGoals(plan)
-  return (
-    <>
-      <CardHead
-        title={goals.length > 1 ? 'How hard is each one?' : 'How hard is this goal?'}
-        lede="A useful goal makes you change something. Too easy and you coast; out of reach and you stall. Aim for hard."
-      />
-      {goals.length === 0 && <NoGoals goTo={goTo} />}
-      <ul className="space-y-8">
-        {goals.map((g) => (
-          <li key={g.id} className="space-y-3">
-            <p className="zz-hand text-xl leading-snug">{g.moonshot ?? g.title}</p>
-            <Choice
-              label={`How hard is "${g.title}"?`}
-              options={DIFFICULTY}
-              value={g.difficulty}
-              onChange={(difficulty) =>
-                update((p) => {
-                  const patch: Partial<Goal> = { difficulty }
-                  if (difficulty === 'impossible' && !g.moonshot) patch.moonshot = g.title
-                  if (difficulty !== 'impossible' && g.moonshot) {
-                    patch.title = g.moonshot
-                    patch.moonshot = undefined
-                  }
-                  return updateGoal(p, g.id, patch)
-                })
-              }
-            />
-            {g.difficulty === 'easy' && (
-              <div className="space-y-1">
-                <p className="zz-note">
-                  Stretch it. What version would make you change one real thing? Rewrite it, then
-                  mark it hard.
-                </p>
-                <LineText
-                  aria-label="Stretched goal"
-                  value={g.title}
-                  maxLength={140}
-                  onChange={(e) => update((p) => updateGoal(p, g.id, { title: e.target.value }))}
-                />
-              </div>
-            )}
-            {g.difficulty === 'impossible' && (
-              <div className="space-y-1">
-                <p className="zz-note">
-                  Keep the dream as a moonshot. What is the first milestone toward it you could
-                  reach this year? That becomes the goal.
-                </p>
-                <LineText
-                  aria-label="First milestone this year"
-                  value={g.title === g.moonshot ? '' : g.title}
-                  placeholder="First milestone this year"
-                  maxLength={140}
-                  onChange={(e) =>
-                    update((p) =>
-                      updateGoal(p, g.id, { title: e.target.value || (g.moonshot ?? '') }),
-                    )
-                  }
-                />
-              </div>
-            )}
-          </li>
-        ))}
-      </ul>
-    </>
   )
 }
 
@@ -217,17 +137,10 @@ export function SynergyStep({ plan, update, goTo }: StepProps) {
   )
 }
 
-const DIFFICULTY_WORD: Record<Difficulty, string> = {
-  easy: 'easy',
-  hard: 'hard',
-  impossible: 'moonshot',
-}
-
 function GoalMeta({ goal, goals }: { goal: Goal; goals: Goal[] }) {
   const degree = synergyDegree(goal, goals)
   const bits: string[] = []
   if (goal.area) bits.push(goal.area)
-  if (goal.difficulty) bits.push(DIFFICULTY_WORD[goal.difficulty])
   if (degree > 0) bits.push(degree === 1 ? 'connected to 1 other goal' : `connected to ${degree} others`)
   if (bits.length === 0) return null
   return <span className="zz-hint">{bits.join(', ')}</span>

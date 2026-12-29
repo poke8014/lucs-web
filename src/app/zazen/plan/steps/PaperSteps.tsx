@@ -7,7 +7,7 @@ import { EXAMPLES } from '../../lib/examples'
 import { buildDeck } from '../../lib/deck'
 import { updateGoal } from '../../lib/plan'
 import { CELEBRATION_IDEAS, keptWeekSpots, OPEN_SPOTS, weeksUntil } from '../../lib/stamps'
-import { CardHead, LineField, StringList } from '../../ui'
+import { Choice, CardHead, LineField, StringList } from '../../ui'
 import type { GoalStepProps } from '../stepTypes'
 
 // ---------- stamp card ----------
@@ -45,19 +45,12 @@ function StampFields({ goal, plan, update, today }: GoalStepProps) {
 
 export function CelebrationIdeas({ goal, update }: Pick<GoalStepProps, 'goal' | 'update'>) {
   return (
-    <div role="group" aria-label="Celebration ideas" className="flex flex-wrap gap-2">
-      {CELEBRATION_IDEAS.map((idea) => (
-        <button
-          key={idea}
-          type="button"
-          className="zz-chip"
-          aria-pressed={goal.celebration === idea}
-          onClick={() => update((p) => updateGoal(p, goal.id, { celebration: idea }))}
-        >
-          {idea}
-        </button>
-      ))}
-    </div>
+    <Choice
+      label="Celebration ideas"
+      options={CELEBRATION_IDEAS.map((idea) => ({ value: idea, label: idea }))}
+      value={goal.celebration}
+      onChange={(celebration) => update((p) => updateGoal(p, goal.id, { celebration }))}
+    />
   )
 }
 
@@ -67,7 +60,7 @@ export function StampSteps(props: GoalStepProps) {
     <>
       <CardHead
         subject={props.goal.title}
-        title="Which steps will move this forward?"
+        title="Which one-time steps will move this forward?"
         lede="Things you do once and can point to when they are done. Each one earns a stamp on a paper card with ten spots, and a full card means it is time to celebrate."
       />
       <div className="space-y-2">
@@ -93,7 +86,7 @@ export function StampsStep(props: GoalStepProps) {
         </div>
 
         <div className="space-y-2">
-          <p className="zz-label">Which steps will move this goal forward?</p>
+          <p className="zz-label">Which one-time steps will move this goal forward?</p>
           <p className="zz-hint">
             Things you do once and can point to when they are done. If one would take more than a couple of
             weeks, what is the first piece of it?
@@ -163,7 +156,11 @@ function CardGuide() {
       <ol className="list-decimal space-y-2 pl-5">
         <li>After each session, draw a dot on the habit card.</li>
         <li>Stamp, sign or draw a star for each step you finish and each week you keep.</li>
-        <li>If something keeps slipping, write a smaller version of the habit.</li>
+        <li>
+          After your first few dots or stamps, ask how hard it feels. Too hard? Write a smaller version of
+          the habit. Too easy? Make it a little bigger.
+        </li>
+        <li>If it keeps slipping later on, make it smaller again.</li>
         <li>At ten stamps, celebrate. Then start a new card.</li>
       </ol>
       <p className="zz-hint">

@@ -48,22 +48,23 @@ export function WhyStep({ goal, update }: GoalStepProps) {
             onChange={(v) => setWhy(i, v)}
           />
         ))}
-        <LineField
-          label="How do you hope to feel when you get there?"
-          value={goal.feeling}
-          placeholder={EXAMPLES.feeling}
-          onChange={(v) => update((p) => updateGoal(p, goal.id, { feeling: v }))}
-        />
-        <LineField
-          label="Describe the finish line as if it already happened."
-          hint="Present tense, and what it changes for you. Your brain works harder for a result it can picture than for a routine."
-          value={goal.endResult}
-          placeholder={EXAMPLES.picture}
-          multiline
-          onChange={(v) => update((p) => updateGoal(p, goal.id, { endResult: v }))}
-        />
       </div>
     </>
+  )
+}
+
+/** "I'm someone who..." lines, on their own card or in the full form. */
+export function IdentityLines({ goal, update, autoFocus }: Pick<GoalStepProps, 'goal' | 'update'> & { autoFocus?: boolean }) {
+  return (
+    <StringList
+      label="I'm someone who"
+      prefix="I'm someone who"
+      items={goal.identity}
+      max={3}
+      autoFocus={autoFocus}
+      placeholder={EXAMPLES.identity}
+      onChange={(identity) => update((p) => updateGoal(p, goal.id, { identity }))}
+    />
   )
 }
 
@@ -72,17 +73,29 @@ export function IdentityStep({ goal, update }: GoalStepProps) {
     <>
       <CardHead
         subject={goal.title}
-        title="Who is the person who already lives this?"
-        lede="Picture yourself a few years on, with this done. What do they do day to day? Often it is things you already do, just treated differently."
+        title="Picture it done."
+        lede="Imagine the day you get there, and the person you have become by then."
       />
-      <StringList
-        label="I'm someone who"
-        prefix="I'm someone who"
-        items={goal.identity}
-        max={3}
-        placeholder={EXAMPLES.identity}
-        onChange={(identity) => update((p) => updateGoal(p, goal.id, { identity }))}
-      />
+      <div className="space-y-6">
+        <LineField
+          label="What is different?"
+          hint="Something you can see or do that you can't today."
+          value={goal.endResult}
+          placeholder={EXAMPLES.picture}
+          multiline
+          onChange={(endResult) => update((p) => updateGoal(p, goal.id, { endResult }))}
+        />
+        <LineField
+          label="How does it feel?"
+          value={goal.feeling}
+          placeholder={EXAMPLES.feeling}
+          onChange={(feeling) => update((p) => updateGoal(p, goal.id, { feeling }))}
+        />
+        <div className="space-y-2">
+          <p className="zz-label">Who are you by then?</p>
+          <IdentityLines goal={goal} update={update} />
+        </div>
+      </div>
     </>
   )
 }

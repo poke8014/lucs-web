@@ -37,22 +37,23 @@ Using these for goals is our inference, not a Zen teaching, and `/zazen/about` s
 
 While setting up a goal, each card asks one question, and a follow-up appears only when the answer leaves something out (Luc, 2026-12-26). The table lists everything a step can ask.
 
-The planner has four chapters plus a summary, and a separate Paper run for the handwritten cards and the group, offered once a goal has a plan (Luc, 2026-12-26). The first time through covers one goal only: First goal, Difficulty, then Why and Build. Life check, Goals, Synergy and Prioritize wait on the summary until that goal is set up (Luc, 2026-12-25). Chapters organize this document only; the app never shows them. Steps in **Why** and **Build** repeat for each funded goal, one whole goal at a time.
+Setting up a goal has three parts, and the app names the one someone is in (Luc, 2026-12-28): **Your goal**, **Break it down** and **Look ahead**. The first time through covers one goal only. The **Whole plan** steps wait on the summary until that goal is set up (Luc, 2026-12-25), and a separate **Paper** run covers the handwritten cards and the group (Luc, 2026-12-26). After the first goal, the three parts repeat for each funded goal, one whole goal at a time, starting from Why.
 
-| Chapter | Step | What it asks | Borrowed from |
+How hard a goal is, and how sure someone is, isn't asked. The answers didn't help anyone break it down, and nobody knows before trying (Luc, 2026-12-28). It comes up at the first check-in on paper, below.
+
+| Part | Step | What it asks | Borrowed from |
 |---|---|---|---|
-| Gather | First goal | One thing the person wants to make happen, before anything else is asked. | UX case studies: start from the need that brought someone in |
-| Gather | Life check (optional) | Rate each area of life 1 to 10, on gut feel. The lopsided shape shows where the year's energy might go. | Ira |
-| Gather | Goals | Write every goal down, no filtering yet. The lowest-rated areas are offered as prompts. | Ira, Sandeep |
-| Choose | Difficulty | Easy (nothing has to change), hard (something has to change) or out of reach (depends on others or needs more than a year). Easy goals get stretched until they force one change. Out-of-reach goals become a moonshot, and the step asks for the first milestone that could land this year. | Sandeep |
-| Choose | Synergy | For each goal: which other goals would it make easier? Goals that feed each other show up as clusters, and two goals that are really one push can be merged. | Ira (life areas are connected) |
-| Choose | Prioritize | Fund 3 to 5 goals, the way a board funds only its top priorities. The rest are parked, not deleted, and can be swapped in any time. Shows how many life areas the funded set touches. | Sandeep, Ira |
-| Why | Why | Why does this matter, then why does *that* matter, up to three levels, to get from the means to the meaning. How you hope to feel. The finish line described in the present tense. | Sandeep, Ira |
-| Why | Future self | Picture the person who already lives this goal: what they do, and how they treat the things you already do. Captured as "I'm someone who..." statements. Values, an optional mission line and proof (things you once doubted you could do, and did) are asked on the deck page, not here. | Lefie |
-| Build | 90-day target | A measurable target about 90 days out, plus milestones for the rest of the year. | Ira, Sandeep |
-| Build | Weekly habits | Only actions fully in your control: what, how much, how many times a week, the cue, a way to make it enjoyable, a reward to earn. Then the 80% check: looking at your calendar, budget and energy, how sure are you? Below 80%, the step offers smaller versions and rescales the target to match. | Ira, Sandeep |
-| Build | Worst day | For each habit, the smallest version that still counts on a terrible day, decided now while rested. | Sandeep, Ira |
-| Build | Pre-mortem | Imagine the target date has passed and the goal fell apart. List why. Each reason gets an if-then rule. The biggest risk becomes this month's focus habit, practiced for 30 days. | Sandeep |
+| Your goal | First goal | One thing the person wants to make happen, before anything else is asked. | UX case studies: start from the need that brought someone in |
+| Your goal | Why | Why does this matter, then why does *that* matter, up to three levels, to get from the means to the meaning. | Sandeep, Ira |
+| Break it down | 90-day target | Where the goal will be about 90 days out. A number if the goal has one, otherwise something to show a friend. The full form also has milestones for the rest of the year. | Ira, Sandeep, Luc |
+| Break it down | Weekly steps | One to three steps, each SMART: specific, measurable, achievable, relevant to the target, and time-bound by it. How many times a week is picked right under each. Then when and where. The full form also asks how much, a way to make it enjoyable and a reward to earn. | Luc, Ira, Sandeep |
+| Look ahead | Worst day | For each step, the same step small enough for one bad day, decided now while rested. | Sandeep, Ira |
+| Look ahead | Once it is done | What is different, how it feels, and who the person has become by then, captured as "I'm someone who..." statements. Values, an optional mission line and proof (things you once doubted you could do, and did) are asked on the deck page, not here. | Lefie, Sandeep, Ira |
+| Look ahead | Pre-mortem | Imagine not sticking to the plan for weeks. What got in the way, and how will you get back to it? The full form takes several reasons, each with an if-then rule, and the biggest risk becomes this month's focus habit, practiced for 30 days. | Sandeep |
+| Whole plan | Life check (optional) | Rate each area of life 1 to 10, on gut feel. The lopsided shape shows where the year's energy might go. | Ira |
+| Whole plan | Goals | Write every goal down, no filtering yet. The lowest-rated areas are offered as prompts. | Ira, Sandeep |
+| Whole plan | Synergy | For each goal: which other goals would it make easier? Goals that feed each other show up as clusters, and two goals that are really one push can be merged. | Ira (life areas are connected) |
+| Whole plan | Prioritize | Fund 3 to 5 goals, the way a board funds only its top priorities. The rest are parked, not deleted, and can be swapped in any time. Shows how many life areas the funded set touches. | Sandeep, Ira |
 | Paper | Stamp card | Which one-off steps earn a stamp. Unnamed spots go to weeks the habits were kept. How to celebrate ten stamps. | Luc; [group-rewards.md](group-rewards.md) |
 | Paper | Write the cards | Copy the goal onto paper cards by hand, and how to use them after. | Luc, Lefie |
 | | Summary | The whole plan, the parked shelf, and a backup export. | |
@@ -66,6 +67,7 @@ The site is done once the plan is on paper (Luc, 2026-12-28). Nothing below need
 | When | What happens | Borrowed from |
 |---|---|---|
 | Each session | A dot on the habit card or in a notebook, sized by how far it got. `/zazen/notebook` shows how to set up a page. | Luc, Sandeep |
+| After the first few dots or stamps | The first check-in, alone or with friends: how hard does it feel? Too hard, write a smaller habit. Too easy, add a little. | Luc |
 | A step done or a week kept | A stamp on the card, from the person or a friend. Ten earn a celebration. | Luc; [group-rewards.md](group-rewards.md) |
 | Two empty weeks in a row | Write a smaller habit. `/zazen/change` helps if wanted: it asks what gets in the way (no time, low energy, no cue, environment, too big, unclear, lost the why, life event) and offers a fix. | Sandeep, Ira |
 
@@ -73,7 +75,6 @@ The weekly, monthly, quarterly and half-year check-ins from the videos were buil
 
 ## Why these rules (and the numbers behind them)
 
-- **80% confidence before committing.** Ira borrows this from a learning study (a "best when you succeed about 85% of the time" result) and rounds down for real life. The app uses 80 as its line. Tunable in `src/app/zazen/lib/rules.ts`.
 - **Never miss twice.** Missing once is noise; missing twice starts a new habit you didn't want. Both Sandeep and Ira lean on it (Ira credits James Clear's *Atomic Habits*). It is why every habit carries a minimum version.
 - **One habit a month for about 30 days.** Habit formation varies a lot between people (Sandeep cites an average around two months with a wide spread), so the month is a checkpoint, not a deadline.
 - **Fresh starts help.** Ira cites Wharton research on fresh-start dates.
