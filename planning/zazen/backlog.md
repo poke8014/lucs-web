@@ -8,7 +8,17 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 
 ✅ Claude, 2026-12-28. All eleven bugs are fixed (PR #52 and PR #53). Trimmed on 2026-12-29 to what is still open: [audit-2026-12-28.md](audit-2026-12-28.md).
 
-❓ Nine open questions for Luc, near the end of it.
+❓ Eight open questions for Luc, near the end of it.
+
+## The card is the page
+
+🚧 Claude, 2026-12-29, branch `feat/zazen-calm-plan-page`. Luc found the page after the first goal cluttered, and chose this after a look at similar apps. Built:
+- One goal's card takes the place of the tabs, the goal box and the deck page. On a phone the page went from 26 things to press over 2.6 screens to 12 over 1.1.
+- "Edit" lists every answer with a way to change it, including the ones under "Once it is done", which showed up nowhere before.
+- "Plan another goal" leads to the other goals, and the other pages share one row of links.
+- Backup has its own page.
+
+📋 At the trial with friends, watch whether people notice Edit and the row of links, and whether anyone looks for the tabs.
 
 ## Daily card and stamp card
 

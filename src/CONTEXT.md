@@ -33,8 +33,8 @@ Each project is a regular App Router segment with its own `layout.tsx`, which sc
 | `/sunshower/bed-planner` | M3 bed planner: base map, paths, sections, placement, sun/shade timelapse |
 | `/sunshower/care` | Phase 4 care interstitial (established-yard entry point) |
 | `/zazen` | Zazen: start screen, or the finished plan once there is one |
-| `/zazen/plan` | The goal-planning wizard (Gather, Choose, Why, Build, summary) |
-| `/zazen/deck` | The plan as a flip-through and printable index-card deck |
+| `/zazen/plan` | The goal-planning wizard, then the plan page with a card for each goal |
+| `/zazen/backup` | Save the plan to a file, load one, or start over |
 | `/zazen/change` | Change a habit that stopped fitting |
 | `/zazen/notebook` | How to track with dots in a notebook |
 

@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { DEFAULT_PER_WEEK, liveHabits, newHabit, replaceHabit, resizeHabit } from '../lib/plan'
 import { describeHabit, FRICTION, FRICTION_CAUSES, growOptions, shrinkOptions, type SizeOption } from '../lib/rules'
 import type { FrictionCause, Goal, Habit } from '../lib/types'
-import LivingNav from '../LivingNav'
+import PageTop from '../PageTop'
 import StepLink from '../StepLink'
 import SizeOptions from '../SizeOptions'
 import { Choice, LineField, LineInput, LoadingCard, NumberPad } from '../ui'
@@ -30,7 +30,7 @@ export default function ChangeView() {
 
   return (
     <main className="mx-auto w-full max-w-[52rem] px-4 pb-16 pt-5 sm:px-6 sm:pt-8">
-      <LivingNav plan={plan} />
+      <PageTop plan={plan} />
       {!ready || !plan ? (
         <LoadingCard />
       ) : (

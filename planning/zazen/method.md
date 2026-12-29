@@ -78,7 +78,7 @@ The look back at `/zazen/look-back` is optional and also waits until the first g
 
 ## The look ahead
 
-`/zazen/look-ahead` is the other half of the look back (Luc, 2026-12-29), and just as optional. On the plan page the two lead into the list of other goals, as one path. Where the look back has an answer that fits, the look ahead quotes it above the question.
+`/zazen/look-ahead` is the other half of the look back (Luc, 2026-12-29), and just as optional. The two lead into the list of other goals, as one path. Where the look back has an answer that fits, the look ahead quotes it above the question.
 
 | It asks | Quotes from the look back | Where the answer goes | Borrowed from |
 |---|---|---|---|

@@ -1,11 +1,6 @@
-import type { Metadata } from 'next'
-import DeckView from './DeckView'
+import { redirect } from 'next/navigation'
 
-export const metadata: Metadata = {
-  title: 'Your deck | Zazen',
-  description: 'Your goals, reasons and weekly habits as a deck of cards to reread or print.',
-}
-
+/** The cards are the plan page now. Links saved before 2026-12-29 still come here. */
 export default function DeckPage() {
-  return <DeckView />
+  redirect('/zazen')
 }

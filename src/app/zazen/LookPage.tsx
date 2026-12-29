@@ -4,7 +4,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { walkthroughDone } from './lib/flow'
 import type { ZazenPlan } from './lib/types'
-import LivingNav from './LivingNav'
+import PageTop from './PageTop'
 import StepLink from './StepLink'
 import { CardHead, LoadingCard } from './ui'
 import { usePlan, type PlanUpdate } from './usePlan'
@@ -37,7 +37,7 @@ export default function LookPage({
   const Onward = onward.href.startsWith('/zazen/plan?') ? StepLink : Link
   return (
     <main className="mx-auto w-full max-w-[52rem] px-4 pb-16 pt-5 sm:px-6 sm:pt-8">
-      <LivingNav plan={plan} />
+      <PageTop plan={plan} />
       <div className="zz-card">
         {!walkthroughDone(plan) ? (
           <>

@@ -22,12 +22,13 @@ import { groupQuestionFor, markAsked, wasAsked } from '../lib/group'
 import { fundedGoals, hasAnyProgress, STEP_IDS, updateGoal } from '../lib/plan'
 import type { Goal, StepId } from '../lib/types'
 import { FADE_OUT_MS, prefersStill } from '../ClickThrough'
-import LivingNav from '../LivingNav'
-import { BackupTools } from '../PlanTools'
+import PageTop from '../PageTop'
 import { cx, LoadingCard } from '../ui'
 import { usePlan } from '../usePlan'
+import AnswersPage from './AnswersPage'
 import CardSwap from './CardSwap'
 import { GroupScreen, GroupTip } from './GroupQuestion'
+import PlanPage from './PlanPage'
 import type { GoalStepProps, StepProps } from './stepTypes'
 import { HabitsStep, PremortemStep, TargetStep, WorstDayStep } from './steps/BuildSteps'
 import AskCard from './steps/Asks'
@@ -36,18 +37,18 @@ import { CardStep } from './steps/CardStep'
 import { FirstTimeStep } from './steps/FirstTimeStep'
 import { CompanyStep, FirstGoalStep, GoalsStep } from './steps/GatherSteps'
 import { StampCardStep, StampsStep } from './steps/StampSteps'
-import { SummaryStep } from './steps/SummaryStep'
 import { IdentityStep, WhyStep } from './steps/WhySteps'
 import { useEnterForNext } from './useEnterForNext'
 
-type WizardStepId = StepId | 'summary'
+/** summary: the plan page, with the cards. answers: everything written about one goal. */
+type WizardStepId = StepId | 'summary' | 'answers'
 
 /**
  * walkthrough: the first pass, one goal, one step at a time, nothing ahead is reachable.
  * setup: the per-goal steps in a row, for each goal after the first.
  * stamp: break a goal into milestones for its stamp card. Friends go on to it from the daily card.
  * more: list other goals, see how they connect, choose what to fund.
- * edit: one step opened from the plan page, then straight back to it.
+ * edit: one step on its own, then straight back to where it was opened.
  */
 type Mode = 'walkthrough' | 'setup' | 'stamp' | 'more' | 'edit'
 
@@ -63,16 +64,19 @@ interface Place {
   goalId?: string
   run?: Run
   ask?: AskId
+  /** Opened from the answers, so Done goes back to them. */
+  fromAnswers?: boolean
   /** The question for the group lies over the card. In the URL, so the browser's back button closes it. */
   group?: boolean
 }
 
-function stepUrl({ id, goalId, run, ask, group }: Place): string {
+function stepUrl({ id, goalId, run, ask, group, fromAnswers }: Place): string {
   const q = new URLSearchParams({ step: id })
   if (goalId) q.set('goal', goalId)
   if (run) q.set(run, '1')
   if (ask) q.set('ask', ask)
   if (group) q.set('group', '1')
+  if (fromAnswers) q.set('from', 'answers')
   return `/zazen/plan?${q.toString()}`
 }
 
@@ -115,7 +119,7 @@ function WizardInner() {
   const params = useSearchParams()
   const stepParam = params.get('step')
   const goalParam = params.get('goal')
-  const { ready, plan, today, update, replace, startOver } = usePlan()
+  const { ready, plan, today, update } = usePlan()
   const [resumed, setResumed] = useState(false)
   // Read once: the first URL clean-up below drops it, and a reload shouldn't replay the entrance.
   const [arriving] = useState(() => params.get('from') === 'start')
@@ -134,16 +138,19 @@ function WizardInner() {
   const walking = !!plan && !walkthroughDone(plan)
   // Old links to the several cards of before open the one card.
   const asked = stepParam === 'cards' ? 'card' : stepParam !== 'wheel' && isStepId(stepParam) ? stepParam : null
-  const current: WizardStepId = plan && walking ? reachableStep(plan, asked) : (asked ?? 'summary')
+  const shown: StepId | 'summary' = plan && walking ? reachableStep(plan, asked) : (asked ?? 'summary')
+  const answers = stepParam === 'answers' && !walking
 
   const choices = plan ? fundedGoals(plan) : []
-  const perGoal = current !== 'summary' && isGoalStep(current)
+  // Outside the walkthrough, the opening question changes the title of the goal it was opened for.
+  const perGoal = answers || (shown !== 'summary' && (isGoalStep(shown) || (shown === 'first_goal' && !walking)))
   let goal: Goal | undefined
   if (plan && perGoal) {
     goal = walking
       ? walkthroughGoal(plan)
       : (choices.find((g) => g.id === goalParam) ?? (choices.length === 1 ? choices[0] : undefined))
   }
+  const current: WizardStepId = answers && goal ? 'answers' : shown
   // Without a goal there is nothing to run yet: the page asks which one first.
   const mode: Mode = walking
     ? 'walkthrough'
@@ -156,7 +163,7 @@ function WizardInner() {
           : 'edit'
 
   // Every run asks one question at a time; an edit shows the whole form.
-  const ask = current !== 'summary' && mode !== 'edit' && goal ? currentAsk(current, params.get('ask'), goal) : null
+  const ask = current !== 'summary' && current !== 'answers' && mode !== 'edit' && goal ? currentAsk(current, params.get('ask'), goal) : null
 
   // Keep the URL on the step being shown, so answers typed into it can't move
   // the page along, and a reload or the back button lands in the right place.
@@ -215,28 +222,48 @@ function WizardInner() {
   if (current === 'summary') {
     return (
       <CardSwap cardKey={pageKey ?? ''} cardRef={cardRef}>
-        <Frame header={<LivingNav plan={plan} />}>
-          <div className="zz-stack mb-16">
-            <div key="summary" ref={cardRef} tabIndex={-1} className="zz-card zz-swap outline-none">
-              <SummaryStep
-                {...stepProps}
-                onSetUp={(goalId) => open({ id: GOAL_STEPS[0], goalId, run: 'setup' })}
-                onStamps={(goalId) => open({ id: STAMP_STEPS[0], goalId, run: 'stamp' })}
-                onMore={() => open({ id: MORE_STEPS[0], run: 'more' })}
-              />
-              <section className="mt-8 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
-                <h2 className="zz-label mb-2 text-lg">Backup</h2>
-                <BackupTools plan={plan} replace={replace} startOver={startOver} />
-              </section>
-            </div>
+        <Frame header={<PageTop />}>
+          <div key="summary" ref={cardRef} tabIndex={-1} className="zz-plan outline-none">
+            <PlanPage
+              plan={plan}
+              update={update}
+              startOpen={goalParam ?? undefined}
+              onEdit={(goalId) => open({ id: 'answers', goalId })}
+              onSetUp={(goalId) => open({ id: GOAL_STEPS[0], goalId, run: 'setup' })}
+              onStamps={(goalId) => open({ id: STAMP_STEPS[0], goalId, run: 'stamp' })}
+              onStampCard={(goalId) => open({ id: 'stamp_card', goalId })}
+              onMore={() => open({ id: MORE_STEPS[0], run: 'more' })}
+              onFund={() => open({ id: 'prioritize' })}
+            />
           </div>
         </Frame>
       </CardSwap>
     )
   }
 
+  if (current === 'answers') {
+    return (
+      <CardSwap cardKey={pageKey ?? ''} cardRef={cardRef}>
+        <Frame>
+          <div className="zz-stack">
+            <div key={pageKey} ref={cardRef} tabIndex={-1} className="zz-card zz-swap outline-none">
+              {goal && (
+                <AnswersPage goal={goal} onChange={(id) => open({ id, goalId: goal.id, fromAnswers: true })} />
+              )}
+            </div>
+          </div>
+          <nav className="zz-footer zz-screen-only flex justify-end" aria-label="Step navigation">
+            <button ref={nextRef} type="button" className="zz-btn zz-btn-primary" onClick={() => open({ id: 'summary', goalId: goal?.id })}>
+              Done
+            </button>
+          </nav>
+        </Frame>
+      </CardSwap>
+    )
+  }
+
   const step = current
-  const steps =
+  const steps: StepId[] =
     mode === 'walkthrough'
       ? WALKTHROUGH_STEPS
       : mode === 'setup'
@@ -252,7 +279,8 @@ function WizardInner() {
   const earlierAsk = ask && goal ? neighborAsk(step, ask, goal, -1, friends) : undefined
   const laterAsk = ask && goal ? neighborAsk(step, ask, goal, 1, friends) : undefined
   // The why is required, but it comes after the question about what to do instead.
-  const blocker = mode === 'edit' || ask === 'instead' ? null : stepBlocker(plan, step, goal)
+  // An edit can leave gaps, but a goal without a title has no card.
+  const blocker = (mode === 'edit' && step !== 'first_goal') || ask === 'instead' ? null : stepBlocker(plan, step, goal)
 
   const run: Run | undefined = mode === 'setup' || mode === 'stamp' || mode === 'more' ? mode : undefined
   const moveTo = (id: StepId, askId?: AskId, instead?: boolean) =>
@@ -273,6 +301,7 @@ function WizardInner() {
 
   function next(instead = false) {
     if (picking) return open({ id: 'summary' })
+    if (mode === 'edit' && goal && params.get('from') === 'answers') return open({ id: 'answers', goalId: goal.id }, instead)
     if (ask && goal) {
       if (ask === 'action') update((p) => tidyWeeklySteps(p, goal.id))
       if (laterAsk) return moveTo(step, laterAsk, instead)
@@ -280,7 +309,7 @@ function WizardInner() {
     update((p) => settleStep(p, step))
     if (nextStep) moveTo(nextStep, undefined, instead)
     else if (onToStamps) open({ id: STAMP_STEPS[0], goalId: goal?.id, run: 'stamp' }, instead)
-    else open({ id: 'summary' }, instead)
+    else open({ id: 'summary', goalId: goal?.id }, instead)
   }
 
   function pressNext() {
@@ -305,7 +334,7 @@ function WizardInner() {
     const prev = steps[index - 1]
     if (prev) moveTo(prev, lastAsk(prev, goal, friends))
     else if (mode === 'stamp' && friends) open({ id: 'card', goalId: goal?.id, run: 'setup' })
-    else open({ id: 'summary' })
+    else open({ id: 'summary', goalId: goal?.id })
   }
 
   // An edit has one way out, Done. The walkthrough's first step has nowhere to go back to.
@@ -439,7 +468,7 @@ function StepBody({ id, props, goal }: { id: StepId; props: StepProps; goal?: Go
     case 'company':
       return <CompanyStep {...props} />
     case 'first_goal':
-      return <FirstGoalStep {...props} />
+      return <FirstGoalStep {...props} goal={goal} />
     case 'goals':
       return <GoalsStep {...props} />
     case 'synergy':

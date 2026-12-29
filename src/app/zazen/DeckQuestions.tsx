@@ -1,19 +1,19 @@
 'use client'
 
 import { useState } from 'react'
-import { EXAMPLES } from '../lib/examples'
-import type { ZazenPlan } from '../lib/types'
-import { LineField, StringList } from '../ui'
-import type { PlanUpdate } from '../usePlan'
+import { EXAMPLES } from './lib/examples'
+import type { ZazenPlan } from './lib/types'
+import { LineField, StringList } from './ui'
+import type { PlanUpdate } from './usePlan'
 
-/** Questions about the person, not one goal. Open on the first visit, folded away once answered. */
+/** Questions about the person, not one goal. Only plans that answered them before 2026-12-28 still show them. */
 export default function DeckQuestions({ plan, update }: { plan: ZazenPlan; update: PlanUpdate }) {
   const { deck } = plan
   const [startOpen] = useState(
     () => deck.values.length === 0 && deck.proof.length === 0 && !deck.mission?.trim(),
   )
   return (
-    <details className="zz-card mx-auto mt-10 max-w-[36rem]" open={startOpen}>
+    <details className="zz-card mt-8 [&:not([open])]:py-3" open={startOpen}>
       <summary className="zz-label cursor-pointer text-lg">Two more cards, about you</summary>
       <p className="zz-hint mt-1">
         These go with every goal. Clear them all to take the cards away.
