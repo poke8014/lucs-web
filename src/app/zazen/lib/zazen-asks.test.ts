@@ -46,9 +46,9 @@ describe('goals to stop something', () => {
 })
 
 describe('the first time', () => {
-  it('asks who will ask about it only when planning with friends', () => {
+  it('asks for a witness, stamps and a celebration only when planning with friends', () => {
     expect(asksFor('first_time', goal({}))).toEqual(['first'])
-    expect(asksFor('first_time', goal({}), true)).toEqual(['first', 'witness'])
+    expect(asksFor('first_time', goal({}), true)).toEqual(['first', 'witness', 'steps', 'celebrate'])
     expect(neighborAsk('first_time', 'first', goal({}), 1, true)).toBe('witness')
   })
 })
@@ -126,15 +126,5 @@ describe('moving between questions', () => {
     expect(currentAsk('why', 'nonsense', goal({}))).toBe('why')
     expect(currentAsk('why', 'cue', goal({}))).toBe('why')
     expect(currentAsk('worst_day', null, goal({}))).toBeNull()
-  })
-
-  it('keeps every question after going back to a step', () => {
-    expect(lastAsk('stamps', goal({}))).toBe('celebrate')
-    expect(lastAsk('stamps', goal({}))).toBe('celebrate')
-    expect(asksFor('stamps', goal({}))).toEqual(['steps', 'celebrate'])
-  })
-
-  it('writes the cards before sharing them', () => {
-    expect(asksFor('cards', goal({}))).toEqual(['write', 'share'])
   })
 })

@@ -11,17 +11,17 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 ## One card
 
 🚧 Claude, 2026-12-28, branch `feat/zazen-one-card`. Luc's direction after the audit. Built:
-- The flow asks the audit's questions and ends on one index card with 13 weekly boxes.
-- "Who is planning today?" comes first. With friends, each question adds something to do together, and one more asks who will check in on them.
+- The flow asks the audit's questions and ends on one index card with ten spots to stamp.
+- "Who is planning today?" comes first. With friends, each question adds something to do together, and three more ask who will check in on them, which steps earn a stamp, and how to celebrate ten.
 - Follow-ups explain the psychology behind them under "Why this question?".
 - Other goals are a separate run from the plan page: list them, see how they help each other, choose. Each chosen goal gets its own card.
 - The rest of the audit's bugs.
-
-📋 The stamp card, the celebration and the deck are no longer linked. Decide after trying the card with friends whether to delete them or bring stamps back.
+- The deck shows one card per goal, front and back.
+- The older run that copied a goal onto several cards is gone.
 
 📋 Try it with three to five friends around New Year's, and watch without helping.
 
-❓ Ask how sure someone is? It was one of the audit's eight questions, and Luc had cut it earlier the same day.
+"How sure are you?" stays out (Luc, 2026-12-28).
 
 ## Phase one: plan, not track
 

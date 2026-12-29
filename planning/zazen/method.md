@@ -39,7 +39,7 @@ Each follow-up explains itself under "Why this question?" (`src/app/zazen/lib/ti
 
 | Follow-up | Asked when | Based on |
 |---|---|---|
-| What will you do instead? | The goal is to stop or cut down on something | Planning *not* to have a snack backfired compared with planning a replacement ([Adriaanse 2011](https://journals.sagepub.com/doi/10.1177/0146167210390523)). Snacking studies, so other habits are our inference |
+| What will you do instead? | The goal is to stop or cut down on something | Planning *not* to have a snack backfired compared with planning a replacement ([Adriaanse 2011](https://journals.sagepub.com/doi/10.1177/0146167210390523)). Snacking studies, so other habits are our inference. The text on the page is general on purpose: replacing a habit is easier than stopping one (Luc, 2026-12-28) |
 | Why does that matter? | The why is under six words | People put more lasting effort into goals that fit their own interests and values ([Sheldon and Elliot 1999](https://pubmed.ncbi.nlm.nih.gov/10101878/)). That a short answer hides a deeper one is our guess |
 | What could you show a friend that day? | They tap "Not really" under the target | Keeping an eye on progress helps ([Harkin 2016](https://pubmed.ncbi.nlm.nih.gov/26479070/), 138 studies) |
 | When and where? | The step says neither | Plans with a time and a place did best: 0.46, against 0.25 with only a time ([Sheeran 2024](https://doi.org/10.1080/10463283.2024.2334563)) |
@@ -47,7 +47,7 @@ Each follow-up explains itself under "Why this question?" (`src/app/zazen/lib/ti
 
 ## The flow
 
-> **2026-12-28: the flow now ends on one card.** It asks: who is planning, the goal, why, what will be true in 13 weeks, when and what they will do, what just showing up looks like, what will get in the way, and the first time. The future-self questions moved to the plan page, and the paper run below is no longer linked. Where the table differs, this note and [specs/solo-planner.md](specs/solo-planner.md) are right.
+> **2026-12-28: the flow now ends on one card.** It asks: who is planning, the goal, why, what will be true in 13 weeks, when and what they will do, what just showing up looks like, what will get in the way, and the first time. Friends who plan together also pick who will check in, what earns a stamp and how to celebrate ten. The future-self questions moved to the plan page, and the paper run below is gone. Where the table differs, this note and [specs/solo-planner.md](specs/solo-planner.md) are right.
 
 While setting up a goal, each card asks one question, and a follow-up appears only when the answer leaves something out (Luc, 2026-12-26). The table lists everything a step can ask.
 

@@ -25,6 +25,7 @@ export type StepId =
   | 'first_time'
   | 'card'
   | 'stamps'
+  /** Only in plans from before 2026-12-28, when a goal was copied onto several cards. */
   | 'cards'
 
 export type StepStatus = 'todo' | 'done' | 'skipped'

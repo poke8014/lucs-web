@@ -245,7 +245,7 @@ Luc asked for an audit from the idea to the live page, and said it could go agai
 | New idea | From | Against the original | Status |
 |---|---|---|---|
 | One index card is the whole result: what to do on the front, the why and the finish line on the back. Setting up a goal ends on it. | Claude | **Changes** the separate paper workflow of 2026-12-26 and the deck of cards of 2026-12-24 | built (Luc agreed) |
-| Thirteen boxes on the card, one per week. A dot in this week's box each time someone shows up. | Claude | **Changes** the ten stamps of 2026-12-24 and the dots by size above, by joining them | built with the card. Dots keep their sizes |
+| Thirteen boxes on the card, one per week. A dot in this week's box each time someone shows up. | Claude | **Changes** the ten stamps of 2026-12-24 and the dots by size above, by joining them | dropped: Luc prefers the ten stamps |
 | Two marks instead of three sizes: open for showing up, filled for all of it. | Claude | **Changes** the dots by size above | idea |
 | Plan with friends in the same room now, with one page that gives a running order for the evening. Nothing is shared through the site. | Claude | **Same** as the original's community activity. **Changes** the phases above | built as a choice at the start of the flow, not a page (Luc) |
 | Goals don't have to be equal in effort. The group checks that each plan is specific, small enough, and will be seen by someone. | Claude | **Changes** "collectively decide their goals are equivalent in effort" | idea: needs Luc's decision |
@@ -270,3 +270,8 @@ Luc's direction after reading the audit.
 | Follow-up questions explain the psychology behind them, such as "what will replace it?" for eating less sugar. | Luc | **Extends** the follow-up questions of 2026-12-26 | built as "Why this question?" |
 | The flow ends on one card. Additional goals are another workflow. | Luc | **Changes** the separate paper workflow of 2026-12-26 | built |
 | Planning with friends is an option at the beginning. | Luc | **Same** as planning in person together | built |
+| Ten stamps on the card, not thirteen weekly boxes. | Luc | **Same** as the stamp card of 2026-12-24 | built |
+| The stamp card is part of planning with friends. | Luc | **Extends** the group rewarding a milestone | built: friends name the steps and the celebration, and stamp each other's cards |
+| The deck is the one card, until more goals are added. | Luc | **Changes** the deck of several cards per goal | built |
+| "How sure are you?" stays out. | Luc | New | decided |
+| The tooltip gives the general idea, that replacing a habit is easier than stopping one, not a particular example. | Luc | **Extends** "Why this question?" above | built |

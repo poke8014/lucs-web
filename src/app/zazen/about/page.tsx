@@ -95,8 +95,8 @@ export default function AboutPage() {
 
       <Part title="What this planner borrows">
         <p>
-          <strong>Showing up counts.</strong> Each time you work on your goal, draw a dot on your paper
-          card. Its size is how far you got, and every size counts.
+          <strong>Showing up counts.</strong> Each time you work on your goal, draw a dot in a
+          notebook. Its size is how far you got, and every size counts.
         </p>
         <div className="zz-card !py-5">
           <DotGuide />
@@ -129,8 +129,8 @@ export default function AboutPage() {
           there is no reason to keep checking this page.
         </p>
         <p>
-          It has a box for each of the 13 weeks, and a dot goes in this week&rsquo;s box each time you show
-          up. If you have friends who plan too, bring your cards when you meet.
+          It has ten spots, and each week you keep your plan earns a stamp. If you have friends who plan too,
+          bring your cards when you meet and stamp them for each other. At ten, celebrate.
         </p>
         <div className="zz-card mx-auto max-w-[26rem] rotate-[-0.8deg]">
           <CardFront card={SAMPLE} />

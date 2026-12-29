@@ -12,7 +12,7 @@ export interface Tip {
 
 export const TIPS: Partial<Record<AskId, Tip>> = {
   instead: {
-    text: 'Telling yourself what not to do keeps it on your mind. In one set of studies, people who planned not to have a snack ended up drawn to it more than people who planned what to have in its place. A habit is easier to swap than to leave empty.',
+    text: 'It is easier to replace a habit than to just stop one. An old habit has its moments, and they keep coming. Planning only what not to do can keep it on your mind, but if you know what you will do instead, you have somewhere to go.',
     source: 'Adriaanse and others, 2011',
   },
   deeper: {

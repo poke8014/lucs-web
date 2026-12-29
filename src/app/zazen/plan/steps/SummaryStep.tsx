@@ -2,9 +2,8 @@
 
 import Link from 'next/link'
 import { formatLong, formatMonth } from '../../lib/dates'
-import { firstTimeLine, ifThenLine } from '../../lib/card'
-import { finishLine } from '../../lib/deck'
-import { cardsWritten, EXTRA_GOAL_STEPS, GOAL_STEPS, isGoalSetUp, PAPER_STEPS, PLAN_STEPS } from '../../lib/flow'
+import { finishLine, firstTimeLine, ifThenLine } from '../../lib/card'
+import { EXTRA_GOAL_STEPS, GOAL_STEPS, isGoalSetUp, PLAN_STEPS } from '../../lib/flow'
 import { activeHabits, fundedGoals, parkedGoals } from '../../lib/plan'
 import { describeHabit } from '../../lib/rules'
 import type { Goal, StepId } from '../../lib/types'
@@ -24,7 +23,7 @@ const STEP_NAMES: Record<StepId, string> = {
   worst_day: 'Rough day',
   premortem: 'What could go wrong',
   identity: 'Once it is done',
-  stamps: 'Stamp card',
+  stamps: 'Stamps',
   cards: 'Cards to write',
   first_time: 'First time',
   card: 'The card',
@@ -162,7 +161,6 @@ export function SummaryStep({ plan, goTo, onSetUp, onMore }: SummaryProps) {
   const funded = fundedGoals(plan)
   const shelf = parkedGoals(plan)
   const lookedBack = Object.values(plan.lookBack ?? {}).some((a) => a?.trim())
-  const written = cardsWritten(plan)
   const ready = funded.filter(isGoalSetUp).length
   const lede =
     funded.length === 0
@@ -188,7 +186,7 @@ export function SummaryStep({ plan, goTo, onSetUp, onMore }: SummaryProps) {
             <GoalSummary
               key={g.id}
               goal={g}
-              steps={written ? [...EDITABLE, ...PAPER_STEPS] : EDITABLE}
+              steps={EDITABLE}
               onEdit={(step) => goTo(step, g.id)}
               onSetUp={() => onSetUp(g.id)}
             />

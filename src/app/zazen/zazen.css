@@ -152,25 +152,21 @@
     transform: rotate(-8deg);
   }
 
-  /* Thirteen weeks in one row, with a line after the seventh. See OneCard.tsx. */
-  .zz-weeks {
+  /* The same ten in one row, under the plan on the one card. See OneCard.tsx. */
+  .zz-stamp-row {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1.75rem)) 2px repeat(6, minmax(0, 1.75rem));
+    grid-template-columns: repeat(10, minmax(0, 2.5rem));
     gap: clamp(0.15rem, 1vw, 0.4rem);
-    align-items: center;
   }
 
-  .zz-weeks > span {
+  .zz-stamp-row > span {
+    display: grid;
+    place-items: center;
     aspect-ratio: 1;
-    border: 1.5px solid var(--zz-muted);
-    border-radius: 2px;
-  }
-
-  .zz-weeks > .zz-weeks-line {
-    aspect-ratio: auto;
-    align-self: stretch;
-    border: 0;
-    background: var(--zz-red);
+    border: 1.5px dashed var(--zz-muted);
+    border-radius: 50%;
+    color: var(--zz-muted);
+    font-size: 0.75rem;
   }
 
   /* One session on a paper habit card, bigger the more got done: see Dots.tsx. */

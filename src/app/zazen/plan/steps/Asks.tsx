@@ -21,7 +21,7 @@ import type { Goal, Habit, Target } from '../../lib/types'
 import { CardHead, Choice, LineArea, LineField, LineText, NumberPad, type Examples, WhyTip } from '../../ui'
 import type { GoalStepProps } from '../stepTypes'
 import { FirstTimeFields, WitnessLine } from './FirstTimeStep'
-import { CelebrationIdeas, ShareCards, StampSteps, WriteCards } from './PaperSteps'
+import { CelebrationIdeas, StampSteps } from './PaperSteps'
 import { IdentityLines } from './WhySteps'
 
 export interface AskProps extends GoalStepProps {
@@ -309,7 +309,7 @@ export default function AskCard(props: AskProps) {
         <Question
           subject={goal.title}
           title="How would you like to celebrate a full card?"
-          lede="A first idea is enough. On your own or with others."
+          lede="Ten stamps, and you all celebrate. A first idea is enough."
           value={goal.celebration}
           placeholder={EXAMPLES.celebration}
           onChange={(celebration) => set({ celebration })}
@@ -317,12 +317,6 @@ export default function AskCard(props: AskProps) {
           <CelebrationIdeas goal={goal} update={update} />
         </Question>
       )
-
-    // ---------- cards ----------
-    case 'write':
-      return <WriteCards goal={goal} plan={props.plan} />
-    case 'share':
-      return <ShareCards goal={goal} />
   }
 }
 

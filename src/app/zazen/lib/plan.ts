@@ -47,7 +47,7 @@ export const DEFAULT_AREAS = [
 ]
 
 export const MAX_FUNDED = 5
-/** Thirteen weeks: one box each on the card. */
+/** Thirteen weeks: room for ten stamps, with a few weeks to spare. */
 export const TARGET_DAYS = 91
 /** How often a new weekly step starts out, until the person picks. */
 export const DEFAULT_PER_WEEK = 3

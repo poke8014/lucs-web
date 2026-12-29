@@ -30,24 +30,18 @@ export const WALKTHROUGH_STEPS: StepId[] = [...PARTS.flatMap((p) => p.steps), 'c
 export const GOAL_STEPS: StepId[] = WALKTHROUGH_STEPS.filter((id) => id !== 'company' && id !== 'first_goal')
 
 /** About one goal too, but only offered on the plan page. */
-export const EXTRA_GOAL_STEPS: StepId[] = ['identity']
+export const EXTRA_GOAL_STEPS: StepId[] = ['identity', 'stamps']
 
 /** The run for everything after the first goal: list the others, see what they do for each other, choose. */
 export const MORE_STEPS: StepId[] = ['goals', 'synergy', 'prioritize']
 
-/**
- * The older paper run: a set of cards and ten stamps. The one card replaced it on
- * 2026-12-29. Only plans that already used it still link here.
- */
-export const PAPER_STEPS: StepId[] = ['stamps', 'cards']
-
 /** Steps that look at the whole plan, in order. The opening questions are only for the walkthrough: `goals` covers them after. */
 export const PLAN_STEPS: StepId[] = STEP_IDS.filter(
-  (id) => id !== 'company' && id !== 'first_goal' && !isGoalStep(id),
+  (id) => id !== 'company' && id !== 'first_goal' && id !== 'cards' && !isGoalStep(id),
 )
 
 export function isGoalStep(id: StepId): boolean {
-  return [...GOAL_STEPS, ...EXTRA_GOAL_STEPS, ...PAPER_STEPS].includes(id)
+  return [...GOAL_STEPS, ...EXTRA_GOAL_STEPS].includes(id)
 }
 
 /** The goal the walkthrough sets up: the top funded one, or the first written down before any is funded. */
@@ -142,12 +136,7 @@ export function isGoalSetUp(goal: Goal): boolean {
   return !!goal.target?.text.trim() && activeHabits(goal).some((h) => h.action.trim())
 }
 
-/** Goals with enough of a plan to copy onto cards. */
-export function paperReadyGoals(plan: ZazenPlan): Goal[] {
+/** Goals with enough of a plan for a card. */
+export function plannedGoals(plan: ZazenPlan): Goal[] {
   return fundedGoals(plan).filter(isGoalSetUp)
-}
-
-/** True once someone has been through the cards for at least one goal. */
-export function cardsWritten(plan: ZazenPlan): boolean {
-  return plan.steps.cards === 'done'
 }

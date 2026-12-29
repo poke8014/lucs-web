@@ -1,6 +1,6 @@
 # Zazen - project home
 
-A goal-planning guide at `/zazen`: guided questions that take one goal to one paper index card: when and what to do, a rough-day version, a plan for trouble, the first time, and a box for each of 13 weeks. A separate run covers other goals: list them, see how they help each other, choose, and make a card for each.
+A goal-planning guide at `/zazen`: guided questions that take one goal to one paper index card: when and what to do, a rough-day version, a plan for trouble, the first time, and ten spots to stamp. Friends who plan together also choose what earns a stamp and how they will celebrate. A separate run covers other goals: list them, see how they help each other, choose, and make a card for each.
 
 Status: active build. The solo planner (M1, M2) is live at `/zazen` (2026-12-23), with paper cards and stamps since 2026-12-24; groups (M3, M4) are phase two. Milestones and status: [backlog.md](backlog.md).
 
@@ -34,7 +34,8 @@ Every place this project lives. Keep this table current: it is the checklist for
 | The one card: its words, its look, its screen | `src/app/zazen/lib/card.ts`, `OneCard.tsx`, `plan/steps/CardStep.tsx` |
 | The psychology shown with follow-ups | `src/app/zazen/lib/tips.ts`; sources in [method.md](method.md) |
 | Preview picture for shared links | `src/app/zazen/opengraph-image.tsx` |
-| The older stamp card and celebration ideas (no longer linked, like `/zazen/deck`) | `src/app/zazen/lib/stamps.ts`; reasons in [group-rewards.md](group-rewards.md) |
+| The deck: one card per goal | `src/app/zazen/lib/deck.ts`, `deck/DeckView.tsx` |
+| Stamps and celebration ideas | `src/app/zazen/lib/stamps.ts`; reasons in [group-rewards.md](group-rewards.md) |
 | Step order and its three parts, what is open when, required answers | `src/app/zazen/lib/flow.ts` |
 | Which follow-up questions to ask, and how answers are read | `src/app/zazen/lib/asks.ts`, `src/app/zazen/lib/clarity.ts` |
 | Planner steps, one file per chapter (one-question cards in `Asks.tsx`) | `src/app/zazen/plan/steps/` |
@@ -63,11 +64,13 @@ Every place this project lives. Keep this table current: it is the checklist for
 - **Three parts, in this order.** The goal and its why, breaking it down, then looking ahead: the smallest version, what could end it and how to get back, and the first time. The card comes after the three. Name only the part someone is in (Luc, 2026-12-28).
 - **The smallest version is for a day, the way back is for a lapse.** The first is the same step, smaller, on one bad day. The second is what someone changes, or how they start again, after weeks without it. Keep the wording and the examples of the two apart (2026-12-28).
 - **Enter goes to the next screen.** On every planner screen, in every kind of field. Never make it add a line there, and save lists as people type so Enter can't lose one (Luc, 2026-12-28).
-- **Don't ask up front how hard a goal is, or how sure someone is.** People find out after their first few dots or stamps, and adjust the size on paper (Luc, 2026-12-28).
+- **Don't ask up front how hard a goal is, or how sure someone is.** Settled: it stays out. People find out after their first few dots or stamps, and adjust the size on paper (Luc, 2026-12-28).
 - **One goal is the main flow.** The first walkthrough covers a single goal and nothing else. Reflection on the rest of life or the past year, and any other goals, are offered only once that goal is set up (Luc, 2026-12-25). Set up means planned: a why, a target and a habit, not written cards.
 - **The flow ends on one card.** Setting up a goal finishes with one index card to copy by hand, front and back. Anything asked in the flow has to end up on it. This replaces the separate paper workflow of 2026-12-26 (Luc, 2026-12-28).
+- **Ten stamps, on the card.** Not weekly boxes. The first is for writing the card, the rest for kept weeks and named steps. Naming steps and choosing the celebration belong to planning with friends, who stamp each other's cards (Luc, 2026-12-28).
+- **The deck is one card per goal.** It stays a single card until another goal has a plan (Luc, 2026-12-28).
 - **The first goal matters most, the others are their own run.** After its card, people can list other goals, see how they help each other, and rank them against the first (Luc, 2026-12-28).
-- **The page guides, the paper keeps.** The app asks questions and holds a draft. The real card is handwritten, and dots go on paper. Meeting friends over the cards is optional and in person. On-screen cards are a copy. Never count stamps in the app (Luc, 2026-12-24).
+- **The page guides, the paper keeps.** The app asks questions and holds a draft. The real card is handwritten, and stamps go on it. Dots are for people who keep a notebook page. Meeting friends over the cards is optional and in person. On-screen cards are a copy. Never count stamps in the app (Luc, 2026-12-24).
 - **New ideas go through the idea dump.** Check any new idea, from anyone, against [IDEADUMP.md](IDEADUMP.md) and add it there with a date, who it came from and how it relates. Leave the original text as written (Luc, 2026-12-24).
 - **Guided rules, no LLM.** Suggestions come from the deterministic rules in `src/app/zazen/lib/rules.ts`. Why: [ops/HANDOFF.md](../../ops/HANDOFF.md), decisions table.
 - **Private by default.** A person's goals, whys, identity statements and deck never leave their device. When groups arrive (M4), a card leaves only when its owner shares that card, and why/identity cards are never shared by default.

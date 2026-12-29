@@ -2,8 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   frontierStep,
   isGoalSetUp,
-  PAPER_STEPS,
-  paperReadyGoals,
+  plannedGoals,
   PARTS,
   reachableStep,
   settleStep,
@@ -110,7 +109,7 @@ describe('walkthroughDone', () => {
   })
 
   it('ends on the one card, without the older set of cards', () => {
-    for (const id of PAPER_STEPS) expect(WALKTHROUGH_STEPS).not.toContain(id)
+    for (const id of ['stamps', 'cards'] as const) expect(WALKTHROUGH_STEPS).not.toContain(id)
     const p = settle(withGoals('a'), ...WALKTHROUGH_STEPS)
     expect(walkthroughDone(p)).toBe(true)
     expect(p.steps).toMatchObject({ stamps: 'todo', cards: 'todo' })
@@ -183,11 +182,11 @@ describe('tidyWeeklySteps', () => {
   })
 })
 
-describe('paperReadyGoals', () => {
+describe('plannedGoals', () => {
   it('offers only funded goals that have a plan', () => {
     let p = setFunded(setFunded(withGoals('a', 'b', 'c'), 'a', true), 'b', true)
     p = updateGoal(updateGoal(p, 'a', SET_UP), 'c', SET_UP)
-    expect(paperReadyGoals(p).map((g) => g.id)).toEqual(['a'])
+    expect(plannedGoals(p).map((g) => g.id)).toEqual(['a'])
   })
 })
 

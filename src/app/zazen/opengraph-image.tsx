@@ -1,11 +1,11 @@
 import { ImageResponse } from 'next/og'
-import { HALFWAY, WEEKS } from './lib/card'
+import { STAMP_COUNT } from './lib/stamps'
 
 export const alt = 'Zazen. Consistent effort, lasting momentum.'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-/** The picture under a shared link: the start screen, as an index card with its thirteen boxes. */
+/** The picture under a shared link: the start screen, as an index card with its ten spots. */
 export default function Image() {
   return new ImageResponse(
     (
@@ -30,15 +30,14 @@ export default function Image() {
           </div>
           <div style={{ display: 'flex', fontSize: 44, color: '#5f656d' }}>Consistent effort, lasting momentum.</div>
           <div style={{ display: 'flex', gap: 14 }}>
-            {Array.from({ length: WEEKS }, (_, i) => (
+            {Array.from({ length: STAMP_COUNT }, (_, i) => (
               <div
                 key={i}
                 style={{
-                  width: 46,
-                  height: 46,
-                  marginLeft: i === HALFWAY ? 14 : 0,
-                  border: '3px solid #5f656d',
-                  borderRadius: 5,
+                  width: 60,
+                  height: 60,
+                  border: '3px dashed #5f656d',
+                  borderRadius: 30,
                 }}
               />
             ))}

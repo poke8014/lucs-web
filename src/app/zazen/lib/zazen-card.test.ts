@@ -44,6 +44,8 @@ describe('cardFor', () => {
         ],
         firstTime: { date: '2027-01-04', time: '07:00' },
         witness: 'Sam',
+        stampSteps: ['Open the account', ' '],
+        celebration: 'Dinner by the water',
       }),
     )
     expect(card).toEqual({
@@ -55,6 +57,8 @@ describe('cardFor', () => {
       why: 'So a car repair is an errand',
       by: 'By April 5, 2027: $1,500 in the account',
       witness: 'Sam',
+      stamps: 'Open the account; A week I kept my habits',
+      celebration: 'Dinner by the water',
     })
   })
 
