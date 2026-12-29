@@ -20,7 +20,7 @@ Deployment and operations configuration. Agent-facing invariants and decision ra
 
 Every task gets its own feature branch off `main`. No direct commits to `main`.
 
-1. Branch from `main` for any change (feature, fix, doc, refactor).
+1. Update local `main` from GitHub, then branch from it, for any change (feature, fix, doc, refactor). Commands: [start-task](../.claude/skills/start-task/SKILL.md).
 2. Run the pre-deploy checks below locally before committing finished work.
 3. Commit the finished work to that branch without waiting to be asked, once the checks pass.
 4. When the feature is finished and its checks pass, push it and open a PR to `main` without asking (Luc, 2026-12-28).
