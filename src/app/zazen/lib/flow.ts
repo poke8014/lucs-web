@@ -23,14 +23,17 @@ export const PARTS: Part[] = [
   { name: 'Look ahead', steps: ['worst_day', 'premortem', 'first_time'] },
 ]
 
-/** The walkthrough: one goal, start to finish. It ends on the card. */
+/** The walkthrough: one goal, start to finish. It ends on the daily card. */
 export const WALKTHROUGH_STEPS: StepId[] = [...PARTS.flatMap((p) => p.steps), 'card']
 
 /** Steps that work on one funded goal, in order. */
 export const GOAL_STEPS: StepId[] = WALKTHROUGH_STEPS.filter((id) => id !== 'company' && id !== 'first_goal')
 
-/** About one goal too, but only offered on the plan page. */
-export const EXTRA_GOAL_STEPS: StepId[] = ['identity', 'stamps']
+/** The stamp card. Friends who plan together go on to it from the daily card; anyone can open it on the plan page. */
+export const STAMP_STEPS: StepId[] = ['stamps', 'stamp_card']
+
+/** About one goal too, but not part of setting it up. */
+export const EXTRA_GOAL_STEPS: StepId[] = ['identity', ...STAMP_STEPS]
 
 /** The run for everything after the first goal: list the others, see what they do for each other, choose. */
 export const MORE_STEPS: StepId[] = ['goals', 'synergy', 'prioritize']

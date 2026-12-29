@@ -95,8 +95,8 @@ export default function AboutPage() {
 
       <Part title="What this planner borrows">
         <p>
-          <strong>Showing up counts.</strong> Each time you work on your goal, draw a dot in a
-          notebook. Its size is how far you got, and every size counts.
+          <strong>Showing up counts.</strong> Each time you work on your goal, draw a dot on your card, or
+          in a notebook. Its size is how far you got, and every size counts.
         </p>
         <div className="zz-card !py-5">
           <DotGuide />
@@ -125,12 +125,12 @@ export default function AboutPage() {
 
       <Part title="After planning, it lives on paper">
         <p>
-          Once your goal has a plan, copy it onto one index card. From then on the card is all you need, so
-          there is no reason to keep checking this page.
+          Once your goal has a plan, copy it onto an index card, with room for your dots. From then on the
+          card is all you need, so there is no reason to keep checking this page.
         </p>
         <p>
-          It has ten spots, and each week you keep your plan earns a stamp. If you have friends who plan too,
-          bring your cards when you meet and stamp them for each other. At ten, celebrate.
+          If you plan with friends, each of you makes a second card with your milestones on it. When you reach
+          one, a friend stamps it. When the card is full, celebrate.
         </p>
         <div className="zz-card mx-auto max-w-[26rem] rotate-[-0.8deg]">
           <CardFront card={SAMPLE} />

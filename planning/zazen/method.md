@@ -47,6 +47,8 @@ Each follow-up explains itself under "Why this question?" (`src/app/zazen/lib/ti
 
 ## The flow
 
+> **2026-12-29: two cards.** The daily card holds the plan and the dots. Friends go on to a stamp card with ten milestones, or five, stamped by a friend once each is reached. After most answers, friends get a question to talk over. Where the note and the table below differ on stamps, this is right.
+>
 > **2026-12-28: the flow now ends on one card.** It asks: who is planning, the goal, why, what will be true in 13 weeks, when and what they will do, what just showing up looks like, what will get in the way, and the first time. Friends who plan together also pick who will check in, what earns a stamp and how to celebrate ten. The future-self questions moved to the plan page, and the paper run below is gone. Where the table differs, this note and [specs/solo-planner.md](specs/solo-planner.md) are right.
 
 While setting up a goal, each card asks one question, and a follow-up appears only when the answer leaves something out (Luc, 2026-12-26). The table lists everything a step can ask.
@@ -68,7 +70,7 @@ How hard a goal is, and how sure someone is, isn't asked. The answers didn't hel
 | Whole plan | Goals | Write every goal down, no filtering yet. Answers from the look ahead are offered as ideas to tap. | Ira, Sandeep, Lisa |
 | Whole plan | Synergy | For each goal: which other goals would it make easier? Goals that feed each other show up as clusters, and two goals that are really one push can be merged. | Ira (life areas are connected) |
 | Whole plan | Prioritize | Fund 3 to 5 goals, the way a board funds only its top priorities. The rest are parked, not deleted, and can be swapped in any time. Shows how many life areas the funded set touches. | Sandeep, Ira |
-| Paper | Stamp card | Which one-off steps earn a stamp. Unnamed spots go to weeks the habits were kept. How to celebrate ten stamps. | Luc; [group-rewards.md](group-rewards.md) |
+| Stamp card | Milestones | The first milestone, how to know you are halfway, then the rest, up to ten or five in all. How to celebrate a full card. | Luc; [group-rewards.md](group-rewards.md) |
 | Paper | Write the cards | Copy the goal onto paper cards by hand, and how to use them after. | Luc, Lefie |
 | | Summary | The whole plan, the parked shelf, and a backup export. | |
 
@@ -95,9 +97,9 @@ The site is done once the plan is on paper (Luc, 2026-12-28). Nothing below need
 
 | When | What happens | Borrowed from |
 |---|---|---|
-| Each session | A dot on the habit card or in a notebook, sized by how far it got. `/zazen/notebook` shows how to set up a page. | Luc, Sandeep |
+| Each session | A dot on the daily card or in a notebook, sized by how far it got. `/zazen/notebook` shows how to set up a page. | Luc, Sandeep |
 | After the first few dots or stamps | The first check-in, alone or with friends: how hard does it feel? Too hard, write a smaller habit. Too easy, add a little. | Luc |
-| A step done or a week kept | A stamp on the card, from the person or a friend. Ten earn a celebration. | Luc; [group-rewards.md](group-rewards.md) |
+| A milestone reached | A stamp on the stamp card, from a friend, or from the person if they plan alone. A full card earns a celebration. | Luc; [group-rewards.md](group-rewards.md) |
 | Two empty weeks in a row | Write a smaller habit. `/zazen/change` helps if wanted: it asks what gets in the way (no time, low energy, no cue, environment, too big, unclear, lost the why, life event) and offers a fix. | Sandeep, Ira |
 
 The weekly, monthly, quarterly and half-year check-ins from the videos were built on 2026-12-23 and removed on 2026-12-28, because they needed people to keep coming back.

@@ -108,8 +108,8 @@ describe('walkthroughDone', () => {
     expect(walkthroughDone(settleStep(p, WALKTHROUGH_STEPS[WALKTHROUGH_STEPS.length - 1]))).toBe(true)
   })
 
-  it('ends on the one card, without the older set of cards', () => {
-    for (const id of ['stamps', 'cards'] as const) expect(WALKTHROUGH_STEPS).not.toContain(id)
+  it('ends on the daily card, without the stamp card or the older set of cards', () => {
+    for (const id of ['stamps', 'stamp_card', 'cards'] as const) expect(WALKTHROUGH_STEPS).not.toContain(id)
     const p = settle(withGoals('a'), ...WALKTHROUGH_STEPS)
     expect(walkthroughDone(p)).toBe(true)
     expect(p.steps).toMatchObject({ stamps: 'todo', cards: 'todo' })
@@ -130,7 +130,7 @@ describe('stepBlocker', () => {
       expect(stepBlocker(p, id, bare)).not.toBeNull()
       expect(stepBlocker(p, id, full)).toBeNull()
     }
-    for (const id of ['wheel', 'synergy', 'identity', 'worst_day', 'premortem', 'stamps', 'cards'] as const) {
+    for (const id of ['wheel', 'synergy', 'identity', 'worst_day', 'premortem', 'stamps', 'stamp_card', 'cards'] as const) {
       expect(stepBlocker(p, id, bare)).toBeNull()
     }
     expect(stepBlocker(withGoals(), 'first_goal')).not.toBeNull()

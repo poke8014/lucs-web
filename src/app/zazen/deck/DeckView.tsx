@@ -6,16 +6,18 @@ import CardFace from '../CardFace'
 import { buildDeck, type DeckCard } from '../lib/deck'
 import LivingNav from '../LivingNav'
 import { CardBack, CardFront } from '../OneCard'
+import StampCard from '../StampCard'
 import { LoadingCard } from '../ui'
 import { usePlan } from '../usePlan'
 import DeckQuestions from './DeckQuestions'
 
 function Face({ card, back, print }: { card: DeckCard; back: boolean; print?: boolean }) {
   if (card.kind === 'about') return <CardFace card={card} big={!print} />
+  if (card.kind === 'stamps') return <StampCard card={card.content} print={print} />
   return back ? <CardBack card={card.content} print={print} /> : <CardFront card={card.content} print={print} />
 }
 
-/** One card for each goal. With a single goal there is one card, and all it does is turn over. */
+/** A daily card for each goal, which turns over, and its stamp card if it has one. */
 export default function DeckView() {
   const { ready, plan, update } = usePlan()
   const [index, setIndex] = useState(0)

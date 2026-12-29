@@ -25,6 +25,7 @@ export type StepId =
   | 'first_time'
   | 'card'
   | 'stamps'
+  | 'stamp_card'
   /** Only in plans from before 2026-12-28, when a goal was copied onto several cards. */
   | 'cards'
 
@@ -145,10 +146,14 @@ export interface Goal {
   firstTime?: FirstTime
   /** The person who will see the card and ask about it. */
   witness?: string
-  /** Named one-off steps that earn a stamp, in order. Unnamed spots go to kept weeks. */
+  /** Milestones on the stamp card, one for each spot, in order. A blank one is still to be named. */
   stampSteps?: string[]
-  /** How the person would like to celebrate ten stamps. */
+  /** Spots on the stamp card. Ten unless someone chose five. */
+  stampCount?: 5 | 10
+  /** How the person would like to celebrate a full stamp card. */
   celebration?: string
+  /** Group questions that have come up already, by id: see lib/group.ts. */
+  groupAsked?: string[]
   createdAt: Timestamp
 }
 

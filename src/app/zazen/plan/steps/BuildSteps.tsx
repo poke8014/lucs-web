@@ -96,15 +96,15 @@ export function TargetStep({ goal, plan, today, update }: GoalStepProps) {
         </div>
 
         <div className="space-y-2 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
-          <p className="zz-label">Milestones for the rest of {plan.year}</p>
+          <p className="zz-label">Checkpoints for the rest of {plan.year}</p>
           <p className="zz-hint">
-            Checkpoints after this target. Rough is fine.
+            What comes after this target. Rough is fine.
           </p>
           <ul className="space-y-3">
             {goal.milestones.map((m, i) => (
               <li key={m.id} className="flex flex-wrap items-end gap-2">
                 <LineText
-                  aria-label={`Milestone ${i + 1}`}
+                  aria-label={`Checkpoint ${i + 1}`}
                   className="min-w-[12rem] flex-1"
                   value={m.title}
                   maxLength={140}
@@ -116,7 +116,7 @@ export function TargetStep({ goal, plan, today, update }: GoalStepProps) {
                 />
                 <input
                   type="date"
-                  aria-label={`Milestone ${i + 1} date`}
+                  aria-label={`Checkpoint ${i + 1} date`}
                   className="zz-small-input"
                   value={m.due ?? ''}
                   min={plan.startDate}
@@ -131,7 +131,7 @@ export function TargetStep({ goal, plan, today, update }: GoalStepProps) {
                 <button
                   type="button"
                   className="zz-x"
-                  aria-label={`Remove milestone ${i + 1}`}
+                  aria-label={`Remove checkpoint ${i + 1}`}
                   onClick={() => setMilestones(goal.milestones.filter((x) => x.id !== m.id))}
                 >
                   ×
@@ -144,7 +144,7 @@ export function TargetStep({ goal, plan, today, update }: GoalStepProps) {
             className="zz-btn zz-btn-small"
             onClick={() => setMilestones([...goal.milestones, { id: newId(), title: '' }])}
           >
-            Add a milestone
+            Add a checkpoint
           </button>
         </div>
       </div>

@@ -1,18 +1,4 @@
-import { STAMP_COUNT } from './lib/stamps'
 import { cx } from './ui'
-
-/** Ten spots in two rows. `filled` only decorates the sample. */
-export function StampSpots({ filled = 0 }: { filled?: number }) {
-  return (
-    <div className="zz-stamps" aria-hidden="true">
-      {Array.from({ length: STAMP_COUNT }, (_, i) => (
-        <span key={i} data-filled={i < filled ? '' : undefined}>
-          {i < filled ? '✓' : i + 1}
-        </span>
-      ))}
-    </div>
-  )
-}
 
 /** A card with a heading and a few lines: values and proof, in plans that wrote them. */
 export default function CardFace({ card, big }: { card: { head: string; lines: string[] }; big?: boolean }) {

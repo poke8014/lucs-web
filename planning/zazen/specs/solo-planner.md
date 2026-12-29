@@ -2,11 +2,13 @@
 
 Build spec for the first usable release: the onboarding planner (M1) and living with the plan (M2).
 
-> **2026-12-29: the bigger picture is one path.** The summary has one section with three stops: the look back, the look ahead (`/zazen/look-ahead`, new) and other goals (the More run).
-> - New optional field `lookAhead` on the plan: `proud`, `areas` (up to three, each with a `wish`), `putOff`, `sayNo`, `obstacle`, `movie`. The stored version stays 1.
-> - `goalIdeas` in `lib/ahead.ts` turns `proud`, the wishes and `putOff` into ideas on the `goals` step, minus goals already listed.
-> - `prioritize` shows the areas and `sayNo`, the `risk` question shows `obstacle`, and the summary shows `movie` above its title.
-> - `wheel` is linked only in plans that already have scores.
+> **2026-12-29: a daily card and a stamp card.** This replaces what the text below says about stamps.
+> - The daily card (`card`) has room for dots, and no stamps. The dots are on the front, or on the back when there are several steps. It ends the walkthrough and each setup run.
+> - The **stamp** run (`&stamp=1`): `stamps`, asked as `first_milestone`, `halfway`, `milestones` and `celebrate`, then `stamp_card`. With `company: 'friends'` it follows `card`, and Back from its first question returns there. Alone, it starts from the plan page.
+> - `stampSteps` now holds one text for each spot, blanks included, and `stampCount` is 5 or 10 (ten when unset). Five is offered only while no more than five are named, so nothing gets lost. The first and halfway milestones keep their places when the size changes (`resizeStampCard`). Older lists fill the spots from the top.
+> - Questions for the group are in `lib/group.ts`, at most one per step or question. With friends, Next adds `&group=1`, which lays the question over the card. A tap replaces that entry in the browser's history with the next card, so Back returns to the answer. `groupAsked` on the goal remembers what has come up.
+> - The deck adds the stamp card after its goal's daily card once a milestone is named.
+> - `milestones` on a goal (dated, on the target's full form) are called checkpoints on screen, to keep them apart from the ones on the stamp card.
 >
 > **2026-12-28: ends on one card.** This replaces what the text below says about the walkthrough, the `identity` step and the paper run.
 > - Walkthrough: `company`, `first_goal`, `why`, `target`, `habits`, `worst_day`, `premortem`, `first_time`, then `card`. `identity` opens from the summary only.

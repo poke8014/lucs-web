@@ -32,6 +32,7 @@ export const STEP_IDS: StepId[] = [
   'first_time',
   'card',
   'stamps',
+  'stamp_card',
   'cards',
 ]
 
@@ -47,7 +48,7 @@ export const DEFAULT_AREAS = [
 ]
 
 export const MAX_FUNDED = 5
-/** Thirteen weeks: room for ten stamps, with a few weeks to spare. */
+/** Thirteen weeks. */
 export const TARGET_DAYS = 91
 /** How often a new weekly step starts out, until the person picks. */
 export const DEFAULT_PER_WEEK = 3
