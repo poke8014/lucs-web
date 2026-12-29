@@ -3,7 +3,7 @@
 // What counts as a gap: lib/clarity.ts. Everything a follow-up can fill in is
 // also on the full form, opened from the plan page.
 
-import { includesPlan, isBrief, mentionsFeeling, mentionsWhenOrWhere } from './clarity'
+import { isBrief, mentionsFeeling, mentionsWhenOrWhere } from './clarity'
 import { activeHabits } from './plan'
 import type { Goal, Habit, StepId } from './types'
 
@@ -52,8 +52,7 @@ export function asksFor(step: StepId, goal: Goal): AskId[] {
     }
     case 'premortem': {
       const risk = goal.premortem[0]
-      const open = !!risk?.failure.trim() && !includesPlan(risk.failure)
-      return open || risk?.ifThen?.trim() ? ['risk', 'response'] : ['risk']
+      return risk?.failure.trim() || risk?.ifThen?.trim() ? ['risk', 'response'] : ['risk']
     }
     default:
       return ASKS[step] ?? []

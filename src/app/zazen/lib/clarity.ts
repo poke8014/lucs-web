@@ -75,8 +75,3 @@ export function readFrequency(action: string): { perWeek: number; action: string
   if (EVERY_WEEK.test(action)) return { perWeek: 1, action: without(EVERY_WEEK) }
   return null
 }
-
-/** The risk already comes with a response: "work gets busy, then I'll walk instead". */
-export function includesPlan(text: string): boolean {
-  return /\b(i['’]?ll|i will|then i|instead i)\b/i.test(text)
-}

@@ -74,10 +74,10 @@ describe('habit follow-ups', () => {
 
 describe('premortem follow-ups', () => {
   const risk = (failure: string) => goal({ premortem: [{ id: 'r', failure }] })
-  it('asks for a response only to a risk that has none', () => {
+  it('asks how to get back whenever something got in the way', () => {
     expect(asksFor('premortem', goal({}))).toEqual(['risk'])
     expect(asksFor('premortem', risk('Work gets busy'))).toEqual(['risk', 'response'])
-    expect(asksFor('premortem', risk("If work gets busy I'll walk instead"))).toEqual(['risk'])
+    expect(asksFor('premortem', risk("I'll forget"))).toEqual(['risk', 'response'])
   })
 })
 

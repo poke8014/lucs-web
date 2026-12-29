@@ -72,8 +72,7 @@ The dashboard, ticks and check-ins were removed on 2026-12-28 (see above). Scena
 - Enter goes to the next screen everywhere in the planner. That needed lists to save as people type, so a line can no longer be lost by pressing Next.
 - Setting up a goal has three named parts: Your goal, Break it down, Look ahead.
 - After Luc's review: no question about the exact day or how sure someone is, and Look ahead goes from the smallest version, to the goal being done, to what got in the way and how to get back.
-
-❓ Luc: should the way back be on the habit card? It isn't shown anywhere after it is written.
+- How to get back to it is always asked right after someone names what got in the way.
 
 📋 Watch whether people read the SMART list or skip it.
 

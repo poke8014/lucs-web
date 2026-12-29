@@ -219,7 +219,8 @@ Luc's feedback after going through the questions.
 | Don't ask which exact day the target is for. The question already says 90 days. | Luc | **Changes** the follow-up questions of 2026-12-26 | built |
 | Don't ask how sure someone is. | Luc | **Changes** the 80% check built on 2026-12-23 | built: gone from the cards and the full form. "Achievable" in the SMART list and the first check-in cover it |
 | Tell the smallest version apart from the plan for trouble. The smallest version is the same step on one bad day. The plan for trouble is how to come back after weeks without it. | Luc asked, Claude's answer | **Extends** the friction questions | built, in the wording and the examples |
-| Put the way back on the habit card, under the worst-day version. Today it isn't shown anywhere after it is written. | Claude | **Extends** the row above; also in the 2026-12-28 audit | idea: needs Luc's decision |
+| How to get back to it is defined on the screen right after the what-if. | Luc | **Same** as the friction questions, asked in advance | built: always asked once something is named |
+| Put the way back on the habit card, under the worst-day version. Today it isn't shown anywhere after it is written. | Claude | **Extends** the row above; also in the 2026-12-28 audit | idea: not built |
 
 ### A quieter start
 
