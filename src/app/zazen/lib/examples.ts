@@ -64,10 +64,12 @@ export const EXAMPLES = {
     'Have ten Spanish chats of at least fifteen minutes each',
   ],
   // How often is picked under the step, so these leave it out.
-  // `number` and `unit` are read together as pairs: $ 1500, 5 km, 20 pages, 10 chats.
-  number: ['1500', '5', '20', '10'],
-  unit: ['$', 'km', 'pages', 'chats'],
-  // `when` and `doing` finish one sentence, in pairs: "When ___, I will ___."
+  // A number and its unit sit side by side, so they get one example that stays put.
+  // Rolling just the field with the cursor would pair "5" with "$".
+  number: '5',
+  unit: 'km',
+  // `when` and `doing` finish one sentence: "When ___, I will ___." Each rolls on
+  // its own, so any `when` has to make sense with any `doing`.
   when: [
     "I pour Monday's coffee in the kitchen",
     'I get home from work, before I sit down',
@@ -80,8 +82,8 @@ export const EXAMPLES = {
     'write one page',
     'call my neighbor and speak Spanish for 15 minutes',
   ],
-  habitAmount: ['20', '25', '1', '15'],
-  habitUnit: ['minutes', '$', 'page', 'minutes'],
+  habitAmount: '20',
+  habitUnit: 'minutes',
   enjoyment: [
     'My favorite podcast, but only while I do it',
     'With a friend',

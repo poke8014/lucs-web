@@ -275,3 +275,5 @@ Luc's direction after reading the audit.
 | The deck is the one card, until more goals are added. | Luc | **Changes** the deck of several cards per goal | built |
 | "How sure are you?" stays out. | Luc | New | decided |
 | The tooltip gives the general idea, that replacing a habit is easier than stopping one, not a particular example. | Luc | **Extends** "Why this question?" above | built |
+| Examples roll only in the text box the cursor is in, everywhere in Zazen. Two boxes moving at once was overstimulating. | Luc | **Changes** the rolling examples of 2026-12-26, which moved When and I will as a pair | built. Now a rule in CONTEXT.md |
+| Don't mention or explain SMART. Two text boxes and the times-a-week picker are enough. If a step has no number in it, remind people to quantify it. | Luc | **Changes** the SMART list of 2026-12-28 | built: the reminder sits under the step and leaves once there is a number |

@@ -93,7 +93,7 @@ The dashboard, ticks and check-ins were removed on 2026-12-28 (see above). Scena
 - After Luc's review: no question about the exact day or how sure someone is, and Look ahead goes from the smallest version, to the goal being done, to what got in the way and how to get back.
 - How to get back to it is always asked right after someone names what got in the way.
 
-📋 Watch whether people read the SMART list or skip it.
+📋 Watch whether the reminder to put a number on a step helps. It replaced the SMART list (Luc, 2026-12-28).
 
 ## Paper cards and stamps
 

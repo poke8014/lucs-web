@@ -75,7 +75,7 @@ One step fills the page. Four modes, decided in `src/app/zazen/lib/flow.ts`:
 |---|---|---|
 | `why` | Why do you want this? | Why that matters: the answer is under six words. |
 | `target` | Where in 90 days? | None. The day is named under the question and can be changed in the full form. |
-| `habits` | One to three weekly steps, the SMART list, and times a week under each. Words that say how often set the number as they are typed (the lower end of a range), a tapped number wins, and Next lifts the words out | When and where: any step that doesn't say. |
+| `habits` | One to three weekly steps, each with When and I will, a reminder to put a number on it until it has one, and times a week. Words that say how often set the number as they are typed (the lower end of a range), a tapped number wins, and Next lifts the words out | When and where: any step that doesn't say. |
 | `identity` | What is different once it is done? | The feeling: none mentioned here or in the why. Who they have become: always. |
 | `premortem` | You didn't stick to the plan. What got in the way? | How to get back to it: whenever a reason is named. |
 | `stamps` | Which steps? | The celebration: always. |
