@@ -1,22 +1,26 @@
-// Questions for friends to ask each other while they plan together. Each comes up
-// once, on a screen of its own, after someone has answered for themselves. After
-// that it waits behind the "?" on the card. See plan/GroupQuestion.tsx.
+// Questions to answer out loud when friends plan together. Each comes up once, on
+// a screen of its own, after someone has answered for themselves. After that it
+// waits behind the "?" on the card. See plan/GroupQuestion.tsx.
+// Written as "I", so each person reads it as their own and shares their answer.
 
 import type { AskId } from './asks'
 import type { Goal, StepId } from './types'
 
+/** Stands above every question. Nobody shares until the whole table has written something. */
+export const GROUP_INVITE = 'Once everyone is done, share with the group'
+
 const QUESTIONS: Partial<Record<StepId | AskId, string>> = {
-  first_goal: 'What goal did each of you pick? Read them out loud.',
-  why: 'Who wants to share their why? Passing is fine.',
-  target: 'How could the rest of us tell, that day, that you did it?',
-  habits: 'Is it clear when each step happens, and what you will do?',
-  worst_day: 'Is it small enough for a truly bad day?',
-  premortem: 'What has helped each of you get back to something before?',
-  first: 'Could the first time be together? Find a day that works for everyone.',
-  card: 'Can you follow each other’s cards? Read the fronts out loud, then swap.',
-  milestones: 'Will the rest of us be able to tell when each milestone is reached?',
-  celebrate: 'What would all of us look forward to?',
-  stamp_card: 'When do we meet next, to stamp what we have reached? Pick a day.',
+  first_goal: 'What is my goal, and why now?',
+  why: 'Why does this matter to me? I can pass if I would rather keep it to myself.',
+  target: 'What will be true for me in 13 weeks, and how will my friends be able to tell?',
+  habits: 'What will I do each week, and when? Is that clear to everyone?',
+  worst_day: 'What does just showing up look like for me? Could I still do it on a truly bad day?',
+  premortem: 'What could get in my way, and what has helped me get back to something before?',
+  first: 'When is my first time? Would anyone like to do it with me?',
+  card: 'Does my card make sense to someone else? I read the front out loud, then swap with a friend.',
+  milestones: 'What are my milestones? Will my friends be able to tell when I reach each one?',
+  celebrate: 'How do I want to celebrate? Would everyone here look forward to it too?',
+  stamp_card: 'When can we all meet next, so I can get my first stamp?',
 }
 
 export interface GroupQuestion {
