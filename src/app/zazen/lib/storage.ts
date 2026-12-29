@@ -50,7 +50,8 @@ function normalizeHabit(h: Obj): Habit | null {
 
 function normalizeFirstTime(v: unknown): FirstTime | undefined {
   if (!isObj(v) || !isDateString(v.date)) return undefined
-  return { date: v.date, ...(isString(v.time) && /^\d{2}:\d{2}$/.test(v.time) ? { time: v.time } : {}) }
+  // Plans saved earlier may hold a time of day, which is no longer asked.
+  return { date: v.date }
 }
 
 /** What the walkthrough was before it ended on one card. */

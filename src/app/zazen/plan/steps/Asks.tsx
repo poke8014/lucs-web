@@ -280,7 +280,7 @@ export default function AskCard(props: AskProps) {
           <CardHead
             subject={goal.title}
             title="When is the first time?"
-            lede="Your 13 weeks start with it. An exact time makes it easier to keep."
+            lede="Your 13 weeks start with it."
           />
           <FirstTimeFields {...props} />
         </>

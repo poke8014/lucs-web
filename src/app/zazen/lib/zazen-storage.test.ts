@@ -225,8 +225,8 @@ describe('the first time', () => {
   it('survives a reload, and drops what it cannot read', () => {
     const load = (firstTime: unknown) =>
       parseStoredPlan(JSON.stringify({ ...planned(), goals: [{ ...planned().goals[0], firstTime }] }), fallback())!.goals[0].firstTime
-    expect(load({ date: '2027-01-04', time: '07:00' })).toEqual({ date: '2027-01-04', time: '07:00' })
-    expect(load({ date: '2027-01-04', time: 7 })).toEqual({ date: '2027-01-04' })
+    expect(load({ date: '2027-01-04', time: '07:00' })).toEqual({ date: '2027-01-04' })
+    expect(load({ date: '2027-01-04' })).toEqual({ date: '2027-01-04' })
     expect(load({ date: 'soon' })).toBeUndefined()
   })
 })
