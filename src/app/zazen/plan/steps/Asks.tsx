@@ -168,9 +168,9 @@ export default function AskCard(props: AskProps) {
           onChange={(text) => setTarget({ text })}
         >
           <div className="space-y-2 pt-2">
-            <p className="zz-label">Could a friend say yes or no to it that day?</p>
+            <p className="zz-label">Would a friend be able to tell if you got there?</p>
             <Choice
-              label="Could a friend say yes or no to it that day?"
+              label="Would a friend be able to tell if you got there?"
               options={[
                 { value: 'yes', label: 'Yes, easily' },
                 { value: 'no', label: 'Not really' },
