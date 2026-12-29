@@ -217,3 +217,25 @@ Luc's feedback after testing the start screen.
 | "What is zazen?" is offered only after a goal is set up. | Luc | **Changes** the links on the first two screens | built on the plan page |
 | No link from Zazen to the home page. Each project stands on its own. | Luc | New | built; now a rule in CONTEXT.md |
 | The slogan is "Consistent effort, lasting momentum." | Luc | **Extends** the sustainable system of small habits. It leaves out breaking down goals; Luc is fine with that, because the next screen explains the purpose | built |
+
+### Audit of the whole app
+
+Luc asked for an audit from the idea to the live page, and said it could go against the original. The reasons and the bugs found are in [audit-2026-12-28.md](audit-2026-12-28.md). The research behind it is in research/ (local only): one-session-plans.md, how-many-goals.md, screen-to-paper.md, question-flows.md, similar-tools.md and planning-together.md.
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| One index card is the whole result: what to do on the front, the why and the finish line on the back. Setting up a goal ends on it. | Claude | **Changes** the separate paper workflow of 2026-12-26 and the deck of cards of 2026-12-24 | idea: needs Luc's decision |
+| Thirteen boxes on the card, one per week. A dot in this week's box each time someone shows up. | Claude | **Changes** the ten stamps of 2026-12-24 and the dots by size above, by joining them | idea: needs Luc's decision |
+| Two marks instead of three sizes: open for showing up, filled for all of it. | Claude | **Changes** the dots by size above | idea |
+| Plan with friends in the same room now, with one page that gives a running order for the evening. Nothing is shared through the site. | Claude | **Same** as the original's community activity. **Changes** the phases above | idea: needs Luc's decision |
+| Goals don't have to be equal in effort. The group checks that each plan is specific, small enough, and will be seen by someone. | Claude | **Changes** "collectively decide their goals are equivalent in effort" | idea: needs Luc's decision |
+| Write one name on the card: the person who will see it and ask about it. | Claude | **Extends** sharing a milestone with the group | idea |
+| Before the evening ends, set one session to do together. Meet again at week 7, halfway through the card. | Claude | **Extends** planning in person together | idea |
+| Ask what just showing up looks like, in place of the worst-day version. | Claude | **Extends** "a posture for each habit" above | idea |
+| Finish by setting the first time. The first mark is for showing up, not for writing the cards. | Claude | **Changes** stamp 1 of 2026-12-24 | idea |
+| One goal until it is going, instead of funding three to five. | Claude | **Changes** prioritizing several goals | idea: needs Luc's decision |
+| When a goal is to stop something, ask what the person will do instead. | Claude | **Extends** entering goals | idea |
+| Ask people whether their target can be checked, instead of guessing from their words. | Claude | **Changes** the follow-up questions of 2026-12-26 | idea |
+| Say on the first screen what this is and what to have ready. The note on the name moves to the end. | Claude | **Changes** the quieter start above | idea |
+| Take a photo of the card. That is the backup. | Claude | **Changes** the backup file of 2026-12-23 | idea |
+| Try it with three to five friends around New Year's, with the site as it is and one card each, before building any of this. | Claude | **Extends** planning in person together, and the 12-week trial above | idea: needs Luc's decision |
