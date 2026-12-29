@@ -82,3 +82,22 @@ export function readFrequency(action: string): { perWeek: number; action: string
   if (EVERY_WEEK.test(action)) return { perWeek: 1, action: without(EVERY_WEEK) }
   return null
 }
+
+/** A time of day: "7am", "6:30", "7 o'clock", or "at 7" with nothing counted after it. */
+const CLOCK = /\b\d{1,2}(?::\d{2})?\s?(?:am|pm|a\.m\.|p\.m\.|o['’]clock)(?!\w)|\b\d{1,2}:\d{2}\b|\b(?:at|by|until) \d{1,2}(?=\s*(?:$|[,.;]))/gi
+const AMOUNT = new RegExp(
+  `\\d|\\b(?:${NUMBER_WORD}|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|forty-five|fifty|sixty|ninety|hundred|once|twice|half|dozen)\\b` +
+    `|\\ban? (?:hour|minute|mile|kilometer|page|chapter|paragraph|sentence|lap|lesson|dollar)\\b`,
+  'i',
+)
+
+/**
+ * Whether a weekly step says how much: "20 minutes", "one page", "an hour".
+ * A time of day or how often in the week doesn't count; neither is an amount.
+ */
+export function saysHowMuch(...answers: (string | undefined)[]): boolean {
+  return answers.some((text) => {
+    const withoutClock = (text ?? '').replace(CLOCK, ' ')
+    return AMOUNT.test(withoutClock.replace(TIMES_A_WEEK, ' '))
+  })
+}

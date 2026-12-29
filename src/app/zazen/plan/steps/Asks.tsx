@@ -2,14 +2,13 @@
 
 import { useId, type ReactNode } from 'react'
 import { weeklySteps, type AskId } from '../../lib/asks'
-import { readFrequency } from '../../lib/clarity'
+import { readFrequency, saysHowMuch } from '../../lib/clarity'
 import { formatLong } from '../../lib/dates'
 import { COMMON_RISKS } from '../../lib/card'
 import { EXAMPLES } from '../../lib/examples'
 import {
   activeHabits,
   DEFAULT_PER_WEEK,
-  defaultTargetDue,
   newHabit,
   newId,
   newTarget,
@@ -18,7 +17,7 @@ import {
 } from '../../lib/plan'
 import { TIPS } from '../../lib/tips'
 import type { Goal, Habit, Target } from '../../lib/types'
-import { CardHead, Choice, LineArea, LineField, LineText, NumberPad, type Examples, WhyTip } from '../../ui'
+import { CardHead, Choice, cx, LineArea, LineField, LineText, NumberPad, type Examples, WhyTip } from '../../ui'
 import type { GoalStepProps } from '../stepTypes'
 import { FirstTimeFields, WitnessLine } from './FirstTimeStep'
 import { CelebrationIdeas, StampSteps } from './PaperSteps'
@@ -322,29 +321,8 @@ export default function AskCard(props: AskProps) {
 
 const MAX_STEPS = 3
 
-/** What makes a step one you can follow, in the order the letters spell. */
-function SmartGuide({ due }: { due: string }) {
-  const parts = [
-    ['Specific', 'one clear action'],
-    ['Measurable', 'you can tell if you did it'],
-    ['Achievable', 'it fits the weeks you have now'],
-    ['Relevant', 'it leads to your 13-week target'],
-    ['Time-bound', `every week until ${due}`],
-  ]
-  return (
-    <dl className="zz-smart">
-      {parts.map(([name, meaning]) => (
-        <div key={name}>
-          <dt>{name}</dt>
-          <dd>{meaning}</dd>
-        </div>
-      ))}
-    </dl>
-  )
-}
-
 /** The steps, each with how often right under it, so the two can't disagree. */
-function WeeklySteps({ goal, today, update }: AskProps) {
+function WeeklySteps({ goal, update }: AskProps) {
   const id = useId()
   const steps = activeHabits(goal)
   // The first line is there before anything is written. It becomes a step with its first letter or tap.
@@ -369,9 +347,8 @@ function WeeklySteps({ goal, today, update }: AskProps) {
       <CardHead
         subject={goal.target?.text || goal.title}
         title="When and where, and what will you do?"
-        lede={many ? 'Steps you can repeat each week. Make each one SMART.' : 'One step you can repeat each week. Make it SMART.'}
+        lede={many ? 'Steps you can repeat each week.' : 'One step you can repeat each week.'}
       />
-      <SmartGuide due={formatLong(goal.target?.due ?? defaultTargetDue(goal, today))} />
       <ul className="mt-6 space-y-7">
         {rows.map((step, i) => (
           <li key={i} className="space-y-4">
@@ -399,6 +376,7 @@ function WeeklySteps({ goal, today, update }: AskProps) {
                   value={step?.action ?? ''}
                   placeholder={i === 0 ? EXAMPLES.doing : 'stretch for five minutes'}
                   maxLength={280}
+                  aria-describedby={`${id}-${i}-amount`}
                   onChange={(e) => writeWords(step, 'action', e.target.value)}
                 />
                 {step && many && (
@@ -414,6 +392,13 @@ function WeeklySteps({ goal, today, update }: AskProps) {
                   </button>
                 )}
               </div>
+              {/* Leaves once there is a number, and keeps its space so nothing below moves. */}
+              <p
+                id={`${id}-${i}-amount`}
+                className={cx('zz-hint', saysHowMuch(step?.action ?? '', step?.cue) && 'invisible')}
+              >
+                How much, or for how long? Put a number on it.
+              </p>
             </div>
             <div className="space-y-2">
               <p className="zz-label">How many times a week?</p>

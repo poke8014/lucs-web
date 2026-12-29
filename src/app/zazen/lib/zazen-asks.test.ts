@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { asksFor, currentAsk, lastAsk, neighborAsk } from './asks'
-import { isAboutStopping, mentionsWhenOrWhere, readFrequency } from './clarity'
+import { isAboutStopping, mentionsWhenOrWhere, readFrequency, saysHowMuch } from './clarity'
 import { newGoal, newHabit } from './plan'
 import type { Goal } from './types'
 
@@ -126,5 +126,21 @@ describe('moving between questions', () => {
     expect(currentAsk('why', 'nonsense', goal({}))).toBe('why')
     expect(currentAsk('why', 'cue', goal({}))).toBe('why')
     expect(currentAsk('worst_day', null, goal({}))).toBeNull()
+  })
+})
+
+describe('how much a step is', () => {
+  it('finds an amount in figures or words, in either answer', () => {
+    for (const t of ['run for 20 minutes', 'run 5k', 'move $125 to savings', 'write one page', 'read for an hour', 'walk once around the block', 'run 20 minutes at 7am']) {
+      expect(saysHowMuch(t), t).toBe(true)
+    }
+    expect(saysHowMuch('read', 'I have 10 minutes left at lunch')).toBe(true)
+  })
+
+  it('does not take a time of day or how often for an amount', () => {
+    for (const t of ['', 'run', 'go to the gym', 'run at 7', 'run at 6:30', 'run at 7 pm', 'run 3 times a week', 'call someone']) {
+      expect(saysHowMuch(t), t || '(empty)').toBe(false)
+    }
+    expect(saysHowMuch('run', 'I wake up at 7am')).toBe(false)
   })
 })
