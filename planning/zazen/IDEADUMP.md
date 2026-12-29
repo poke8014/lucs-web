@@ -313,6 +313,7 @@ Luc's answer to what the audit left open about dots and stamps. The stamps go ba
 | Try for ten milestones. Someone who gets stuck asks the group and agrees on a compromise, or goes down to five. | Luc | **Same** as ten stamps, and as adjusting steps with the group | built |
 | Questions for the group stay hidden until Next. Then one fades in and waits for a tap anywhere. | Luc | **Extends** planning in person together. **Changes** the "Together" line that sat under each question | built |
 | After that, the question is behind a "?" on the card, and Next goes straight on. | Luc | **Extends** the row above | built |
+| Write the questions for the group in the first person, and invite the reader to share once everyone is done. | Luc | **Extends** the questions for the group, and sharing with the group | built |
 
 ## 2026-12-29: look ahead, and one path for the bigger picture
 

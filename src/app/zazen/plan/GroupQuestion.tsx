@@ -2,18 +2,20 @@
 
 import { useEffect, useId, useRef, useState } from 'react'
 import ClickThrough, { prefersStill } from '../ClickThrough'
+import { GROUP_INVITE } from '../lib/group'
 import { cx } from '../ui'
 
 /**
- * A question for the friends at the table. It fades in over the card just
- * answered and waits for a click, however long they talk. A click while it is
- * still fading in shows it all first, so nobody skips what they haven't seen.
+ * A question to answer out loud for the friends at the table. It fades in over
+ * the card just answered and waits for a click, however long they talk. A click
+ * while it is still fading in shows it all first, so nobody skips what they
+ * haven't seen.
  */
 export function GroupScreen({ text, leaving, onDone }: { text: string; leaving: boolean; onDone: () => void }) {
   const [shown, setShown] = useState(prefersStill)
   return (
     <ClickThrough
-      dialog="A question for the group"
+      dialog="Share with the group"
       hint="continue"
       hintClass="zz-group-line"
       className={cx('zz-over zz-screen-only', shown && 'zz-group-shown', leaving && 'zz-fade-away')}
@@ -25,7 +27,7 @@ export function GroupScreen({ text, leaving, onDone }: { text: string; leaving: 
       }}
     >
       <div className="mx-auto w-full max-w-[38rem] space-y-3">
-        <p className="zz-group-line font-bold text-[var(--zz-muted)]">Ask the group</p>
+        <p className="zz-group-line font-bold text-[var(--zz-muted)]">{GROUP_INVITE}</p>
         <p className="zz-group-line text-[clamp(1.45rem,1.1rem+1.7vw,2.1rem)] leading-snug text-pretty">{text}</p>
       </div>
     </ClickThrough>
@@ -58,7 +60,7 @@ export function GroupTip({ text }: { text: string }) {
     <div ref={box} className="zz-group-tip zz-screen-only">
       <button
         type="button"
-        aria-label="Show the question for the group"
+        aria-label="Show what to share with the group"
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen(!open)}
@@ -68,7 +70,7 @@ export function GroupTip({ text }: { text: string }) {
       <div id={id} role="status">
         {open && (
           <div className="zz-group-bubble">
-            <p className="zz-hint font-bold">Ask the group</p>
+            <p className="zz-hint font-bold">{GROUP_INVITE}</p>
             <p>{text}</p>
           </div>
         )}

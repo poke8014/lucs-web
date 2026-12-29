@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { groupQuestionFor, markAsked, wasAsked } from './group'
-import { newGoal } from './plan'
+import { newGoal, STEP_IDS } from './plan'
 
 describe('questions for the group', () => {
   it('asks once for a whole step, whichever of its cards is showing', () => {
@@ -15,6 +15,20 @@ describe('questions for the group', () => {
     expect(groupQuestionFor('stamps', 'milestones')).toMatchObject({ id: 'milestones', own: true })
     expect(groupQuestionFor('first_time', 'witness')).toBeUndefined()
     expect(groupQuestionFor('stamps', 'first_milestone')).toBeUndefined()
+  })
+
+  it('is written as "I", for each person to answer out loud', () => {
+    const texts = [
+      ...STEP_IDS.map((step) => groupQuestionFor(step, null)),
+      groupQuestionFor('first_time', 'first'),
+      groupQuestionFor('stamps', 'milestones'),
+      groupQuestionFor('stamps', 'celebrate'),
+    ].flatMap((q) => (q ? [q.text] : []))
+    expect(texts).toHaveLength(11)
+    for (const text of texts) {
+      expect(text).toMatch(/\b(I|my|me)\b/)
+      expect(text).not.toMatch(/\b(you|your)\b/i)
+    }
   })
 
   it('remembers for each goal what has come up', () => {
