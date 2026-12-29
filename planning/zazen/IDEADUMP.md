@@ -216,4 +216,4 @@ Luc's feedback after testing the start screen.
 | The second sentence fades in 0.25 seconds later. | Luc | **Changes** the note above | built |
 | "What is zazen?" is offered only after a goal is set up. | Luc | **Changes** the links on the first two screens | built on the plan page |
 | No link from Zazen to the home page. Each project stands on its own. | Luc | New | built; now a rule in CONTEXT.md |
-| The slogan is "Consistent efforts, lasting momentum." | Luc | **Extends** the sustainable system of small habits. It leaves out breaking down goals, which the page description says instead | built |
+| The slogan is "Consistent effort, lasting momentum." | Luc | **Extends** the sustainable system of small habits. It leaves out breaking down goals; Luc is fine with that, because the next screen explains the purpose | built |

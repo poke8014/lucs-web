@@ -62,7 +62,7 @@ The dashboard, ticks and check-ins were removed on 2026-12-28 (see above). Scena
 
 ✅ Merged 2026-12-28 (PR #49). Luc's feedback after testing the start screen. Built: a slogan that covers more than one goal, no text under it, a click anywhere instead of buttons, a note on the name that waits for a click, 0.25 s more before its second sentence, "What is zazen?" offered only on the plan page, and no link to the lucttang.dev home page.
 
-🚧 Claude, 2026-12-28, branch `feat/zazen-slogan`. The slogan is now Luc's own: "Consistent efforts, lasting momentum."
+🚧 Claude, 2026-12-28, branch `feat/zazen-slogan`. The slogan is now Luc's own: "Consistent effort, lasting momentum."
 
 ## Paper cards and stamps
 
