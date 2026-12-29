@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useState } from 'react'
+import { goalIdeas, type GoalIdea } from '../../lib/ahead'
 import { EXAMPLES } from '../../lib/examples'
 import { DEFAULT_AREAS, newGoal, removeGoal, updateGoal } from '../../lib/plan'
 import { walkthroughGoal } from '../../lib/flow'
@@ -174,9 +175,11 @@ export function GoalsStep({ plan, update }: StepProps) {
   // The blank line at the end becomes a goal with its first letter, so leaving never loses one.
   const blank = adding || goals.length === 0
 
-  const add = (title: string) => {
+  const ideas = goalIdeas(plan)
+
+  const add = ({ title, area }: GoalIdea) => {
     setAdding(false)
-    update((p) => ({ ...p, goals: [...p.goals, newGoal(title, new Date().toISOString())] }))
+    update((p) => ({ ...p, goals: [...p.goals, newGoal(title, new Date().toISOString(), area)] }))
   }
 
   return (
@@ -191,6 +194,21 @@ export function GoalsStep({ plan, update }: StepProps) {
           end of the year? Not to a 10, just better.
         </p>
       )}
+      {ideas.length > 0 && (
+        <section aria-labelledby="ideas-h" className="mb-6 space-y-2">
+          <h2 id="ideas-h" className="zz-label">
+            From your look ahead
+          </h2>
+          <p className="zz-hint">Tap one to put it on your list. You can reword it there.</p>
+          <div className="flex flex-wrap gap-2">
+            {ideas.map((idea) => (
+              <button key={idea.title} type="button" className="zz-chip max-w-full" onClick={() => add(idea)}>
+                <span className="zz-hand text-lg leading-snug">{idea.title}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
       <ul className="space-y-4">
         {[...goals, ...(blank ? [null] : [])].map((g, i) => (
           <li key={i} className="space-y-1">
@@ -204,7 +222,7 @@ export function GoalsStep({ plan, update }: StepProps) {
                 onChange={(e) => {
                   const title = e.target.value
                   if (g) update((p) => updateGoal(p, g.id, { title }))
-                  else add(title)
+                  else add({ title })
                 }}
               />
               {g && (

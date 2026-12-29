@@ -64,8 +64,8 @@ How hard a goal is, and how sure someone is, isn't asked. The answers didn't hel
 | Look ahead | Worst day | For each step, the same step small enough for one bad day, decided now while rested. | Sandeep, Ira |
 | Look ahead | Once it is done | What is different, how it feels, and who the person has become by then, captured as "I'm someone who..." statements. Values, an optional mission line and proof (things you once doubted you could do, and did) are asked on the deck page, not here. | Lefie, Sandeep, Ira |
 | Look ahead | Pre-mortem | Imagine not sticking to the plan for weeks. What got in the way, and how will you get back to it? The full form takes several reasons, each with an if-then rule, and the biggest risk becomes this month's focus habit, practiced for 30 days. | Sandeep |
-| Whole plan | Life check (optional) | Rate each area of life 1 to 10, on gut feel. The lopsided shape shows where the year's energy might go. | Ira |
-| Whole plan | Goals | Write every goal down, no filtering yet. The lowest-rated areas are offered as prompts. | Ira, Sandeep |
+| Whole plan | Life check | Off the plan page since 2026-12-29, except for people who already have scores. Rate each area of life 1 to 10, on gut feel. The look ahead gets to the same point with a tap: which parts of life should get more energy? | Ira |
+| Whole plan | Goals | Write every goal down, no filtering yet. Answers from the look ahead are offered as ideas to tap. | Ira, Sandeep, Lisa |
 | Whole plan | Synergy | For each goal: which other goals would it make easier? Goals that feed each other show up as clusters, and two goals that are really one push can be merged. | Ira (life areas are connected) |
 | Whole plan | Prioritize | Fund 3 to 5 goals, the way a board funds only its top priorities. The rest are parked, not deleted, and can be swapped in any time. Shows how many life areas the funded set touches. | Sandeep, Ira |
 | Paper | Stamp card | Which one-off steps earn a stamp. Unnamed spots go to weeks the habits were kept. How to celebrate ten stamps. | Luc; [group-rewards.md](group-rewards.md) |
@@ -73,6 +73,21 @@ How hard a goal is, and how sure someone is, isn't asked. The answers didn't hel
 | | Summary | The whole plan, the parked shelf, and a backup export. | |
 
 The look back at `/zazen/look-back` is optional and also waits until the first goal is set up. It suggests going through the calendar and camera roll, then asks what the person is proudest of and who helped, what was hardest and what got them through, what they learned about themselves, what they are leaving behind, and what the year would be called as a movie. Adapted from a year-planning post by Lisa (li.gorbunova on Instagram).
+
+## The look ahead
+
+`/zazen/look-ahead` is the other half of the look back (Luc, 2026-12-29), and just as optional. On the plan page the two lead into the list of other goals, as one path. Where the look back has an answer that fits, the look ahead quotes it above the question.
+
+| It asks | Quotes from the look back | Where the answer goes | Borrowed from |
+|---|---|---|---|
+| At the end of the year, what one thing are you proudest of? | Proudest of last year | An idea for a goal | Lisa |
+| Which parts of life should get more of your energy (up to three), and what would make each a little better? | | Ideas for goals, tagged with the area; shown again while choosing | Ira's wheel, without the scores; Lisa |
+| What have you been putting off? | | An idea for a goal | Lisa |
+| What will you say no to, to make room? | What they are leaving behind | Shown while choosing goals | Lisa; Sandeep on what not to fund |
+| What could knock the year off course, and what will you do then? | The hardest part, and what they learned | Shown when a goal asks what will get in the way | Lisa, Sandeep |
+| If the year were a movie, what would you want it to be called? | Last year's title | Above the plan | Lisa |
+
+Why it is short, and why it asks about obstacles: Lisa's own warning is that a year plan can be a way to put things off, and picturing a good future without what stands in the way seems to lower the energy to act (Kappes and Oettingen 2011, read in summary only). Putting the obstacle and an if-then answer next to the wish had a small to medium effect across 21 studies, 0.34 on average ([Wang 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8149892)). Nobody has tested these six questions.
 
 ## After planning
 

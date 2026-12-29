@@ -214,6 +214,22 @@ export interface LookBack {
   movie?: string
 }
 
+/** A part of life that should get more energy, and what would make it a little better. */
+export interface AreaWish {
+  area: string
+  wish: string
+}
+
+/** Optional answers about the year being planned. Each one is used somewhere: see lib/ahead.ts. */
+export interface LookAhead {
+  proud?: string
+  areas?: AreaWish[]
+  putOff?: string
+  sayNo?: string
+  obstacle?: string
+  movie?: string
+}
+
 export interface ZazenPlan {
   version: 1
   createdAt: Timestamp
@@ -230,6 +246,8 @@ export interface ZazenPlan {
   deck: Deck
   /** Absent until something is written on the look back page. */
   lookBack?: LookBack
+  /** Absent until something is written on the look ahead page. */
+  lookAhead?: LookAhead
   goals: Goal[]
   // The site plans, it does not track. These three are no longer written or shown,
   // only kept so an older plan or backup loses nothing.

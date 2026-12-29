@@ -88,7 +88,7 @@ function PassHint() {
 
 /** One question at a time, for the steps that have follow-ups. See lib/asks.ts. */
 export default function AskCard(props: AskProps) {
-  const { ask, goal, today, update } = props
+  const { ask, goal, plan, today, update } = props
   const set = (patch: Partial<Goal>) => update((p) => updateGoal(p, goal.id, patch))
 
   switch (ask) {
@@ -249,6 +249,12 @@ export default function AskCard(props: AskProps) {
               set({ premortem: failure.trim() || entry.ifThen ? [entry, ...others] : others })
             }}
           >
+            {plan.lookAhead?.obstacle?.trim() && (
+              <p className="zz-note">
+                What you saw coming for {plan.year}:{' '}
+                <span className="zz-hand text-lg">{plan.lookAhead.obstacle}</span>
+              </p>
+            )}
             <Choice
               label="Common reasons"
               options={COMMON_RISKS.map((risk) => ({ value: risk, label: risk }))}

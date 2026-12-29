@@ -2,6 +2,12 @@
 
 Build spec for the first usable release: the onboarding planner (M1) and living with the plan (M2).
 
+> **2026-12-29: the bigger picture is one path.** The summary has one section with three stops: the look back, the look ahead (`/zazen/look-ahead`, new) and other goals (the More run).
+> - New optional field `lookAhead` on the plan: `proud`, `areas` (up to three, each with a `wish`), `putOff`, `sayNo`, `obstacle`, `movie`. The stored version stays 1.
+> - `goalIdeas` in `lib/ahead.ts` turns `proud`, the wishes and `putOff` into ideas on the `goals` step, minus goals already listed.
+> - `prioritize` shows the areas and `sayNo`, the `risk` question shows `obstacle`, and the summary shows `movie` above its title.
+> - `wheel` is linked only in plans that already have scores.
+>
 > **2026-12-28: ends on one card.** This replaces what the text below says about the walkthrough, the `identity` step and the paper run.
 > - Walkthrough: `company`, `first_goal`, `why`, `target`, `habits`, `worst_day`, `premortem`, `first_time`, then `card`. `identity` opens from the summary only.
 > - Follow-ups: `instead` (the goal is to stop something), `deeper` (a brief why), `proof` (the person says a friend couldn't check the target), `cue` (the step has no when), `response` (always), `witness`, `steps` and `celebrate` (planning with friends, all in `first_time`).
@@ -43,6 +49,7 @@ Build spec for the first usable release: the onboarding planner (M1) and living 
 | `/zazen/plan` | The planner, one step per page. `?step=<id>` opens a step (during the walkthrough, only one already reached); `&goal=<id>` picks the goal; `&setup=1` runs the per-goal steps in a row; `&paper=1` runs the paper steps |
 | `/zazen/deck` | The card deck: flip through, or print as 3x5 index cards |
 | `/zazen/look-back` | Five optional questions about the year before the plan's. Linked from the summary; until the walkthrough is done it only points back to the planner |
+| `/zazen/look-ahead` | Six optional questions about the plan's year, quoting the look back. Leads on to the `goals` step. Closed until the walkthrough is done, like the look back |
 | `/zazen/change` | "Redesign my plan" (it said "Change" until 2026-12-29). Pick a habit, say what gets in the way (or that it is too easy), then shrink, grow, edit or swap it. Asks about now and logs no history of how things went, only the change itself |
 | `/zazen/notebook` | How to set up a notebook page and draw a dot for each session. Information only |
 | `/zazen/check-in` | Redirects to `/zazen/change`, for links in old calendar files |
@@ -51,7 +58,7 @@ Build spec for the first usable release: the onboarding planner (M1) and living 
 
 The source of truth is `src/app/zazen/lib/types.ts`. Shape in brief:
 
-- `ZazenPlan`: `version: 1`, `createdAt`, `updatedAt`, `year`, `startDate`, `steps` (status per wizard step), `wheel` (snapshots; `[0]` is the baseline), `deck` (values, mission, proof), `lookBack` (optional answers about the previous year), `goals`, and `ticks`, `checkIns` and `settings`, which are no longer written but are kept so older plans lose nothing.
+- `ZazenPlan`: `version: 1`, `createdAt`, `updatedAt`, `year`, `startDate`, `steps` (status per wizard step), `wheel` (snapshots; `[0]` is the baseline), `deck` (values, mission, proof), `lookBack` (optional answers about the previous year), `lookAhead` (the same for the plan's year), `goals`, and `ticks`, `checkIns` and `settings`, which are no longer written but are kept so older plans lose nothing.
 - `Goal`: title, area, status (`candidate`, `funded`, `parked`, `merged`, `done`, `dropped`), rank, `helps` (synergy edges), `mergedInto`, the why chain, feeling, end result, identity statements, the current 90-day target and past targets, milestones, habits, pre-mortem entries. `difficulty` and `moonshot` are only in plans from before 2026-12-28.
 - `Habit`: action, optional amount and unit (per session), times per week, minimum version, cue, enjoyment pairing, reward, confidence (only in plans from before 2026-12-28), focus month, retired date, and a history of shrink, grow, replace and keep decisions.
 - Storage key `zazen.plan.v1`. Load falls back to an empty plan on missing, malformed or unknown-version data. Writes are debounced. The export file wraps the plan in `{ app: "zazen", exportVersion: 1, exportedAt, plan }`.
@@ -89,7 +96,7 @@ The walkthrough counts as done when each of its steps is settled, or when the pl
 |---|---|
 | `first_goal` | One line, one goal; Enter moves on. Walkthrough only: afterwards `goals` covers it. |
 | `wheel` | Eight default areas (Health, Work, Money, Family and friends, Love, Growth, Fun, Home), each renamable and removable, more can be added (3 to 10). Rate 1 to 10. A radar chart draws the shape. |
-| `goals` | Add, edit, remove; optional area tag from the wheel. The two lowest-rated areas show as prompts. |
+| `goals` | Add, edit, remove; optional area tag from the wheel. Ideas from the look ahead can be tapped onto the list. The two lowest-rated areas show as prompts in plans that have scores. |
 | `synergy` | For each goal, toggle which others it makes easier. Clusters (connected components) are listed. "Part of..." merges a goal into another (status `merged`, undoable). |
 | `prioritize` | Tap to fund; at most 5. Funded goals can be reordered. Each goal shows how many others it connects to. Warns when the funded set touches more than 3 areas. Unfunded goals become `parked` when the step is completed. |
 | `why` | Why, then two optional deeper whys. |
@@ -100,7 +107,7 @@ The walkthrough counts as done when each of its steps is settled, or when the pl
 | `identity` | What is different once the goal is done, the feeling, and up to three "I'm someone who..." statements. Deck-wide values, mission and proof are asked on `/zazen/deck`, open until something is answered. |
 | `stamps` | Ten spots. The first is for writing the cards, up to nine are named steps (`stampSteps`), the rest are kept weeks. Warns when the kept weeks don't fit before the target date. A celebration line (`celebration`) with ideas to tap. |
 | `cards` | The goal's cards from `buildDeck`, laid out to copy by hand, and how to use them, alone or with friends. |
-| `summary` | The hub after the walkthrough. Funded goals with targets, habits and links to each step, a Set it up button on goals that lack a target or habit, the way into the paper run, a link to the look back, an invitation to the life check until it has been taken, links to the plan-wide steps, the parked shelf with a link to funding, JSON export, links to the deck, `/zazen/notebook` and `/zazen/change`. |
+| `summary` | The hub after the walkthrough. Funded goals with targets, habits and links to each step, a Set it up button on goals that lack a target or habit, the parked shelf with a link to funding, the bigger picture (look back, look ahead, other goals, links to the plan-wide steps), JSON export, links to the deck, `/zazen/notebook` and `/zazen/change`. |
 
 ## Rules and thresholds (`lib/rules.ts`)
 

@@ -4,7 +4,7 @@
 
 import { emptyPlan, STEP_IDS } from './plan'
 import { isDateString } from './dates'
-import type { FirstTime, Goal, Habit, LookBack, StepId, ZazenPlan } from './types'
+import type { FirstTime, Goal, Habit, LookAhead, LookBack, StepId, ZazenPlan } from './types'
 
 export const STORAGE_KEY = 'zazen.plan.v1'
 export const EXPORT_APP = 'zazen'
@@ -92,6 +92,23 @@ function normalizeLookBack(v: unknown): LookBack | undefined {
   return out
 }
 
+const LOOK_AHEAD_KEYS: Exclude<keyof LookAhead, 'areas'>[] = ['proud', 'putOff', 'sayNo', 'obstacle', 'movie']
+
+function normalizeLookAhead(v: unknown): LookAhead | undefined {
+  if (!isObj(v)) return undefined
+  const out: LookAhead = {}
+  for (const key of LOOK_AHEAD_KEYS) {
+    const answer = v[key]
+    if (isString(answer)) out[key] = answer
+  }
+  if (Array.isArray(v.areas)) {
+    out.areas = arr(v.areas, isObj)
+      .filter((a) => isString(a.area))
+      .map((a) => ({ area: a.area as string, wish: isString(a.wish) ? a.wish : '' }))
+  }
+  return out
+}
+
 /**
  * Fill in anything missing so the UI can trust every field. Unknown extra
  * fields are kept as-is (a newer build may have written them).
@@ -128,6 +145,7 @@ export function normalizePlan(raw: ZazenPlan, fallback: ZazenPlan): ZazenPlan {
       mission: isString(deck.mission) ? deck.mission : undefined,
     },
     lookBack: normalizeLookBack(r.lookBack),
+    lookAhead: normalizeLookAhead(r.lookAhead),
     goals: arr(r.goals, isObj)
       .map(normalizeGoal)
       .filter((g): g is Goal => g !== null),
