@@ -66,6 +66,17 @@ describe('stored plan', () => {
   })
 })
 
+describe('the stamp card and the group questions', () => {
+  it('survive a reload, with blank spots in place and nonsense dropped', () => {
+    const p = withGoals('Run')
+    const saved = { ...p, goals: [{ ...p.goals[0], stampSteps: ['a', '', 'b'], stampCount: 5, groupAsked: ['why', 3] }] }
+    const goal = parseStoredPlan(JSON.stringify(saved), fallback())!.goals[0]
+    expect(goal).toMatchObject({ stampSteps: ['a', '', 'b'], stampCount: 5, groupAsked: ['why'] })
+    const odd = { ...p, goals: [{ ...p.goals[0], stampCount: 7 }] }
+    expect(parseStoredPlan(JSON.stringify(odd), fallback())!.goals[0].stampCount).toBeUndefined()
+  })
+})
+
 describe('look back answers', () => {
   it('survive a reload and a backup', () => {
     const p: ZazenPlan = { ...withGoals('Run'), lookBack: { proud: 'Moved cities', movie: 'Boxes' } }

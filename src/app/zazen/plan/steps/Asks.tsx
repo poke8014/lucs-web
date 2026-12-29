@@ -15,12 +15,13 @@ import {
   updateGoal,
   updateHabit,
 } from '../../lib/plan'
+import { halfwaySpot, MILESTONE_LENGTH, milestoneSpots, STAMP_COUNT, stampCount, writeMilestone } from '../../lib/stamps'
 import { TIPS } from '../../lib/tips'
 import type { Goal, Habit, Target } from '../../lib/types'
 import { CardHead, Choice, cx, LineArea, LineField, LineText, NumberPad, type Examples, WhyTip } from '../../ui'
 import type { GoalStepProps } from '../stepTypes'
 import { FirstTimeFields, WitnessLine } from './FirstTimeStep'
-import { CelebrationIdeas, StampSteps } from './PaperSteps'
+import { CelebrationIdeas, Milestones } from './StampSteps'
 import { IdentityLines } from './WhySteps'
 
 export interface AskProps extends GoalStepProps {
@@ -301,14 +302,35 @@ export default function AskCard(props: AskProps) {
       )
 
     // ---------- stamp card ----------
-    case 'steps':
-      return <StampSteps {...props} />
+    case 'first_milestone':
+    case 'halfway': {
+      const first = ask === 'first_milestone'
+      const spot = first ? 0 : halfwaySpot(stampCount(goal))
+      return (
+        <Question
+          subject={goal.title}
+          title={first ? 'What is the first milestone?' : 'How will you know you are halfway?'}
+          lede={
+            first
+              ? 'Something you could reach in the next week or two, and show someone when you do.'
+              : 'Another milestone, further along. Something you could show someone.'
+          }
+          optional
+          value={milestoneSpots(goal)[spot]}
+          placeholder={first ? EXAMPLES.firstMilestone : EXAMPLES.halfway}
+          maxLength={MILESTONE_LENGTH}
+          onChange={(text) => set(writeMilestone(goal, spot, text))}
+        />
+      )
+    }
+    case 'milestones':
+      return <Milestones {...props} />
     case 'celebrate':
       return (
         <Question
           subject={goal.title}
           title="How would you like to celebrate a full card?"
-          lede="Ten stamps, and you all celebrate. A first idea is enough."
+          lede={`${stampCount(goal) === STAMP_COUNT ? 'Ten' : 'Five'} stamps, and it is time to celebrate. A first idea is enough.`}
           value={goal.celebration}
           placeholder={EXAMPLES.celebration}
           onChange={(celebration) => set({ celebration })}

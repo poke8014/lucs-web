@@ -14,7 +14,7 @@ export type AskId =
   | 'picture' | 'feeling' | 'who'
   | 'risk' | 'response'
   | 'first' | 'witness'
-  | 'steps' | 'celebrate'
+  | 'first_milestone' | 'halfway' | 'milestones' | 'celebrate'
 
 /** Every question a step might ask, in order. Steps not listed are one question already. */
 const ASKS: Partial<Record<StepId, AskId[]>> = {
@@ -23,8 +23,10 @@ const ASKS: Partial<Record<StepId, AskId[]>> = {
   habits: ['action', 'cue'],
   identity: ['picture', 'feeling', 'who'],
   premortem: ['risk', 'response'],
-  // The group part: only asked when planning with friends.
-  first_time: ['first', 'witness', 'steps', 'celebrate'],
+  // The second one is only asked when planning with friends.
+  first_time: ['first', 'witness'],
+  // The first and the halfway point are easier to name than a list of ten.
+  stamps: ['first_milestone', 'halfway', 'milestones', 'celebrate'],
 }
 
 /** The weekly steps with something written in them. */
@@ -64,7 +66,7 @@ export function asksFor(step: StepId, goal: Goal, withFriends = false): AskId[] 
       return risk?.failure.trim() || risk?.ifThen?.trim() ? ['risk', 'response'] : ['risk']
     }
     case 'first_time':
-      return withFriends ? ['first', 'witness', 'steps', 'celebrate'] : ['first']
+      return withFriends ? ['first', 'witness'] : ['first']
     default:
       return ASKS[step] ?? []
   }

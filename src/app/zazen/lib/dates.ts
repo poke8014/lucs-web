@@ -37,11 +37,6 @@ export function addDays(date: DateString, days: number): DateString {
   return fromUtc(toUtc(date) + days * DAY_MS)
 }
 
-/** b - a, in whole days. */
-export function daysBetween(a: DateString, b: DateString): number {
-  return Math.round((toUtc(b) - toUtc(a)) / DAY_MS)
-}
-
 export function monthKey(date: DateString): string {
   return date.slice(0, 7)
 }

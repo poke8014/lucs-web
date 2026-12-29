@@ -136,12 +136,27 @@ export const EXAMPLES = {
     'Text a friend the day I feel better, and go for a walk together',
     'Take a week off, then come back for one easy day a week',
   ],
-  step: [
-    'Open a savings account',
-    'Pick three trails less than an hour from home',
-    'Get fitted for running shoes and go for one slow test run',
-    'Show a friend my first page',
-    'Book a trial lesson',
+  // Milestones go on the stamp card, so they fit in 60 characters. The last list sits
+  // among ten lines: keep those to one line on a phone, or the row jumps.
+  firstMilestone: [
+    'My first $100 saved',
+    'One hike, on a trail close to home',
+    'Run for 10 minutes without stopping',
+    'The first page, read out loud to a friend',
+    'My first 10 dots',
+  ],
+  halfway: [
+    '$2,500 saved',
+    'A hike twice as long as my first one',
+    'Run 5 km, slowly',
+    'Half a draft, printed',
+    'Order a whole meal in Spanish',
+  ],
+  milestone: [
+    'A month with no dipping in',
+    'A hike with someone new',
+    'My first run in the rain',
+    '20 dots on my card',
   ],
   celebration: [
     'Dinner at the noodle place',

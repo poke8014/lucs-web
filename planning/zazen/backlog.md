@@ -8,7 +8,17 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 
 ✅ Claude, 2026-12-28. All eleven bugs are fixed (PR #52 and PR #53). Trimmed on 2026-12-29 to what is still open: [audit-2026-12-28.md](audit-2026-12-28.md).
 
-❓ Ten open questions for Luc, near the end of it.
+❓ Nine open questions for Luc, near the end of it.
+
+## Daily card and stamp card
+
+🚧 Claude, 2026-12-29, PR #62. Luc's direction. Built:
+- The daily card has room for dots in place of the ten stamp spots, so it can be the tracker for people without a notebook.
+- The stamp card is a second card: ten milestones, or five, each stamped by a friend once it is reached. It asks for the first milestone, the halfway one, then the rest, and how to celebrate.
+- Planning with friends goes straight on to it after the daily card. Alone, it is a button on the plan page.
+- Questions for the group are hidden until Next, fade in on their own screen, wait for a tap, and are behind a "?" afterwards.
+
+📋 At the trial with friends, watch whether ten milestones is too many to name in one sitting, and whether a question after nearly every card slows the evening down.
 
 ## One card
 
