@@ -278,6 +278,94 @@
     opacity: 0.75;
   }
 
+  /* ---------- the plan page: the cards, and little else. See plan/PlanPage.tsx ---------- */
+
+  /* Front and back share one cell, so the longer side sets the size. */
+  .zz-sides {
+    display: grid;
+    min-height: 16rem;
+  }
+
+  .zz-sides > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .zz-goal-row,
+  .zz-goal-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .zz-goal-title {
+    min-height: 2.75rem;
+    border: 0;
+    background: transparent;
+    color: var(--zz-muted);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .zz-goal-title[aria-expanded='true'] {
+    margin-bottom: 0.5rem;
+  }
+
+  .zz-goal-row.zz-card,
+  .zz-goal-title.zz-card {
+    padding: 0.75rem 1.25rem;
+    background: var(--zz-card);
+  }
+
+  /* The next blank card. */
+  .zz-next-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 3.5rem;
+    border: 1.5px dashed var(--zz-muted);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--zz-graphite);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* One answer: its name, what was written, and the way in to change it. */
+  .zz-answer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 1rem;
+    align-items: baseline;
+    padding: 0.6rem 0;
+  }
+
+  .zz-answer + .zz-answer {
+    border-top: 1.5px solid var(--zz-rule);
+  }
+
+  .zz-answer-lines {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  @media (min-width: 640px) {
+    .zz-answer {
+      grid-template-columns: 11rem minmax(0, 1fr) auto;
+    }
+
+    .zz-answer-lines {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+
   /* ---------- walkthrough progress: how far, never what is ahead ---------- */
 
   .zz-progress {
@@ -508,6 +596,26 @@
     padding-inline: 0.5rem;
   }
 
+  /* A link in running text, or a button that reads like one. Tall enough to tap. */
+  .zz-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--zz-muted);
+    font: inherit;
+    font-size: 0.95rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .zz-link:hover {
+    color: var(--zz-graphite);
+  }
+
   .zz-btn:disabled {
     opacity: 0.4;
     cursor: not-allowed;
@@ -671,6 +779,10 @@
     animation: zz-fade-in 450ms ease-out 600ms backwards;
   }
 
+  .zz-plan {
+    animation: zz-fade-in 450ms ease-out 200ms backwards;
+  }
+
   /* The copy of the card being left, pinned to the screen. */
   .zz-leave {
     position: fixed;
@@ -813,7 +925,7 @@
     animation: zz-arrive 600ms ease-out;
   }
 
-  /* On the deck page: one move, the card coming off the deck. */
+  /* On the plan page: one move, the card turning up its other side. */
 
   @keyframes zz-deal {
     from {
@@ -840,6 +952,7 @@
     .zz-group-line,
     .zz-group-bubble,
     .zz-arrive,
+    .zz-plan,
     .zz-swap .zz-card-head,
     .zz-swap .zz-card-head ~ *,
     .zz-example-in,

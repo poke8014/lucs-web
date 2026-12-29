@@ -113,10 +113,6 @@ export function openGoals(plan: ZazenPlan): Goal[] {
   )
 }
 
-export function parkedGoals(plan: ZazenPlan): Goal[] {
-  return plan.goals.filter((g) => g.status === 'parked' || g.status === 'candidate')
-}
-
 export function activeHabits(goal: Goal): Habit[] {
   return goal.habits.filter((h) => !h.retiredAt)
 }

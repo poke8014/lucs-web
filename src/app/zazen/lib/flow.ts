@@ -4,7 +4,7 @@
 // page: list them, see how they connect, choose what to fund.
 
 import { readFrequency } from './clarity'
-import { activeHabits, fundedGoals, openGoals, parkUnfunded, setFunded, STEP_IDS, updateGoal } from './plan'
+import { activeHabits, fundedGoals, openGoals, parkUnfunded, setFunded, updateGoal } from './plan'
 import type { Goal, StepId, StepStatus, ZazenPlan } from './types'
 
 export interface Part {
@@ -38,11 +38,6 @@ export const EXTRA_GOAL_STEPS: StepId[] = ['identity', ...STAMP_STEPS]
 /** The run for everything after the first goal: list the others, see what they do for each other, choose. */
 export const MORE_STEPS: StepId[] = ['goals', 'synergy', 'prioritize']
 
-/** Steps that look at the whole plan, in order. The opening questions are only for the walkthrough: `goals` covers them after. */
-export const PLAN_STEPS: StepId[] = STEP_IDS.filter(
-  (id) => id !== 'company' && id !== 'first_goal' && id !== 'wheel' && id !== 'cards' && !isGoalStep(id),
-)
-
 export function isGoalStep(id: StepId): boolean {
   return [...GOAL_STEPS, ...EXTRA_GOAL_STEPS].includes(id)
 }
@@ -59,7 +54,7 @@ export function walkthroughGoal(plan: ZazenPlan): Goal | undefined {
 export function stepBlocker(plan: ZazenPlan, id: StepId, goal?: Goal): string | null {
   switch (id) {
     case 'first_goal':
-      return walkthroughGoal(plan)?.title.trim() ? null : 'Write one goal to keep going.'
+      return (goal ?? walkthroughGoal(plan))?.title.trim() ? null : 'Write one goal to keep going.'
     case 'goals':
       return openGoals(plan).some((g) => g.title.trim()) ? null : 'Write one goal to keep going.'
     case 'prioritize':

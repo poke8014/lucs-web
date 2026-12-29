@@ -1,12 +1,14 @@
 'use client'
 
+import Link from 'next/link'
 import { useId, useState } from 'react'
-import { goalIdeas, type GoalIdea } from '../../lib/ahead'
+import { goalIdeas, hasLookedAhead, lookAheadStart, type GoalIdea } from '../../lib/ahead'
 import { EXAMPLES } from '../../lib/examples'
 import { newGoal, removeGoal, updateGoal } from '../../lib/plan'
 import { walkthroughGoal } from '../../lib/flow'
 import { areaNames } from '../../lib/pillars'
 import { lowestAreas } from '../../lib/rules'
+import type { Goal } from '../../lib/types'
 import { CardHead, Choice, joinNames, LineText } from '../../ui'
 import type { StepProps } from '../stepTypes'
 
@@ -43,12 +45,12 @@ export function CompanyStep({ plan, update }: StepProps) {
   )
 }
 
-/** The opening question: what brought them here, before anything else is asked. */
-export function FirstGoalStep({ plan, update }: StepProps) {
+/** The opening question: what brought them here, before anything else is asked. Later, with a goal, it changes that one's title. */
+export function FirstGoalStep({ plan, update, goal }: StepProps & { goal?: Goal }) {
   const id = useId()
   const write = (title: string) =>
     update((p) => {
-      const first = walkthroughGoal(p)
+      const first = goal ?? walkthroughGoal(p)
       if (first) return updateGoal(p, first.id, { title })
       return { ...p, goals: [...p.goals, newGoal(title, new Date().toISOString())] }
     })
@@ -56,11 +58,15 @@ export function FirstGoalStep({ plan, update }: StepProps) {
     <>
       <CardHead
         title={<label htmlFor={id}>What is one thing you want to make happen?</label>}
-        lede="Whatever brought you here. Rough words are fine. Start with just one; you can add others once it has a plan."
+        lede={
+          goal
+            ? undefined
+            : 'Whatever brought you here. Rough words are fine. Start with just one; you can add others once it has a plan.'
+        }
       />
       <LineText
         id={id}
-        value={walkthroughGoal(plan)?.title ?? ''}
+        value={(goal ?? walkthroughGoal(plan))?.title ?? ''}
         maxLength={140}
         placeholder={EXAMPLES.goal}
         autoFocus
@@ -175,6 +181,14 @@ export function GoalsStep({ plan, update }: StepProps) {
       >
         Add another goal
       </button>
+      {!hasLookedAhead(plan.lookAhead) && (
+        <p className="mt-8 text-[var(--zz-muted)]">
+          Not sure what to add?{' '}
+          <Link href={lookAheadStart(plan)} className="zz-link">
+            Look ahead to {plan.year}
+          </Link>
+        </p>
+      )}
     </>
   )
 }
