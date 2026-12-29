@@ -28,7 +28,7 @@ Every place this project lives. Keep this table current: it is the checklist for
 
 | What | Where |
 |---|---|
-| Pages | `src/app/zazen/` (`/zazen` start screen, then on to the finished plan, `/zazen/about` on zazen and the name, `/zazen/plan` one-step-per-page planner, `/zazen/deck`, `/zazen/change` for a plan that stopped fitting, `/zazen/notebook` on dots by hand, `/zazen/look-back`; `/zazen/check-in` only redirects) |
+| Pages | `src/app/zazen/` (`/zazen` start screen, then on to the finished plan, `/zazen/about` on zazen and the name, `/zazen/plan` one-step-per-page planner, `/zazen/deck`, `/zazen/change` for a plan that stopped fitting, `/zazen/notebook` on dots by hand, `/zazen/look-back`, and `/zazen/look-ahead` with the read before it at `/pillars` and the life check at `/life-check`; `/zazen/check-in` only redirects) |
 | Fonts, metadata and theme for this section | `src/app/zazen/layout.tsx`, `src/app/zazen/zazen.css` |
 | Plan data contract, storage, rules, deck | `src/app/zazen/lib/` (pure logic, unit-tested in `zazen-*.test.ts`) |
 | The daily card: its words, its look, its screen | `src/app/zazen/lib/card.ts`, `OneCard.tsx`, `plan/steps/CardStep.tsx` |
@@ -36,6 +36,8 @@ Every place this project lives. Keep this table current: it is the checklist for
 | Questions for the group, their screen and the "?" | `src/app/zazen/lib/group.ts`, `plan/GroupQuestion.tsx` |
 | A screen that waits for a click anywhere | `src/app/zazen/ClickThrough.tsx` (start screen and group questions) |
 | The psychology shown with follow-ups | `src/app/zazen/lib/tips.ts`; sources in [method.md](method.md) |
+| The year behind and the year ahead | `src/app/zazen/look-back/`, `src/app/zazen/look-ahead/`, their shared shell `LookPage.tsx`, and `src/app/zazen/lib/ahead.ts`, which says where each answer goes |
+| The parts of a life: the words of the read, and the pillars someone chose | `src/app/zazen/lib/pillars.ts`; sources in [method.md](method.md) |
 | Preview picture for shared links | `src/app/zazen/opengraph-image.tsx` |
 | The deck: a daily card per goal, and its stamp card | `src/app/zazen/lib/deck.ts`, `deck/DeckView.tsx` |
 | Step order and its three parts, what is open when, required answers | `src/app/zazen/lib/flow.ts` |
@@ -76,6 +78,8 @@ Every place this project lives. Keep this table current: it is the checklist for
 - **Questions for the group are written as "I".** Each person reads the question as their own and answers it out loud. The line above it asks them to share once everyone is done (Luc, 2026-12-29).
 - **The deck is one daily card per goal, and its stamp card once milestones are named.** It stays a single card until then or until another goal has a plan (Luc, 2026-12-28 and 2026-12-29).
 - **The first goal matters most, the others are their own run.** After its card, people can list other goals, see how they help each other, and rank them against the first (Luc, 2026-12-28).
+- **The bigger picture is one path.** Look back, look ahead, then other goals. Each stop quotes or uses what the one before said, and all of it stays optional. Don't add a question to the look ahead unless its answer is used somewhere (2026-12-29).
+- **Pillars are theirs to choose.** The read makes people aware of the different parts of life. Then they pick the ones that fit, or name their own. Nothing is chosen for them, and a pillar never has to become a goal. The life check scores only those pillars, and its scores have to help with a later question (Luc, 2026-12-29).
 - **The page guides, the paper keeps.** The app asks questions and holds a draft. The real card is handwritten, and stamps go on it. Dots go on the daily card, or in a notebook for people who keep one. Meeting friends over the cards is optional and in person. On-screen cards are a copy. Never count stamps in the app (Luc, 2026-12-24).
 - **New ideas go through the idea dump.** Check any new idea, from anyone, against [IDEADUMP.md](IDEADUMP.md) and add it there with a date, who it came from and how it relates. Leave the original text as written (Luc, 2026-12-24).
 - **Guided rules, no LLM.** Suggestions come from the deterministic rules in `src/app/zazen/lib/rules.ts`. Why: [ops/HANDOFF.md](../../ops/HANDOFF.md), decisions table.
@@ -84,4 +88,4 @@ Every place this project lives. Keep this table current: it is the checklist for
 
 ## Check
 
-After any change: the checks in the [ship](../../.claude/skills/ship/SKILL.md) skill, then, on a production build (`npm run build && npx next start`; step links have broken there while working in dev), open `/zazen` at phone width, run a goal through `/zazen/plan` to its card using only the keyboard, once alone and once with friends (each group question comes up once, waits, and is behind the "?" after Back; the run goes on to the stamp card), add a second goal from the plan page, reload mid-flow to confirm it resumes, and shrink a habit from `/zazen/change`. From a cleared browser, click through the start screen, check that the note on the name stays until you click again, and that neither screen has a link.
+After any change: the checks in the [ship](../../.claude/skills/ship/SKILL.md) skill, then, on a production build (`npm run build && npx next start`; step links have broken there while working in dev), open `/zazen` at phone width, run a goal through `/zazen/plan` to its card using only the keyboard, once alone and once with friends (each group question comes up once, waits, and is behind the "?" after Back; the run goes on to the stamp card), add a second goal from the plan page, reload mid-flow to confirm it resumes, and shrink a habit from `/zazen/change`. Answer the look back, choose pillars, score them, answer the look ahead, and tap an idea onto the list of other goals. From a cleared browser, click through the start screen, check that the note on the name stays until you click again, and that neither screen has a link.

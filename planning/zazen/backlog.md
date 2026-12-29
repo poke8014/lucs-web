@@ -35,6 +35,16 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 
 "How sure are you?" stays out (Luc, 2026-12-28).
 
+## Look back, look ahead, other goals
+
+🚧 Claude, 2026-12-29, branch `feat/zazen-look-ahead`. Luc asked for questions about the future and a more cohesive bigger picture. Built:
+- `/zazen/look-ahead`: six optional questions, each quoting the look back where it fits.
+- The plan page has one section for the bigger picture with three stops, in place of three separate sections.
+- Answers become ideas on the list of other goals, and come back while choosing and when a goal asks what will get in the way.
+- The life check stays (Luc, 2026-12-29), now as part of the look ahead: a short read about the parts of a life, choosing pillars, scoring them, then the questions. The first question asks which pillars should get more energy, and names the lowest scores.
+
+📋 At the trial with friends, watch whether people read the whole page or jump to the choices, and whether the scores change what they pick.
+
 ## Weekly goals
 
 🚧 Claude, 2026-12-28, branch `feat/zazen-weekly-rhythm`. The first user test: someone who wants to hike once a week, on the weekend, in a flow that reads as daily. Built: weekend examples across the questions, and examples that go around again, slower, after a 30-second rest. The other ideas are in [IDEADUMP.md](IDEADUMP.md), under "First user test".

@@ -273,6 +273,7 @@ export function StringList({
   placeholder,
   addLabel = 'Add another',
   max = 12,
+  maxLength = 200,
   prefix,
   label,
   autoFocus,
@@ -283,6 +284,7 @@ export function StringList({
   placeholder?: Examples
   addLabel?: string
   max?: number
+  maxLength?: number
   /** Printed text before each line, e.g. "I'm someone who". */
   prefix?: string
   /** Accessible name for each line. */
@@ -314,7 +316,7 @@ export function StringList({
             <LineText
               aria-label={rows.length > 1 ? `${label} ${i + 1}` : label}
               value={row}
-              maxLength={200}
+              maxLength={maxLength}
               placeholder={placeholder}
               autoFocus={i === 0 ? autoFocus : adding}
               onChange={(e) => write(i, e.target.value)}

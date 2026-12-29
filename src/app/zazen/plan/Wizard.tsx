@@ -34,7 +34,7 @@ import AskCard from './steps/Asks'
 import { PrioritizeStep, SynergyStep } from './steps/ChooseSteps'
 import { CardStep } from './steps/CardStep'
 import { FirstTimeStep } from './steps/FirstTimeStep'
-import { CompanyStep, FirstGoalStep, GoalsStep, WheelStep } from './steps/GatherSteps'
+import { CompanyStep, FirstGoalStep, GoalsStep } from './steps/GatherSteps'
 import { StampCardStep, StampsStep } from './steps/StampSteps'
 import { SummaryStep } from './steps/SummaryStep'
 import { IdentityStep, WhyStep } from './steps/WhySteps'
@@ -133,7 +133,7 @@ function WizardInner() {
 
   const walking = !!plan && !walkthroughDone(plan)
   // Old links to the several cards of before open the one card.
-  const asked = stepParam === 'cards' ? 'card' : isStepId(stepParam) ? stepParam : null
+  const asked = stepParam === 'cards' ? 'card' : stepParam !== 'wheel' && isStepId(stepParam) ? stepParam : null
   const current: WizardStepId = plan && walking ? reachableStep(plan, asked) : (asked ?? 'summary')
 
   const choices = plan ? fundedGoals(plan) : []
@@ -440,8 +440,6 @@ function StepBody({ id, props, goal }: { id: StepId; props: StepProps; goal?: Go
       return <CompanyStep {...props} />
     case 'first_goal':
       return <FirstGoalStep {...props} />
-    case 'wheel':
-      return <WheelStep {...props} />
     case 'goals':
       return <GoalsStep {...props} />
     case 'synergy':
@@ -468,6 +466,7 @@ function StepBody({ id, props, goal }: { id: StepId; props: StepProps; goal?: Go
       return g && <StampsStep {...g} />
     case 'stamp_card':
       return g && <StampCardStep {...g} />
+    case 'wheel':
     case 'cards':
       return null
   }

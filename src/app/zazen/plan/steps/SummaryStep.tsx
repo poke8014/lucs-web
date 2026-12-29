@@ -1,7 +1,9 @@
 'use client'
 
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 import { formatLong, formatMonth } from '../../lib/dates'
+import { hasLookedAhead, lookAheadStart } from '../../lib/ahead'
 import { finishLine, firstTimeLine, ifThenLine } from '../../lib/card'
 import { EXTRA_GOAL_STEPS, GOAL_STEPS, isGoalSetUp, PLAN_STEPS } from '../../lib/flow'
 import { activeHabits, fundedGoals, parkedGoals } from '../../lib/plan'
@@ -174,6 +176,19 @@ function GoalSummary({
   )
 }
 
+/** One stop of the bigger picture: what it is for, and the way in. */
+function Stop({ title, text, children }: { title: string; text: string; children: ReactNode }) {
+  return (
+    <li className="zz-subcard flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+      <div className="min-w-0 flex-1 basis-64 space-y-1">
+        <h3 className="font-bold">{title}</h3>
+        <p className="zz-hint">{text}</p>
+      </div>
+      {children}
+    </li>
+  )
+}
+
 interface SummaryProps extends StepProps {
   onSetUp: (goalId: string) => void
   /** Break a goal into milestones, for its stamp card. */
@@ -186,6 +201,7 @@ export function SummaryStep({ plan, goTo, onSetUp, onStamps, onMore }: SummaryPr
   const funded = fundedGoals(plan)
   const shelf = parkedGoals(plan)
   const lookedBack = Object.values(plan.lookBack ?? {}).some((a) => a?.trim())
+  const last = plan.year - 1
   const ready = funded.filter(isGoalSetUp).length
   const lede =
     funded.length === 0
@@ -198,6 +214,7 @@ export function SummaryStep({ plan, goTo, onSetUp, onStamps, onMore }: SummaryPr
   return (
     <>
       <CardHead
+        subject={plan.lookAhead?.movie?.trim()}
         title={`Your ${plan.year} plan`}
         lede={lede}
       />
@@ -220,22 +237,6 @@ export function SummaryStep({ plan, goTo, onSetUp, onStamps, onMore }: SummaryPr
         </ol>
       )}
 
-      {ready > 0 && (
-        <>
-
-          <section className="mt-8 space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
-            <h2 className="zz-label text-lg">Your other goals</h2>
-            <p className="zz-hint">
-              Have more in mind? List them, see which ones help each other, and choose what gets your energy
-              next to {funded[0].title}. Each one you choose gets its own card.
-            </p>
-            <button type="button" className="zz-btn" onClick={onMore}>
-              {shelf.length > 0 || funded.length > 1 ? 'Go through your goals again' : 'List your other goals'}
-            </button>
-          </section>
-        </>
-      )}
-
       {shelf.length > 0 && (
         <section className="mt-8 space-y-2">
           <h2 className="zz-label">On the shelf</h2>
@@ -253,32 +254,39 @@ export function SummaryStep({ plan, goTo, onSetUp, onStamps, onMore }: SummaryPr
         </section>
       )}
 
-      <section className="mt-8 space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
-        <h2 className="zz-label text-lg">Look back at {plan.year - 1}</h2>
-        <p className="zz-hint">
-          {lookedBack
-            ? 'Reread what you wrote, or add to it.'
-            : 'Five short questions about the year behind you, for whenever you feel like it.'}
-        </p>
-        <Link href="/zazen/look-back" className="zz-btn">
-          {lookedBack ? 'Open your look back' : 'Look back'}
-        </Link>
-      </section>
-
-      <section className="mt-8 space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
-        <h2 className="zz-label text-lg">Look at the bigger picture</h2>
-        {plan.wheel.length === 0 ? (
-          <>
-            <p className="zz-hint">
-              Score each part of your life and see where another goal might belong. There is no rush.
-            </p>
-            <button type="button" className="zz-btn" onClick={() => goTo('wheel')}>
-              Take the life check
-            </button>
-          </>
-        ) : (
-          <p className="zz-hint">Add a goal, fund a different one, or score your life again.</p>
-        )}
+      <section className="mt-8 space-y-4 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
+        <div className="space-y-1">
+          <h2 className="zz-label text-lg">The bigger picture</h2>
+          <p className="zz-hint">
+            For whenever you feel like it. Each stop picks up what you wrote at the one before, and you can
+            start at any of them.
+          </p>
+        </div>
+        <ol className="space-y-3">
+          <Stop title={`Look back at ${last}`} text="What the year behind you left you with, in five short questions.">
+            <Link href="/zazen/look-back" className="zz-btn">
+              {lookedBack ? 'Open your look back' : 'Look back'}
+            </Link>
+          </Stop>
+          <Stop
+            title={`Look ahead to ${plan.year}`}
+            text="A short read about the parts of a life, a check on the ones that matter to you, then six short questions about the year. Some answers become ideas for goals."
+          >
+            <Link href={lookAheadStart(plan)} className="zz-btn">
+              {hasLookedAhead(plan.lookAhead) ? 'Open your look ahead' : 'Look ahead'}
+            </Link>
+          </Stop>
+          {ready > 0 && (
+            <Stop
+              title="Your other goals"
+              text={`List them, see which ones help each other, and choose what gets your energy next to ${funded[0].title}. Each one you choose gets its own card.`}
+            >
+              <button type="button" className="zz-btn" onClick={onMore}>
+                {shelf.length > 0 || funded.length > 1 ? 'Go through your goals again' : 'List your other goals'}
+              </button>
+            </Stop>
+          )}
+        </ol>
         <StepLinks steps={PLAN_STEPS} label="Change the whole plan" onOpen={(id) => goTo(id)} />
       </section>
 

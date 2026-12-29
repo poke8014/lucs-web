@@ -66,8 +66,8 @@ How hard a goal is, and how sure someone is, isn't asked. The answers didn't hel
 | Look ahead | Worst day | For each step, the same step small enough for one bad day, decided now while rested. | Sandeep, Ira |
 | Look ahead | Once it is done | What is different, how it feels, and who the person has become by then, captured as "I'm someone who..." statements. Values, an optional mission line and proof (things you once doubted you could do, and did) are asked on the deck page, not here. | Lefie, Sandeep, Ira |
 | Look ahead | Pre-mortem | Imagine not sticking to the plan for weeks. What got in the way, and how will you get back to it? The full form takes several reasons, each with an if-then rule, and the biggest risk becomes this month's focus habit, practiced for 30 days. | Sandeep |
-| Whole plan | Life check (optional) | Rate each area of life 1 to 10, on gut feel. The lopsided shape shows where the year's energy might go. | Ira |
-| Whole plan | Goals | Write every goal down, no filtering yet. The lowest-rated areas are offered as prompts. | Ira, Sandeep |
+| Look ahead (the year) | Pillars, then the life check | A short read about ten parts of life, then which ones are yours. Score each from 1 to 10, on gut feel. See "The look ahead" below. | Luc; Ira |
+| Whole plan | Goals | Write every goal down, no filtering yet. Answers from the look ahead are offered as ideas to tap. | Ira, Sandeep, Lisa |
 | Whole plan | Synergy | For each goal: which other goals would it make easier? Goals that feed each other show up as clusters, and two goals that are really one push can be merged. | Ira (life areas are connected) |
 | Whole plan | Prioritize | Fund 3 to 5 goals, the way a board funds only its top priorities. The rest are parked, not deleted, and can be swapped in any time. Shows how many life areas the funded set touches. | Sandeep, Ira |
 | Stamp card | Milestones | The first milestone, how to know you are halfway, then the rest, up to ten or five in all. How to celebrate a full card. | Luc; [group-rewards.md](group-rewards.md) |
@@ -75,6 +75,32 @@ How hard a goal is, and how sure someone is, isn't asked. The answers didn't hel
 | | Summary | The whole plan, the parked shelf, and a backup export. | |
 
 The look back at `/zazen/look-back` is optional and also waits until the first goal is set up. It suggests going through the calendar and camera roll, then asks what the person is proudest of and who helped, what was hardest and what got them through, what they learned about themselves, what they are leaving behind, and what the year would be called as a movie. Adapted from a year-planning post by Lisa (li.gorbunova on Instagram).
+
+## The look ahead
+
+`/zazen/look-ahead` is the other half of the look back (Luc, 2026-12-29), and just as optional. On the plan page the two lead into the list of other goals, as one path. Where the look back has an answer that fits, the look ahead quotes it above the question.
+
+| It asks | Quotes from the look back | Where the answer goes | Borrowed from |
+|---|---|---|---|
+| Which of your pillars should get more of your energy (up to three), and what would make each a little better? | Nothing, but it names the lowest scores from the life check | Ideas for goals, tagged with the area; shown again while choosing | Ira's wheel; Lisa |
+| At the end of the year, what one thing are you proudest of? | Proudest of last year | An idea for a goal | Lisa |
+| What have you been putting off? | | An idea for a goal | Lisa |
+| What will you say no to, to make room? | What they are leaving behind | Shown while choosing goals | Lisa; Sandeep on what not to fund |
+| What could knock the year off course, and what will you do then? | The hardest part, and what they learned | Shown when a goal asks what will get in the way | Lisa, Sandeep |
+| If the year were a movie, what would you want it to be called? | Last year's title | Above the plan | Lisa |
+
+It starts with a two-minute read at `/zazen/look-ahead/pillars` (Luc, 2026-12-29), because people plan around the parts of life they already think about. The read describes ten parts, each with something to notice. Then people choose their pillars, the parts that matter to them, and can add their own. The life check scores only those. A pillar is not a goal: the focus on up to three comes after, as the first question.
+
+The ten parts are our own list and words. It keeps the eight areas the life check had and adds two, Community and Meaning. What it was checked against:
+
+| Source | What it lists | What we took |
+|---|---|---|
+| [The wheel of life at Minimalism.co](https://minimalism.co/articles/wheel-of-life), found by Luc | Career, financial, spiritual, physical, intellectual, family, social. Readers may replace any of them | Choosing your own, and Meaning, which our list lacked. Not taken: a goal for every area, and scoring again over time, because phase one doesn't track |
+| [Personal Wellbeing Index](https://novopsych.com/assessments/well-being/personal-wellbeing-index-adult-5-pwi-a/), a survey used in wellbeing research | Standard of living, health, achieving in life, relationships, safety, community, future security. Spirituality or religion is optional | Community, and the point that no list is official |
+
+The wheel is usually credited to Paul J. Meyer in the 1960s, but we found no primary source, so the page doesn't say so. Nothing we read shows that scoring parts of life leads to better goals.
+
+Why it is short, and why it asks about obstacles: Lisa's own warning is that a year plan can be a way to put things off, and picturing a good future without what stands in the way seems to lower the energy to act (Kappes and Oettingen 2011, read in summary only). Putting the obstacle and an if-then answer next to the wish had a small to medium effect across 21 studies, 0.34 on average ([Wang 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8149892)). Nobody has tested these six questions.
 
 ## After planning
 

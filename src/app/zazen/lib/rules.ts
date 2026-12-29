@@ -273,11 +273,15 @@ export function synergyDegree(goal: Goal, goals: Goal[]): number {
   return partners.size
 }
 
-/** The lowest-scored areas of a wheel snapshot, lowest first. Unscored (0) areas are ignored. */
+/**
+ * The lowest-scored areas of a wheel snapshot, lowest first. Unscored (0) areas
+ * are ignored, and nothing is low when every score is the same.
+ */
 export function lowestAreas(snapshot: WheelSnapshot | undefined, n = 2): string[] {
   if (!snapshot) return []
+  const highest = Math.max(0, ...snapshot.ratings.map((r) => r.score))
   return snapshot.ratings
-    .filter((r) => r.score > 0)
+    .filter((r) => r.score > 0 && r.score < highest && r.area.trim())
     .sort((a, b) => a.score - b.score)
     .slice(0, n)
     .map((r) => r.area)

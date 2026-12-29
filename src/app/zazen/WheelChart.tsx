@@ -52,7 +52,8 @@ export default function WheelChart({
       style={{ maxWidth: size }}
       role="img"
       aria-label={`Life areas: ${summary}`}
-      className="mx-auto block"
+      // A long name on the side runs into the padding around the chart instead of being cut off.
+      className="mx-auto block overflow-visible"
     >
       {[2, 4, 6, 8, 10].map((ring) => (
         <polygon

@@ -180,3 +180,17 @@ export const EXAMPLES = {
     'Learned to swim at thirty',
   ],
 }
+
+/** What would make each part of life a little better. Areas someone named themselves have none. */
+export const AREA_EXAMPLES: Record<string, string | undefined> = {
+  Health: 'Asleep before midnight on weeknights',
+  Work: 'Lunch away from my desk',
+  Money: 'One month of rent saved',
+  'Family and friends': 'A call with my brother every Sunday',
+  Love: 'One evening a week with our phones in a drawer',
+  Growth: 'Finish the photography course I paid for',
+  Fun: 'One concert every season',
+  Home: 'A kitchen table with nothing stored on it',
+  Community: 'Know three neighbors by name',
+  Meaning: 'Ten quiet minutes before the house wakes up',
+}

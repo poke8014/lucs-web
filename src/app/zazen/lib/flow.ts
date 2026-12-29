@@ -1,7 +1,7 @@
 // The order the planner asks things in, and what is open to whom. Pure logic.
 // First walkthrough: one step at a time, taking a single goal from an idea to
 // one index card. Other goals are a second, separate run, started from the plan
-// page: list them, see how they connect, choose what to fund. So is the life check.
+// page: list them, see how they connect, choose what to fund.
 
 import { readFrequency } from './clarity'
 import { activeHabits, fundedGoals, openGoals, parkUnfunded, setFunded, STEP_IDS, updateGoal } from './plan'
@@ -40,7 +40,7 @@ export const MORE_STEPS: StepId[] = ['goals', 'synergy', 'prioritize']
 
 /** Steps that look at the whole plan, in order. The opening questions are only for the walkthrough: `goals` covers them after. */
 export const PLAN_STEPS: StepId[] = STEP_IDS.filter(
-  (id) => id !== 'company' && id !== 'first_goal' && id !== 'cards' && !isGoalStep(id),
+  (id) => id !== 'company' && id !== 'first_goal' && id !== 'wheel' && id !== 'cards' && !isGoalStep(id),
 )
 
 export function isGoalStep(id: StepId): boolean {
