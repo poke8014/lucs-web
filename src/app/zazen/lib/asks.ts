@@ -3,26 +3,26 @@
 // What counts as a gap: lib/clarity.ts. Everything a follow-up can fill in is
 // also on the full form, opened from the plan page.
 
-import { includesPlan, isBrief, mentionsDate, mentionsFeeling, mentionsWhenOrWhere } from './clarity'
+import { includesPlan, isBrief, mentionsFeeling, mentionsWhenOrWhere } from './clarity'
 import { activeHabits } from './plan'
 import type { Goal, Habit, StepId } from './types'
 
 export type AskId =
   | 'why' | 'deeper'
-  | 'target' | 'date'
-  | 'action' | 'cue' | 'sure'
-  | 'risk' | 'response'
+  | 'target'
+  | 'action' | 'cue'
   | 'picture' | 'feeling' | 'who'
+  | 'risk' | 'response'
   | 'steps' | 'celebrate'
   | 'write' | 'share'
 
 /** Every question a step might ask, in order. Steps not listed are one question already. */
 const ASKS: Partial<Record<StepId, AskId[]>> = {
   why: ['why', 'deeper'],
-  target: ['target', 'date'],
-  habits: ['action', 'cue', 'sure'],
-  premortem: ['risk', 'response'],
+  target: ['target'],
+  habits: ['action', 'cue'],
   identity: ['picture', 'feeling', 'who'],
+  premortem: ['risk', 'response'],
   stamps: ['steps', 'celebrate'],
   cards: ['write', 'share'],
 }
@@ -44,10 +44,8 @@ export function asksFor(step: StepId, goal: Goal): AskId[] {
       const [first = '', ...rest] = goal.why
       return rest.some((w) => w.trim()) || isBrief(first) ? ['why', 'deeper'] : ['why']
     }
-    case 'target':
-      return mentionsDate(goal.target?.text ?? '') ? ['target', 'date'] : ['target']
     case 'habits':
-      return weeklySteps(goal).some(needsCue) ? ['action', 'cue', 'sure'] : ['action', 'sure']
+      return weeklySteps(goal).some(needsCue) ? ['action', 'cue'] : ['action']
     case 'identity': {
       const said = [...goal.why, goal.endResult ?? ''].join(' ')
       return goal.feeling?.trim() || !mentionsFeeling(said) ? ['picture', 'feeling', 'who'] : ['picture', 'who']

@@ -19,8 +19,8 @@ export type StepId =
   | 'target'
   | 'habits'
   | 'worst_day'
-  | 'premortem'
   | 'identity'
+  | 'premortem'
   | 'stamps'
   | 'cards'
 
@@ -87,7 +87,7 @@ export interface Habit {
   cue?: string
   enjoyment?: string
   reward?: string
-  /** 0-100 from the 80% check; unset until rated. */
+  /** 0-100. Only in plans from before 2026-12-28, when the planner asked how sure they were. */
   confidence?: number
   /** `YYYY-MM` of the month this is the focus habit. */
   focusMonth?: string

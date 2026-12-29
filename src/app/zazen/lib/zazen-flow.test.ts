@@ -53,7 +53,7 @@ describe('walkthrough order', () => {
     expect(PARTS.map((p) => p.steps)).toEqual([
       ['first_goal', 'why'],
       ['target', 'habits'],
-      ['worst_day', 'premortem', 'identity'],
+      ['worst_day', 'identity', 'premortem'],
     ])
     expect(WALKTHROUGH_STEPS).toEqual(PARTS.flatMap((p) => p.steps))
   })

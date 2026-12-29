@@ -10,8 +10,6 @@ import type {
   WheelSnapshot,
 } from './types'
 
-/** The 80% check: commit only to what you're at least this sure of. */
-export const CONFIDENCE_LINE = 80
 // ---------- habit size ----------
 
 /** Sessions a week times the per-session amount (1 when there is no amount). */
@@ -147,13 +145,6 @@ export function growOptions(h: Habit): SizeOption[] {
     })
   }
   return out
-}
-
-export type ConfidenceVerdict = 'unrated' | 'ok' | 'shrink'
-
-export function confidenceVerdict(confidence: number | undefined): ConfidenceVerdict {
-  if (confidence === undefined) return 'unrated'
-  return confidence >= CONFIDENCE_LINE ? 'ok' : 'shrink'
 }
 
 // ---------- friction ----------

@@ -14,11 +14,9 @@ import {
   updateGoal,
   updateHabit,
 } from '../../lib/plan'
-import { describeHabit } from '../../lib/rules'
 import type { Goal, Habit, Target } from '../../lib/types'
 import { CardHead, LineArea, LineField, LineText, NumberPad, type Examples } from '../../ui'
 import type { GoalStepProps } from '../stepTypes'
-import { ConfidenceCheck } from './BuildSteps'
 import { CelebrationIdeas, ShareCards, StampSteps, WriteCards } from './PaperSteps'
 import { IdentityLines } from './WhySteps'
 
@@ -116,25 +114,16 @@ export default function AskCard(props: AskProps) {
     }
 
     // ---------- 90-day target ----------
-    case 'target':
-    case 'date': {
+    case 'target': {
       const target: Target = goal.target ?? { text: '', due: defaultTargetDue(plan) }
-      const setTarget = (patch: Partial<Target>) => set({ target: { ...target, ...patch } })
-      return ask === 'target' ? (
+      return (
         <Question
           subject={goal.title}
           title="Where will this be in 90 days?"
           lede={`That is ${formatLong(target.due)}. If your goal has a number, use it. If not, name something you could show a friend.`}
           value={target.text}
           placeholder={EXAMPLES.target}
-          onChange={(text) => setTarget({ text })}
-        />
-      ) : (
-        <DateQuestion
-          subject={target.text}
-          value={target.due}
-          min={plan.startDate}
-          onChange={(due) => setTarget({ due })}
+          onChange={(text) => set({ target: { ...target, text } })}
         />
       )
     }
@@ -143,51 +132,15 @@ export default function AskCard(props: AskProps) {
     case 'action':
       return <WeeklySteps {...props} />
     case 'cue':
-    case 'sure':
       // With no step written there is nothing to ask about it yet.
-      if (weeklySteps(goal).length === 0) return <WeeklySteps {...props} />
-      return ask === 'cue' ? <WhenAndWhere {...props} /> : <HowSure {...props} />
-
-    // ---------- pre-mortem ----------
-    case 'risk':
-    case 'response': {
-      const [first, ...others] = goal.premortem
-      if (ask === 'risk' || !first) {
-        return (
-          <Question
-            subject={goal.title}
-            title="Imagine this didn't work out. What got in the way?"
-            lede="Name the likeliest thing, so you can plan around it."
-            optional
-            value={first?.failure}
-            placeholder={EXAMPLES.risk}
-            maxLength={200}
-            onChange={(failure) => {
-              const entry = { ...(first ?? { id: newId() }), failure }
-              set({ premortem: failure.trim() || entry.ifThen ? [entry, ...others] : others })
-            }}
-          />
-        )
-      }
-      return (
-        <Question
-          subject={first.failure}
-          title="If that happens, what will you do?"
-          optional
-          value={first.ifThen}
-          placeholder={EXAMPLES.response}
-          maxLength={200}
-          onChange={(ifThen) => set({ premortem: [{ ...first, ifThen }, ...others] })}
-        />
-      )
-    }
+      return weeklySteps(goal).length === 0 ? <WeeklySteps {...props} /> : <WhenAndWhere {...props} />
 
     // ---------- once it is done ----------
     case 'picture':
       return (
         <Question
           subject={goal.title}
-          title="Now picture it done. What is different?"
+          title="Picture it done. What is different?"
           lede="Something you could see or do that you can't today."
           optional
           value={goal.endResult}
@@ -222,6 +175,41 @@ export default function AskCard(props: AskProps) {
         </>
       )
 
+    // ---------- pre-mortem ----------
+    case 'risk':
+    case 'response': {
+      const [first, ...others] = goal.premortem
+      if (ask === 'risk' || !first) {
+        return (
+          <Question
+            subject={goal.title}
+            title="Now imagine you didn't stick to the plan. What got in the way?"
+            lede="Not one bad day, but weeks without it. Name the likeliest reason."
+            optional
+            value={first?.failure}
+            placeholder={EXAMPLES.risk}
+            maxLength={200}
+            onChange={(failure) => {
+              const entry = { ...(first ?? { id: newId() }), failure }
+              set({ premortem: failure.trim() || entry.ifThen ? [entry, ...others] : others })
+            }}
+          />
+        )
+      }
+      return (
+        <Question
+          subject={first.failure}
+          title="If that happens, how will you get back to it?"
+          lede="Something you would change, or how you would start again."
+          optional
+          value={first.ifThen}
+          placeholder={EXAMPLES.response}
+          maxLength={200}
+          onChange={(ifThen) => set({ premortem: [{ ...first, ifThen }, ...others] })}
+        />
+      )
+    }
+
     // ---------- stamp card ----------
     case 'steps':
       return <StampSteps {...props} />
@@ -245,37 +233,6 @@ export default function AskCard(props: AskProps) {
     case 'share':
       return <ShareCards goal={goal} />
   }
-}
-
-function DateQuestion({
-  subject,
-  value,
-  min,
-  onChange,
-}: {
-  subject: string
-  value: string
-  min: string
-  onChange: (v: string) => void
-}) {
-  const id = useId()
-  return (
-    <>
-      <CardHead
-        subject={subject}
-        title={<label htmlFor={id}>Which day is that, exactly?</label>}
-        lede="You mentioned a date. The plan counts toward this one."
-      />
-      <input
-        id={id}
-        type="date"
-        className="zz-small-input"
-        value={value}
-        min={min}
-        onChange={(e) => e.target.value && onChange(e.target.value)}
-      />
-    </>
-  )
 }
 
 const MAX_STEPS = 3
@@ -424,36 +381,6 @@ function WhenAndWhere({ goal, update }: AskProps) {
         ))}
         <PassHint />
       </div>
-    </>
-  )
-}
-
-function HowSure({ goal, update }: AskProps) {
-  const steps = weeklySteps(goal)
-  const lede = 'Think of your calendar, money and energy right now.'
-  if (steps.length === 1) {
-    return (
-      <>
-        <CardHead
-          subject={describeHabit(steps[0])}
-          title="How sure are you that you will do this every week?"
-          lede={lede}
-        />
-        <ConfidenceCheck goal={goal} habit={steps[0]} update={update} label="How sure you are" />
-      </>
-    )
-  }
-  return (
-    <>
-      <CardHead subject={goal.title} title="How sure are you that you will do each of these every week?" lede={lede} />
-      <ul className="space-y-7">
-        {steps.map((step) => (
-          <li key={step.id} className="space-y-2">
-            <p className="zz-hand text-xl leading-snug">{describeHabit(step)}</p>
-            <ConfidenceCheck goal={goal} habit={step} update={update} label={`How sure you are about: ${step.action}`} />
-          </li>
-        ))}
-      </ul>
     </>
   )
 }

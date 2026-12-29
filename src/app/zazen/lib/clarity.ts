@@ -15,18 +15,6 @@ function toCount(word: string): number {
 }
 
 const DAYS = ['mon', 'tues', 'wednes', 'thurs', 'fri', 'satur', 'sun']
-const MONTHS =
-  'january|february|march|april|may|june|july|august|september|october|november|december|spring|summer|fall|autumn|winter'
-
-/** "by March", "before the end of June 2027", "in 6 weeks", "by 3/15" */
-const DATE_PHRASE = new RegExp(
-  `\\b(?:by|in|before|until|on|end of|early|late|mid)[\\s-]+(?:the\\s+)?(?:end of\\s+)?(?:(?:${MONTHS})\\b(?:\\s+\\d{1,4}\\b)?|\\d{1,2}/\\d{1,2}(?:/\\d{2,4})?|20\\d\\d\\b|(?:\\d+|${NUMBER_WORD}|a|the|next)\\s+(?:days?|weeks?|months?|quarter|year)\\b)`,
-  'i',
-)
-
-export function mentionsDate(text: string): boolean {
-  return text.search(DATE_PHRASE) >= 0
-}
 
 /** Too short to hold more than a first thought. */
 export function isBrief(text: string): boolean {

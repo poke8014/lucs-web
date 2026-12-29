@@ -71,8 +71,9 @@ The dashboard, ticks and check-ins were removed on 2026-12-28 (see above). Scena
 - One card asks for a weekly step, says what makes it SMART, and has how many times a week right under it. The question about a number is gone.
 - Enter goes to the next screen everywhere in the planner. That needed lists to save as people type, so a line can no longer be lost by pressing Next.
 - Setting up a goal has three named parts: Your goal, Break it down, Look ahead.
+- After Luc's review: no question about the exact day or how sure someone is, and Look ahead goes from the smallest version, to the goal being done, to what got in the way and how to get back.
 
-❓ Luc: inside Look ahead, should "picture it done" come before "what got in the way"? The reason is in the idea dump.
+❓ Luc: should the way back be on the habit card? It isn't shown anywhere after it is written.
 
 📋 Watch whether people read the SMART list or skip it.
 

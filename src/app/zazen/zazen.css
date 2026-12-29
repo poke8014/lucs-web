@@ -421,11 +421,6 @@
     color: var(--zz-graphite);
   }
 
-  .zz-range {
-    width: 100%;
-    accent-color: var(--zz-ink);
-  }
-
   /* ---------- buttons and chips ---------- */
 
   .zz-btn {

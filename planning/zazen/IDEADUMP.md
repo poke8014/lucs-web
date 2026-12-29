@@ -215,7 +215,11 @@ Luc's feedback after going through the questions.
 | Up to three weekly steps on that card. The first is enough. | Claude | **Extends** the row above | built |
 | Enter always goes to the next screen. | Luc | New | built for every planner screen |
 | Three parts: the goal and its why, breaking it down, then looking ahead. | Luc | **Same** as the original's order, except that the future identity now comes after the habits | built. Only the current part is named |
-| In the last part, picture the goal done before asking what got in the way. | Claude | **Changes** the order inside the third part. It is the order the WOOP method uses; see research/one-session-plans.md (local only) | idea: needs Luc's decision |
+| In the last part, picture the goal done before asking what got in the way. | Claude, agreed by Luc | **Changes** the order inside the third part. It is the order the WOOP method uses; see research/one-session-plans.md (local only) | built. The smallest version still opens the part |
+| Don't ask which exact day the target is for. The question already says 90 days. | Luc | **Changes** the follow-up questions of 2026-12-26 | built |
+| Don't ask how sure someone is. | Luc | **Changes** the 80% check built on 2026-12-23 | built: gone from the cards and the full form. "Achievable" in the SMART list and the first check-in cover it |
+| Tell the smallest version apart from the plan for trouble. The smallest version is the same step on one bad day. The plan for trouble is how to come back after weeks without it. | Luc asked, Claude's answer | **Extends** the friction questions | built, in the wording and the examples |
+| Put the way back on the habit card, under the worst-day version. Today it isn't shown anywhere after it is written. | Claude | **Extends** the row above; also in the 2026-12-28 audit | idea: needs Luc's decision |
 
 ### A quieter start
 

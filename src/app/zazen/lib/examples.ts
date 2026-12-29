@@ -92,10 +92,10 @@ export const EXAMPLES = {
     'I went too hard in the first two weeks and started to dread it',
   ],
   response: [
-    'Switch to the smallest version that week',
-    'Save $10 that week, then go back up the week after',
-    'Text a friend',
-    'Pick one easy day to start again and tell someone which day it is',
+    'Move my runs to Saturday mornings until work calms down',
+    'Start again at $10 on the next payday',
+    'Text a friend the day I feel better, and go for a walk together',
+    'Take a week off, then come back for one easy day a week',
   ],
   step: [
     'Open a savings account',

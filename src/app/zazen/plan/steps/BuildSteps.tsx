@@ -10,22 +10,16 @@ import {
   focusMonthFor,
   newHabit,
   newId,
-  resizeHabit,
   setFocusHabit,
   updateGoal,
   updateHabit,
 } from '../../lib/plan'
 import {
-  CONFIDENCE_LINE,
-  confidenceVerdict,
   describeHabit,
   formatAmount,
   formatFrequency,
-  shrinkOptions,
-  targetFollowsHabit,
 } from '../../lib/rules'
 import type { Goal, Habit, Milestone, PremortemEntry, Target } from '../../lib/types'
-import SizeOptions from '../../SizeOptions'
 import { CardHead, Field, LineField, LineInput, LineText, NumberPad } from '../../ui'
 import type { GoalStepProps } from '../stepTypes'
 
@@ -152,67 +146,6 @@ export function TargetStep({ goal, plan, update }: GoalStepProps) {
 
 // ---------- weekly habits ----------
 
-/** The 80% check, with smaller versions to pick from when it comes out low. */
-export function ConfidenceCheck({
-  goal,
-  habit,
-  update,
-  id,
-  label,
-}: {
-  goal: Goal
-  habit: Habit
-  update: GoalStepProps['update']
-  id?: string
-  label?: string
-}) {
-  const verdict = confidenceVerdict(habit.confidence)
-  const options = shrinkOptions(habit)
-  const follows = targetFollowsHabit(goal, habit)
-  return (
-    <div className="space-y-2">
-      <div className="flex items-center gap-3">
-        <input
-          id={id}
-          aria-label={label}
-          type="range"
-          min={0}
-          max={100}
-          step={10}
-          className="zz-range"
-          value={habit.confidence ?? 50}
-          aria-valuetext={habit.confidence === undefined ? 'Not rated yet' : `${habit.confidence}%`}
-          onChange={(e) => update((p) => updateHabit(p, goal.id, habit.id, { confidence: Number(e.target.value) }))}
-        />
-        <span className="w-16 shrink-0 text-right font-bold tabular-nums">
-          {habit.confidence === undefined ? 'unrated' : `${habit.confidence}%`}
-        </span>
-      </div>
-      {verdict === 'ok' && (
-        <p className="zz-note zz-note-ok">That is a plan you can keep.</p>
-      )}
-      {verdict === 'shrink' && (
-        <div className="space-y-2">
-          <p className="zz-note zz-note-warn">
-            Below {CONFIDENCE_LINE}%. A small step you keep beats a big one you drop in
-            February. Pick a smaller version, then rate it again.
-            {follows && ' Your 90-day target shrinks to match.'}
-          </p>
-          <SizeOptions
-            options={options}
-            empty="Nothing smaller to offer yet. Lower the amount or the days, or set a minimum version on the next step."
-            onPick={(o) =>
-              update((p) =>
-                resizeHabit(p, goal.id, habit.id, o.patch, 'shrink', new Date().toISOString(), '80% check'),
-              )
-            }
-          />
-        </div>
-      )}
-    </div>
-  )
-}
-
 function HabitEditor({
   goal,
   habit,
@@ -299,13 +232,6 @@ function HabitEditor({
         onChange={(reward) => set({ reward: reward || undefined })}
       />
 
-      <div className="space-y-2 rounded bg-[var(--zz-ink-soft)]/40 p-3">
-        <label className="zz-label" htmlFor={`${ids}-conf`}>
-          Looking at your calendar, money and energy right now, how sure are you that you will do
-          this every week?
-        </label>
-        <ConfidenceCheck goal={goal} habit={habit} update={update} id={`${ids}-conf`} />
-      </div>
       {habit.history.length > 0 && (
         <p className="zz-hint">
           Was: {habit.history[habit.history.length - 1].from}
@@ -358,8 +284,8 @@ export function WorstDayStep({ goal, update, goTo }: GoalStepProps) {
     <>
       <CardHead
         subject={goal.title}
-        title="What is the smallest version that still counts?"
-        lede="Decide it now, while you are rested. On a terrible day (bad sleep, a deadline, a sick kid) you switch to it without having to think."
+        title="On a bad day, what is the smallest version that still counts?"
+        lede="The same step, small enough to do when you are tired or short on time. Decide it now, so you won't have to think about it then."
       />
       {habits.length === 0 ? (
         <div className="space-y-3">

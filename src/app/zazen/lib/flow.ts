@@ -15,13 +15,13 @@ export interface Part {
 
 /**
  * Setting up a goal, in three parts: what and why, how, then a look ahead at
- * what could go wrong and what it is like once it is done. This is the order
- * of the walkthrough; everything else about it follows from here.
+ * a bad day, at the goal being done, and at what could end it. This is the
+ * order of the walkthrough; everything else about it follows from here.
  */
 export const PARTS: Part[] = [
   { name: 'Your goal', steps: ['first_goal', 'why'] },
   { name: 'Break it down', steps: ['target', 'habits'] },
-  { name: 'Look ahead', steps: ['worst_day', 'premortem', 'identity'] },
+  { name: 'Look ahead', steps: ['worst_day', 'identity', 'premortem'] },
 ]
 
 /** The walkthrough: one goal, start to finish. */

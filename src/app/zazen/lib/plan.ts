@@ -24,8 +24,8 @@ export const STEP_IDS: StepId[] = [
   'target',
   'habits',
   'worst_day',
-  'premortem',
   'identity',
+  'premortem',
   'stamps',
   'cards',
 ]
@@ -261,7 +261,7 @@ export function parkUnfunded(plan: ZazenPlan): ZazenPlan {
 
 /**
  * Resize or reshape a habit: apply the patch, log the change in its history,
- * clear the confidence rating (the new version needs rating again), and let
+ * clear a confidence rating left by an older plan, and let
  * the 90-day target follow when this is the goal's one sized habit.
  */
 export function resizeHabit(

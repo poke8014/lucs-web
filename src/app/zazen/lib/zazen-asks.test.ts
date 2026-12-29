@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { asksFor, currentAsk, lastAsk, neighborAsk } from './asks'
-import { mentionsDate, mentionsWhenOrWhere, readFrequency } from './clarity'
+import { mentionsWhenOrWhere, readFrequency } from './clarity'
 import { newGoal, newHabit } from './plan'
 import type { Goal } from './types'
 
@@ -17,15 +17,12 @@ describe('why follow-ups', () => {
   })
 })
 
-describe('target follow-ups', () => {
-  const target = (text: string) => goal({ target: { text, due: '2027-03-26' } })
-  it('never asks for a number', () => {
-    expect(asksFor('target', target('Save some money'))).toEqual(['target'])
-  })
-
-  it('asks for the day when a date is mentioned', () => {
-    expect(asksFor('target', target('Save more by March 2027'))).toEqual(['target', 'date'])
-    expect(mentionsDate('I may run in the park')).toBe(false)
+describe('target', () => {
+  it('is one question, whatever the answer', () => {
+    for (const text of ['Save some money', 'Save more by March 2027']) {
+      expect(asksFor('target', goal({ target: { text, due: '2027-03-26' } }))).toEqual(['target'])
+    }
+    expect(currentAsk('target', null)).toBe('target')
   })
 })
 
@@ -41,16 +38,16 @@ describe('looking ahead to the goal being done', () => {
 describe('habit follow-ups', () => {
   const habit = (action: string) => goal({ habits: [newHabit(action)] })
   it('asks only for what the habit leaves out', () => {
-    expect(asksFor('habits', habit('Run'))).toEqual(['action', 'cue', 'sure'])
-    expect(asksFor('habits', habit('Run 3 times a week'))).toEqual(['action', 'cue', 'sure'])
-    expect(asksFor('habits', habit('Run on Mondays and Thursdays'))).toEqual(['action', 'sure'])
-    expect(asksFor('habits', habit('Stretch every day after breakfast'))).toEqual(['action', 'sure'])
+    expect(asksFor('habits', habit('Run'))).toEqual(['action', 'cue'])
+    expect(asksFor('habits', habit('Run 3 times a week'))).toEqual(['action', 'cue'])
+    expect(asksFor('habits', habit('Run on Mondays and Thursdays'))).toEqual(['action'])
+    expect(asksFor('habits', habit('Stretch every day after breakfast'))).toEqual(['action'])
   })
 
   it('asks when and where if any of several steps leaves it out', () => {
     const steps = (...actions: string[]) => asksFor('habits', goal({ habits: actions.map(newHabit) }))
-    expect(steps('Run before work', 'Stretch')).toEqual(['action', 'cue', 'sure'])
-    expect(steps('Run before work', 'Stretch after dinner', '')).toEqual(['action', 'sure'])
+    expect(steps('Run before work', 'Stretch')).toEqual(['action', 'cue'])
+    expect(steps('Run before work', 'Stretch after dinner', '')).toEqual(['action'])
   })
 
   it('takes the lower end of a range', () => {

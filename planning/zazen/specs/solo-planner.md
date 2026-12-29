@@ -43,12 +43,12 @@ The source of truth is `src/app/zazen/lib/types.ts`. Shape in brief:
 
 - `ZazenPlan`: `version: 1`, `createdAt`, `updatedAt`, `year`, `startDate`, `steps` (status per wizard step), `wheel` (snapshots; `[0]` is the baseline), `deck` (values, mission, proof), `lookBack` (optional answers about the previous year), `goals`, and `ticks`, `checkIns` and `settings`, which are no longer written but are kept so older plans lose nothing.
 - `Goal`: title, area, status (`candidate`, `funded`, `parked`, `merged`, `done`, `dropped`), rank, `helps` (synergy edges), `mergedInto`, the why chain, feeling, end result, identity statements, the current 90-day target and past targets, milestones, habits, pre-mortem entries. `difficulty` and `moonshot` are only in plans from before 2026-12-28.
-- `Habit`: action, optional amount and unit (per session), times per week, minimum version, cue, enjoyment pairing, reward, confidence (0 to 100, unset until rated), focus month, retired date, and a history of shrink, grow, replace and keep decisions.
+- `Habit`: action, optional amount and unit (per session), times per week, minimum version, cue, enjoyment pairing, reward, confidence (only in plans from before 2026-12-28), focus month, retired date, and a history of shrink, grow, replace and keep decisions.
 - Storage key `zazen.plan.v1`. Load falls back to an empty plan on missing, malformed or unknown-version data. Writes are debounced. The export file wraps the plan in `{ app: "zazen", exportVersion: 1, exportedAt, plan }`.
 
 ## Wizard steps
 
-Setting up a goal has three parts (since 2026-12-28; `PARTS` in `flow.ts`): **Your goal** (`first_goal`, `why`), **Break it down** (`target`, `habits`), **Look ahead** (`worst_day`, `premortem`, `identity`), then `summary`. The progress bar has one stretch for each part and names only the current one. Steps about the whole plan (`wheel`, `goals`, `synergy`, `prioritize`) open from the summary, and so does the **Paper** run (`stamps`, `cards`).
+Setting up a goal has three parts (since 2026-12-28; `PARTS` in `flow.ts`): **Your goal** (`first_goal`, `why`), **Break it down** (`target`, `habits`), **Look ahead** (`worst_day`, `identity`, `premortem`), then `summary`. The progress bar has one stretch for each part and names only the current one. Steps about the whole plan (`wheel`, `goals`, `synergy`, `prioritize`) open from the summary, and so does the **Paper** run (`stamps`, `cards`).
 
 One step fills the page. Four modes, decided in `src/app/zazen/lib/flow.ts`:
 
@@ -64,10 +64,10 @@ One step fills the page. Four modes, decided in `src/app/zazen/lib/flow.ts`:
 | Step | First | Follow-up, and when |
 |---|---|---|
 | `why` | Why do you want this? | Why that matters: the answer is under six words. |
-| `target` | Where in 90 days? | The exact day: the target mentions a date. |
-| `habits` | One to three weekly steps, the SMART list, and times a week under each. Words that say how often set the number as they are typed (the lower end of a range), a tapped number wins, and Next lifts the words out | When and where: any step that doesn't say. The 80% check: always, for each step. |
-| `premortem` | What got in the way? | The response: a risk is named without one. |
+| `target` | Where in 90 days? | None. The day is named under the question and can be changed in the full form. |
+| `habits` | One to three weekly steps, the SMART list, and times a week under each. Words that say how often set the number as they are typed (the lower end of a range), a tapped number wins, and Next lifts the words out | When and where: any step that doesn't say. |
 | `identity` | What is different once it is done? | The feeling: none mentioned here or in the why. Who they have become: always. |
+| `premortem` | You didn't stick to the plan. What got in the way? | How to get back to it: a reason is named without a response. |
 | `stamps` | Which steps? | The celebration: always. |
 | `cards` | The cards to copy | How to use them: always. |
 
@@ -84,7 +84,7 @@ The walkthrough counts as done when each of its steps is settled, or when the pl
 | `prioritize` | Tap to fund; at most 5. Funded goals can be reordered. Each goal shows how many others it connects to. Warns when the funded set touches more than 3 areas. Unfunded goals become `parked` when the step is completed. |
 | `why` | Why, then two optional deeper whys. |
 | `target` | The 90-day target (text, optional amount and unit, due date defaulting to start + 90 days) and a milestone list. |
-| `habits` | Habit editor plus the 80% check. Below 80 shows shrink options; picking one updates the habit, logs it in history, clears the rating and rescales the target when the goal has exactly one habit with an amount and the target has an amount. |
+| `habits` | Habit editor: action, amount, times a week, when and where, enjoyment, reward. |
 | `worst_day` | Minimum version per habit. |
 | `premortem` | Failure reasons with if-then rules, prompted by three kinds (inside you, what you did, outside your control). Mark one as the biggest risk, then choose the habit that guards against it as this month's focus. |
 | `identity` | What is different once the goal is done, the feeling, and up to three "I'm someone who..." statements. Deck-wide values, mission and proof are asked on `/zazen/deck`, open until something is answered. |
@@ -97,7 +97,6 @@ The walkthrough counts as done when each of its steps is settled, or when the pl
 | Constant | Value | Used for |
 |---|---|---|
 | `MAX_FUNDED` | 5 | Prioritize cap |
-| `CONFIDENCE_LINE` | 80 | The 80% check |
 
 - Weekly volume = (amount, or 1 when unset) x times per week. Rescaling the target uses the ratio of new to old weekly volume. Test case from the method: 125 a week toward 1500, shrunk to 75 a week, gives 900.
 - Shrink options: amount at 75% and 50%, times per week minus one and halved, and "make the minimum version the plan" when one exists. Rounded to whole units, to the nearest 5 above 20. Only options strictly smaller than today's plan are offered.
