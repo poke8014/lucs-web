@@ -6,18 +6,19 @@ import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   GOAL_STEPS,
   isGoalStep,
+  PARTS,
   PAPER_STEPS,
   paperReadyGoals,
   reachableStep,
   settleStep,
   stepBlocker,
+  tidyWeeklySteps,
   walkthroughDone,
   walkthroughGoal,
   WALKTHROUGH_STEPS,
 } from '../lib/flow'
 import { currentAsk, lastAsk, neighborAsk, type AskId } from '../lib/asks'
-import { readFrequency } from '../lib/clarity'
-import { activeHabits, fundedGoals, hasAnyProgress, STEP_IDS, updateHabit } from '../lib/plan'
+import { fundedGoals, hasAnyProgress, STEP_IDS } from '../lib/plan'
 import type { Goal, StepId } from '../lib/types'
 import LivingNav from '../LivingNav'
 import { BackupTools } from '../PlanTools'
@@ -27,11 +28,12 @@ import CardSwap from './CardSwap'
 import type { GoalStepProps, StepProps } from './stepTypes'
 import { HabitsStep, PremortemStep, TargetStep, WorstDayStep } from './steps/BuildSteps'
 import AskCard from './steps/Asks'
-import { DifficultyStep, PrioritizeStep, SynergyStep } from './steps/ChooseSteps'
+import { PrioritizeStep, SynergyStep } from './steps/ChooseSteps'
 import { FirstGoalStep, GoalsStep, WheelStep } from './steps/GatherSteps'
 import { CardsStep, StampsStep } from './steps/PaperSteps'
 import { SummaryStep } from './steps/SummaryStep'
 import { IdentityStep, WhyStep } from './steps/WhySteps'
+import { useEnterForNext } from './useEnterForNext'
 
 type WizardStepId = StepId | 'summary'
 
@@ -92,6 +94,8 @@ function WizardInner() {
   const [arriving] = useState(() => params.get('from') === 'start')
   const cardRef = useRef<HTMLDivElement>(null)
   const shownKey = useRef<string | null>(null)
+  const nextRef = useRef<HTMLButtonElement>(null)
+  useEnterForNext(nextRef)
 
   const walking = !!plan && !walkthroughDone(plan)
   const asked = isStepId(stepParam) ? stepParam : null
@@ -207,10 +211,7 @@ function WizardInner() {
   function next() {
     if (picking) return open('summary')
     if (ask && goal) {
-      // The habit may already say how often. Keep that as the number, not twice in words.
-      const habit = ask === 'action' ? activeHabits(goal)[0] : undefined
-      const said = habit && readFrequency(habit.action)
-      if (habit && said) update((p) => updateHabit(p, goal.id, habit.id, said))
+      if (ask === 'action') update((p) => tidyWeeklySteps(p, goal.id))
       const followUp = neighborAsk(step, ask, goal, 1)
       if (followUp) return moveTo(step, followUp)
     }
@@ -241,7 +242,8 @@ function WizardInner() {
   return (
     <CardSwap cardKey={pageKey ?? ''} cardRef={cardRef}>
       <Frame arriving={arriving}>
-        {mode !== 'edit' && <Progress value={index / steps.length} />}
+        {mode === 'paper' && <Progress value={index / steps.length} />}
+        {(mode === 'walkthrough' || mode === 'setup') && <PartProgress step={step} steps={steps} />}
 
         <div className="zz-stack">
           <div key={pageKey} ref={cardRef} tabIndex={-1} className="zz-card zz-swap outline-none">
@@ -253,23 +255,9 @@ function WizardInner() {
             {picking ? (
               <PickGoal goals={choices} onPick={(id) => open(step, id, onPaper ? 'paper' : undefined)} onFund={() => goTo('prioritize')} />
             ) : ask && goal ? (
-              <AskCard
-                {...stepProps}
-                goal={goal}
-                ask={ask}
-                onNext={() => {
-                  if (!blocker) next()
-                }}
-              />
+              <AskCard {...stepProps} goal={goal} ask={ask} />
             ) : (
-              <StepBody
-                id={step}
-                props={stepProps}
-                goal={goal}
-                onNext={() => {
-                  if (!blocker) next()
-                }}
-              />
+              <StepBody id={step} props={stepProps} goal={goal} />
             )}
           </div>
         </div>
@@ -289,6 +277,8 @@ function WizardInner() {
               <span />
             )}
             <button
+              // Enter does nothing while a goal still has to be picked.
+              ref={picking ? undefined : nextRef}
               type="button"
               className="zz-btn zz-btn-primary"
               onClick={next}
@@ -321,27 +311,48 @@ function Progress({ value }: { value: number }) {
   )
 }
 
-function StepBody({
-  id,
-  props,
-  goal,
-  onNext,
-}: {
-  id: StepId
-  props: StepProps
-  goal?: GoalStepProps['goal']
-  onNext: () => void
-}) {
+/**
+ * The parts of setting up a goal: one stretch of the bar each, filling as the
+ * steps go by. Only the part being worked on is named.
+ */
+function PartProgress({ step, steps }: { step: StepId; steps: StepId[] }) {
+  const parts = PARTS.map((p) => ({ ...p, steps: p.steps.filter((id) => steps.includes(id)) }))
+  const now = parts.findIndex((p) => p.steps.includes(step))
+  const { name, steps: inPart } = parts[now]
+  return (
+    <div
+      role="progressbar"
+      aria-label="Setup progress"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round((steps.indexOf(step) / steps.length) * 100)}
+      aria-valuetext={`${name}, part ${now + 1} of ${parts.length}`}
+      className="mb-5"
+    >
+      <p className="zz-label mb-1.5">{name}</p>
+      <div className="flex gap-1.5">
+        {parts.map((p, i) => {
+          const done = i < now ? 1 : i > now ? 0 : (inPart.indexOf(step) + 0.5) / inPart.length
+          return (
+            <div key={p.name} className="zz-progress !mb-0 flex-1">
+              <span style={{ width: `${done * 100}%` }} />
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+function StepBody({ id, props, goal }: { id: StepId; props: StepProps; goal?: GoalStepProps['goal'] }) {
   const g = goal ? { ...props, goal } : null
   switch (id) {
     case 'first_goal':
-      return <FirstGoalStep {...props} onNext={onNext} />
+      return <FirstGoalStep {...props} />
     case 'wheel':
       return <WheelStep {...props} />
     case 'goals':
       return <GoalsStep {...props} />
-    case 'difficulty':
-      return <DifficultyStep {...props} />
     case 'synergy':
       return <SynergyStep {...props} />
     case 'prioritize':

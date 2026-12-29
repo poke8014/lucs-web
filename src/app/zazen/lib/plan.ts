@@ -18,15 +18,14 @@ export const STEP_IDS: StepId[] = [
   'first_goal',
   'wheel',
   'goals',
-  'difficulty',
   'synergy',
   'prioritize',
   'why',
-  'identity',
   'target',
   'habits',
   'worst_day',
   'premortem',
+  'identity',
   'stamps',
   'cards',
 ]
@@ -44,6 +43,8 @@ export const DEFAULT_AREAS = [
 
 export const MAX_FUNDED = 5
 export const TARGET_DAYS = 90
+/** How often a new weekly step starts out, until the person picks. */
+export const DEFAULT_PER_WEEK = 3
 
 export function newId(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -89,7 +90,7 @@ export function newGoal(title: string, now: Timestamp, area?: string): Goal {
 }
 
 export function newHabit(action = ''): Habit {
-  return { id: newId(), action, perWeek: 3, minimumVersion: '', history: [] }
+  return { id: newId(), action, perWeek: DEFAULT_PER_WEEK, minimumVersion: '', history: [] }
 }
 
 export function defaultTargetDue(plan: ZazenPlan): DateString {

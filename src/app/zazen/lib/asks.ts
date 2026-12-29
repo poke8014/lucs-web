@@ -3,79 +3,55 @@
 // What counts as a gap: lib/clarity.ts. Everything a follow-up can fill in is
 // also on the full form, opened from the plan page.
 
-import {
-  describesOutcome,
-  includesPlan,
-  isBrief,
-  isCheckable,
-  isOpenEnded,
-  mentionsDate,
-  mentionsFeeling,
-  mentionsWhenOrWhere,
-  readFrequency,
-} from './clarity'
+import { includesPlan, isBrief, mentionsDate, mentionsFeeling, mentionsWhenOrWhere } from './clarity'
 import { activeHabits } from './plan'
 import type { Goal, Habit, StepId } from './types'
 
 export type AskId =
-  | 'why' | 'deeper' | 'picture' | 'feeling'
-  | 'target' | 'number' | 'date'
-  | 'action' | 'times' | 'cue' | 'sure'
+  | 'why' | 'deeper'
+  | 'target' | 'date'
+  | 'action' | 'cue' | 'sure'
   | 'risk' | 'response'
+  | 'picture' | 'feeling' | 'who'
   | 'steps' | 'celebrate'
   | 'write' | 'share'
 
 /** Every question a step might ask, in order. Steps not listed are one question already. */
 const ASKS: Partial<Record<StepId, AskId[]>> = {
-  why: ['why', 'deeper', 'picture', 'feeling'],
-  target: ['target', 'number', 'date'],
-  habits: ['action', 'times', 'cue', 'sure'],
+  why: ['why', 'deeper'],
+  target: ['target', 'date'],
+  habits: ['action', 'cue', 'sure'],
   premortem: ['risk', 'response'],
+  identity: ['picture', 'feeling', 'who'],
   stamps: ['steps', 'celebrate'],
   cards: ['write', 'share'],
 }
 
-/** At most this many follow-ups to "why", however little was written. */
-export const MAX_WHY_FOLLOW_UPS = 2
-
-function whyAsks(goal: Goal): AskId[] {
-  const [first = '', ...rest] = goal.why
-  const later = rest.join(' ')
-  const out: AskId[] = ['why']
-  // An answer already given keeps its question, so Back can always return to it.
-  const consider = (id: AskId, answered: boolean, missing: boolean) => {
-    if (answered || (missing && out.length <= MAX_WHY_FOLLOW_UPS)) out.push(id)
-  }
-  const whys = `${first} ${later}`
-  consider('deeper', !!later.trim(), isBrief(first))
-  consider('picture', !!goal.endResult?.trim(), isOpenEnded(goal.title) && !describesOutcome(whys))
-  consider('feeling', !!goal.feeling?.trim(), !mentionsFeeling(`${whys} ${goal.endResult ?? ''}`))
-  return out
+/** The weekly steps with something written in them. */
+export function weeklySteps(goal: Goal): Habit[] {
+  return activeHabits(goal).filter((h) => h.action.trim())
 }
 
-function habitAsks(habit: Habit | undefined): AskId[] {
-  const action = habit?.action ?? ''
-  const out: AskId[] = ['action']
-  if (!readFrequency(action)) out.push('times')
-  if (habit?.cue?.trim() || !mentionsWhenOrWhere(action)) out.push('cue')
-  out.push('sure')
-  return out
+/** An answer already given keeps its question, so Back can always return to it. */
+export function needsCue(habit: Habit): boolean {
+  return !!habit.cue?.trim() || !mentionsWhenOrWhere(habit.action)
 }
 
 /** The questions worth asking on this step, given what is written so far. */
 export function asksFor(step: StepId, goal: Goal): AskId[] {
   switch (step) {
-    case 'why':
-      return whyAsks(goal)
-    case 'target': {
-      const text = goal.target?.text ?? ''
-      const out: AskId[] = ['target']
-      if (goal.target?.amount !== undefined || !isCheckable(text)) out.push('number')
-      if (mentionsDate(text)) out.push('date')
-      return out
+    case 'why': {
+      const [first = '', ...rest] = goal.why
+      return rest.some((w) => w.trim()) || isBrief(first) ? ['why', 'deeper'] : ['why']
     }
+    case 'target':
+      return mentionsDate(goal.target?.text ?? '') ? ['target', 'date'] : ['target']
     case 'habits':
-      return habitAsks(activeHabits(goal)[0])
+      return weeklySteps(goal).some(needsCue) ? ['action', 'cue', 'sure'] : ['action', 'sure']
+    case 'identity': {
+      const said = [...goal.why, goal.endResult ?? ''].join(' ')
+      return goal.feeling?.trim() || !mentionsFeeling(said) ? ['picture', 'feeling', 'who'] : ['picture', 'who']
+    }
     case 'premortem': {
       const risk = goal.premortem[0]
       const open = !!risk?.failure.trim() && !includesPlan(risk.failure)

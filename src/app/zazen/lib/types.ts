@@ -13,15 +13,14 @@ export type StepId =
   | 'first_goal'
   | 'wheel'
   | 'goals'
-  | 'difficulty'
   | 'synergy'
   | 'prioritize'
   | 'why'
-  | 'identity'
   | 'target'
   | 'habits'
   | 'worst_day'
   | 'premortem'
+  | 'identity'
   | 'stamps'
   | 'cards'
 
@@ -110,8 +109,9 @@ export interface Goal {
   status: GoalStatus
   /** Order among funded goals, 0 first. */
   rank?: number
+  /** Only in plans from before 2026-12-28. How hard a goal is shows after the first few dots, on paper. */
   difficulty?: Difficulty
-  /** The original out-of-reach wording, kept when the title became a first milestone. */
+  /** Same: the original out-of-reach wording, kept when the title became a first milestone. */
   moonshot?: string
   /** Synergy edges: ids of goals this one makes easier. */
   helps: string[]

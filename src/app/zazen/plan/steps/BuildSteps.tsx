@@ -29,7 +29,7 @@ import SizeOptions from '../../SizeOptions'
 import { CardHead, Field, LineField, LineInput, LineText, NumberPad } from '../../ui'
 import type { GoalStepProps } from '../stepTypes'
 
-export function parseAmount(v: string): number | undefined {
+function parseAmount(v: string): number | undefined {
   if (!v.trim()) return undefined
   const n = Number(v.replace(',', '.'))
   return Number.isFinite(n) && n >= 0 ? n : undefined
@@ -194,7 +194,7 @@ export function ConfidenceCheck({
       {verdict === 'shrink' && (
         <div className="space-y-2">
           <p className="zz-note zz-note-warn">
-            Below {CONFIDENCE_LINE}%. A smaller habit you keep beats a big one you drop in
+            Below {CONFIDENCE_LINE}%. A small step you keep beats a big one you drop in
             February. Pick a smaller version, then rate it again.
             {follows && ' Your 90-day target shrinks to match.'}
           </p>
@@ -230,7 +230,7 @@ function HabitEditor({
   return (
     <li className="zz-subcard space-y-5">
       <div className="flex items-start justify-between gap-2">
-        <p className="zz-label">Habit {index + 1}</p>
+        <p className="zz-label">Step {index + 1}</p>
         <button
           type="button"
           className="zz-btn zz-btn-quiet zz-btn-small"
@@ -344,7 +344,7 @@ export function HabitsStep({ goal, update }: GoalStepProps) {
         className="zz-btn mt-5"
         onClick={() => update((p) => updateGoal(p, goal.id, { habits: [...goal.habits, newHabit()] }))}
       >
-        {habits.length === 0 ? 'Add a habit' : 'Add another habit'}
+        {habits.length === 0 ? 'Add a step' : 'Add another step'}
       </button>
     </>
   )
@@ -363,16 +363,17 @@ export function WorstDayStep({ goal, update, goTo }: GoalStepProps) {
       />
       {habits.length === 0 ? (
         <div className="space-y-3">
-          <p>This goal has no weekly habits yet.</p>
+          <p>This goal has no weekly steps yet.</p>
           <button type="button" className="zz-btn" onClick={() => goTo('habits', goal.id)}>
-            Add a habit
+            Add a step
           </button>
         </div>
       ) : (
         <ul className="space-y-6">
-          {habits.map((h) => (
+          {habits.map((h, i) => (
             <li key={h.id}>
               <LineField
+                autoFocus={i === 0}
                 label={describeHabit(h)}
                 value={h.minimumVersion}
                 placeholder={h.amount !== undefined ? `A much smaller amount, like ${Math.max(1, Math.round(h.amount / 5))}` : EXAMPLES.minimum}

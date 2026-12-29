@@ -51,17 +51,18 @@ export const EXAMPLES = {
     'Finish the first draft',
     'Have ten Spanish chats of at least fifteen minutes each',
   ],
-  // Read together as pairs: $ 1500, 5 km, 20 pages, 10 chats.
+  // How often is picked under the step, so these leave it out.
+  // `number` and `unit` are read together as pairs: $ 1500, 5 km, 20 pages, 10 chats.
   number: ['1500', '5', '20', '10'],
   unit: ['$', 'km', 'pages', 'chats'],
   habit: [
-    'Move $125 to savings every Monday',
-    'Run',
-    'Write one page on Sunday mornings before anyone else is awake',
-    'Practice Spanish with my neighbor after dinner, twice a week',
+    'Run for 20 minutes before work',
+    'Move $25 to savings',
+    'Write one page at the kitchen table before anyone else is awake',
+    'Speak Spanish with my neighbor for 15 minutes after dinner',
   ],
-  habitAmount: ['125', '20', '300', '10'],
-  habitUnit: ['$', 'minutes', 'words', 'minutes'],
+  habitAmount: ['20', '25', '1', '15'],
+  habitUnit: ['minutes', '$', 'page', 'minutes'],
   cue: [
     'Monday morning, right after payday',
     'Before work, from my front door, with my shoes already laid out',

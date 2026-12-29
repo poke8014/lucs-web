@@ -22,6 +22,7 @@ export default function DeckQuestions({ plan, update }: { plan: ZazenPlan; updat
         <div className="space-y-2">
           <p className="zz-label">What do you stand for?</p>
           <StringList
+            enterAdds
             label="Value"
             items={deck.values}
             max={6}
@@ -39,6 +40,7 @@ export default function DeckQuestions({ plan, update }: { plan: ZazenPlan; updat
           <p className="zz-label">What did you once doubt you could do, and did?</p>
           <p className="zz-hint">When a goal feels impossible, these are the evidence that it isn&rsquo;t.</p>
           <StringList
+            enterAdds
             label="Something you did"
             items={deck.proof}
             max={8}

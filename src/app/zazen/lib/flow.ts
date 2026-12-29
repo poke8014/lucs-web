@@ -4,27 +4,37 @@
 // separate run, started from the plan page. So is everything that looks wider
 // (the life check, more goals, how they connect, what to fund).
 
-import { activeHabits, fundedGoals, openGoals, parkUnfunded, setFunded, STEP_IDS } from './plan'
+import { readFrequency } from './clarity'
+import { activeHabits, fundedGoals, openGoals, parkUnfunded, setFunded, STEP_IDS, updateGoal } from './plan'
 import type { Goal, StepId, StepStatus, ZazenPlan } from './types'
 
-/** Steps that work on one funded goal, in order. */
-export const GOAL_STEPS: StepId[] = [
-  'why',
-  'identity',
-  'target',
-  'habits',
-  'worst_day',
-  'premortem',
+export interface Part {
+  name: string
+  steps: StepId[]
+}
+
+/**
+ * Setting up a goal, in three parts: what and why, how, then a look ahead at
+ * what could go wrong and what it is like once it is done. This is the order
+ * of the walkthrough; everything else about it follows from here.
+ */
+export const PARTS: Part[] = [
+  { name: 'Your goal', steps: ['first_goal', 'why'] },
+  { name: 'Break it down', steps: ['target', 'habits'] },
+  { name: 'Look ahead', steps: ['worst_day', 'premortem', 'identity'] },
 ]
+
+/** The walkthrough: one goal, start to finish. */
+export const WALKTHROUGH_STEPS: StepId[] = PARTS.flatMap((p) => p.steps)
+
+/** Steps that work on one funded goal, in order. */
+export const GOAL_STEPS: StepId[] = WALKTHROUGH_STEPS.filter((id) => id !== 'first_goal')
 
 /** Putting one planned goal on paper, in order. Optional, any time after the walkthrough. */
 export const PAPER_STEPS: StepId[] = ['stamps', 'cards']
 
 /** Steps that look at the whole plan, in order. The opening question is only for the walkthrough: `goals` covers it after. */
 export const PLAN_STEPS: StepId[] = STEP_IDS.filter((id) => id !== 'first_goal' && !isGoalStep(id))
-
-/** The walkthrough: one goal, start to finish. */
-export const WALKTHROUGH_STEPS: StepId[] = ['first_goal', 'difficulty', ...GOAL_STEPS]
 
 export function isGoalStep(id: StepId): boolean {
   return GOAL_STEPS.includes(id) || PAPER_STEPS.includes(id)
@@ -42,7 +52,6 @@ export function walkthroughGoal(plan: ZazenPlan): Goal | undefined {
 export function stepBlocker(plan: ZazenPlan, id: StepId, goal?: Goal): string | null {
   switch (id) {
     case 'first_goal':
-    case 'difficulty':
       return walkthroughGoal(plan)?.title.trim() ? null : 'Write one goal to keep going.'
     case 'goals':
       return openGoals(plan).some((g) => g.title.trim()) ? null : 'Write one goal to keep going.'
@@ -55,7 +64,7 @@ export function stepBlocker(plan: ZazenPlan, id: StepId, goal?: Goal): string | 
     case 'habits':
       return goal && activeHabits(goal).some((h) => h.action.trim())
         ? null
-        : 'Add one weekly habit to keep going.'
+        : 'Write one weekly step to keep going.'
     default:
       return null
   }
@@ -80,10 +89,8 @@ export function walkthroughDone(plan: ZazenPlan): boolean {
 /** The furthest step the walkthrough has reached. */
 export function frontierStep(plan: ZazenPlan): StepId {
   const goal = walkthroughGoal(plan)
-  // A title emptied while rewording it on `difficulty` is caught there, not by jumping back to the first question.
-  const blocked = (id: StepId) => (id === 'first_goal' ? !goal : stepBlocker(plan, id, goal) !== null)
   return (
-    WALKTHROUGH_STEPS.find((id) => !isSettled(plan, id) || blocked(id)) ??
+    WALKTHROUGH_STEPS.find((id) => !isSettled(plan, id) || stepBlocker(plan, id, goal) !== null) ??
     WALKTHROUGH_STEPS[WALKTHROUGH_STEPS.length - 1]
   )
 }
@@ -104,6 +111,20 @@ export function settleStep(plan: ZazenPlan, id: StepId, status: StepStatus = 'do
   const goal = walkthroughGoal(plan)
   if (!walkthroughDone(plan) && goal && goal.status !== 'funded') return setFunded(next, goal.id, true)
   return next
+}
+
+/**
+ * Tidy the weekly steps when leaving their card: empty ones go, and words that
+ * say how often are lifted out, because the number under the step says it now.
+ */
+export function tidyWeeklySteps(plan: ZazenPlan, goalId: string): ZazenPlan {
+  const goal = plan.goals.find((g) => g.id === goalId)
+  if (!goal) return plan
+  return updateGoal(plan, goalId, {
+    habits: goal.habits
+      .filter((h) => h.retiredAt || h.action.trim())
+      .map((h) => (h.retiredAt ? h : { ...h, action: readFrequency(h.action)?.action ?? h.action })),
+  })
 }
 
 /** A goal is set up once it has a target and something to do each week. */

@@ -84,6 +84,24 @@ export default function NotebookPage() {
         </p>
       </Part>
 
+      <Part title="After your first few dots">
+        <p>
+          Nobody knows how hard a goal is until they have tried it. So this is your first check-in, alone or
+          with friends: look at the dots and ask how hard it feels.
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <strong>Too hard?</strong> Small dots, or few of them. Write a smaller habit.
+          </li>
+          <li>
+            <strong>About right?</strong> Change nothing.
+          </li>
+          <li>
+            <strong>Too easy?</strong> Big dots without much effort. Add a little more, or one more day.
+          </li>
+        </ul>
+      </Part>
+
       <Part title="When something keeps slipping">
         <p>
           Two empty lines in a row usually mean the habit is too big for your life right now. Cross it out

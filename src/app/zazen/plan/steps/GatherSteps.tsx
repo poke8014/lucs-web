@@ -8,7 +8,7 @@ import { lowestAreas } from '../../lib/rules'
 import type { WheelSnapshot, ZazenPlan } from '../../lib/types'
 import { CardHead, joinNames, LineInput, LineText, NumberPad } from '../../ui'
 import WheelChart from '../../WheelChart'
-import type { FirstGoalProps, StepProps } from '../stepTypes'
+import type { StepProps } from '../stepTypes'
 
 const MIN_AREAS = 3
 const MAX_AREAS = 10
@@ -23,7 +23,7 @@ export function baselineWheel(plan: ZazenPlan): WheelSnapshot {
 }
 
 /** The opening question: what brought them here, before anything else is asked. */
-export function FirstGoalStep({ plan, update, onNext }: FirstGoalProps) {
+export function FirstGoalStep({ plan, update }: StepProps) {
   const id = useId()
   const write = (title: string) =>
     update((p) => {
@@ -32,12 +32,7 @@ export function FirstGoalStep({ plan, update, onNext }: FirstGoalProps) {
       return { ...p, goals: [...p.goals, newGoal(title, new Date().toISOString())] }
     })
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault()
-        onNext()
-      }}
-    >
+    <>
       <CardHead
         title={<label htmlFor={id}>What is one thing you want to make happen?</label>}
         lede="Whatever brought you here. Rough words are fine. Start with just one; you can add others once it has a plan."
@@ -50,7 +45,7 @@ export function FirstGoalStep({ plan, update, onNext }: FirstGoalProps) {
         autoFocus
         onChange={(e) => write(e.target.value)}
       />
-    </form>
+    </>
   )
 }
 
@@ -142,11 +137,13 @@ export function GoalsStep({ plan, update }: StepProps) {
   const areas = baselineWheel(plan).ratings.map((r) => r.area).filter(Boolean)
   const low = plan.wheel.length > 0 ? lowestAreas(plan.wheel[0]) : []
   const goals = plan.goals.filter((g) => g.status !== 'merged')
+  const [adding, setAdding] = useState(false)
+  // The blank line at the end becomes a goal with its first letter, so leaving never loses one.
+  const blank = adding || goals.length === 0
 
   const add = (title: string) => {
-    const t = title.trim()
-    if (!t) return
-    update((p) => ({ ...p, goals: [...p.goals, newGoal(t, new Date().toISOString())] }))
+    setAdding(false)
+    update((p) => ({ ...p, goals: [...p.goals, newGoal(title, new Date().toISOString())] }))
   }
 
   return (
@@ -162,25 +159,33 @@ export function GoalsStep({ plan, update }: StepProps) {
         </p>
       )}
       <ul className="space-y-4">
-        {goals.map((g) => (
-          <li key={g.id} className="space-y-1">
+        {[...goals, ...(blank ? [null] : [])].map((g, i) => (
+          <li key={i} className="space-y-1">
             <div className="flex items-end gap-2">
               <LineText
                 aria-label="Goal"
-                value={g.title}
+                value={g?.title ?? ''}
                 maxLength={140}
-                onChange={(e) => update((p) => updateGoal(p, g.id, { title: e.target.value }))}
+                placeholder={EXAMPLES.goal}
+                autoFocus={!g}
+                onChange={(e) => {
+                  const title = e.target.value
+                  if (g) update((p) => updateGoal(p, g.id, { title }))
+                  else add(title)
+                }}
               />
-              <button
-                type="button"
-                className="zz-x"
-                aria-label={`Remove "${g.title}"`}
-                onClick={() => update((p) => removeGoal(p, g.id))}
-              >
-                ×
-              </button>
+              {g && (
+                <button
+                  type="button"
+                  className="zz-x"
+                  aria-label={`Remove "${g.title}"`}
+                  onClick={() => update((p) => removeGoal(p, g.id))}
+                >
+                  ×
+                </button>
+              )}
             </div>
-            {areas.length > 0 && (
+            {g && areas.length > 0 && (
               <div className="flex items-center gap-2">
                 <label className="zz-hint" htmlFor={`${areaId}-${g.id}`}>
                   Area
@@ -205,36 +210,14 @@ export function GoalsStep({ plan, update }: StepProps) {
           </li>
         ))}
       </ul>
-      <NewGoalLine onAdd={add} first={goals.length === 0} />
-      {goals.length === 0 && (
-        <p className="zz-hint mt-4">Add at least one goal to keep going. Press Enter after each one.</p>
-      )}
-    </>
-  )
-}
-
-function NewGoalLine({ onAdd, first }: { onAdd: (t: string) => void; first: boolean }) {
-  const [draft, setDraft] = useState('')
-  return (
-    <form
-      className="mt-5 flex items-end gap-2"
-      onSubmit={(e) => {
-        e.preventDefault()
-        onAdd(draft)
-        setDraft('')
-      }}
-    >
-      <LineText
-        value={draft}
-        onChange={(e) => setDraft(e.target.value)}
-        aria-label="New goal"
-        maxLength={140}
-        placeholder={first ? EXAMPLES.goal : 'Another goal'}
-        autoFocus={first}
-      />
-      <button type="submit" className="zz-btn zz-btn-small">
-        Add
+      <button
+        type="button"
+        className="zz-btn zz-btn-small mt-5"
+        disabled={blank || !goals[goals.length - 1].title.trim()}
+        onClick={() => setAdding(true)}
+      >
+        Add another goal
       </button>
-    </form>
+    </>
   )
 }

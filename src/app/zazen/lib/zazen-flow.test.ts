@@ -4,14 +4,16 @@ import {
   isGoalSetUp,
   PAPER_STEPS,
   paperReadyGoals,
+  PARTS,
   reachableStep,
   settleStep,
   stepBlocker,
+  tidyWeeklySteps,
   walkthroughDone,
   WALKTHROUGH_STEPS,
 } from './flow'
 import { emptyPlan, newGoal, newHabit, setFunded, updateGoal } from './plan'
-import type { StepId, ZazenPlan } from './types'
+import type { Goal, StepId, ZazenPlan } from './types'
 
 const NOW = '2026-12-24T12:00:00.000Z'
 
@@ -43,27 +45,41 @@ describe('walkthrough order', () => {
   it('lets a person go back to a finished step', () => {
     const p = settle(withGoals('a'), 'first_goal')
     expect(reachableStep(p, 'first_goal')).toBe('first_goal')
-    expect(reachableStep(p, 'difficulty')).toBe('difficulty')
-    expect(reachableStep(p, 'why')).toBe('difficulty')
+    expect(reachableStep(p, 'why')).toBe('why')
+    expect(reachableStep(p, 'target')).toBe('why')
+  })
+
+  it('goes from the goal and its why, to breaking it down, to looking ahead', () => {
+    expect(PARTS.map((p) => p.steps)).toEqual([
+      ['first_goal', 'why'],
+      ['target', 'habits'],
+      ['worst_day', 'premortem', 'identity'],
+    ])
+    expect(WALKTHROUGH_STEPS).toEqual(PARTS.flatMap((p) => p.steps))
   })
 
   it('takes one goal straight through, with nothing about the rest of life or other goals', () => {
     for (const id of ['wheel', 'goals', 'synergy', 'prioritize'] as const) {
       expect(WALKTHROUGH_STEPS).not.toContain(id)
-      expect(reachableStep(settle(withGoals('a'), 'first_goal'), id)).toBe('difficulty')
+      expect(reachableStep(settle(withGoals('a'), 'first_goal'), id)).toBe('why')
     }
   })
 
   it('returns to a finished step whose answer was removed', () => {
     expect(frontierStep(settle(withGoals(), 'first_goal'))).toBe('first_goal')
-    const p = settle(withGoals('a'), 'first_goal', 'difficulty')
-    expect(frontierStep(updateGoal(p, 'a', { title: '' }))).toBe('difficulty')
+    const p = settle(withGoals('a'), 'first_goal')
+    expect(frontierStep(updateGoal(p, 'a', { title: '' }))).toBe('first_goal')
   })
 
   it('carries on with a plan saved partway through the older, longer walkthrough', () => {
-    const p = settleStep(settle(withGoals('a', 'b'), 'first_goal', 'wheel', 'goals'), 'difficulty')
+    const p = settle(withGoals('a', 'b'), 'first_goal', 'wheel', 'goals')
     expect(frontierStep(p)).toBe('why')
     expect(p.goals.map((g) => g.status)).toEqual(['funded', 'candidate'])
+  })
+
+  it('carries on with a plan saved when the future self came before the target', () => {
+    const p = updateGoal(settle(withGoals('a'), 'first_goal', 'why', 'identity'), 'a', { why: ['because'] })
+    expect(frontierStep(p)).toBe('target')
   })
 
   it('asks the new top goal for its why when the ranking changed', () => {
@@ -85,7 +101,7 @@ describe('walkthroughDone', () => {
   it('needs every step, even after a goal is funded', () => {
     const p = settle(withGoals('a'), ...WALKTHROUGH_STEPS.slice(0, -1))
     expect(walkthroughDone(p)).toBe(false)
-    expect(walkthroughDone(settleStep(p, 'premortem'))).toBe(true)
+    expect(walkthroughDone(settleStep(p, WALKTHROUGH_STEPS[WALKTHROUGH_STEPS.length - 1]))).toBe(true)
   })
 
   it('ends with the plan: paper cards and sharing are a separate run', () => {
@@ -115,8 +131,6 @@ describe('stepBlocker', () => {
     }
     expect(stepBlocker(withGoals(), 'first_goal')).not.toBeNull()
     expect(stepBlocker(withGoals(), 'goals')).not.toBeNull()
-    expect(stepBlocker(withGoals(), 'difficulty')).not.toBeNull()
-    expect(stepBlocker(p, 'difficulty')).toBeNull()
     expect(stepBlocker(p, 'prioritize')).not.toBeNull()
     expect(stepBlocker(setFunded(p, 'a', true), 'prioritize')).toBeNull()
   })
@@ -143,6 +157,24 @@ describe('settleStep', () => {
   it('parks unfunded goals when prioritize is finished', () => {
     const p = settleStep(setFunded(withGoals('a', 'b'), 'a', true), 'prioritize')
     expect(p.goals.map((g) => g.status)).toEqual(['funded', 'parked'])
+  })
+})
+
+describe('tidyWeeklySteps', () => {
+  const tidy = (...habits: Goal['habits']) =>
+    tidyWeeklySteps(updateGoal(withGoals('a'), 'a', { habits }), 'a').goals[0].habits
+  it('drops empty steps, and keeps how often as the number rather than in the words', () => {
+    const left = tidy({ ...newHabit('Run twice a week'), perWeek: 2 }, newHabit('  '))
+    expect(left).toHaveLength(1)
+    expect(left[0]).toMatchObject({ action: 'Run', perWeek: 2 })
+  })
+
+  it('keeps the number someone tapped when the words say another', () => {
+    expect(tidy({ ...newHabit('Run twice a week'), perWeek: 4 })[0]).toMatchObject({ action: 'Run', perWeek: 4 })
+  })
+
+  it('leaves retired habits alone', () => {
+    expect(tidy({ ...newHabit(''), retiredAt: NOW })).toHaveLength(1)
   })
 })
 

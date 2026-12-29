@@ -9,11 +9,6 @@ export interface StepProps {
   goTo: (step: string, goalId?: string) => void
 }
 
-export interface FirstGoalProps extends StepProps {
-  /** Move on, when the step allows it. */
-  onNext: () => void
-}
-
 export interface GoalStepProps extends StepProps {
   goal: Goal
 }

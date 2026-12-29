@@ -1,23 +1,32 @@
 'use client'
 
 import { useId, type ReactNode } from 'react'
-import type { AskId } from '../../lib/asks'
+import { needsCue, weeklySteps, type AskId } from '../../lib/asks'
+import { readFrequency } from '../../lib/clarity'
 import { formatLong } from '../../lib/dates'
 import { EXAMPLES } from '../../lib/examples'
-import { activeHabits, defaultTargetDue, newHabit, newId, updateGoal, updateHabit } from '../../lib/plan'
+import {
+  activeHabits,
+  DEFAULT_PER_WEEK,
+  defaultTargetDue,
+  newHabit,
+  newId,
+  updateGoal,
+  updateHabit,
+} from '../../lib/plan'
 import { describeHabit } from '../../lib/rules'
-import type { Goal, Target } from '../../lib/types'
-import { CardHead, LineArea, LineInput, LineText, NumberPad, type Examples } from '../../ui'
+import type { Goal, Habit, Target } from '../../lib/types'
+import { CardHead, LineArea, LineField, LineText, NumberPad, type Examples } from '../../ui'
 import type { GoalStepProps } from '../stepTypes'
-import { ConfidenceCheck, parseAmount } from './BuildSteps'
+import { ConfidenceCheck } from './BuildSteps'
 import { CelebrationIdeas, ShareCards, StampSteps, WriteCards } from './PaperSteps'
+import { IdentityLines } from './WhySteps'
 
 export interface AskProps extends GoalStepProps {
   ask: AskId
-  onNext: () => void
 }
 
-/** A card with one question and one place to answer. Enter moves on. */
+/** A card with one question and one place to answer. */
 function Question({
   subject,
   title,
@@ -25,10 +34,8 @@ function Question({
   optional,
   value,
   onChange,
-  onNext,
   placeholder,
   long,
-  paired,
   maxLength = 280,
   children,
 }: {
@@ -39,38 +46,29 @@ function Question({
   optional?: boolean
   value: string | undefined
   onChange: (v: string) => void
-  onNext: () => void
   placeholder?: Examples
   long?: boolean
-  /** The field below belongs with this one, so their examples change together. */
-  paired?: boolean
   maxLength?: number
   children?: ReactNode
 }) {
   const id = useId()
-  const field = {
-    id,
-    value: value ?? '',
-    placeholder,
-    maxLength,
-    autoFocus: true,
-    onChange: (e: { target: { value: string } }) => onChange(e.target.value),
-  }
-  const Line = paired ? LineInput : LineText
+  const Line = long ? LineArea : LineText
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault()
-        onNext()
-      }}
-    >
+    <>
       <CardHead subject={subject} title={<label htmlFor={id}>{title}</label>} lede={lede} />
-      <div className="space-y-4" data-examples-together={paired ? '' : undefined}>
-        {long ? <LineArea {...field} /> : <Line {...field} />}
+      <div className="space-y-4">
+        <Line
+          id={id}
+          value={value ?? ''}
+          placeholder={placeholder}
+          maxLength={maxLength}
+          autoFocus
+          onChange={(e) => onChange(e.target.value)}
+        />
         {optional && <PassHint />}
         {children}
       </div>
-    </form>
+    </>
   )
 }
 
@@ -80,7 +78,7 @@ function PassHint() {
 
 /** One question at a time, for the steps that have follow-ups. See lib/asks.ts. */
 export default function AskCard(props: AskProps) {
-  const { ask, goal, plan, update, onNext } = props
+  const { ask, goal, plan, update } = props
   const set = (patch: Partial<Goal>) => update((p) => updateGoal(p, goal.id, patch))
 
   switch (ask) {
@@ -103,7 +101,6 @@ export default function AskCard(props: AskProps) {
           placeholder={EXAMPLES.why}
           long
           onChange={write}
-          onNext={onNext}
         />
       ) : (
         <Question
@@ -114,102 +111,42 @@ export default function AskCard(props: AskProps) {
           placeholder={EXAMPLES.deeper}
           long
           onChange={write}
-          onNext={onNext}
         />
       )
     }
-    case 'picture':
-      return (
-        <Question
-          subject={goal.title}
-          title="Picture it done. What is different?"
-          lede="Something you could see or do that you can't today."
-          optional
-          value={goal.endResult}
-          placeholder={EXAMPLES.picture}
-          long
-          onChange={(endResult) => set({ endResult })}
-          onNext={onNext}
-        />
-      )
-    case 'feeling':
-      return (
-        <Question
-          subject={goal.title}
-          title="How do you hope to feel when you get there?"
-          optional
-          value={goal.feeling}
-          placeholder={EXAMPLES.feeling}
-          onChange={(feeling) => set({ feeling })}
-          onNext={onNext}
-        />
-      )
 
     // ---------- 90-day target ----------
     case 'target':
-    case 'number':
     case 'date': {
       const target: Target = goal.target ?? { text: '', due: defaultTargetDue(plan) }
       const setTarget = (patch: Partial<Target>) => set({ target: { ...target, ...patch } })
-      if (ask === 'target') {
-        return (
-          <Question
-            subject={goal.title}
-            title="Where will this be in 90 days?"
-            lede={`That is ${formatLong(target.due)}. Make it something you can check.`}
-            value={target.text}
-            placeholder={EXAMPLES.target}
-            onChange={(text) => setTarget({ text })}
-            onNext={onNext}
-          />
-        )
-      }
-      if (ask === 'number') {
-        return (
-          <Question
-            subject={target.text}
-            title="What number would show you got there?"
-            optional
-            value={target.amount === undefined ? '' : String(target.amount)}
-            placeholder={EXAMPLES.number}
-            maxLength={12}
-            paired
-            onChange={(v) => {
-              // Anything that isn't a number yet is ignored rather than wiping what is there.
-              const amount = parseAmount(v)
-              if (amount !== undefined || !v.trim()) setTarget({ amount })
-            }}
-            onNext={onNext}
-          >
-            <label className="flex items-end gap-3">
-              <span className="zz-label shrink-0 pb-1.5">Of what?</span>
-              <LineInput
-                value={target.unit ?? ''}
-                placeholder={EXAMPLES.unit}
-                maxLength={16}
-                onChange={(e) => setTarget({ unit: e.target.value || undefined })}
-              />
-            </label>
-          </Question>
-        )
-      }
-      return (
+      return ask === 'target' ? (
+        <Question
+          subject={goal.title}
+          title="Where will this be in 90 days?"
+          lede={`That is ${formatLong(target.due)}. If your goal has a number, use it. If not, name something you could show a friend.`}
+          value={target.text}
+          placeholder={EXAMPLES.target}
+          onChange={(text) => setTarget({ text })}
+        />
+      ) : (
         <DateQuestion
           subject={target.text}
           value={target.due}
           min={plan.startDate}
           onChange={(due) => setTarget({ due })}
-          onNext={onNext}
         />
       )
     }
 
-    // ---------- weekly habit ----------
+    // ---------- weekly steps ----------
     case 'action':
-    case 'times':
+      return <WeeklySteps {...props} />
     case 'cue':
     case 'sure':
-      return <HabitAsk {...props} />
+      // With no step written there is nothing to ask about it yet.
+      if (weeklySteps(goal).length === 0) return <WeeklySteps {...props} />
+      return ask === 'cue' ? <WhenAndWhere {...props} /> : <HowSure {...props} />
 
     // ---------- pre-mortem ----------
     case 'risk':
@@ -229,7 +166,6 @@ export default function AskCard(props: AskProps) {
               const entry = { ...(first ?? { id: newId() }), failure }
               set({ premortem: failure.trim() || entry.ifThen ? [entry, ...others] : others })
             }}
-            onNext={onNext}
           />
         )
       }
@@ -242,10 +178,49 @@ export default function AskCard(props: AskProps) {
           placeholder={EXAMPLES.response}
           maxLength={200}
           onChange={(ifThen) => set({ premortem: [{ ...first, ifThen }, ...others] })}
-          onNext={onNext}
         />
       )
     }
+
+    // ---------- once it is done ----------
+    case 'picture':
+      return (
+        <Question
+          subject={goal.title}
+          title="Now picture it done. What is different?"
+          lede="Something you could see or do that you can't today."
+          optional
+          value={goal.endResult}
+          placeholder={EXAMPLES.picture}
+          long
+          onChange={(endResult) => set({ endResult })}
+        />
+      )
+    case 'feeling':
+      return (
+        <Question
+          subject={goal.title}
+          title="How do you feel, now that you are there?"
+          optional
+          value={goal.feeling}
+          placeholder={EXAMPLES.feeling}
+          onChange={(feeling) => set({ feeling })}
+        />
+      )
+    case 'who':
+      return (
+        <>
+          <CardHead
+            subject={goal.title}
+            title="Who have you become by then?"
+            lede="Picture an ordinary day. Often it is things you already do, just treated differently."
+          />
+          <div className="space-y-4">
+            <IdentityLines goal={goal} update={update} autoFocus />
+            <PassHint />
+          </div>
+        </>
+      )
 
     // ---------- stamp card ----------
     case 'steps':
@@ -259,7 +234,6 @@ export default function AskCard(props: AskProps) {
           value={goal.celebration}
           placeholder={EXAMPLES.celebration}
           onChange={(celebration) => set({ celebration })}
-          onNext={onNext}
         >
           <CelebrationIdeas goal={goal} update={update} />
         </Question>
@@ -278,22 +252,15 @@ function DateQuestion({
   value,
   min,
   onChange,
-  onNext,
 }: {
   subject: string
   value: string
   min: string
   onChange: (v: string) => void
-  onNext: () => void
 }) {
   const id = useId()
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault()
-        onNext()
-      }}
-    >
+    <>
       <CardHead
         subject={subject}
         title={<label htmlFor={id}>Which day is that, exactly?</label>}
@@ -307,68 +274,186 @@ function DateQuestion({
         min={min}
         onChange={(e) => e.target.value && onChange(e.target.value)}
       />
-    </form>
+    </>
   )
 }
 
-/** The walkthrough sets up one habit. More can be added from the plan page. */
-function HabitAsk({ ask, goal, update, onNext }: AskProps) {
-  const habit = activeHabits(goal)[0]
-  if (ask === 'action' || !habit) {
-    return (
-      <Question
-        subject={goal.title}
-        title="What is one thing you will do each week?"
-        lede="Something fully in your control. If you already know when, or how often, say so."
-        value={habit?.action}
-        placeholder={EXAMPLES.habit}
-        onChange={(action) =>
-          update((p) =>
-            habit
-              ? updateHabit(p, goal.id, habit.id, { action })
-              : updateGoal(p, goal.id, { habits: [...goal.habits, newHabit(action)] }),
-          )
-        }
-        onNext={onNext}
+const MAX_STEPS = 3
+
+/** What makes a step one you can follow, in the order the letters spell. */
+function SmartGuide({ due }: { due: string }) {
+  const parts = [
+    ['Specific', 'one clear action'],
+    ['Measurable', 'you can tell if you did it'],
+    ['Achievable', 'it fits the weeks you have now'],
+    ['Relevant', 'it leads to your 90-day target'],
+    ['Time-bound', `every week until ${due}`],
+  ]
+  return (
+    <dl className="zz-smart">
+      {parts.map(([name, meaning]) => (
+        <div key={name}>
+          <dt>{name}</dt>
+          <dd>{meaning}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+/** The steps, each with how often right under it, so the two can't disagree. */
+function WeeklySteps({ goal, plan, update }: AskProps) {
+  const id = useId()
+  const steps = activeHabits(goal)
+  // The first line is there before anything is written. It becomes a step with its first letter or tap.
+  const rows: (Habit | undefined)[] = steps.length > 0 ? steps : [undefined]
+  const many = rows.length > 1
+
+  const write = (step: Habit | undefined, patch: Partial<Habit>) =>
+    update((p) =>
+      step
+        ? updateHabit(p, goal.id, step.id, patch)
+        : updateGoal(p, goal.id, { habits: [...goal.habits, { ...newHabit(), ...patch }] }),
+    )
+  // "Twice a week" in the words sets the number. A number tapped afterwards stays.
+  const writeAction = (step: Habit | undefined, action: string) => {
+    const said = readFrequency(action)?.perWeek
+    const before = readFrequency(step?.action ?? '')?.perWeek
+    write(step, said !== undefined && said !== before ? { action, perWeek: said } : { action })
+  }
+
+  return (
+    <>
+      <CardHead
+        subject={goal.target?.text || goal.title}
+        title={many ? 'Which steps will you take each week?' : 'What is one step you will take each week?'}
+        lede={many ? 'Things you can repeat. Make each one SMART.' : 'Something you can repeat. Make it SMART.'}
       />
-    )
-  }
-  if (ask === 'times') {
-    return (
-      <>
-        <CardHead subject={habit.action} title="How many times a week?" lede="Fewer than you think is a good start." />
-        <NumberPad
-          from={1}
-          to={7}
-          label="Times a week"
-          value={habit.perWeek}
-          onChange={(perWeek) => update((p) => updateHabit(p, goal.id, habit.id, { perWeek }))}
-        />
-      </>
-    )
-  }
-  if (ask === 'cue') {
+      <SmartGuide due={formatLong(goal.target?.due ?? defaultTargetDue(plan))} />
+      <ul className="mt-6 space-y-7">
+        {rows.map((step, i) => (
+          <li key={i} className="space-y-4">
+            <div className="space-y-1">
+              <label className="zz-label" htmlFor={`${id}-${i}`}>
+                {many ? `Step ${i + 1}` : 'Your step'}
+              </label>
+              <div className="flex items-end gap-2">
+                <LineText
+                  id={`${id}-${i}`}
+                  value={step?.action ?? ''}
+                  // One short example for the later ones: the box is as tall as its longest.
+                  placeholder={i === 0 ? EXAMPLES.habit : 'Stretch for five minutes'}
+                  maxLength={280}
+                  autoFocus
+                  onChange={(e) => writeAction(step, e.target.value)}
+                />
+                {step && many && (
+                  <button
+                    type="button"
+                    className="zz-x"
+                    aria-label={`Remove step ${i + 1}`}
+                    onClick={() =>
+                      update((p) => updateGoal(p, goal.id, { habits: goal.habits.filter((h) => h.id !== step.id) }))
+                    }
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+            </div>
+            <div className="space-y-2">
+              <p className="zz-label">How many times a week?</p>
+              <NumberPad
+                from={1}
+                to={7}
+                label={many ? `Times a week for step ${i + 1}` : 'Times a week'}
+                value={step?.perWeek ?? DEFAULT_PER_WEEK}
+                onChange={(perWeek) => write(step, { perWeek })}
+              />
+              {i === 0 && <p className="zz-hint">Fewer than you think is a good start.</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+      {rows.length < MAX_STEPS && (
+        <button
+          type="button"
+          className="zz-btn zz-btn-small mt-6"
+          disabled={!rows[rows.length - 1]?.action.trim()}
+          onClick={() => update((p) => updateGoal(p, goal.id, { habits: [...goal.habits, newHabit()] }))}
+        >
+          Add another step
+        </button>
+      )}
+    </>
+  )
+}
+
+function WhenAndWhere({ goal, update }: AskProps) {
+  const steps = weeklySteps(goal)
+  const open = steps.some(needsCue) ? steps.filter(needsCue) : steps
+  const lede = 'Tie it to something that already happens.'
+  const write = (step: Habit, cue: string) =>
+    update((p) => updateHabit(p, goal.id, step.id, { cue: cue || undefined }))
+  if (open.length === 1) {
     return (
       <Question
-        subject={habit.action}
+        subject={open[0].action}
         title="When and where will you do it?"
-        lede="Tie it to something that already happens."
+        lede={lede}
         optional
-        value={habit.cue}
+        value={open[0].cue}
         placeholder={EXAMPLES.cue}
-        onChange={(cue) => update((p) => updateHabit(p, goal.id, habit.id, { cue: cue || undefined }))}
-        onNext={onNext}
+        onChange={(cue) => write(open[0], cue)}
       />
     )
   }
   return (
     <>
-      <CardHead
-        subject={describeHabit(habit)}
-        title="How sure are you that you will do this every week?"
-        lede="Think of your calendar, money and energy right now."
-      />
-      <ConfidenceCheck goal={goal} habit={habit} update={update} label="How sure you are" />
+      <CardHead subject={goal.title} title="When and where will you do each one?" lede={lede} />
+      <div className="space-y-6">
+        {open.map((step, i) => (
+          <LineField
+            key={step.id}
+            label={step.action}
+            value={step.cue}
+            placeholder={EXAMPLES.cue}
+            autoFocus={i === 0}
+            onChange={(cue) => write(step, cue)}
+          />
+        ))}
+        <PassHint />
+      </div>
+    </>
+  )
+}
+
+function HowSure({ goal, update }: AskProps) {
+  const steps = weeklySteps(goal)
+  const lede = 'Think of your calendar, money and energy right now.'
+  if (steps.length === 1) {
+    return (
+      <>
+        <CardHead
+          subject={describeHabit(steps[0])}
+          title="How sure are you that you will do this every week?"
+          lede={lede}
+        />
+        <ConfidenceCheck goal={goal} habit={steps[0]} update={update} label="How sure you are" />
+      </>
+    )
+  }
+  return (
+    <>
+      <CardHead subject={goal.title} title="How sure are you that you will do each of these every week?" lede={lede} />
+      <ul className="space-y-7">
+        {steps.map((step) => (
+          <li key={step.id} className="space-y-2">
+            <p className="zz-hand text-xl leading-snug">{describeHabit(step)}</p>
+            <ConfidenceCheck goal={goal} habit={step} update={update} label={`How sure you are about: ${step.action}`} />
+          </li>
+        ))}
+      </ul>
     </>
   )
 }

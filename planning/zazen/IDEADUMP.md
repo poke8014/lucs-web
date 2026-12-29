@@ -202,6 +202,21 @@ Luc's answers to the open questions above.
 | Drop the calendar file. | Luc | **Changes** the reminders built on 2026-12-23 | built |
 | The stamp card works for one person. Friends are optional. | Claude, agreed by Luc | **Changes** the 2026-12-24 stamps, which a friend gave | built |
 
+### Setting a goal in three parts
+
+Luc's feedback after going through the questions.
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Drop "How hard is this goal?" It doesn't help anyone break a goal down. Difficulty is judged at the first check-in, once some dots or stamps are filled in. | Luc | **Extends** "readjusted if the goal was too easy", and **changes** the difficulty step built on 2026-12-23 | built: the page is gone. The check-in is on paper, explained on /zazen/notebook and with the cards |
+| Don't ask for a number. Not every goal has one. | Luc | **Changes** the follow-up questions of 2026-12-26 | built |
+| Ask for steps that are SMART (specific, measurable, achievable, relevant, time-bound) in place of three separate questions. | Luc | **Extends** "smaller milestones and habits" | built |
+| Pick how many times a week right under the step. | Luc | **Changes** "one question at a time" (2026-12-26) for this one card | built |
+| Up to three weekly steps on that card. The first is enough. | Claude | **Extends** the row above | built |
+| Enter always goes to the next screen. | Luc | New | built for every planner screen |
+| Three parts: the goal and its why, breaking it down, then looking ahead. | Luc | **Same** as the original's order, except that the future identity now comes after the habits | built. Only the current part is named |
+| In the last part, picture the goal done before asking what got in the way. | Claude | **Changes** the order inside the third part. It is the order the WOOP method uses; see research/one-session-plans.md (local only) | idea: needs Luc's decision |
+
 ### A quieter start
 
 Luc's feedback after testing the start screen.
