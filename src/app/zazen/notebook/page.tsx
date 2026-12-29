@@ -107,7 +107,7 @@ export default function NotebookPage() {
           and write a smaller one: fewer days, less time, or your rough-day version as the whole plan.
         </p>
         <p>
-          If you want help choosing, <Link href="/zazen/change" className="underline">Change my plan</Link>{' '}
+          If you want help choosing, <Link href="/zazen/change" className="underline">Redesign my plan</Link>{' '}
           asks what gets in the way and suggests a fix.
         </p>
       </Part>

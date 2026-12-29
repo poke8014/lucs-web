@@ -43,7 +43,7 @@ Build spec for the first usable release: the onboarding planner (M1) and living 
 | `/zazen/plan` | The planner, one step per page. `?step=<id>` opens a step (during the walkthrough, only one already reached); `&goal=<id>` picks the goal; `&setup=1` runs the per-goal steps in a row; `&paper=1` runs the paper steps |
 | `/zazen/deck` | The card deck: flip through, or print as 3x5 index cards |
 | `/zazen/look-back` | Five optional questions about the year before the plan's. Linked from the summary; until the walkthrough is done it only points back to the planner |
-| `/zazen/change` | "Change my plan". Pick a habit, say what gets in the way (or that it is too easy), then shrink, grow, edit or swap it. Asks about now and logs no history of how things went, only the change itself |
+| `/zazen/change` | "Redesign my plan" (it said "Change" until 2026-12-29). Pick a habit, say what gets in the way (or that it is too easy), then shrink, grow, edit or swap it. Asks about now and logs no history of how things went, only the change itself |
 | `/zazen/notebook` | How to set up a notebook page and draw a dot for each session. Information only |
 | `/zazen/check-in` | Redirects to `/zazen/change`, for links in old calendar files |
 

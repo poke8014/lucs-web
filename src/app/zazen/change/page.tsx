@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import ChangeView from './ChangeView'
 
 export const metadata: Metadata = {
-  title: 'Change my plan | Zazen',
+  title: 'Redesign my plan | Zazen',
   description: 'Find what gets in the way of a habit, then make it smaller, bigger or different.',
 }
 

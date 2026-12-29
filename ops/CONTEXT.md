@@ -20,11 +20,12 @@ Deployment and operations configuration. Agent-facing invariants and decision ra
 
 Every task gets its own feature branch off `main`. No direct commits to `main`.
 
-1. Branch from `main` for any change (feature, fix, doc, refactor).
+1. Update local `main` from GitHub, then branch from it, for any change (feature, fix, doc, refactor). Commands: [start-task](../.claude/skills/start-task/SKILL.md).
 2. Run the pre-deploy checks below locally before committing finished work.
-3. Commit the finished work to that branch without waiting to be asked, once the checks pass.
-4. When the feature is finished and its checks pass, push it and open a PR to `main` without asking (Luc, 2026-12-28).
-5. Merge to `main` only after a person has reviewed the PR and CI is green.
+3. Keep related code and docs together: one branch, one PR (Luc, 2026-12-29).
+4. Commit the finished work to that branch without waiting to be asked, once the checks pass.
+5. When the feature is finished and its checks pass, push it and open a PR to `main` without asking (Luc, 2026-12-28).
+6. Merge to `main` only after a person has reviewed the PR and CI is green.
 
 `main` is what Vercel auto-deploys, so it should always be in a shippable state.
 
