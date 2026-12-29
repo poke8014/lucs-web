@@ -52,6 +52,7 @@ Every place this project lives. Keep this table current: it is the checklist for
 
 - **Stands on its own.** No links from Zazen to the lucttang.dev home page or to other projects. People who know the home page can find Zazen from there, not the other way around (Luc, 2026-12-28).
 - **Nothing moves on by itself.** A screen waits until the person clicks or presses a key, however long they read (Luc, 2026-12-28).
+- **Examples move only where the cursor is.** The examples in an empty field roll only while the cursor is in that field. Every other field stands still, and no two fields ever move together (Luc, 2026-12-28).
 - **Plan, don't track.** No feature may depend on the person returning to the site: no ticks, streaks, reminders to come back or progress screens (Luc, 2026-12-28). See Phases above.
 - **Our own words, always.** The transcripts in `research/` are input, never copy. App text and docs re-express the ideas; linking to the videos is fine, quoting them is not.
 - **Easy to come back to.** This is the main idea, and it leads wherever it and "addictive" disagree. It is the goal people come back to, not the site. Showing up counts at any size, a miss is an invitation to return, and nothing is lost by stopping (Luc, 2026-12-28).

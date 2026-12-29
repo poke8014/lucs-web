@@ -64,7 +64,7 @@ export function TargetStep({ goal, plan, today, update }: GoalStepProps) {
         />
         <div className="flex flex-wrap gap-4">
           <Field label="A number to check (optional)" htmlFor={`${ids}-amt`}>
-            <div className="flex items-end gap-2" data-examples-together="">
+            <div className="flex items-end gap-2">
               <LineInput
                 id={`${ids}-amt`}
                 inputMode="decimal"
@@ -191,7 +191,7 @@ function HabitEditor({
         onChange={(action) => set({ action })}
       />
       <Field label="How much each time (optional)" htmlFor={`${ids}-amt`}>
-        <div className="flex items-end gap-2" data-examples-together="">
+        <div className="flex items-end gap-2">
           <LineInput
             id={`${ids}-amt`}
             inputMode="decimal"

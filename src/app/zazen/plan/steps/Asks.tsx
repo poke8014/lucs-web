@@ -375,7 +375,7 @@ function WeeklySteps({ goal, today, update }: AskProps) {
       <ul className="mt-6 space-y-7">
         {rows.map((step, i) => (
           <li key={i} className="space-y-4">
-            <div className="space-y-3" data-examples-together="">
+            <div className="space-y-3">
               <div className="space-y-1">
                 <label className="zz-label" htmlFor={`${id}-${i}-when`}>
                   When

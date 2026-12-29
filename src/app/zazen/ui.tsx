@@ -67,13 +67,11 @@ const EXAMPLE_MS = 5000
 
 /**
  * Lays examples over a field and rolls to the next one, downwards, every few
- * seconds while the field has focus. After one round it rests on the last, so
- * nothing moves while someone is thinking. Native placeholder text can't be
- * moved, so it is kept for assistive tech and drawn here instead (zazen.css
- * hides it).
- *
- * Fields inside one [data-examples-together] roll as a pair when either has
- * focus, so "1500" keeps its "$".
+ * seconds while the cursor is in that field. Only that one: every other field
+ * stands still (a rule in planning/zazen/CONTEXT.md). After one round it rests
+ * on the last, so nothing moves while someone is thinking. Native placeholder
+ * text can't be moved, so it is kept for assistive tech and drawn here instead
+ * (zazen.css hides it).
  */
 function RollingExamples({
   examples,
@@ -93,8 +91,6 @@ function RollingExamples({
   useEffect(() => {
     const own = box.current
     if (!own || count < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const pair = own.closest<HTMLElement>('[data-examples-together]')
-    const scope = pair ?? own
     const last = count - 1
     let shown = 0
     let timer: ReturnType<typeof setInterval> | undefined
@@ -103,23 +99,23 @@ function RollingExamples({
       stop()
       if (shown >= last) return
       timer = setInterval(() => {
-        // A filled field stands still. In a pair it keeps count, unseen, to stay in step.
-        if (!pair && !own.querySelector(':placeholder-shown')) return
+        // A filled field stands still.
+        if (!own.querySelector(':placeholder-shown')) return
         shown += 1
         setTurn(shown)
         if (shown >= last) stop()
       }, EXAMPLE_MS)
     }
-    scope.addEventListener('focusin', start)
-    scope.addEventListener('input', start)
-    scope.addEventListener('focusout', stop)
+    own.addEventListener('focusin', start)
+    own.addEventListener('input', start)
+    own.addEventListener('focusout', stop)
     // An autofocused field already has focus by now.
-    if (scope.contains(document.activeElement)) start()
+    if (own.contains(document.activeElement)) start()
     return () => {
       stop()
-      scope.removeEventListener('focusin', start)
-      scope.removeEventListener('input', start)
-      scope.removeEventListener('focusout', stop)
+      own.removeEventListener('focusin', start)
+      own.removeEventListener('input', start)
+      own.removeEventListener('focusout', stop)
     }
   }, [count])
 
