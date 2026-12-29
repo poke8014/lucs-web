@@ -244,18 +244,29 @@ Luc asked for an audit from the idea to the live page, and said it could go agai
 
 | New idea | From | Against the original | Status |
 |---|---|---|---|
-| One index card is the whole result: what to do on the front, the why and the finish line on the back. Setting up a goal ends on it. | Claude | **Changes** the separate paper workflow of 2026-12-26 and the deck of cards of 2026-12-24 | idea: needs Luc's decision |
-| Thirteen boxes on the card, one per week. A dot in this week's box each time someone shows up. | Claude | **Changes** the ten stamps of 2026-12-24 and the dots by size above, by joining them | idea: needs Luc's decision |
+| One index card is the whole result: what to do on the front, the why and the finish line on the back. Setting up a goal ends on it. | Claude | **Changes** the separate paper workflow of 2026-12-26 and the deck of cards of 2026-12-24 | built (Luc agreed) |
+| Thirteen boxes on the card, one per week. A dot in this week's box each time someone shows up. | Claude | **Changes** the ten stamps of 2026-12-24 and the dots by size above, by joining them | built with the card. Dots keep their sizes |
 | Two marks instead of three sizes: open for showing up, filled for all of it. | Claude | **Changes** the dots by size above | idea |
-| Plan with friends in the same room now, with one page that gives a running order for the evening. Nothing is shared through the site. | Claude | **Same** as the original's community activity. **Changes** the phases above | idea: needs Luc's decision |
+| Plan with friends in the same room now, with one page that gives a running order for the evening. Nothing is shared through the site. | Claude | **Same** as the original's community activity. **Changes** the phases above | built as a choice at the start of the flow, not a page (Luc) |
 | Goals don't have to be equal in effort. The group checks that each plan is specific, small enough, and will be seen by someone. | Claude | **Changes** "collectively decide their goals are equivalent in effort" | idea: needs Luc's decision |
-| Write one name on the card: the person who will see it and ask about it. | Claude | **Extends** sharing a milestone with the group | idea |
-| Before the evening ends, set one session to do together. Meet again at week 7, halfway through the card. | Claude | **Extends** planning in person together | idea |
-| Ask what just showing up looks like, in place of the worst-day version. | Claude | **Extends** "a posture for each habit" above | idea |
-| Finish by setting the first time. The first mark is for showing up, not for writing the cards. | Claude | **Changes** stamp 1 of 2026-12-24 | idea |
-| One goal until it is going, instead of funding three to five. | Claude | **Changes** prioritizing several goals | idea: needs Luc's decision |
-| When a goal is to stop something, ask what the person will do instead. | Claude | **Extends** entering goals | idea |
-| Ask people whether their target can be checked, instead of guessing from their words. | Claude | **Changes** the follow-up questions of 2026-12-26 | idea |
+| Write one name on the card: the person who will see it and ask about it. | Claude | **Extends** sharing a milestone with the group | built for people planning with friends; optional on the plan page |
+| Before the evening ends, set one session to do together. Meet again at week 7, halfway through the card. | Claude | **Extends** planning in person together | built as prompts on the first-time and card screens |
+| Ask what just showing up looks like, in place of the worst-day version. | Claude | **Extends** "a posture for each habit" above | built |
+| Finish by setting the first time. The first mark is for showing up, not for writing the cards. | Claude | **Changes** stamp 1 of 2026-12-24 | built |
+| One goal until it is going, instead of funding three to five. | Claude | **Changes** prioritizing several goals | dropped: Luc wants other goals listed, ranked and connected after the first |
+| When a goal is to stop something, ask what the person will do instead. | Claude | **Extends** entering goals | built (Luc agreed) |
+| Ask people whether their target can be checked, instead of guessing from their words. | Claude | **Changes** the follow-up questions of 2026-12-26 | built |
 | Say on the first screen what this is and what to have ready. The note on the name moves to the end. | Claude | **Changes** the quieter start above | idea |
-| Take a photo of the card. That is the backup. | Claude | **Changes** the backup file of 2026-12-23 | idea |
+| Take a photo of the card. That is the backup. | Claude | **Changes** the backup file of 2026-12-23 | built as advice on the card screen; the backup file stays |
 | Try it with three to five friends around New Year's, with the site as it is and one card each, before building any of this. | Claude | **Extends** planning in person together, and the 12-week trial above | idea: needs Luc's decision |
+
+### After the audit
+
+Luc's direction after reading the audit.
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| The first goal is the important one. Other goals come after it: list them, prioritize them against each other, see how they synergize. | Luc | **Same** as the original's prioritizing and synergies, **changes** when they happen | built as its own run from the plan page |
+| Follow-up questions explain the psychology behind them, such as "what will replace it?" for eating less sugar. | Luc | **Extends** the follow-up questions of 2026-12-26 | built as "Why this question?" |
+| The flow ends on one card. Additional goals are another workflow. | Luc | **Changes** the separate paper workflow of 2026-12-26 | built |
+| Planning with friends is an option at the beginning. | Luc | **Same** as planning in person together | built |

@@ -2,13 +2,26 @@
 
 Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog: 🚧 in progress (name the owner), 📋 up next, 🧊 icebox, ❓ blocked or open, ✅ done (with date).
 
-**Current state (2026-12-28):** Live at `/zazen`: the solo planner, the one-step flow and the paper cards. Tracking was removed on 2026-12-28 (PR #48). The quieter start screen (PR #49) and a new slogan (PR #50) were merged the same day. An audit of the whole app is waiting for Luc's decisions. M3 and M4 are phase two.
+**Current state (2026-12-28):** Live at `/zazen`: the solo planner, the one-step flow and the paper cards. Tracking was removed on 2026-12-28 (PR #48). The quieter start screen (PR #49), a new slogan (PR #50) and goals in three parts (PR #52) were merged the same day. A flow that ends on one card is in review. M3 and M4 are phase two.
 
 ## Audit
 
-❓ Claude, 2026-12-28, branch `docs/zazen-audit`. Findings, bugs and suggested changes: [audit-2026-12-28.md](audit-2026-12-28.md). What Luc needs to decide is near the end of it.
+✅ Claude, 2026-12-28. Findings, bugs and suggested changes: [audit-2026-12-28.md](audit-2026-12-28.md). All eleven bugs are fixed (PR #52 and the branch below), and Luc's decisions are near the end of it.
 
-📋 Fix the bugs in its first table. The first one loses what people write.
+## One card
+
+🚧 Claude, 2026-12-28, branch `feat/zazen-one-card`. Luc's direction after the audit. Built:
+- The flow asks the audit's questions and ends on one index card with 13 weekly boxes.
+- "Who is planning today?" comes first. With friends, each question adds something to do together, and one more asks who will check in on them.
+- Follow-ups explain the psychology behind them under "Why this question?".
+- Other goals are a separate run from the plan page: list them, see how they help each other, choose. Each chosen goal gets its own card.
+- The rest of the audit's bugs.
+
+📋 The stamp card, the celebration and the deck are no longer linked. Decide after trying the card with friends whether to delete them or bring stamps back.
+
+📋 Try it with three to five friends around New Year's, and watch without helping.
+
+❓ Ask how sure someone is? It was one of the audit's eight questions, and Luc had cut it earlier the same day.
 
 ## Phase one: plan, not track
 
@@ -72,7 +85,7 @@ The dashboard, ticks and check-ins were removed on 2026-12-28 (see above). Scena
 
 ## Setting a goal in three parts
 
-🚧 Claude, 2026-12-28, branch `feat/zazen-goal-phases`. Luc's feedback after going through the questions. Built:
+✅ Merged 2026-12-28 (PR #52). Luc's feedback after going through the questions. Built:
 - The difficulty page is gone. How hard a goal feels is a question for the first few dots, on paper.
 - One card asks for a weekly step, says what makes it SMART, and has how many times a week right under it. The question about a number is gone.
 - Enter goes to the next screen everywhere in the planner. That needed lists to save as people type, so a line can no longer be lost by pressing Next.

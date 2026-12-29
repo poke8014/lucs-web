@@ -2,27 +2,32 @@
 
 import Link from 'next/link'
 import { formatLong, formatMonth } from '../../lib/dates'
-import { cardsWritten, GOAL_STEPS, isGoalSetUp, PAPER_STEPS, PLAN_STEPS } from '../../lib/flow'
+import { firstTimeLine, ifThenLine } from '../../lib/card'
+import { finishLine } from '../../lib/deck'
+import { cardsWritten, EXTRA_GOAL_STEPS, GOAL_STEPS, isGoalSetUp, PAPER_STEPS, PLAN_STEPS } from '../../lib/flow'
 import { activeHabits, fundedGoals, parkedGoals } from '../../lib/plan'
-import { describeHabit, formatAmount } from '../../lib/rules'
+import { describeHabit } from '../../lib/rules'
 import type { Goal, StepId } from '../../lib/types'
 import { CardHead } from '../../ui'
 import type { StepProps } from '../stepTypes'
 
 const STEP_NAMES: Record<StepId, string> = {
+  company: 'Who is planning',
   first_goal: 'First goal',
   wheel: 'Life check',
   goals: 'All goals',
   synergy: 'How goals connect',
   prioritize: 'What is funded',
   why: 'Why',
-  target: '90-day target',
+  target: '13-week target',
   habits: 'Weekly steps',
-  worst_day: 'Worst day',
+  worst_day: 'Rough day',
   premortem: 'What could go wrong',
   identity: 'Once it is done',
   stamps: 'Stamp card',
   cards: 'Cards to write',
+  first_time: 'First time',
+  card: 'The card',
 }
 
 /** Every step, now that the person has met them all. */
@@ -44,6 +49,17 @@ function StepLinks({ steps, label, onOpen }: { steps: StepId[]; label: string; o
   )
 }
 
+function Written({ label, text }: { label: string; text: string }) {
+  return (
+    <p>
+      <span className="font-bold">{label}: </span>
+      <span className="zz-hand text-lg">{text}</span>
+    </p>
+  )
+}
+
+const EDITABLE = [...GOAL_STEPS.filter((id) => id !== 'card'), ...EXTRA_GOAL_STEPS]
+
 function GoalSummary({
   goal,
   steps,
@@ -57,6 +73,7 @@ function GoalSummary({
 }) {
   const deepestWhy = [...goal.why].reverse().find((w) => w.trim())
   const habits = activeHabits(goal)
+  const milestones = goal.milestones.filter((m) => m.title.trim())
   if (!isGoalSetUp(goal)) {
     return (
       <li className="zz-subcard flex flex-wrap items-center justify-between gap-3">
@@ -82,27 +99,52 @@ function GoalSummary({
       {goal.target && (
         <p>
           <span className="font-bold">By {formatLong(goal.target.due)}: </span>
-          <span className="zz-hand text-lg">
-            {goal.target.text}
-            {goal.target.amount !== undefined && ` (${formatAmount(goal.target.amount, goal.target.unit)})`}
-          </span>
+          <span className="zz-hand text-lg">{finishLine(goal.target)}</span>
         </p>
       )}
+      {goal.instead?.trim() && <Written label="Instead" text={goal.instead} />}
       <ul className="space-y-1.5">
         {habits.map((h) => (
           <li key={h.id}>
             <span className="zz-hand text-lg">{describeHabit(h)}</span>
-            {h.minimumVersion && <span className="zz-hint">Worst day: {h.minimumVersion}</span>}
+            {h.minimumVersion && <span className="zz-hint">Rough day: {h.minimumVersion}</span>}
+            {h.cue?.trim() && <span className="zz-hint">When: {h.cue}</span>}
+            {h.enjoyment?.trim() && <span className="zz-hint">To enjoy it: {h.enjoyment}</span>}
+            {h.reward?.trim() && <span className="zz-hint">Earned by doing it: {h.reward}</span>}
             {h.focusMonth && <span className="zz-hint">Focus habit for {formatMonth(h.focusMonth)}</span>}
           </li>
         ))}
       </ul>
-      {goal.celebration?.trim() && (
-        <p>
-          <span className="font-bold">At ten stamps: </span>
-          <span className="zz-hand text-lg">{goal.celebration}</span>
-        </p>
+      {goal.premortem
+        .filter((e) => e.failure.trim())
+        .map((e) =>
+          e.ifThen?.trim() ? (
+            <p key={e.id} className="zz-hand text-lg">
+              {ifThenLine(e.failure, e.ifThen)}
+            </p>
+          ) : (
+            <Written key={e.id} label="Could get in the way" text={e.failure} />
+          ),
+        )}
+      {milestones.length > 0 && (
+        <div>
+          <p className="font-bold">On the way there</p>
+          <ul>
+            {milestones.map((m) => (
+              <li key={m.id} className="zz-hand text-lg">
+                {m.title}
+                {m.due && `, by ${formatLong(m.due)}`}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
+      {goal.firstTime && <Written label="First time" text={firstTimeLine(goal.firstTime)} />}
+      {goal.witness?.trim() && <Written label="Showing it to" text={goal.witness} />}
+      {goal.celebration?.trim() && <Written label="At ten stamps" text={goal.celebration} />}
+      <button type="button" className="zz-btn zz-btn-primary" onClick={() => onEdit('card')}>
+        See the card
+      </button>
       <div className="border-t border-[var(--zz-rule)] pt-2">
         <StepLinks steps={steps} label={`Change ${goal.title}`} onOpen={onEdit} />
       </div>
@@ -112,11 +154,11 @@ function GoalSummary({
 
 interface SummaryProps extends StepProps {
   onSetUp: (goalId: string) => void
-  /** Start the run that puts a planned goal on paper. */
-  onPaper: () => void
+  /** Start the run for other goals: list, connect, choose. */
+  onMore: () => void
 }
 
-export function SummaryStep({ plan, goTo, onSetUp, onPaper }: SummaryProps) {
+export function SummaryStep({ plan, goTo, onSetUp, onMore }: SummaryProps) {
   const funded = fundedGoals(plan)
   const shelf = parkedGoals(plan)
   const lookedBack = Object.values(plan.lookBack ?? {}).some((a) => a?.trim())
@@ -126,7 +168,7 @@ export function SummaryStep({ plan, goTo, onSetUp, onPaper }: SummaryProps) {
     funded.length === 0
       ? 'Nothing is funded yet. Pick the goals to put your energy into.'
       : ready === funded.length
-        ? 'This is the whole plan. Put it on paper, and you will not need this page to follow it.'
+        ? 'This is the whole plan. Copy each goal onto its card, and you will not need this page to follow it.'
         : ready > 0
           ? `${ready} of ${funded.length} goals ready. Start with ${ready === 1 ? 'that one' : 'those'}, or set up the next while you are here.`
           : 'Your goals are funded. Set one up to get started.'
@@ -146,7 +188,7 @@ export function SummaryStep({ plan, goTo, onSetUp, onPaper }: SummaryProps) {
             <GoalSummary
               key={g.id}
               goal={g}
-              steps={written ? [...GOAL_STEPS, ...PAPER_STEPS] : GOAL_STEPS}
+              steps={written ? [...EDITABLE, ...PAPER_STEPS] : EDITABLE}
               onEdit={(step) => goTo(step, g.id)}
               onSetUp={() => onSetUp(g.id)}
             />
@@ -156,27 +198,16 @@ export function SummaryStep({ plan, goTo, onSetUp, onPaper }: SummaryProps) {
 
       {ready > 0 && (
         <>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <button type="button" className="zz-btn zz-btn-primary" onClick={onPaper}>
-              {written ? 'Make more cards' : 'Make your cards'}
-            </button>
-            <Link href="/zazen/deck" className="zz-btn">
-              Print it as cards
-            </Link>
-            <Link href="/zazen/change" className="zz-btn">
-              Change my plan
-            </Link>
-          </div>
 
           <section className="mt-8 space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
-            <h2 className="zz-label text-lg">Keep it going on paper</h2>
+            <h2 className="zz-label text-lg">Your other goals</h2>
             <p className="zz-hint">
-              One notebook page and a dot for each session is enough to follow your plan. Nothing to
-              log here.
+              Have more in mind? List them, see which ones help each other, and choose what gets your energy
+              next to {funded[0].title}. Each one you choose gets its own card.
             </p>
-            <Link href="/zazen/notebook" className="zz-btn">
-              Set up a notebook page
-            </Link>
+            <button type="button" className="zz-btn" onClick={onMore}>
+              {shelf.length > 0 || funded.length > 1 ? 'Go through your goals again' : 'List your other goals'}
+            </button>
           </section>
         </>
       )}
@@ -215,8 +246,7 @@ export function SummaryStep({ plan, goTo, onSetUp, onPaper }: SummaryProps) {
         {plan.wheel.length === 0 ? (
           <>
             <p className="zz-hint">
-              Your first goal has a plan. When you are ready, score each part of your life and see
-              whether another goal belongs next to it. There is no rush.
+              Score each part of your life and see where another goal might belong. There is no rush.
             </p>
             <button type="button" className="zz-btn" onClick={() => goTo('wheel')}>
               Take the life check

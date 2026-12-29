@@ -113,7 +113,7 @@ export function shrinkOptions(h: Habit): SizeOption[] {
   if (min && min !== h.action.trim()) {
     add({
       id: 'minimum',
-      label: `Make the minimum version the plan: "${min}"`,
+      label: `Make the rough-day version the plan: "${min}"`,
       patch: { action: min, amount: undefined, unit: undefined },
     })
   }
@@ -169,7 +169,7 @@ export const FRICTION: Record<FrictionCause, FrictionInfo> = {
     label: 'Too tired',
     fixes: [
       'Move it to the time of day when you have the most energy.',
-      'On low days, the minimum version is the whole job. That still counts.',
+      'On low days, the rough-day version is the whole job. That still counts.',
     ],
     offerShrink: true,
   },
@@ -208,7 +208,7 @@ export const FRICTION: Record<FrictionCause, FrictionInfo> = {
   lost_why: {
     label: 'Lost the why',
     fixes: [
-      "Reread this goal's why card.",
+      "Reread the why on the back of your card.",
       'Ask whether this habit still serves the goal. If not, replace it below.',
     ],
     offerShrink: false,
@@ -216,7 +216,7 @@ export const FRICTION: Record<FrictionCause, FrictionInfo> = {
   life_event: {
     label: 'Life happened',
     fixes: [
-      'That is not a habit problem. Do the minimum version until things settle.',
+      'That is not a habit problem. Do the rough-day version until things settle.',
       'If it was a one-off, nothing needs to change.',
     ],
     offerShrink: false,

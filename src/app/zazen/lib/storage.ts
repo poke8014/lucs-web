@@ -3,7 +3,8 @@
 // plan on anything unexpected, never throw into the UI.
 
 import { emptyPlan, STEP_IDS } from './plan'
-import type { Goal, Habit, LookBack, ZazenPlan } from './types'
+import { isDateString } from './dates'
+import type { FirstTime, Goal, Habit, LookBack, StepId, ZazenPlan } from './types'
 
 export const STORAGE_KEY = 'zazen.plan.v1'
 export const EXPORT_APP = 'zazen'
@@ -47,6 +48,14 @@ function normalizeHabit(h: Obj): Habit | null {
   }
 }
 
+function normalizeFirstTime(v: unknown): FirstTime | undefined {
+  if (!isObj(v) || !isDateString(v.date)) return undefined
+  return { date: v.date, ...(isString(v.time) && /^\d{2}:\d{2}$/.test(v.time) ? { time: v.time } : {}) }
+}
+
+/** What the walkthrough was before it ended on one card. */
+const OLD_WALKTHROUGH: StepId[] = ['first_goal', 'why', 'target', 'habits', 'worst_day', 'identity', 'premortem']
+
 function normalizeGoal(g: Obj): Goal | null {
   if (!isString(g.id) || !isString(g.title)) return null
   const habits = arr(g.habits, isObj)
@@ -64,6 +73,9 @@ function normalizeGoal(g: Obj): Goal | null {
     habits,
     ...(g.stampSteps !== undefined ? { stampSteps: arr(g.stampSteps, isString) } : {}),
     celebration: isString(g.celebration) ? g.celebration : undefined,
+    instead: isString(g.instead) ? g.instead : undefined,
+    witness: isString(g.witness) ? g.witness : undefined,
+    firstTime: normalizeFirstTime(g.firstTime),
   }
 }
 
@@ -96,6 +108,10 @@ export function normalizePlan(raw: ZazenPlan, fallback: ZazenPlan): ZazenPlan {
     for (const id of ['stamps', 'cards'] as const) {
       if (!(id in r.steps) && steps.premortem !== 'todo') steps[id] = 'skipped'
     }
+    if (!('company' in r.steps)) {
+      if (steps.first_goal !== 'todo') steps.company = 'skipped'
+      if (OLD_WALKTHROUGH.every((id) => steps[id] !== 'todo')) steps.first_time = steps.card = 'skipped'
+    }
   }
   const deck = isObj(r.deck) ? r.deck : {}
   const settings = isObj(r.settings) ? r.settings : {}
@@ -103,6 +119,7 @@ export function normalizePlan(raw: ZazenPlan, fallback: ZazenPlan): ZazenPlan {
     ...fallback,
     ...raw,
     steps,
+    company: r.company === 'solo' || r.company === 'friends' ? r.company : undefined,
     wheel: Array.isArray(r.wheel) ? (r.wheel as ZazenPlan['wheel']) : [],
     deck: {
       values: arr(deck.values, isString),

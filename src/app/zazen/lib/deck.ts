@@ -83,13 +83,18 @@ function habitCard(h: Habit, goalId: string): DeckCard {
   return { id: `${h.id}-habit`, head: capitalize(formatFrequency(h.perWeek)), lines, goalId }
 }
 
-function targetLine(t: Target): string {
-  const what = t.amount !== undefined ? `${t.text} (${formatAmount(t.amount, t.unit)})` : t.text
-  return `By ${formatLong(t.due)}: ${what}`
+/** The target in the words a friend could check, with its number if it has one. */
+export function finishLine(t: Target): string {
+  const text = (t.checkable === false && t.proof?.trim()) || t.text.trim()
+  return t.amount !== undefined ? `${text} (${formatAmount(t.amount, t.unit)})` : text
+}
+
+export function targetLine(t: Target): string {
+  return `By ${formatLong(t.due)}: ${finishLine(t)}`
 }
 
 /** "Calm" -> "calm" for mid-sentence use; leaves "NYC" and "I" alone. */
-function softCase(s: string): string {
+export function softCase(s: string): string {
   if (s.length > 1 && s[1] === s[1].toLowerCase() && s[0] !== 'I') return s.charAt(0).toLowerCase() + s.slice(1)
   return s
 }

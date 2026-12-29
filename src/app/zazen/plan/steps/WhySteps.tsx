@@ -1,5 +1,6 @@
 'use client'
 
+import { isAboutStopping } from '../../lib/clarity'
 import { EXAMPLES } from '../../lib/examples'
 import { updateGoal } from '../../lib/plan'
 import { CardHead, LineField, StringList } from '../../ui'
@@ -33,11 +34,19 @@ export function WhyStep({ goal, update }: GoalStepProps) {
     <>
       <CardHead
         subject={goal.title}
-        title="Why do you want this?"
+        title="Why does it matter to you?"
         lede="The goal is the means. The reason underneath is the meaning, and it is what keeps you going when the week gets hard. Keep asking why until you hit something true."
       />
       <Moonshot text={goal.moonshot} />
       <div className="space-y-6">
+        {(goal.instead?.trim() || isAboutStopping(goal.title)) && (
+          <LineField
+            label="What will you do instead?"
+            value={goal.instead}
+            placeholder={EXAMPLES.instead}
+            onChange={(instead) => update((p) => updateGoal(p, goal.id, { instead }))}
+          />
+        )}
         {WHY_PROMPTS.slice(0, shown).map((q, i) => (
           <LineField
             key={i}

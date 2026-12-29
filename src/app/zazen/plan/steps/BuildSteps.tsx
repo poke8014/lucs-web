@@ -10,6 +10,7 @@ import {
   focusMonthFor,
   newHabit,
   newId,
+  newTarget,
   setFocusHabit,
   updateGoal,
   updateHabit,
@@ -29,11 +30,11 @@ function parseAmount(v: string): number | undefined {
   return Number.isFinite(n) && n >= 0 ? n : undefined
 }
 
-// ---------- 90-day target ----------
+// ---------- the target ----------
 
-export function TargetStep({ goal, plan, update }: GoalStepProps) {
+export function TargetStep({ goal, plan, today, update }: GoalStepProps) {
   const ids = useId()
-  const target: Target = goal.target ?? { text: '', due: defaultTargetDue(plan) }
+  const target: Target = goal.target ?? newTarget(goal, today)
   const setTarget = (patch: Partial<Target>) =>
     update((p) => updateGoal(p, goal.id, { target: { ...target, ...patch } }))
 
@@ -44,15 +45,22 @@ export function TargetStep({ goal, plan, update }: GoalStepProps) {
     <>
       <CardHead
         subject={goal.title}
-        title="Where will this be in 90 days?"
-        lede="A whole year away is easy to wave off. Ninety days is close enough to picture a real plan. Make it something you can check."
+        title="What will be true 13 weeks from now?"
+        lede="A whole year away is easy to wave off. Thirteen weeks is close enough to picture a real plan. Make it something you can check."
       />
       <div className="space-y-6">
         <LineField
-          label="Your 90-day target"
+          label="Your 13-week target"
           value={target.text}
           placeholder={EXAMPLES.target}
           onChange={(text) => setTarget({ text })}
+        />
+        <LineField
+          label="What could you show a friend that day? (optional)"
+          hint="If the target is hard to check, this goes on your card in its place."
+          value={target.proof}
+          placeholder={EXAMPLES.check}
+          onChange={(proof) => setTarget({ proof, checkable: !proof.trim() })}
         />
         <div className="flex flex-wrap gap-4">
           <Field label="A number to check (optional)" htmlFor={`${ids}-amt`}>
@@ -82,7 +90,7 @@ export function TargetStep({ goal, plan, update }: GoalStepProps) {
               className="zz-small-input"
               value={target.due}
               min={plan.startDate}
-              onChange={(e) => e.target.value && setTarget({ due: e.target.value })}
+              onChange={(e) => e.target.value && setTarget({ due: e.target.value, dueAuto: false })}
             />
           </Field>
         </div>
@@ -177,9 +185,9 @@ function HabitEditor({
         </button>
       </div>
       <LineField
-        label="What will you do?"
+        label="I will"
         value={habit.action}
-        placeholder={EXAMPLES.habit}
+        placeholder={EXAMPLES.doing}
         onChange={(action) => set({ action })}
       />
       <Field label="How much each time (optional)" htmlFor={`${ids}-amt`}>
@@ -213,10 +221,10 @@ function HabitEditor({
         />
       </div>
       <LineField
-        label="When and where?"
-        hint="Tie it to something that already happens."
+        label="When"
+        hint="And where. Tie it to something that already happens."
         value={habit.cue}
-        placeholder={EXAMPLES.cue}
+        placeholder={EXAMPLES.when}
         onChange={(cue) => set({ cue: cue || undefined })}
       />
       <LineField
@@ -284,8 +292,8 @@ export function WorstDayStep({ goal, update, goTo }: GoalStepProps) {
     <>
       <CardHead
         subject={goal.title}
-        title="On a bad day, what is the smallest version that still counts?"
-        lede="The same step, small enough to do when you are tired or short on time. Decide it now, so you won't have to think about it then."
+        title="What does just showing up look like?"
+        lede="The same step, small enough for a day when you are tired or short on time. Decide it now, so you won't have to think about it then."
       />
       {habits.length === 0 ? (
         <div className="space-y-3">
@@ -300,9 +308,10 @@ export function WorstDayStep({ goal, update, goTo }: GoalStepProps) {
             <li key={h.id}>
               <LineField
                 autoFocus={i === 0}
-                label={describeHabit(h)}
+                label="On a rough day, it is enough to"
+                hint={habits.length > 1 ? describeHabit(h) : undefined}
                 value={h.minimumVersion}
-                placeholder={h.amount !== undefined ? `A much smaller amount, like ${Math.max(1, Math.round(h.amount / 5))}` : EXAMPLES.minimum}
+                placeholder={EXAMPLES.minimum}
                 onChange={(minimumVersion) =>
                   update((p) => updateHabit(p, goal.id, h.id, { minimumVersion }))
                 }
@@ -312,8 +321,7 @@ export function WorstDayStep({ goal, update, goTo }: GoalStepProps) {
         </ul>
       )}
       <p className="zz-note mt-6">
-        Never miss twice. One missed day changes nothing. Two in a row is the start of a new habit,
-        just not the one you wanted. The small version keeps the chain.
+        If you miss a day anyway, there is nothing to make up for. Come back the next time, at any size.
       </p>
     </>
   )
@@ -328,7 +336,7 @@ const KINDS = [
 ]
 
 export function PremortemStep({ goal, plan, update, today }: GoalStepProps) {
-  const due = goal.target?.due ?? defaultTargetDue(plan)
+  const due = goal.target?.due ?? defaultTargetDue(goal, today)
   const entries = goal.premortem
   const set = (premortem: PremortemEntry[]) => update((p) => updateGoal(p, goal.id, { premortem }))
   const month = focusMonthFor(plan, today)
@@ -385,8 +393,7 @@ export function PremortemStep({ goal, plan, update, today }: GoalStepProps) {
             <button
               type="button"
               className="zz-chip"
-              role="radio"
-              aria-checked={!!e.biggest}
+              aria-pressed={!!e.biggest}
               onClick={() => set(entries.map((x) => ({ ...x, biggest: x.id === e.id })))}
             >
               This is the biggest risk
@@ -412,13 +419,12 @@ export function PremortemStep({ goal, plan, update, today }: GoalStepProps) {
           {habits.length === 0 ? (
             <p className="zz-hint">Add a habit to this goal first.</p>
           ) : (
-            <div role="radiogroup" aria-label="Focus habit" className="flex flex-col gap-2">
+            <div role="group" aria-label="Focus habit" className="flex flex-col gap-2">
               {habits.map((h) => (
                 <button
                   key={h.id}
                   type="button"
-                  role="radio"
-                  aria-checked={h.focusMonth === month}
+                  aria-pressed={h.focusMonth === month}
                   className="zz-chip w-full"
                   onClick={() =>
                     update((p) => setFocusHabit(p, h.focusMonth === month ? null : h.id, month))

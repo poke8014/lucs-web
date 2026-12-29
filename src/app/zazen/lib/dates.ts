@@ -52,12 +52,6 @@ export function planYearFor(today: DateString): number {
   return m === 12 ? y + 1 : y
 }
 
-/** A plan made in December starts on January 1; otherwise it starts today. */
-export function planStartFor(today: DateString): DateString {
-  const year = planYearFor(today)
-  return year > parts(today)[0] ? `${year}-01-01` : today
-}
-
 const LONG = new Intl.DateTimeFormat('en-US', {
   month: 'long',
   day: 'numeric',
@@ -68,6 +62,19 @@ const LONG = new Intl.DateTimeFormat('en-US', {
 /** "January 3, 2027" */
 export function formatLong(date: DateString): string {
   return LONG.format(new Date(toUtc(date)))
+}
+
+const DAY = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' })
+
+/** "Monday, January 4" */
+export function formatDay(date: DateString): string {
+  return DAY.format(new Date(toUtc(date)))
+}
+
+/** "07:30" -> "7:30 am" */
+export function formatTime(time: string): string {
+  const [h, m] = time.split(':').map(Number)
+  return `${h % 12 || 12}:${pad(m)} ${h < 12 ? 'am' : 'pm'}`
 }
 
 const MONTH = new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' })

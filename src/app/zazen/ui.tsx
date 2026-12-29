@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties, type InputHTMLAttributes, type KeyboardEvent, type ReactNode, type TextareaHTMLAttributes } from 'react'
 
 export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')
@@ -22,6 +22,18 @@ export function CardHead({
       <h1 className="zz-title">{title}</h1>
       {lede && <p className="zz-lede">{lede}</p>}
     </header>
+  )
+}
+
+/** The psychology behind a question, for whoever wants it. Opens in place, so it works by touch and keyboard. */
+export function WhyTip({ text, source }: { text: string; source: string }) {
+  return (
+    <details className="zz-tip">
+      <summary>Why this question?</summary>
+      <p>
+        {text} <span className="zz-hint">{source}</span>
+      </p>
+    </details>
   )
 }
 
@@ -342,6 +354,26 @@ export interface ChoiceOption<T extends string> {
   hint?: ReactNode
 }
 
+const ARROWS: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
+
+/** Arrow keys move through a radiogroup and choose, the way native radio buttons do. */
+function onRadioKeys(e: KeyboardEvent<HTMLElement>) {
+  const step = ARROWS[e.key]
+  if (!step) return
+  const radios = [...e.currentTarget.querySelectorAll<HTMLElement>('[role="radio"]')]
+  const at = radios.findIndex((r) => r === document.activeElement)
+  if (at < 0) return
+  e.preventDefault()
+  const next = radios[(at + step + radios.length) % radios.length]
+  next.focus()
+  next.click()
+}
+
+/** Tab stops once per group: on the choice made, or on the first when there is none. */
+function radioTabIndex(checked: boolean, anyChecked: boolean, i: number): 0 | -1 {
+  return checked || (!anyChecked && i === 0) ? 0 : -1
+}
+
 /** Single choice as a row (or stack) of chips. */
 export function Choice<T extends string>({
   options,
@@ -356,14 +388,21 @@ export function Choice<T extends string>({
   label: string
   stacked?: boolean
 }) {
+  const any = options.some((o) => o.value === value)
   return (
-    <div role="radiogroup" aria-label={label} className={cx('flex gap-2', stacked ? 'flex-col' : 'flex-wrap')}>
-      {options.map((o) => (
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className={cx('flex gap-2', stacked ? 'flex-col' : 'flex-wrap')}
+      onKeyDown={onRadioKeys}
+    >
+      {options.map((o, i) => (
         <button
           key={o.value}
           type="button"
           role="radio"
           aria-checked={value === o.value}
+          tabIndex={radioTabIndex(value === o.value, any, i)}
           className={cx('zz-chip', stacked && 'w-full')}
           onClick={() => onChange(o.value)}
         >
@@ -399,9 +438,17 @@ export function NumberPad({
       className="zz-pad"
       data-wide={nums.length > 7 ? '' : undefined}
       style={{ '--zz-pad-n': Math.min(nums.length, 7) } as CSSProperties}
+      onKeyDown={onRadioKeys}
     >
-      {nums.map((n) => (
-        <button key={n} type="button" role="radio" aria-checked={value === n} onClick={() => onChange(n)}>
+      {nums.map((n, i) => (
+        <button
+          key={n}
+          type="button"
+          role="radio"
+          aria-checked={value === n}
+          tabIndex={radioTabIndex(value === n, value !== undefined, i)}
+          onClick={() => onChange(n)}
+        >
           {n}
         </button>
       ))}

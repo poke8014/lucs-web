@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { StampSpots } from '../CardFace'
-import { Dot, DotGuide } from '../Dots'
+import { DotGuide } from '../Dots'
+import type { CardContent } from '../lib/card'
+import { CardFront } from '../OneCard'
 
 export const metadata: Metadata = {
   title: 'What is zazen? | Zazen',
@@ -43,32 +44,17 @@ function Part({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-/** What a finished goal looks like on cards. */
-function SampleStack() {
-  return (
-    <div aria-hidden="true" className="relative mx-auto h-[26rem] w-full max-w-[22rem]">
-      <div className="zz-card absolute inset-x-6 top-0 rotate-[-4deg] px-5 py-4">
-        <p className="zz-card-head !mb-2 !pb-1.5 text-sm font-bold">Why</p>
-        <p className="zz-hand text-lg leading-snug">So bills stop scaring me.</p>
-      </div>
-      <div className="zz-card absolute inset-x-3 top-[6rem] rotate-[2.5deg] px-5 py-4">
-        <p className="zz-card-head !mb-2 !pb-1.5 text-sm font-bold">Every Monday</p>
-        <p className="zz-hand text-lg leading-snug">Transfer $75 to savings.</p>
-        <p className="zz-hand text-lg leading-snug">Worst day: $20.</p>
-        <span className="mt-1.5 flex gap-1">
-          <Dot size="big" />
-          <Dot size="small" />
-          <Dot size="medium" />
-          <Dot size="big" />
-        </span>
-      </div>
-      <div className="zz-card absolute inset-x-0 top-[14.25rem] rotate-[-0.8deg] px-5 py-4">
-        <p className="zz-card-head !mb-2 !pb-1.5 text-sm font-bold">Stamp card: $900 by March 31</p>
-        <StampSpots filled={4} />
-        <p className="zz-hand text-lg leading-snug">At ten: dinner by the water.</p>
-      </div>
-    </div>
-  )
+/** What a finished goal looks like. */
+const SAMPLE: CardContent = {
+  steps: [
+    {
+      sentence: 'When I pour Monday’s coffee, I will move $125 to savings.',
+      often: 'once a week',
+      rough: 'move $5',
+    },
+  ],
+  ifThen: 'If a bill eats it: move $20 that week, then carry on.',
+  goal: 'Save $5,000 for emergencies',
 }
 
 export default function AboutPage() {
@@ -139,18 +125,15 @@ export default function AboutPage() {
 
       <Part title="After planning, it lives on paper">
         <p>
-          Once your goal has a plan, copy it onto a few index cards. From then on the cards are all you
-          need, so there is no reason to keep checking this page.
+          Once your goal has a plan, copy it onto one index card. From then on the card is all you need, so
+          there is no reason to keep checking this page.
         </p>
         <p>
-          A dot for each session and a stamp for each step is all there is to keep.{' '}
-          <Link href="/zazen/notebook" className="underline">
-            How to set it up in a notebook
-          </Link>
-          . If you have friends who plan too, bring your cards when you meet and stamp them for each other.
+          It has a box for each of the 13 weeks, and a dot goes in this week&rsquo;s box each time you show
+          up. If you have friends who plan too, bring your cards when you meet.
         </p>
-        <div className="pt-4">
-          <SampleStack />
+        <div className="zz-card mx-auto max-w-[26rem] rotate-[-0.8deg]">
+          <CardFront card={SAMPLE} />
         </div>
       </Part>
 

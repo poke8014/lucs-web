@@ -156,7 +156,7 @@ export function PrioritizeStep({ plan, update, goTo }: StepProps) {
   if (goals.length === 0) {
     return (
       <>
-        <CardHead title="Fund three to five." />
+        <CardHead title="Which goals get your energy?" />
         <NoGoals goTo={goTo} />
       </>
     )
@@ -165,8 +165,8 @@ export function PrioritizeStep({ plan, update, goTo }: StepProps) {
   return (
     <>
       <CardHead
-        title="Fund three to five."
-        lede="Like a board with a budget, you can't back everything. Pick the goals that get your energy this year. The rest go on the shelf, not in the bin, and can be swapped in later."
+        title="Which goals get your energy?"
+        lede="Your first goal stays on top unless you move it. Fund the ones you have room for next to it, up to five. The rest go on the shelf, not in the bin, and can be swapped in later."
       />
 
       <section aria-labelledby="funded-h" className="space-y-3">

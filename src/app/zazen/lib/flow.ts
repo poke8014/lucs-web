@@ -1,8 +1,7 @@
 // The order the planner asks things in, and what is open to whom. Pure logic.
 // First walkthrough: one step at a time, taking a single goal from an idea to
-// a weekly plan. Putting it on paper is a second,
-// separate run, started from the plan page. So is everything that looks wider
-// (the life check, more goals, how they connect, what to fund).
+// one index card. Other goals are a second, separate run, started from the plan
+// page: list them, see how they connect, choose what to fund. So is the life check.
 
 import { readFrequency } from './clarity'
 import { activeHabits, fundedGoals, openGoals, parkUnfunded, setFunded, STEP_IDS, updateGoal } from './plan'
@@ -15,29 +14,40 @@ export interface Part {
 
 /**
  * Setting up a goal, in three parts: what and why, how, then a look ahead at
- * a bad day, at the goal being done, and at what could end it. This is the
+ * a bad day, at what could end it, and at the first time. This is the
  * order of the walkthrough; everything else about it follows from here.
  */
 export const PARTS: Part[] = [
-  { name: 'Your goal', steps: ['first_goal', 'why'] },
+  { name: 'Your goal', steps: ['company', 'first_goal', 'why'] },
   { name: 'Break it down', steps: ['target', 'habits'] },
-  { name: 'Look ahead', steps: ['worst_day', 'identity', 'premortem'] },
+  { name: 'Look ahead', steps: ['worst_day', 'premortem', 'first_time'] },
 ]
 
-/** The walkthrough: one goal, start to finish. */
-export const WALKTHROUGH_STEPS: StepId[] = PARTS.flatMap((p) => p.steps)
+/** The walkthrough: one goal, start to finish. It ends on the card. */
+export const WALKTHROUGH_STEPS: StepId[] = [...PARTS.flatMap((p) => p.steps), 'card']
 
 /** Steps that work on one funded goal, in order. */
-export const GOAL_STEPS: StepId[] = WALKTHROUGH_STEPS.filter((id) => id !== 'first_goal')
+export const GOAL_STEPS: StepId[] = WALKTHROUGH_STEPS.filter((id) => id !== 'company' && id !== 'first_goal')
 
-/** Putting one planned goal on paper, in order. Optional, any time after the walkthrough. */
+/** About one goal too, but only offered on the plan page. */
+export const EXTRA_GOAL_STEPS: StepId[] = ['identity']
+
+/** The run for everything after the first goal: list the others, see what they do for each other, choose. */
+export const MORE_STEPS: StepId[] = ['goals', 'synergy', 'prioritize']
+
+/**
+ * The older paper run: a set of cards and ten stamps. The one card replaced it on
+ * 2026-12-29. Only plans that already used it still link here.
+ */
 export const PAPER_STEPS: StepId[] = ['stamps', 'cards']
 
-/** Steps that look at the whole plan, in order. The opening question is only for the walkthrough: `goals` covers it after. */
-export const PLAN_STEPS: StepId[] = STEP_IDS.filter((id) => id !== 'first_goal' && !isGoalStep(id))
+/** Steps that look at the whole plan, in order. The opening questions are only for the walkthrough: `goals` covers them after. */
+export const PLAN_STEPS: StepId[] = STEP_IDS.filter(
+  (id) => id !== 'company' && id !== 'first_goal' && !isGoalStep(id),
+)
 
 export function isGoalStep(id: StepId): boolean {
-  return GOAL_STEPS.includes(id) || PAPER_STEPS.includes(id)
+  return [...GOAL_STEPS, ...EXTRA_GOAL_STEPS, ...PAPER_STEPS].includes(id)
 }
 
 /** The goal the walkthrough sets up: the top funded one, or the first written down before any is funded. */
@@ -60,7 +70,7 @@ export function stepBlocker(plan: ZazenPlan, id: StepId, goal?: Goal): string | 
     case 'why':
       return goal?.why.some((w) => w.trim()) ? null : 'Write one reason to keep going.'
     case 'target':
-      return goal?.target?.text.trim() ? null : 'Write a 90-day target to keep going.'
+      return goal?.target?.text.trim() ? null : 'Write what will be true to keep going.'
     case 'habits':
       return goal && activeHabits(goal).some((h) => h.action.trim())
         ? null

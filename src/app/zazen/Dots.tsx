@@ -7,7 +7,7 @@ export type DotSize = 'small' | 'medium' | 'big'
 
 const DOTS: { size: DotSize; name: string; earned: string }[] = [
   { size: 'small', name: 'Small dot', earned: 'You took the posture: shoes on, notebook open.' },
-  { size: 'medium', name: 'Medium dot', earned: 'You did your worst-day version.' },
+  { size: 'medium', name: 'Medium dot', earned: 'You did your rough-day version.' },
   { size: 'big', name: 'Big dot', earned: 'You did all of it.' },
 ]
 

@@ -6,7 +6,7 @@ import { DEFAULT_AREAS, newGoal, removeGoal, updateGoal } from '../../lib/plan'
 import { walkthroughGoal } from '../../lib/flow'
 import { lowestAreas } from '../../lib/rules'
 import type { WheelSnapshot, ZazenPlan } from '../../lib/types'
-import { CardHead, joinNames, LineInput, LineText, NumberPad } from '../../ui'
+import { CardHead, Choice, joinNames, LineInput, LineText, NumberPad } from '../../ui'
 import WheelChart from '../../WheelChart'
 import type { StepProps } from '../stepTypes'
 
@@ -20,6 +20,39 @@ function defaultSnapshot(): WheelSnapshot {
 /** The baseline wheel, or the unsaved default until the person touches it. */
 export function baselineWheel(plan: ZazenPlan): WheelSnapshot {
   return plan.wheel[0] ?? defaultSnapshot()
+}
+
+/** Friends plan in the same room, each on their own phone. Nothing is shared through the site. */
+export function CompanyStep({ plan, update }: StepProps) {
+  const company = plan.company ?? 'solo'
+  return (
+    <>
+      <CardHead title="Who is planning today?" />
+      <div className="space-y-6">
+        <Choice
+          label="Who is planning today?"
+          options={[
+            { value: 'solo', label: 'Just me' },
+            { value: 'friends', label: 'Me and friends', hint: 'In the same room, or on a call' },
+          ]}
+          value={company}
+          onChange={(v) => update((p) => ({ ...p, company: v }))}
+          stacked
+        />
+        {company === 'friends' && (
+          <div className="space-y-2">
+            <p className="zz-label">How it works</p>
+            <ul className="list-disc space-y-1.5 pl-5">
+              <li>Everyone opens this page on their own phone and picks their own goal.</li>
+              <li>Answer one question at a time. Read your answers out loud before you all go on.</li>
+              <li>Ask questions rather than giving advice. Anyone can pass.</li>
+              <li>Have an index card and a pen each. Nothing you type is shared by the site.</li>
+            </ul>
+          </div>
+        )}
+      </div>
+    </>
+  )
 }
 
 /** The opening question: what brought them here, before anything else is asked. */
