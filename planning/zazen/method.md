@@ -28,7 +28,6 @@ The name was inspired by *Zen Mind, Beginner's Mind* (Shunryu Suzuki). The full 
 |---|---|---|
 | Taking the posture is already the practice | [Posture](https://www.lionsroar.com/the-enduring-teachings-of-suzuki-roshi/), a chapter of the book | Getting into position earns a dot on the paper card |
 | Practice isn't measured in hours; a wholehearted moment counts | [The talk behind "No Trace"](https://shunryusuzuki.com/suzuki/transcripts-pdf/66-pdf/66-06-23U.pdf) | One question is enough for today, and the smallest dot counts |
-| Walking between sittings (kinhin) takes half a step per breath | [Soto school practice leaflet](https://www.sotozen.com/eng/library/leaflet/practice/pdf/practice_of_zazen.pdf) | The slogan: "Break big goals into breath-sized steps." |
 | When the mind wanders, return to the posture | [Soto school instructions](https://www.sotozen.com/eng/zazen/howto/) | A miss is an invitation to come back |
 | Zazen isn't a means to a goal. Vows give a direction that is never finished | [Soto school](https://www.sotozen.com/eng/zazen/school/index.html), [Norman Fischer](https://www.lionsroar.com/intention-is-the-practice/) | The goal gives a direction; the practice is what someone does today |
 

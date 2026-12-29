@@ -109,10 +109,6 @@ export default function AboutPage() {
 
       <Part title="What this planner borrows">
         <p>
-          <strong>Breath-sized steps.</strong> Between long sittings, people get up and walk, half a step
-          for each breath. Here, a big goal moves the same way: in steps small enough to take today.
-        </p>
-        <p>
           <strong>Showing up counts.</strong> Each time you work on your goal, draw a dot on your paper
           card. Its size is how far you got, and every size counts.
         </p>

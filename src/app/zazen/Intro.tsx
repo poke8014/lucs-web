@@ -99,7 +99,7 @@ function StartScreen({ resume, onDone }: { resume: boolean; onDone: () => void }
       <div className="zz-fade-up text-center">
         <h1 className="text-[clamp(4rem,2rem+11vw,8.5rem)] font-bold leading-none tracking-[-0.045em]">Zazen</h1>
         <p className="mt-5 text-xl text-[var(--zz-muted)] text-balance sm:text-2xl">
-          Break big goals into breath-sized steps.
+          Consistent efforts, lasting momentum.
         </p>
       </div>
     </ClickThrough>

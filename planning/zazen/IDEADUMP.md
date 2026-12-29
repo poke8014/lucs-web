@@ -208,11 +208,12 @@ Luc's feedback after testing the start screen.
 
 | New idea | From | Against the original | Status |
 |---|---|---|---|
-| A slogan people can repeat to explain the site, in zazen terms, about goals in the plural. | Luc | **Same** as the original's breaking down of goals, and **changes** the start screen's "one goal" | built: "Break big goals into breath-sized steps." |
-| "Breath-sized" comes from walking zazen (kinhin), half a step per breath. | Claude | New | built into the slogan and explained at /zazen/about |
+| A slogan people can repeat to explain the site, in zazen terms, about goals in the plural. | Luc | **Same** as the original's breaking down of goals, and **changes** the start screen's "one goal" | built, then replaced by Luc's own slogan (below) |
+| "Breath-sized" comes from walking zazen (kinhin), half a step per breath. | Claude | New | dropped with that slogan |
 | Nothing under the start line. | Luc | **Changes** "one question is enough for today" above, which is gone from the start screen | built |
 | Click anywhere to start or continue, with no button. | Luc | **Changes** the click-to-start screen above | built; it says "Tap" on touch screens |
 | The note on the name waits for a click. | Luc | **Changes** the note above, which led into the first question by itself | built |
 | The second sentence fades in 0.25 seconds later. | Luc | **Changes** the note above | built |
 | "What is zazen?" is offered only after a goal is set up. | Luc | **Changes** the links on the first two screens | built on the plan page |
 | No link from Zazen to the home page. Each project stands on its own. | Luc | New | built; now a rule in CONTEXT.md |
+| The slogan is "Consistent efforts, lasting momentum." | Luc | **Extends** the sustainable system of small habits. It leaves out breaking down goals, which the page description says instead | built |
