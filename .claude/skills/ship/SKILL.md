@@ -26,6 +26,7 @@ description: Finish and merge a unit of work in this repo — pre-merge checks, 
 
 - Commit style: `sunshower: <what>` for Sunshower work; plain imperative otherwise. Commit only your task's paths — never `git add -A` around someone else's WIP.
 - Every completed feature gets a PR, without asking first (Luc, 2026-12-28). Unfinished work, or work with failing checks, doesn't.
+- One PR per feature: its related docs (backlog, specs, rules) go in the same PR as the code, not a second one.
 - Push and open the PR: `gh pr create --base main` with what/why/how-verified in the body.
 - Watch CI: `gh run list --limit 5` → `gh run watch <run-id>`. On failure: `gh run view <run-id> --log-failed`, fix locally, re-run the same local checks before pushing again.
 - Merge only after a person has reviewed the PR and CI is green. If app-facing, spot-check the Vercel deploy after merge.
