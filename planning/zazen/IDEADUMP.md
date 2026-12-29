@@ -285,9 +285,10 @@ The first tester wanted to hike more this year, by going once a week on the week
 
 | New idea | From | Against the original | Status |
 |---|---|---|---|
-| Make the flow work for goals that can't be worked on daily. | Luc, from the first user test | **Extends** the sustainable system of small habits | needs Luc's decision on the rows below |
+| Make the flow work for goals that can't be worked on daily. | Luc, from the first user test | **Extends** the sustainable system of small habits | started with the examples; the other rows are open |
 | Start with no number of times a week picked, instead of 3, and read "on the weekend" as once a week. | Claude | **Changes** the times-a-week picker of 2026-12-28 | idea |
 | For something done once or twice a week, ask for the smallest version of that outing, not of a day. | Claude | **Changes** the wording of "what just showing up looks like" | idea |
-| Offer "This weekend" for the first time, and add weekend examples. | Claude | **Extends** the first time of 2026-12-28 | idea |
+| Add examples of something done once a week, on the weekend. | Claude, agreed by Luc | **Extends** the rolling examples of 2026-12-26 | built: a hiking example in most of the questions about a goal |
+| Offer "This weekend" for the first time. | Claude | **Extends** the first time of 2026-12-28 | idea |
 | For something done once or twice a week, suggest a small step earlier in the week that gets it ready, such as picking the trail on Wednesday. | Claude | **Extends** up to three weekly steps | idea |
 | Allow goals that happen less than once a week, such as a monthly trip. | Claude | **Changes** the weekly step and the kept-week stamps | idea: wait until a tester needs it |
