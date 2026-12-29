@@ -10,7 +10,7 @@ const LINKS = [
   { href: '/zazen/plan?step=summary', label: 'Plan' },
   { href: '/zazen/deck', label: 'Cards' },
   { href: '/zazen/notebook', label: 'On paper' },
-  { href: '/zazen/change', label: 'Change' },
+  { href: '/zazen/change', label: 'Redesign' },
 ]
 
 /**

@@ -35,9 +35,9 @@ export default function ChangeView() {
       ) : (
         <div className="zz-card">
           <header className="zz-card-head">
-            <h1 className="zz-title">Change my plan</h1>
+            <h1 className="zz-title">Redesign my plan</h1>
             <p className="zz-lede">
-              If something keeps slipping, the plan needs to change, not you. Come here only when you
+              If something keeps slipping, the plan needs a redesign, not you. Come here only when you
               want to.
             </p>
           </header>
@@ -63,7 +63,7 @@ export default function ChangeView() {
                     setPicked(undefined)
                   }}
                 >
-                  Change something else
+                  Redesign something else
                 </button>
               </div>
             </div>
