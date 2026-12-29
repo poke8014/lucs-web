@@ -2,7 +2,14 @@
 
 Build spec for the first usable release: the onboarding planner (M1) and living with the plan (M2).
 
-> **2026-12-29: the bigger picture is one path.** The summary has one section with three stops: the look back, the look ahead (`/zazen/look-ahead`, new) and other goals (the More run).
+> **2026-12-29: the card is the page.** This replaces what the text below says about the `summary`, the deck and the bar of links.
+> - `summary` (`plan/PlanPage.tsx`) shows the first goal's daily card, which turns over. Under it: Edit, Print, a way to redesign, and its stamp card. Then "Plan another goal" (the More run) and one row of links: `/zazen/notebook`, the look back, the look ahead, `/zazen/about` and `/zazen/backup`.
+> - With several goals, one card is open and the others show only their title. `&goal=<id>` says which one is open. A funded goal without a plan has a Set it up button.
+> - `?step=answers&goal=<id>` lists every answer about a goal (`answersFor` in `lib/answers.ts`), each with Change. Skipped ones say "Not written yet". A step opened from there has `&from=answers`, and Done goes back to the list. `first_goal` can be opened this way to change the title.
+> - The tabs are gone. The pages around the plan have a link back at the top (`PageTop.tsx`). Backup, restore and start over moved to `/zazen/backup`, and `/zazen/deck` redirects to the plan page. Print still prints every card.
+> - The shelf is not on the plan page. Parked goals are in the More run.
+>
+> **2026-12-29: the bigger picture is one path.** Three stops: the look back, the look ahead (`/zazen/look-ahead`, new) and other goals (the More run).
 > - New optional field `lookAhead` on the plan: `proud`, `areas` (up to three, each with a `wish`), `putOff`, `sayNo`, `obstacle`, `movie`. The stored version stays 1.
 > - `goalIdeas` in `lib/ahead.ts` turns `proud`, the wishes and `putOff` into ideas on the `goals` step, minus goals already listed.
 > - `prioritize` shows the areas and `sayNo`, the `risk` question shows `obstacle`, and the summary shows `movie` above its title.
@@ -57,7 +64,8 @@ Build spec for the first usable release: the onboarding planner (M1) and living 
 | `/zazen` | Start screen until the first walkthrough is done; then on to the finished plan at `/zazen/plan?step=summary`. A click anywhere (or Enter or Space) fades to two sentences on the name, and another goes on to the first question. Nothing moves on by itself. A click while the sentences are still fading in shows them all first. Someone with a draft picks up where they left off and skips the note. No links on either screen |
 | `/zazen/about` | What zazen is, what the planner borrows, where it differs, what happens after planning, and links to the real thing. Linked from the summary only, so it waits until a goal is set up |
 | `/zazen/plan` | The planner, one step per page. `?step=<id>` opens a step (during the walkthrough, only one already reached); `&goal=<id>` picks the goal; `&setup=1` runs the per-goal steps in a row; `&paper=1` runs the paper steps |
-| `/zazen/deck` | The card deck: flip through, or print as 3x5 index cards |
+| `/zazen/deck` | Redirects to the plan page, which shows the cards since 2026-12-29 |
+| `/zazen/backup` | Download the plan as a file, load one, or start over |
 | `/zazen/look-back` | Five optional questions about the year before the plan's. Linked from the summary; until the walkthrough is done it only points back to the planner |
 | `/zazen/look-ahead/pillars` | The read about the parts of a life, and choosing pillars. Leads on to the life check, or to the questions if nothing is chosen |
 | `/zazen/look-ahead/life-check` | A score from 1 to 10 for each pillar, and the radar chart. Leads on to the questions |
@@ -102,7 +110,7 @@ One step fills the page. Four modes, decided in `src/app/zazen/lib/flow.ts`:
 
 In the walkthrough and setup, Next waits for: one goal, one why, a target text, one named step. Everything else can be left blank. There is no Skip button (`skipped` stays in the data for older plans).
 
-The walkthrough counts as done when each of its steps is settled, or when the plan already has ticks or check-ins (older plans in use). The bar linking plan, cards, On paper and Change is hidden until then.
+The walkthrough counts as done when each of its steps is settled, or when the plan already has ticks or check-ins (older plans in use).
 
 | Step | Key behavior |
 |---|---|
@@ -119,7 +127,7 @@ The walkthrough counts as done when each of its steps is settled, or when the pl
 | `identity` | What is different once the goal is done, the feeling, and up to three "I'm someone who..." statements. Deck-wide values, mission and proof are asked on `/zazen/deck`, open until something is answered. |
 | `stamps` | Ten spots. The first is for writing the cards, up to nine are named steps (`stampSteps`), the rest are kept weeks. Warns when the kept weeks don't fit before the target date. A celebration line (`celebration`) with ideas to tap. |
 | `cards` | The goal's cards from `buildDeck`, laid out to copy by hand, and how to use them, alone or with friends. |
-| `summary` | The hub after the walkthrough. Funded goals with targets, habits and links to each step, a Set it up button on goals that lack a target or habit, the parked shelf with a link to funding, the bigger picture (look back, look ahead, other goals, links to the plan-wide steps), JSON export, links to the deck, `/zazen/notebook` and `/zazen/change`. |
+| `summary` | The plan page: the cards and a row of links. See the note of 2026-12-29 at the top. |
 
 ## Rules and thresholds (`lib/rules.ts`)
 
