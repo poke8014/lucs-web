@@ -278,3 +278,16 @@ Luc's direction after reading the audit.
 | Examples roll only in the text box the cursor is in, everywhere in Zazen. Two boxes moving at once was overstimulating. | Luc | **Changes** the rolling examples of 2026-12-26, which moved When and I will as a pair | built. Now a rule in CONTEXT.md |
 | Don't mention or explain SMART. Two text boxes and the times-a-week picker are enough. If a step has no number in it, remind people to quantify it. | Luc | **Changes** the SMART list of 2026-12-28 | built: the reminder sits under the step and leaves once there is a number |
 | The first time needs a day, not a time of day. | Luc | **Changes** the first time built on 2026-12-28 | built: a tap for today, tomorrow or another day |
+
+### First user test: a goal for the weekend
+
+The first tester wanted to hike more this year, by going once a week on the weekend. The planner can hold that, but its wording, examples and starting number assume short sessions on most days.
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Make the flow work for goals that can't be worked on daily. | Luc, from the first user test | **Extends** the sustainable system of small habits | needs Luc's decision on the rows below |
+| Start with no number of times a week picked, instead of 3, and read "on the weekend" as once a week. | Claude | **Changes** the times-a-week picker of 2026-12-28 | idea |
+| For something done once or twice a week, ask for the smallest version of that outing, not of a day. | Claude | **Changes** the wording of "what just showing up looks like" | idea |
+| Offer "This weekend" for the first time, and add weekend examples. | Claude | **Extends** the first time of 2026-12-28 | idea |
+| For something done once or twice a week, suggest a small step earlier in the week that gets it ready, such as picking the trail on Wednesday. | Claude | **Extends** up to three weekly steps | idea |
+| Allow goals that happen less than once a week, such as a monthly trip. | Claude | **Changes** the weekly step and the kept-week stamps | idea: wait until a tester needs it |
