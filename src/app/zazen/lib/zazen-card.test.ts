@@ -42,7 +42,7 @@ describe('cardFor', () => {
           { id: 'a', failure: 'No plan for this one' },
           { id: 'b', failure: 'A bill eats it', ifThen: 'Move $20 that week' },
         ],
-        firstTime: { date: '2027-01-04', time: '07:00' },
+        firstTime: { date: '2027-01-04' },
         witness: 'Sam',
         stampSteps: ['Open the account', ' '],
         celebration: 'Dinner by the water',
@@ -51,7 +51,7 @@ describe('cardFor', () => {
     expect(card).toEqual({
       steps: [{ sentence: 'When I pour coffee, I will move $125 to savings.', often: 'once a week', rough: 'move $5' }],
       ifThen: 'If a bill eats it: move $20 that week.',
-      firstTime: 'Monday, January 4, 7:00 am',
+      firstTime: 'Monday, January 4',
       goal: 'Save $5,000',
       instead: undefined,
       why: 'So a car repair is an errand',

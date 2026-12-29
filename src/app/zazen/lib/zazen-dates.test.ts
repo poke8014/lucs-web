@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatDay, formatTime, planYearFor } from './dates'
+import { formatDay, planYearFor } from './dates'
 import { emptyPlan } from './plan'
 
 describe('plan year', () => {
@@ -16,8 +16,7 @@ describe('plan year', () => {
 })
 
 describe('the first time, in words', () => {
-  it('names the weekday, and reads the clock', () => {
+  it('names the weekday', () => {
     expect(formatDay('2027-01-04')).toBe('Monday, January 4')
-    expect(['07:05', '00:30', '12:00', '18:00'].map(formatTime)).toEqual(['7:05 am', '12:30 am', '12:00 pm', '6:00 pm'])
   })
 })

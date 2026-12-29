@@ -1,7 +1,7 @@
 // The one index card a goal ends on: what to do on the front, why on the back.
 // Copied by hand, so it holds only what someone needs on an ordinary day. Pure logic.
 
-import { formatDay, formatLong, formatTime } from './dates'
+import { formatDay, formatLong } from './dates'
 import { activeHabits } from './plan'
 import { formatAmount, formatFrequency } from './rules'
 import { KEPT_WEEK, keptWeekSpots, namedSteps } from './stamps'
@@ -72,7 +72,7 @@ export function planSentence(habit: Pick<Habit, 'action' | 'cue'>): string {
 }
 
 export function firstTimeLine(first: FirstTime): string {
-  return formatDay(first.date) + (first.time ? `, ${formatTime(first.time)}` : '')
+  return formatDay(first.date)
 }
 
 export function ifThenLine(failure: string, response: string): string {

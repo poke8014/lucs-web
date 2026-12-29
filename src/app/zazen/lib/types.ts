@@ -115,8 +115,6 @@ export interface PremortemEntry {
 /** The first session, picked while planning. */
 export interface FirstTime {
   date: DateString
-  /** `HH:MM`, 24-hour. */
-  time?: string
 }
 
 export interface Goal {

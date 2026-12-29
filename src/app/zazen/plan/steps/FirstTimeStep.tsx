@@ -27,36 +27,21 @@ export function FirstTimeFields({ goal, today, update }: GoalStepProps) {
         value={day}
         onChange={(v) => {
           setOther(v === 'other')
-          if (v !== 'other') set({ ...first, date: v === 'today' ? today : tomorrow })
+          if (v !== 'other') set({ date: v === 'today' ? today : tomorrow })
           else if (day !== 'other') set(undefined)
         }}
       />
-      {day && (
-        <div className="flex flex-wrap gap-5">
-          {day === 'other' && (
-            <Field label="Which day?" htmlFor="zz-first-day">
-              <input
-                id="zz-first-day"
-                type="date"
-                className="zz-small-input block"
-                min={today}
-                value={first?.date ?? ''}
-                onChange={(e) => set(e.target.value ? { ...first, date: e.target.value } : undefined)}
-              />
-            </Field>
-          )}
-          {first && (
-            <Field label="What time?" htmlFor="zz-first-time">
-              <input
-                id="zz-first-time"
-                type="time"
-                className="zz-small-input block"
-                value={first.time ?? ''}
-                onChange={(e) => set({ ...first, time: e.target.value || undefined })}
-              />
-            </Field>
-          )}
-        </div>
+      {day === 'other' && (
+        <Field label="Which day?" htmlFor="zz-first-day">
+          <input
+            id="zz-first-day"
+            type="date"
+            className="zz-small-input block"
+            min={today}
+            value={first?.date ?? ''}
+            onChange={(e) => set(e.target.value ? { date: e.target.value } : undefined)}
+          />
+        </Field>
       )}
     </div>
   )
@@ -86,7 +71,7 @@ export function FirstTimeStep(props: GoalStepProps) {
       <CardHead
         subject={props.goal.title}
         title="When is the first time?"
-        lede="Your 13 weeks start with it. An exact time makes it easier to keep."
+        lede="Your 13 weeks start with it."
       />
       <div className="space-y-8">
         <FirstTimeFields {...props} />

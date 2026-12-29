@@ -71,12 +71,6 @@ export function formatDay(date: DateString): string {
   return DAY.format(new Date(toUtc(date)))
 }
 
-/** "07:30" -> "7:30 am" */
-export function formatTime(time: string): string {
-  const [h, m] = time.split(':').map(Number)
-  return `${h % 12 || 12}:${pad(m)} ${h < 12 ? 'am' : 'pm'}`
-}
-
 const MONTH = new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' })
 
 /** `YYYY-MM` -> "January" */

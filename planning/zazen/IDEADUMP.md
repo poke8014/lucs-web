@@ -277,3 +277,4 @@ Luc's direction after reading the audit.
 | The tooltip gives the general idea, that replacing a habit is easier than stopping one, not a particular example. | Luc | **Extends** "Why this question?" above | built |
 | Examples roll only in the text box the cursor is in, everywhere in Zazen. Two boxes moving at once was overstimulating. | Luc | **Changes** the rolling examples of 2026-12-26, which moved When and I will as a pair | built. Now a rule in CONTEXT.md |
 | Don't mention or explain SMART. Two text boxes and the times-a-week picker are enough. If a step has no number in it, remind people to quantify it. | Luc | **Changes** the SMART list of 2026-12-28 | built: the reminder sits under the step and leaves once there is a number |
+| The first time needs a day, not a time of day. | Luc | **Changes** the first time built on 2026-12-28 | built: a tap for today, tomorrow or another day |
