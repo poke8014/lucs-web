@@ -358,3 +358,16 @@ Luc: the page feels cluttered once the first goal is set up, with separate block
 | "Edit" opens a list of the answers, each with "Change" beside it. Skipped questions say so, and the "Once it is done" answers get a place. | Claude | **Extends** editing from the plan page. Also solves an open point in the audit | built |
 | Offer the redesign as a question under the card, "Keeps slipping?", instead of a tab. | Claude | **Extends** goal readjustments | built |
 | Put other goals and the shelf behind "Plan another goal". | Claude | **Same** as other goals being their own run | built. The life check stays in the look ahead, as Luc decided above, and the list of goals links there for ideas |
+
+## 2026-12-29: colors for color blind readers, and easier fonts
+
+Luc asked for color combinations that work for color blind people and keep the clean, Buddhist-inspired look, and for fonts that are easier to see. The top five of each, with pictures of the real screens, are in research/colors-and-fonts.md (local only).
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Colors that color blind people can tell apart, in the same clean look. | Luc | New | researched, waiting for Luc to pick one of five |
+| Fonts that are easier to see. | Luc | New | researched, waiting for Luc to pick |
+| Indigo answers and an ochre accent on warm paper, in place of the red. | Claude | **Extends** Luc's colors above | suggested |
+| Two colors instead of three: the green for "it worked" goes away, because it looks the same as the red with one kind of color blindness. | Claude | **Extends** Luc's colors above | idea |
+| Replace the handwriting font for the answers, where I, l and 1 look the same. | Claude | **Changes** the look of the answers, not that people write them | suggested |
+| Darker lines to write on, and hints of at least 16 px. | Claude | **Extends** both of Luc's requests | idea |
