@@ -10,6 +10,12 @@ describe('questions for the group', () => {
     expect(groupQuestionFor('habits', 'action')?.id).toBe('habits')
   })
 
+  it('waits for the why before the goal is shared, and leaves the daily card alone', () => {
+    expect(groupQuestionFor('first_goal', null)).toBeUndefined()
+    expect(groupQuestionFor('why', 'why')?.text).toMatch(/my goal, why now, and why does it matter/)
+    expect(groupQuestionFor('card', null)).toBeUndefined()
+  })
+
   it('gives a card its own question where the step has several', () => {
     expect(groupQuestionFor('first_time', 'first')).toMatchObject({ id: 'first', own: true })
     expect(groupQuestionFor('stamps', 'milestones')).toMatchObject({ id: 'milestones', own: true })
@@ -24,7 +30,7 @@ describe('questions for the group', () => {
       groupQuestionFor('stamps', 'milestones'),
       groupQuestionFor('stamps', 'celebrate'),
     ].flatMap((q) => (q ? [q.text] : []))
-    expect(texts).toHaveLength(11)
+    expect(texts).toHaveLength(9)
     for (const text of texts) {
       expect(text).toMatch(/\b(I|my|me)\b/)
       expect(text).not.toMatch(/\b(you|your)\b/i)

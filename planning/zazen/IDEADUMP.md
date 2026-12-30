@@ -314,6 +314,8 @@ Luc's answer to what the audit left open about dots and stamps. The stamps go ba
 | Questions for the group stay hidden until Next. Then one fades in and waits for a tap anywhere. | Luc | **Extends** planning in person together. **Changes** the "Together" line that sat under each question | built |
 | After that, the question is behind a "?" on the card, and Next goes straight on. | Luc | **Extends** the row above | built |
 | Write the questions for the group in the first person, and invite the reader to share once everyone is done. | Luc | **Extends** the questions for the group, and sharing with the group | built |
+| Share the goal, why now and why it matters all at once, after both cards are filled in. | Luc | **Changes** a question for the group after nearly every card | built |
+| Leave out the card check at the end of the first goal. | Luc | **Changes** friends reading and swapping their daily cards | built |
 
 ## 2026-12-29: look ahead, and one path for the bigger picture
 
