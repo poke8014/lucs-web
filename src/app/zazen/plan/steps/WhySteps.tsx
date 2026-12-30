@@ -3,12 +3,13 @@
 import { isAboutStopping } from '../../lib/clarity'
 import { EXAMPLES } from '../../lib/examples'
 import { updateGoal } from '../../lib/plan'
+import { QUESTIONS } from '../../lib/questions'
 import { CardHead, LineField, StringList } from '../../ui'
 import type { GoalStepProps } from '../stepTypes'
 
 const WHY_PROMPTS = [
   { label: 'Why does this matter to you?', placeholder: EXAMPLES.why },
-  { label: 'And why does that matter?', placeholder: EXAMPLES.deeper },
+  { label: QUESTIONS.deeper, placeholder: EXAMPLES.deeper },
   { label: 'And underneath that?', placeholder: EXAMPLES.deepest },
 ]
 
@@ -32,12 +33,12 @@ export function WhyStep({ goal, update }: GoalStepProps) {
 
   return (
     <>
-      <CardHead subject={goal.title} title="Why does it matter to you?" />
+      <CardHead subject={goal.title} title={QUESTIONS.why} />
       <Moonshot text={goal.moonshot} />
       <div className="space-y-6">
         {(goal.instead?.trim() || isAboutStopping(goal.title)) && (
           <LineField
-            label="What will you do instead?"
+            label={QUESTIONS.instead}
             value={goal.instead}
             placeholder={EXAMPLES.instead}
             onChange={(instead) => update((p) => updateGoal(p, goal.id, { instead }))}

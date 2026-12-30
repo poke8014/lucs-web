@@ -431,3 +431,22 @@ Luc's answer to the draft, the same day. It builds on the life check and the loo
 | The cards say "I'm someone who", as if it is already true. | Luc | **Changes** "I'm becoming someone who" above | built |
 | Limit how many pillars people pick. | Luc | **Changes** ten pillars | built: five. Older plans keep theirs |
 | What someone is proud of stays in the reflection, because it shows what should stay the same in their life. | Luc | **Extends** the look back of 2026-12-26 | built: asked only in the look back, and quoted on the ideal self page as worth keeping |
+
+## 2026-12-30: every answer in one place, and shorter cards
+
+Luc's feedback after going through the flow. The sequence of questions stays: Luc thinks it is good.
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| An end screen after the first goal, before friends start the next phase, with all the questions and their answers in one spot. | Luc | **Extends** the onboarding-like series of questions. **Changes** the flow that went straight to the card (2026-12-28) | built |
+| Way less text on the card to copy. It is a reminder of the plan, not a word for word copy of the answers: the goal on the front, the why and the dots on the back. | Luc | **Changes** the daily card of 2026-12-29, which held the whole plan | built |
+| Only one answer on each side of a card. People will have several cards, because it is a deck. | Luc | **Same** as the deck in "Better than a vision board!". **Changes** one daily card per goal (2026-12-28) | built, for every kind of card |
+| Explain the deck at the end of the first goal, or of the stamp card. | Luc | New | built: once, at the end of the first run, and as a page in the Guide tab |
+| One "Create more cards" on a picture of an empty index card, instead of the links to different flows at the bottom. It opens every flow that helps make another card. | Luc | **Changes** the quiet row of links and "Plan another goal" of 2026-12-29 | built |
+| Pages that are only for information move to a tab at the top. | Luc | **Changes** the same row of links | built as the Guide tab: how the deck works, dots, zazen and backup |
+| Put answers on cards the way they were written, under a label. | Claude, for Luc's "some of the responses don't make sense" on the card | **Changes** the sentences on the daily card, which made "If motivation: ask Maya to come with me" | built |
+| Give the weekly step and the way back cards of their own, made from answers people already gave. The rough-day version and the way back go on the backs. | Claude | **Same** as a plan people can follow without the site (2026-12-28) | built: they wait on the deck, and the flow asks nobody to copy them. Luc hasn't seen them yet |
+| The back of a card is for the moment someone needs it: forgot why, a rough day, something in the way, a full stamp card. | Claude | **Extends** the hard moment cards of 2026-12-29 | built |
+| Keep the look back and the look ahead on the same page as the other flows, under "Need ideas first?", because they lead to a card without making one. | Claude | **Same** as the bigger picture as one path | built |
+| When an answer is too long for a card, ask for it in a few words. | Claude | **Extends** the card as a reminder | idea: for now the page says a few words are enough |
+| Make a card from the look back, such as what someone is proudest of. | Claude | **Same** as the proof card suggested on 2026-12-26 | idea |

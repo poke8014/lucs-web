@@ -15,6 +15,7 @@ import {
   updateGoal,
   updateHabit,
 } from '../../lib/plan'
+import { CHECKABLE, DANGER, QUESTIONS } from '../../lib/questions'
 import { halfwaySpot, MILESTONE_LENGTH, milestoneSpots, stampCount, writeMilestone } from '../../lib/stamps'
 import { TIPS } from '../../lib/tips'
 import type { Goal, Habit, PremortemEntry, Target } from '../../lib/types'
@@ -97,7 +98,7 @@ export default function AskCard(props: AskProps) {
       return (
         <Question
           subject={goal.title}
-          title="What will you do instead?"
+          title={QUESTIONS.instead}
           optional
           tip={ask}
           value={goal.instead}
@@ -118,7 +119,7 @@ export default function AskCard(props: AskProps) {
       return ask === 'why' ? (
         <Question
           subject={goal.title}
-          title="Why does it matter to you?"
+          title={QUESTIONS.why}
           value={goal.why[0]}
           placeholder={EXAMPLES.why}
           long
@@ -133,7 +134,7 @@ export default function AskCard(props: AskProps) {
       ) : (
         <Question
           subject={goal.why[0]}
-          title="And why does that matter?"
+          title={QUESTIONS.deeper}
           optional
           tip={ask}
           value={goal.why[1]}
@@ -153,7 +154,7 @@ export default function AskCard(props: AskProps) {
         return (
           <Question
             subject={target.text}
-            title="What could you show a friend that day?"
+            title={QUESTIONS.proof}
             optional
             tip={ask}
             value={target.proof}
@@ -165,18 +166,18 @@ export default function AskCard(props: AskProps) {
       return (
         <Question
           subject={goal.title}
-          title="What will be true 13 weeks from now?"
+          title={QUESTIONS.target}
           value={target.text}
           placeholder={EXAMPLES.target}
           onChange={(text) => setTarget({ text })}
         >
           <div className="space-y-2 pt-2">
-            <p className="zz-label">Would a friend be able to tell if you got there?</p>
+            <p className="zz-label">{QUESTIONS.checkable}</p>
             <Choice
-              label="Would a friend be able to tell if you got there?"
+              label={QUESTIONS.checkable}
               options={[
-                { value: 'yes', label: 'Yes, easily' },
-                { value: 'no', label: 'Not really' },
+                { value: 'yes', label: CHECKABLE.yes },
+                { value: 'no', label: CHECKABLE.no },
               ]}
               value={target.checkable === undefined ? undefined : target.checkable ? 'yes' : 'no'}
               onChange={(v) => setTarget({ checkable: v === 'yes' })}
@@ -197,7 +198,7 @@ export default function AskCard(props: AskProps) {
       return (
         <Question
           subject={goal.title}
-          title="Picture it done. What is different?"
+          title={QUESTIONS.picture}
           optional
           value={goal.endResult}
           placeholder={EXAMPLES.picture}
@@ -209,7 +210,7 @@ export default function AskCard(props: AskProps) {
       return (
         <Question
           subject={goal.title}
-          title="How do you feel, now that you are there?"
+          title={QUESTIONS.feeling}
           optional
           value={goal.feeling}
           placeholder={EXAMPLES.feeling}
@@ -219,7 +220,7 @@ export default function AskCard(props: AskProps) {
     case 'who':
       return (
         <>
-          <CardHead subject={goal.title} title="Who have you become by then?" />
+          <CardHead subject={goal.title} title={QUESTIONS.who} />
           <div className="space-y-4">
             <IdentityLines goal={goal} update={update} autoFocus />
             <PassHint />
@@ -235,7 +236,7 @@ export default function AskCard(props: AskProps) {
         return (
           <Question
             subject={goal.title}
-            title="What will most likely get in the way?"
+            title={QUESTIONS.risk}
             optional
             value={first?.failure}
             placeholder={EXAMPLES.risk}
@@ -266,7 +267,7 @@ export default function AskCard(props: AskProps) {
       return (
         <Question
           subject={first.failure}
-          title="If that happens, how will you get back to it?"
+          title={QUESTIONS.response}
           optional
           tip={ask}
           value={first.ifThen}
@@ -281,14 +282,14 @@ export default function AskCard(props: AskProps) {
     case 'first':
       return (
         <>
-          <CardHead subject={goal.title} title="When is the first time?" />
+          <CardHead subject={goal.title} title={QUESTIONS.first} />
           <FirstTimeFields {...props} />
         </>
       )
     case 'witness':
       return (
         <>
-          <CardHead subject={goal.title} title="Who will ask you each week how it is going?" />
+          <CardHead subject={goal.title} title={QUESTIONS.witness} />
           <div className="space-y-4">
             <WitnessLine {...props} autoFocus />
             <PassHint />
@@ -319,7 +320,7 @@ export default function AskCard(props: AskProps) {
       return (
         <Question
           subject={goal.title}
-          title="How would you like to celebrate a full card?"
+          title={QUESTIONS.celebrate}
           value={goal.celebration}
           placeholder={EXAMPLES.celebration}
           onChange={(celebration) => set({ celebration })}
@@ -335,24 +336,23 @@ export default function AskCard(props: AskProps) {
  * decides what to do next, so that is a tap before the line to write on.
  */
 function FearCard({ risk, onChange }: { risk: PremortemEntry; onChange: (patch: Partial<PremortemEntry>) => void }) {
-  const title = 'The fear is real. Is the danger?'
   const { danger, ifThen } = risk
   return (
     <>
-      <CardHead subject={risk.failure} title={title} />
+      <CardHead subject={risk.failure} title={QUESTIONS.danger} />
       <div className="space-y-6">
         <Choice
-          label={title}
+          label={QUESTIONS.danger}
           options={[
-            { value: 'yes', label: 'Yes' },
-            { value: 'no', label: 'No, it is only uncomfortable' },
+            { value: 'yes', label: DANGER.yes },
+            { value: 'no', label: DANGER.no },
           ]}
           value={danger === undefined ? undefined : danger ? 'yes' : 'no'}
           onChange={(v) => onChange({ danger: v === 'yes' })}
         />
         {(danger !== undefined || ifThen?.trim()) && (
           <LineField
-            label={danger ? 'What would make it safe?' : 'What is the smallest step you could take anyway?'}
+            label={danger ? QUESTIONS.safe : QUESTIONS.anyway}
             value={ifThen}
             placeholder={danger ? EXAMPLES.safe : EXAMPLES.anyway}
             maxLength={200}
@@ -391,7 +391,7 @@ function WeeklySteps({ goal, update }: AskProps) {
 
   return (
     <>
-      <CardHead subject={goal.target?.text || goal.title} title="When, where and what will you do?" />
+      <CardHead subject={goal.target?.text || goal.title} title={QUESTIONS.action} />
       <ul className="mt-6 space-y-7">
         {rows.map((step, i) => (
           <li key={i} className="space-y-4">

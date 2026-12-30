@@ -3,7 +3,7 @@
 //   areas, putOff        -> ideas to tap on the list of other goals
 //   areas, sayNo         -> shown while choosing what to fund
 //   obstacle             -> shown when a goal asks what will get in the way
-//   movie                -> the name of the year, on the plan page
+//   movie                -> the name of the year, over the deck
 // Pure logic.
 
 import { hasIdeal } from './ideal'

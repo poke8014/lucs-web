@@ -18,9 +18,12 @@ const PLAN_PAGE = '/zazen/plan?step=summary'
  */
 export default function LookPage({
   next,
+  cards,
   children,
 }: {
   next: (plan: ZazenPlan) => { href: string; label: string }
+  /** The pile this page adds to, once there is a card in it. The way back leads there. */
+  cards?: (plan: ZazenPlan) => 'ideal' | false
   children: (plan: ZazenPlan, update: PlanUpdate) => ReactNode
 }) {
   const { ready, plan, update } = usePlan()
@@ -34,6 +37,7 @@ export default function LookPage({
   }
 
   const onward = next(plan)
+  const pile = cards?.(plan)
   const Onward = onward.href.startsWith('/zazen/plan?') ? StepLink : Link
   return (
     <main className="mx-auto w-full max-w-[52rem] px-4 pb-16 pt-5 sm:px-6 sm:pt-8">
@@ -54,9 +58,9 @@ export default function LookPage({
                 {onward.label}
               </Onward>
               {!onward.href.startsWith(PLAN_PAGE) && (
-                <Link href={PLAN_PAGE} className="zz-btn">
-                  Back to your plan
-                </Link>
+                <StepLink href={pile ? `${PLAN_PAGE}&open=${pile}` : PLAN_PAGE} className="zz-btn">
+                  {pile ? 'See your cards' : 'Back to your deck'}
+                </StepLink>
               )}
               <span className="zz-hint">Saved in this browser</span>
             </div>

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { addDays } from '../../lib/dates'
 import { EXAMPLES } from '../../lib/examples'
 import { setFirstTime, updateGoal } from '../../lib/plan'
+import { QUESTIONS } from '../../lib/questions'
 import type { FirstTime } from '../../lib/types'
 import { CardHead, Choice, Field, LineField } from '../../ui'
 import type { GoalStepProps } from '../stepTypes'
@@ -18,7 +19,7 @@ export function FirstTimeFields({ goal, today, update }: GoalStepProps) {
   return (
     <div className="space-y-5">
       <Choice
-        label="When is the first time?"
+        label={QUESTIONS.first}
         options={[
           { value: 'today', label: 'Today' },
           { value: 'tomorrow', label: 'Tomorrow' },
@@ -64,11 +65,11 @@ export function WitnessLine({
   )
 }
 
-/** The full form, opened from the plan page. */
+/** The full form, opened from the deck. */
 export function FirstTimeStep(props: GoalStepProps) {
   return (
     <>
-      <CardHead subject={props.goal.title} title="When is the first time?" />
+      <CardHead subject={props.goal.title} title={QUESTIONS.first} />
       <div className="space-y-8">
         <FirstTimeFields {...props} />
         <div className="space-y-1">

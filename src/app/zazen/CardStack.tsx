@@ -1,23 +1,31 @@
 'use client'
 
-import Link from 'next/link'
 import { useState, type ReactNode } from 'react'
+import { Back, Front } from './CardFaces'
+import type { DeckCard } from './lib/deck'
 import { cx } from './ui'
 
-export interface TwoSides {
-  id: string
-  front: ReactNode
-  back: ReactNode
-}
-
 /** A pile of cards with one on top: turn it over, or go on to the next. */
-export default function CardStack({ cards, editHref, note }: { cards: TwoSides[]; editHref: string; note: string }) {
-  const [at, setAt] = useState(0)
+export default function CardStack({
+  cards,
+  start,
+  edit,
+  children,
+}: {
+  cards: DeckCard[]
+  /** The card on top when the pile opens, by id. The first one, unless told otherwise. */
+  start?: string
+  /** The way in to change what the cards say. */
+  edit: ReactNode
+  /** What to do with them. */
+  children: ReactNode
+}) {
+  const [at, setAt] = useState(() => Math.max(0, cards.findIndex((c) => c.id === start)))
   // Undefined until the first move, so the card stays still when the pile opens.
   const [back, setBack] = useState<boolean>()
   // A card can be gone after an edit in another tab.
   const i = at % cards.length
-  const { id, front, back: other } = cards[i]
+  const card = cards[i]
   return (
     <div>
       <div className="zz-stack">
@@ -28,11 +36,11 @@ export default function CardStack({ cards, editHref, note }: { cards: TwoSides[]
           aria-label={`Card ${i + 1} of ${cards.length}, ${back ? 'back' : 'front'}`}
           className="zz-card zz-sides"
         >
-          <div key={`${id}-front`} className={cx(back ? 'invisible' : back === false && 'zz-deal')}>
-            {front}
+          <div key={`${card.id}-front`} className={cx(back ? 'invisible' : back === false && 'zz-deal')}>
+            <Front card={card} />
           </div>
-          <div key={`${id}-back`} className={back ? 'zz-deal' : 'invisible'}>
-            {other}
+          <div key={`${card.id}-back`} className={back ? 'zz-deal' : 'invisible'}>
+            <Back card={card} />
           </div>
         </div>
       </div>
@@ -52,16 +60,14 @@ export default function CardStack({ cards, editHref, note }: { cards: TwoSides[]
             Next card
           </button>
         )}
-        <Link href={editHref} className="zz-btn zz-btn-small zz-btn-quiet">
-          Edit
-        </Link>
+        {edit}
         {cards.length > 1 && (
           <span className="zz-hint ml-auto tabular-nums" aria-hidden="true">
             {i + 1} of {cards.length}
           </span>
         )}
       </div>
-      <p className="mt-5 max-w-[30rem] text-pretty">{note}</p>
+      <div className="mt-4 max-w-[30rem] text-pretty">{children}</div>
     </div>
   )
 }

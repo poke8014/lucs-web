@@ -1,39 +1,18 @@
-'use client'
-
-import { cardFor } from '../../lib/card'
-import { DotGuide } from '../../Dots'
-import { CardBack, CardFront } from '../../OneCard'
+import CopyCard from '../../CopyCard'
+import { goalCard } from '../../lib/card'
 import { CardHead } from '../../ui'
 import type { GoalStepProps } from '../stepTypes'
 
-/** Where setting up a goal ends: the daily card, copied by hand. Friends go on to a second one, for stamps. */
-export function CardStep({ goal, plan }: GoalStepProps) {
-  const card = cardFor(goal)
-  const friends = plan.company === 'friends'
+/** The first card, copied by hand. A reminder: the whole plan is on the page before it. */
+export function CardStep({ goal }: GoalStepProps) {
   return (
     <>
       <CardHead title="Copy this onto an index card." />
-      <div className="space-y-5">
-        <section>
-          <h2 className="zz-hint mb-1">Front</h2>
-          <div className="zz-subcard">
-            <CardFront card={card} />
-          </div>
-        </section>
-        <section>
-          <h2 className="zz-hint mb-1">Back</h2>
-          <div className="zz-subcard">
-            <CardBack card={card} />
-          </div>
-        </section>
+      <div className="space-y-6">
+        <p>A few words are enough. It only has to remind you.</p>
+        <CopyCard card={goalCard(goal)} />
+        <p>Each time you work on it, draw a dot on the back. The more you did, the bigger the dot.</p>
       </div>
-
-      <section className="mt-8 space-y-3">
-        <h2 className="zz-label text-lg">Draw a dot after each time</h2>
-        <DotGuide />
-        <p>Take a photo of the card. Your browser may not keep this page.</p>
-        {!friends && <p className="pt-1 font-bold">Done. You can close this page.</p>}
-      </section>
     </>
   )
 }

@@ -15,6 +15,7 @@ import {
   updateGoal,
   updateHabit,
 } from '../../lib/plan'
+import { QUESTIONS } from '../../lib/questions'
 import {
   describeHabit,
   formatAmount,
@@ -71,7 +72,7 @@ export function TargetStep({ goal, plan, today, update }: GoalStepProps) {
 
   return (
     <>
-      <CardHead subject={goal.title} title="What will be true 13 weeks from now?" />
+      <CardHead subject={goal.title} title={QUESTIONS.target} />
       <div className="space-y-6">
         <LineField
           label="Your 13-week target"
@@ -80,10 +81,10 @@ export function TargetStep({ goal, plan, today, update }: GoalStepProps) {
           onChange={(text) => setTarget({ text })}
         />
         <LineField
-          label="What could you show a friend that day? (optional)"
+          label={`${QUESTIONS.proof} (optional)`}
           value={target.proof}
           placeholder={EXAMPLES.check}
-          onChange={(proof) => setTarget({ proof, checkable: !proof.trim() })}
+          onChange={(proof) => setTarget({ proof })}
         />
         <div className="flex flex-wrap gap-4">
           <Field label="A number to check (optional)" htmlFor={`${ids}-amt`}>
@@ -270,7 +271,7 @@ export function HabitsStep({ goal, update }: GoalStepProps) {
   const habits = activeHabits(goal)
   return (
     <>
-      <CardHead subject={goal.title} title="When, where and what will you do?" />
+      <CardHead subject={goal.title} title={QUESTIONS.action} />
       {goal.target?.text && (
         <p className="zz-hint mb-5">
           Toward: {goal.target.text}
@@ -303,7 +304,7 @@ export function WorstDayStep({ goal, update, goTo }: GoalStepProps) {
   const habits = activeHabits(goal)
   return (
     <>
-      <CardHead subject={goal.title} title="What does just showing up look like?" />
+      <CardHead subject={goal.title} title={QUESTIONS.worst_day} />
       {habits.length === 0 ? (
         <div className="space-y-3">
           <p>This goal has no weekly steps yet.</p>

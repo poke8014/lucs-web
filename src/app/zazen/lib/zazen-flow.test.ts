@@ -59,7 +59,7 @@ describe('walkthrough order', () => {
       ['target', 'habits'],
       ['worst_day', 'premortem', 'first_time'],
     ])
-    expect(WALKTHROUGH_STEPS).toEqual([...PARTS.flatMap((p) => p.steps), 'card'])
+    expect(WALKTHROUGH_STEPS).toEqual([...PARTS.flatMap((p) => p.steps), 'review', 'card'])
   })
 
   it('takes one goal straight through, with nothing about the rest of life or other goals', () => {
@@ -108,11 +108,11 @@ describe('walkthroughDone', () => {
     expect(walkthroughDone(settleStep(p, WALKTHROUGH_STEPS[WALKTHROUGH_STEPS.length - 1]))).toBe(true)
   })
 
-  it('ends on the daily card, without the stamp card or the older set of cards', () => {
-    for (const id of ['stamps', 'stamp_card', 'cards'] as const) expect(WALKTHROUGH_STEPS).not.toContain(id)
+  it('ends on the card, and does not wait for the stamp card or the page about the deck', () => {
+    for (const id of ['stamps', 'stamp_card', 'deck', 'cards'] as const) expect(WALKTHROUGH_STEPS).not.toContain(id)
     const p = settle(withGoals('a'), ...WALKTHROUGH_STEPS)
     expect(walkthroughDone(p)).toBe(true)
-    expect(p.steps).toMatchObject({ stamps: 'todo', cards: 'todo' })
+    expect(p.steps).toMatchObject({ stamps: 'todo', deck: 'todo', cards: 'todo' })
   })
 
   it('accepts older plans that are already in use', () => {

@@ -1,7 +1,7 @@
 // One question on screen at a time. A step opens with its main question; the
 // rest are follow-ups, asked only when the answers so far leave a gap.
 // What counts as a gap: lib/clarity.ts. Everything a follow-up can fill in is
-// also on the full form, opened from the plan page.
+// also on the full form, opened from the deck.
 
 import { isAboutStopping, isBrief, mentionsFeeling, mentionsWhenOrWhere } from './clarity'
 import { activeHabits } from './plan'

@@ -12,9 +12,9 @@ const printed = Atkinson_Hyperlegible_Next({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://lucttang.dev'),
-  title: 'Zazen | Plan a goal on one card',
+  title: 'Zazen | Plan a goal on index cards',
   description:
-    'Consistent effort, lasting momentum. A few questions turn a goal into small steps, and the plan goes on one index card, so you can follow it without coming back.',
+    'Consistent effort, lasting momentum. A few questions turn a goal into small steps and a deck of index cards, so you can follow it without coming back.',
 }
 
 export default function ZazenLayout({ children }: { children: React.ReactNode }) {

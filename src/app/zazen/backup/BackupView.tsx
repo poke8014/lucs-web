@@ -11,7 +11,7 @@ export default function BackupView() {
   const { ready, plan, replace, startOver } = usePlan()
   return (
     <main className="mx-auto w-full max-w-[52rem] px-4 pb-16 pt-5 sm:px-6 sm:pt-8">
-      <PageTop plan={plan} />
+      <PageTop plan={plan} guide="backup" />
       {!ready || !plan ? (
         <LoadingCard />
       ) : (

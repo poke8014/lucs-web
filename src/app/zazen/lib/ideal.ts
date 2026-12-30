@@ -4,7 +4,6 @@
 // so nothing has to rewrite it. The lines are stored with their pillar: see
 // lib/pillars.ts. Pure logic.
 
-import { softCase } from './card'
 import { pillarsOf } from './pillars'
 import { fundedGoals } from './plan'
 import type { WheelRating, ZazenPlan } from './types'
@@ -13,6 +12,12 @@ import type { WheelRating, ZazenPlan } from './types'
 export const MAX_IDEALS = 3
 /** Short enough to copy, and to read at a glance on an index card. */
 export const IDEAL_LENGTH = 120
+
+/** "It rains" -> "it rains" for mid-sentence use; leaves "NYC", "I" and "I'm" alone. */
+function softCase(s: string): string {
+  if (s.length > 1 && s[1] === s[1].toLowerCase() && !/^I\b/.test(s)) return s.charAt(0).toLowerCase() + s.slice(1)
+  return s
+}
 
 /** What is written about the ideal self in one pillar, without the blank lines. */
 export function idealLines(pillar: Pick<WheelRating, 'ideal'> | undefined): string[] {
