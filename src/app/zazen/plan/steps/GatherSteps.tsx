@@ -34,7 +34,7 @@ export function CompanyStep({ plan, update }: StepProps) {
             <p className="zz-label">How it works</p>
             <ul className="list-disc space-y-1.5 pl-5">
               <li>Everyone opens this page on their own phone and picks their own goal.</li>
-              <li>Answer each question for yourself first. Then a question comes up to share with the group.</li>
+              <li>Answer for yourself first. After a few cards, a question comes up to share with the group.</li>
               <li>Once everyone is done, take turns. Ask rather than advise, and anyone can pass.</li>
               <li>Have two index cards and a pen each. Nothing you type is shared by the site.</li>
             </ul>

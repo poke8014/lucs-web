@@ -10,14 +10,11 @@ import type { Goal, StepId } from './types'
 export const GROUP_INVITE = 'Once everyone is done, share with the group'
 
 const QUESTIONS: Partial<Record<StepId | AskId, string>> = {
-  first_goal: 'What is my goal, and why now?',
-  why: 'Why does this matter to me? I can pass if I would rather keep it to myself.',
-  target: 'What will be true for me in 13 weeks, and how will my friends be able to tell?',
-  habits: 'What will I do each week, and when? Is that clear to everyone?',
-  worst_day: 'What does just showing up look like for me? Could I still do it on a truly bad day?',
-  premortem: 'What could get in my way, and what has helped me get back to something before?',
-  first: 'When is my first time? Would anyone like to do it with me?',
-  card: 'Does my card make sense to someone else? I read the front out loud, then swap with a friend.',
+  // Setting up a goal: one for each of its three parts (PARTS in flow.ts), on the part's last step.
+  why: 'What is my goal, why now, and why does it matter to me? I can keep any of it to myself.',
+  habits: 'What will be true for me in 13 weeks, and what will I do each week to get there?',
+  first_time: 'What could get in my way, how will I get back to it, and when is my first time? Would anyone like to join me?',
+  // The stamp card.
   milestones: 'What are my milestones? Will my friends be able to tell when I reach each one?',
   celebrate: 'How do I want to celebrate? Would everyone here look forward to it too?',
   stamp_card: 'When can we all meet next, so I can get my first stamp?',
