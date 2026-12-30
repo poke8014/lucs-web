@@ -53,7 +53,7 @@ function OpenCard({ goal, printLabel, onEdit, onStamps, onStampCard }: CardActio
         </button>
       </div>
       <p className="mt-5 max-w-[30rem] text-pretty">
-        Copy it onto an index card, and you won&rsquo;t need this page to follow it.
+        Copy it onto an index card.
       </p>
       <div className="mt-2 text-[var(--zz-muted)]">
         <p>
@@ -127,7 +127,7 @@ export default function PlanPage({ plan, update, startOpen, onSetUp, onMore, onF
         )}
         {goals.length === 0 ? (
           <div className="zz-card space-y-4">
-            <p>No goal has your energy yet. Pick the ones you want a card for.</p>
+            <p>No goals chosen yet.</p>
             <button type="button" className="zz-btn zz-btn-primary" onClick={onFund}>
               Choose your goals
             </button>

@@ -11,7 +11,6 @@ import WheelChart from '../../WheelChart'
 export default function LifeCheckView() {
   return (
     <LookPage
-      closed="The life check opens once your first goal has a plan."
       next={(plan) =>
         hasPillars(plan)
           ? { href: '/zazen/look-ahead', label: `Look ahead to ${plan.year}` }
@@ -20,12 +19,7 @@ export default function LifeCheckView() {
     >
       {(plan, update) => {
         if (!hasPillars(plan)) {
-          return (
-            <CardHead
-              title="Choose your pillars first."
-              lede="The life check scores the parts of life that matter to you, so it needs to know which ones those are."
-            />
-          )
+          return <CardHead title="Choose your pillars first." />
         }
         const pillars = pillarsOf(plan)
         const named = pillars.filter((r) => r.area.trim())
@@ -41,10 +35,7 @@ export default function LifeCheckView() {
 
         return (
           <>
-            <CardHead
-              title="How is each pillar doing?"
-              lede="Score them from 1 to 10 on gut feel. The first number that comes to mind is usually the honest one. Skip any you aren't sure about."
-            />
+            <CardHead title="How is each pillar doing, from 1 to 10?" />
             <div className="grid gap-8 md:grid-cols-[1fr_15rem] md:items-start">
               <div className="space-y-5">
                 <ul className="space-y-5">
@@ -72,11 +63,7 @@ export default function LifeCheckView() {
               </div>
               <div className="space-y-4 md:sticky md:top-6">
                 <WheelChart ratings={named} />
-                <p className="zz-note">
-                  {low.length > 0
-                    ? `Lowest right now: ${joinNames(low)}. That isn't a to-do list. On the next page you choose what gets more of your energy.`
-                    : 'A lopsided shape is normal. It only shows where things stand today.'}
-                </p>
+                {low.length > 0 && <p className="zz-note">Lowest right now: {joinNames(low)}</p>}
               </div>
             </div>
           </>

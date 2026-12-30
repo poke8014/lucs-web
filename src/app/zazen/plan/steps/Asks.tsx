@@ -3,7 +3,6 @@
 import { useId, type ReactNode } from 'react'
 import { weeklySteps, type AskId } from '../../lib/asks'
 import { readFrequency, saysHowMuch } from '../../lib/clarity'
-import { formatLong } from '../../lib/dates'
 import { COMMON_RISKS } from '../../lib/card'
 import { EXAMPLES } from '../../lib/examples'
 import {
@@ -15,7 +14,7 @@ import {
   updateGoal,
   updateHabit,
 } from '../../lib/plan'
-import { halfwaySpot, MILESTONE_LENGTH, milestoneSpots, STAMP_COUNT, stampCount, writeMilestone } from '../../lib/stamps'
+import { halfwaySpot, MILESTONE_LENGTH, milestoneSpots, stampCount, writeMilestone } from '../../lib/stamps'
 import { TIPS } from '../../lib/tips'
 import type { Goal, Habit, Target } from '../../lib/types'
 import { CardHead, Choice, cx, LineArea, LineField, LineText, NumberPad, type Examples, WhyTip } from '../../ui'
@@ -32,7 +31,6 @@ export interface AskProps extends GoalStepProps {
 function Question({
   subject,
   title,
-  lede,
   optional,
   tip,
   value,
@@ -44,7 +42,6 @@ function Question({
 }: {
   subject: ReactNode
   title: string
-  lede?: ReactNode
   /** A follow-up: fine to pass over. */
   optional?: boolean
   /** The question whose psychology to explain. Only for follow-ups. */
@@ -60,7 +57,7 @@ function Question({
   const Line = long ? LineArea : LineText
   return (
     <>
-      <CardHead subject={subject} title={<label htmlFor={id}>{title}</label>} lede={lede} />
+      <CardHead subject={subject} title={<label htmlFor={id}>{title}</label>} />
       <div className="space-y-4">
         <Line
           id={id}
@@ -84,7 +81,7 @@ function Tip({ ask }: { ask: AskId }) {
 }
 
 function PassHint() {
-  return <p className="zz-hint">Nothing comes to mind? Leave it blank and move on.</p>
+  return <p className="zz-hint">Optional</p>
 }
 
 /** One question at a time, for the steps that have follow-ups. See lib/asks.ts. */
@@ -99,7 +96,6 @@ export default function AskCard(props: AskProps) {
         <Question
           subject={goal.title}
           title="What will you do instead?"
-          lede="Something to have, or do, or do more of, at the moments you would usually reach for it."
           optional
           tip={ask}
           value={goal.instead}
@@ -120,7 +116,6 @@ export default function AskCard(props: AskProps) {
         <Question
           subject={goal.title}
           title="Why does it matter to you?"
-          lede="Your own reason, in your own words."
           value={goal.why[0]}
           placeholder={EXAMPLES.why}
           long
@@ -150,7 +145,6 @@ export default function AskCard(props: AskProps) {
           <Question
             subject={target.text}
             title="What could you show a friend that day?"
-            lede="Something they could look at, count or try."
             optional
             tip={ask}
             value={target.proof}
@@ -163,7 +157,6 @@ export default function AskCard(props: AskProps) {
         <Question
           subject={goal.title}
           title="What will be true 13 weeks from now?"
-          lede={`That is around ${formatLong(target.due)}. If your goal has a number, use it.`}
           value={target.text}
           placeholder={EXAMPLES.target}
           onChange={(text) => setTarget({ text })}
@@ -197,7 +190,6 @@ export default function AskCard(props: AskProps) {
         <Question
           subject={goal.title}
           title="Picture it done. What is different?"
-          lede="Something you could see or do that you can't today."
           optional
           value={goal.endResult}
           placeholder={EXAMPLES.picture}
@@ -219,11 +211,7 @@ export default function AskCard(props: AskProps) {
     case 'who':
       return (
         <>
-          <CardHead
-            subject={goal.title}
-            title="Who have you become by then?"
-            lede="Picture an ordinary day. Often it is things you already do, just treated differently."
-          />
+          <CardHead subject={goal.title} title="Who have you become by then?" />
           <div className="space-y-4">
             <IdentityLines goal={goal} update={update} autoFocus />
             <PassHint />
@@ -240,7 +228,6 @@ export default function AskCard(props: AskProps) {
           <Question
             subject={goal.title}
             title="What will most likely get in the way?"
-            lede="Not one bad day, but the thing that could stop you for weeks."
             optional
             value={first?.failure}
             placeholder={EXAMPLES.risk}
@@ -269,7 +256,6 @@ export default function AskCard(props: AskProps) {
         <Question
           subject={first.failure}
           title="If that happens, how will you get back to it?"
-          lede="Something you would change, or how you would start again."
           optional
           tip={ask}
           value={first.ifThen}
@@ -284,22 +270,14 @@ export default function AskCard(props: AskProps) {
     case 'first':
       return (
         <>
-          <CardHead
-            subject={goal.title}
-            title="When is the first time?"
-            lede="Your 13 weeks start with it."
-          />
+          <CardHead subject={goal.title} title="When is the first time?" />
           <FirstTimeFields {...props} />
         </>
       )
     case 'witness':
       return (
         <>
-          <CardHead
-            subject={goal.title}
-            title="Who will ask you how it is going?"
-            lede="Pick someone here. Once a week, in person or by text, they ask. That is all they have to do."
-          />
+          <CardHead subject={goal.title} title="Who will ask you each week how it is going?" />
           <div className="space-y-4">
             <WitnessLine {...props} autoFocus />
             <PassHint />
@@ -316,11 +294,6 @@ export default function AskCard(props: AskProps) {
         <Question
           subject={goal.title}
           title={first ? 'What is the first milestone?' : 'How will you know you are halfway?'}
-          lede={
-            first
-              ? 'Something you could reach in the next week or two, and show someone when you do.'
-              : 'Another milestone, further along. Something you could show someone.'
-          }
           optional
           value={milestoneSpots(goal)[spot]}
           placeholder={first ? EXAMPLES.firstMilestone : EXAMPLES.halfway}
@@ -336,7 +309,6 @@ export default function AskCard(props: AskProps) {
         <Question
           subject={goal.title}
           title="How would you like to celebrate a full card?"
-          lede={`${stampCount(goal) === STAMP_COUNT ? 'Ten' : 'Five'} stamps, and it is time to celebrate. A first idea is enough.`}
           value={goal.celebration}
           placeholder={EXAMPLES.celebration}
           onChange={(celebration) => set({ celebration })}
@@ -372,11 +344,7 @@ function WeeklySteps({ goal, update }: AskProps) {
 
   return (
     <>
-      <CardHead
-        subject={goal.target?.text || goal.title}
-        title="When and where, and what will you do?"
-        lede={many ? 'Steps you can repeat each week.' : 'One step you can repeat each week.'}
-      />
+      <CardHead subject={goal.target?.text || goal.title} title="When, where and what will you do?" />
       <ul className="mt-6 space-y-7">
         {rows.map((step, i) => (
           <li key={i} className="space-y-4">
@@ -425,7 +393,7 @@ function WeeklySteps({ goal, update }: AskProps) {
                 id={`${id}-${i}-amount`}
                 className={cx('zz-hint', saysHowMuch(step?.action ?? '', step?.cue) && 'invisible')}
               >
-                How much, or for how long? Put a number on it.
+                Put a number on it.
               </p>
             </div>
             <div className="space-y-2">
@@ -437,7 +405,6 @@ function WeeklySteps({ goal, update }: AskProps) {
                 value={step?.perWeek ?? DEFAULT_PER_WEEK}
                 onChange={(perWeek) => write(step, { perWeek })}
               />
-              {i === 0 && <p className="zz-hint">Fewer than you think is a good start.</p>}
             </div>
           </li>
         ))}
@@ -458,7 +425,6 @@ function WeeklySteps({ goal, update }: AskProps) {
 
 function WhenAndWhere({ goal, update }: AskProps) {
   const steps = weeklySteps(goal)
-  const lede = 'Tie it to something that already happens. It finishes “When ...”'
   const write = (step: Habit, cue: string) =>
     update((p) => updateHabit(p, goal.id, step.id, { cue: cue || undefined }))
   if (steps.length === 1) {
@@ -466,7 +432,6 @@ function WhenAndWhere({ goal, update }: AskProps) {
       <Question
         subject={steps[0].action}
         title="When and where will you do it?"
-        lede={lede}
         optional
         tip="cue"
         value={steps[0].cue}
@@ -477,7 +442,7 @@ function WhenAndWhere({ goal, update }: AskProps) {
   }
   return (
     <>
-      <CardHead subject={goal.title} title="When and where will you do each one?" lede={lede} />
+      <CardHead subject={goal.title} title="When and where will you do each one?" />
       <div className="space-y-6">
         {steps.map((step, i) => (
           <LineField

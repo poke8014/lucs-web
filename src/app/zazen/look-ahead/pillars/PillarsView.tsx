@@ -29,7 +29,6 @@ export default function PillarsView() {
 
   return (
     <LookPage
-      closed="This opens once your first goal has a plan."
       next={(plan) =>
         hasPillars(plan)
           ? { href: '/zazen/look-ahead/life-check', label: 'See how each one is going' }
@@ -51,10 +50,7 @@ export default function PillarsView() {
 
         return (
           <>
-            <CardHead
-              title="What is your life made of?"
-              lede={`A two-minute read before you look ahead to ${plan.year}.`}
-            />
+            <CardHead title="What is your life made of?" />
             <div className="max-w-[40rem] space-y-8 leading-relaxed text-pretty">
               <p>
                 It is easy to plan a whole year around one part of life, usually the loudest one, and forget
@@ -96,8 +92,7 @@ export default function PillarsView() {
                     Which ones hold yours up?
                   </h2>
                   <p id="pillars-hint" className="zz-hint">
-                    These are your pillars. Choose every part that matters to you, up to {MAX_PILLARS}, even
-                    the ones that are going fine. None of them has to become a goal.
+                    These are your pillars. Choose up to {MAX_PILLARS}.
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {LIFE_AREAS.map(({ name }) => {

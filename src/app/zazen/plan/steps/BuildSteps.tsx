@@ -43,11 +43,7 @@ export function TargetStep({ goal, plan, today, update }: GoalStepProps) {
 
   return (
     <>
-      <CardHead
-        subject={goal.title}
-        title="What will be true 13 weeks from now?"
-        lede="A whole year away is easy to wave off. Thirteen weeks is close enough to picture a real plan. Make it something you can check."
-      />
+      <CardHead subject={goal.title} title="What will be true 13 weeks from now?" />
       <div className="space-y-6">
         <LineField
           label="Your 13-week target"
@@ -57,7 +53,6 @@ export function TargetStep({ goal, plan, today, update }: GoalStepProps) {
         />
         <LineField
           label="What could you show a friend that day? (optional)"
-          hint="If the target is hard to check, this goes on your card in its place."
           value={target.proof}
           placeholder={EXAMPLES.check}
           onChange={(proof) => setTarget({ proof, checkable: !proof.trim() })}
@@ -97,9 +92,6 @@ export function TargetStep({ goal, plan, today, update }: GoalStepProps) {
 
         <div className="space-y-2 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
           <p className="zz-label">Checkpoints for the rest of {plan.year}</p>
-          <p className="zz-hint">
-            What comes after this target. Rough is fine.
-          </p>
           <ul className="space-y-3">
             {goal.milestones.map((m, i) => (
               <li key={m.id} className="flex flex-wrap items-end gap-2">
@@ -222,7 +214,6 @@ function HabitEditor({
       </div>
       <LineField
         label="When"
-        hint="And where. Tie it to something that already happens."
         value={habit.cue}
         placeholder={EXAMPLES.when}
         onChange={(cue) => set({ cue: cue || undefined })}
@@ -253,11 +244,7 @@ export function HabitsStep({ goal, update }: GoalStepProps) {
   const habits = activeHabits(goal)
   return (
     <>
-      <CardHead
-        subject={goal.title}
-        title="What will you do each week?"
-        lede="Only things fully in your control. You can't decide the result, but you can decide whether you showed up."
-      />
+      <CardHead subject={goal.title} title="When, where and what will you do?" />
       {goal.target?.text && (
         <p className="zz-hint mb-5">
           Toward: {goal.target.text}
@@ -271,7 +258,7 @@ export function HabitsStep({ goal, update }: GoalStepProps) {
         ))}
       </ul>
       {habits.length >= 3 && (
-        <p className="zz-hint mt-4">Three is plenty for one goal. More usually means none stick.</p>
+        <p className="zz-hint mt-4">Three is plenty for one goal.</p>
       )}
       <button
         type="button"
@@ -290,11 +277,7 @@ export function WorstDayStep({ goal, update, goTo }: GoalStepProps) {
   const habits = activeHabits(goal)
   return (
     <>
-      <CardHead
-        subject={goal.title}
-        title="What does just showing up look like?"
-        lede="The same step, small enough for a day when you are tired or short on time. Decide it now, so you won't have to think about it then."
-      />
+      <CardHead subject={goal.title} title="What does just showing up look like?" />
       {habits.length === 0 ? (
         <div className="space-y-3">
           <p>This goal has no weekly steps yet.</p>
@@ -320,20 +303,11 @@ export function WorstDayStep({ goal, update, goTo }: GoalStepProps) {
           ))}
         </ul>
       )}
-      <p className="zz-note mt-6">
-        If you miss a day anyway, there is nothing to make up for. Come back the next time, at any size.
-      </p>
     </>
   )
 }
 
 // ---------- pre-mortem ----------
-
-const KINDS = [
-  'Something in you: energy, fear, motivation',
-  'Something you did or didn’t do: skipped, overcommitted',
-  'Something outside your control: work, family, money',
-]
 
 export function PremortemStep({ goal, plan, update, today }: GoalStepProps) {
   const due = goal.target?.due ?? defaultTargetDue(goal, today)
@@ -349,13 +323,7 @@ export function PremortemStep({ goal, plan, update, today }: GoalStepProps) {
       <CardHead
         subject={goal.title}
         title={`It is ${formatLong(due)}, and this goal fell apart. What happened?`}
-        lede="Picture the failure in detail, then plan for it. A fear you can name is a fear you can plan around."
       />
-      <ul className="zz-hint mb-5 list-disc space-y-0.5 pl-5">
-        {KINDS.map((k) => (
-          <li key={k}>{k}</li>
-        ))}
-      </ul>
       <ol className="space-y-5">
         {entries.map((e, i) => (
           <li key={e.id} className="zz-subcard space-y-4">
@@ -413,8 +381,7 @@ export function PremortemStep({ goal, plan, update, today }: GoalStepProps) {
         <section className="mt-8 space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
           <h2 className="zz-label text-lg">Your focus for {formatMonth(month)}</h2>
           <p className="zz-hint">
-            Pick the one habit that guards against &ldquo;{biggest.failure || 'the biggest risk'}&rdquo; and
-            practice it for the whole month. One focus at a time, across all your goals.
+            Pick the one habit that guards against &ldquo;{biggest.failure || 'the biggest risk'}&rdquo;.
           </p>
           {habits.length === 0 ? (
             <p className="zz-hint">Add a habit to this goal first.</p>

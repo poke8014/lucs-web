@@ -13,10 +13,7 @@ export function CardStep({ goal, plan }: GoalStepProps) {
   return (
     <>
       <div className="zz-screen-only">
-        <CardHead
-          title="Copy this onto an index card."
-          lede="Write it by hand and change any words that don't sound like you. Then read the first line out loud."
-        />
+        <CardHead title="Copy this onto an index card." />
         <div className="space-y-5">
           <section>
             <h2 className="zz-hint mb-1">Front</h2>
@@ -33,19 +30,10 @@ export function CardStep({ goal, plan }: GoalStepProps) {
         </div>
 
         <section className="mt-8 space-y-3">
-          <h2 className="zz-label text-lg">Using it</h2>
-          <ul className="list-disc space-y-1.5 pl-5">
-            <li>
-              Draw a dot right after each time, as big as how far you got. Every size counts.
-              <div className="py-2">
-                <DotGuide />
-              </div>
-            </li>
-            <li>Keep it where you will use it, or carry it with you. If you have a notebook for this, the dots can go there.</li>
-            <li>Out of room, or the plan needs a redesign? Write a new card.</li>
-            <li>Take a photo of the card. That is your backup, because some browsers clear what a site saved after a week without a visit.</li>
-          </ul>
-          {!friends && <p className="pt-1 font-bold">That is everything. You can close this page.</p>}
+          <h2 className="zz-label text-lg">Draw a dot after each time</h2>
+          <DotGuide />
+          <p>Take a photo of the card. Your browser may not keep this page.</p>
+          {!friends && <p className="pt-1 font-bold">Done. You can close this page.</p>}
           <button type="button" className="zz-btn zz-btn-small" onClick={() => window.print()}>
             Print it instead
           </button>

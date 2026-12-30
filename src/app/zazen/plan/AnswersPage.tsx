@@ -6,11 +6,7 @@ import { CardHead } from '../ui'
 export default function AnswersPage({ goal, onChange }: { goal: Goal; onChange: (step: StepId) => void }) {
   return (
     <>
-      <CardHead
-        subject={goal.title}
-        title="Your answers"
-        lede="Change any of these. If your card is already written, change it there too."
-      />
+      <CardHead subject={goal.title} title="Your answers" />
       <dl>
         {answersFor(goal).map(({ step, label, lines }) => (
           <div key={step} className="zz-answer">

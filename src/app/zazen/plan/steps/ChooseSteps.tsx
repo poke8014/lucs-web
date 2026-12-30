@@ -45,12 +45,9 @@ export function SynergyStep({ plan, update, goTo }: StepProps) {
 
   return (
     <>
-      <CardHead
-        title="Which goals help each other?"
-        lede="Parts of life lean on each other: sleep better and work goes better. For each goal, tap the others it would make easier."
-      />
+      <CardHead title="Which goals help each other?" />
       {goals.length < 2 ? (
-        <p className="zz-note">With one goal there is nothing to connect yet. Skip ahead.</p>
+        <p className="zz-note">Nothing to connect yet.</p>
       ) : (
         <ul className="space-y-8">
           {goals.map((g) => {
@@ -104,8 +101,7 @@ export function SynergyStep({ plan, update, goTo }: StepProps) {
           <h2 className="zz-label">Goals that feed each other</h2>
           {clusters.map((ids) => (
             <p key={ids.join()} className="zz-note zz-note-ok">
-              {joinNames(ids.map((id) => byId.get(id)?.title ?? ''))}. Progress on one pushes the
-              others along.
+              {joinNames(ids.map((id) => byId.get(id)?.title ?? ''))}
             </p>
           ))}
         </div>
@@ -166,10 +162,7 @@ export function PrioritizeStep({ plan, update, goTo }: StepProps) {
 
   return (
     <>
-      <CardHead
-        title="Which goals get your energy?"
-        lede="Your first goal stays on top unless you move it. Fund the ones you have room for next to it, up to five. The rest go on the shelf, not in the bin, and can be swapped in later."
-      />
+      <CardHead title="Which goals get your energy?" />
 
       {(wanted.length > 0 || sayNo) && (
         <div className="zz-note mb-6 space-y-1">
@@ -188,7 +181,7 @@ export function PrioritizeStep({ plan, update, goTo }: StepProps) {
           Funded ({funded.length} of {MAX_FUNDED})
         </h2>
         {funded.length === 0 ? (
-          <p className="zz-hint">Nothing funded yet. Pick from the list below.</p>
+          <p className="zz-hint">None yet</p>
         ) : (
           <ol className="space-y-3">
             {funded.map((g, i) => (
@@ -229,13 +222,9 @@ export function PrioritizeStep({ plan, update, goTo }: StepProps) {
             ))}
           </ol>
         )}
-        {funded.length > 0 && funded.length < 3 && (
-          <p className="zz-hint">One or two is fine too, if that is what the year can hold.</p>
-        )}
         {areas.length > FOCUS_AREA_LIMIT && (
           <p className="zz-note zz-note-warn">
-            These touch {areas.length} areas of life ({joinNames(areas)}). Most of your energy should
-            go to two or three. The others can still get small steps.
+            That is {areas.length} areas of life: {joinNames(areas)}. Two or three is plenty.
           </p>
         )}
         {areas.length > 0 && areas.length <= FOCUS_AREA_LIMIT && (
