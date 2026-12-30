@@ -49,7 +49,7 @@ Each follow-up explains itself under "Why this question?" (`src/app/zazen/lib/ti
 
 ## The flow
 
-> **2026-12-30: every answer in one place, then a deck.** Setting up a goal ends on a page with every question and its answer. The card to copy holds the goal, and on the back the why and the dots. The rest of the plan has cards of its own, with one thing on each side, so a rough day or a setback means turning a card over. It replaces what the notes below say about the daily card.
+> **2026-12-30: every answer in one place, then a deck.** Setting up a goal ends on a page with every question and its answer. Then come two cards to copy, with one thing on each side: the goal, and on its back the why; what to do each week, and on its back the dots. The rest of the plan stays on that page. It replaces what the notes below say about the daily card.
 >
 > **2026-12-29: two cards.** The daily card holds the plan and the dots. Friends go on to a stamp card with ten milestones, or five, stamped by a friend once each is reached. After most answers, friends get a question to talk over. Where the note and the table below differ on stamps, this is right.
 >
@@ -138,7 +138,7 @@ The site is done once the plan is on paper (Luc, 2026-12-28). Nothing below need
 
 | When | What happens | Borrowed from |
 |---|---|---|
-| Each session | A dot on the back of the goal card or in a notebook, sized by how far it got. `/zazen/notebook` shows how to set up a page. | Luc, Sandeep |
+| Each session | A dot on the back of the weekly step's card or in a notebook, sized by how far it got. `/zazen/notebook` shows how to set up a page. | Luc, Sandeep |
 | After the first few dots or stamps | The first check-in, alone or with friends: how hard does it feel? Too hard, write a smaller habit. Too easy, add a little. | Luc |
 | A milestone reached | A stamp on the stamp card, from a friend, or from the person if they plan alone. A full card earns a celebration. | Luc; [group-rewards.md](group-rewards.md) |
 | After a dot that fits an ideal self card | A line of proof on its back. | Lefie; Luc |

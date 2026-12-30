@@ -13,17 +13,17 @@ import PrintDeck from '../PrintDeck'
 import type { PlanUpdate } from '../usePlan'
 
 /** What one goal put in the deck, and the few things to do with it. */
-function GoalPile({ goal, start, printLabel, onEdit }: { goal: Goal; start?: string; printLabel: string; onEdit: (goalId: string) => void }) {
+function GoalPile({ goal, start, onEdit }: { goal: Goal; start?: string; onEdit: (goalId: string) => void }) {
   return (
     <CardStack cards={goalCards(goal)} start={start}>
-      <p>Copy it onto an index card. A few words are enough.</p>
+      <p>Copy each one onto an index card. A few words are enough.</p>
       <p className="flex flex-wrap gap-x-5 text-[var(--zz-muted)]">
-        {/* The rest of the plan, which is not on the card. */}
+        {/* The rest of the plan, which is not on the cards. */}
         <button type="button" className="zz-link" onClick={() => onEdit(goal.id)}>
           Your answers
         </button>
         <button type="button" className="zz-link" onClick={() => window.print()}>
-          {printLabel}
+          Print all cards
         </button>
         <span className="inline-flex flex-wrap items-center gap-x-1.5">
           Keeps slipping?
@@ -90,12 +90,11 @@ export default function PlanPage({
 
   const goals = fundedGoals(plan)
   const deck = buildDeck(plan)
-  const printLabel = deck.length > 1 ? 'Print all cards' : 'Print'
   const goalPile = (g: Goal): Pile => ({
     id: g.id,
     title: <span className="zz-hand">{g.title}</span>,
     cards: goalCards(g),
-    body: <GoalPile goal={g} start={startOpen} printLabel={printLabel} onEdit={onEdit} />,
+    body: <GoalPile goal={g} start={startOpen} onEdit={onEdit} />,
   })
   const ideals = idealCards(plan)
   /** One card for each line. They go with every goal. */

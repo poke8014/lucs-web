@@ -1,6 +1,6 @@
 /**
- * The dots someone draws on the back of their goal card or in a notebook, one per
- * session, bigger the more they got done. The app explains them and shows
+ * The dots someone draws on the back of a weekly step's card or in a notebook, one
+ * per session, bigger the more they got done. The app explains them and shows
  * samples. It never records or counts them.
  */
 export type DotSize = 'small' | 'medium' | 'big'

@@ -1,18 +1,29 @@
-// What a goal puts on index cards. One thing on each side, so a card is a
-// reminder and not a copy of the plan (Luc, 2026-12-30). An answer stands the way
-// it was written, under a printed label. The weekly step and the way back don't work
-// as cards of their own, so they stay on the page with every answer: lib/answers.ts.
-// Pure logic.
+// What a goal puts on index cards: the goal with its why on the back, then what to
+// do each week with the dots on the back (Luc, 2026-12-30). One thing on each side,
+// so a card is a reminder and not a copy of the plan. An answer stands the way it was
+// written, under a printed label. The rough day and the way back stay on the page
+// with every answer: lib/answers.ts. Pure logic.
 
+import { weeklySteps } from './asks'
+import { formatAmount, formatFrequency, sentenceCase } from './rules'
 import { milestoneSpots } from './stamps'
 import type { Goal } from './types'
 
-/** The card to copy first. The dots go on the back, with the why. */
+/** The card to copy first. */
 export interface GoalCard {
   id: string
   kind: 'goal'
   goal: string
   why?: string
+}
+
+/** What to do each week. The back is for its dots, one each time. */
+export interface StepCard {
+  id: string
+  kind: 'step'
+  often: string
+  action: string
+  when?: string
 }
 
 /** The milestones to stamp, and on the back how to celebrate. */
@@ -29,6 +40,11 @@ function written(text: string | undefined): string | undefined {
   return text?.trim() || undefined
 }
 
+/** "when I pour coffee," -> "I pour coffee", because the card already says "When". */
+function afterWhen(cue: string | undefined): string | undefined {
+  return written(cue?.trim().replace(/^when(?:ever)?\s+/i, '').replace(/[,\s]+$/, ''))
+}
+
 export function goalCard(goal: Goal): GoalCard {
   return {
     id: goal.id,
@@ -37,6 +53,18 @@ export function goalCard(goal: Goal): GoalCard {
     // The last one is the deepest.
     why: written([...goal.why].reverse().find((w) => w.trim())),
   }
+}
+
+/** A card for each weekly step, so each has its own dots. */
+export function stepCards(goal: Goal): StepCard[] {
+  return weeklySteps(goal).map((h) => ({
+    id: `${goal.id}-${h.id}`,
+    kind: 'step',
+    often: sentenceCase(formatFrequency(h.perWeek)),
+    // Written after "I will", so it gets its capital here.
+    action: sentenceCase(h.action.trim()) + (h.amount === undefined ? '' : ` (${formatAmount(h.amount, h.unit)})`),
+    when: afterWhen(h.cue),
+  }))
 }
 
 export function stampCard(goal: Goal): StampCard {

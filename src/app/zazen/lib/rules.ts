@@ -221,7 +221,7 @@ export const FRICTION: Record<FrictionCause, FrictionInfo> = {
   lost_why: {
     label: 'Lost the why',
     fixes: [
-      "Reread the why on the back of your card.",
+      'Reread the why on the back of your goal card.',
       'Ask whether this habit still serves the goal. If not, replace it below.',
     ],
     offerShrink: false,

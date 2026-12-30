@@ -172,17 +172,16 @@
     border-bottom: 1.5px solid var(--zz-rule);
   }
 
-  /* Where the dots go, on the back of the goal card, and what the sizes say. */
+  /* Where the dots go, on the back of a weekly step's card, and what the sizes say. */
   .zz-dot-room {
     display: grid;
     flex: 1;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.9rem;
-    margin-top: 1rem;
   }
 
-  .zz-dot-room > .zz-hint {
-    padding: 0.3rem 0.6rem;
+  .zz-dot-room::before {
+    content: '';
     border: 1.5px dashed var(--zz-rule);
     border-radius: 4px;
   }
@@ -272,6 +271,15 @@
   .zz-face-answer[data-length='long'] {
     font-size: 1.15rem;
     line-height: 1.4;
+  }
+
+  /* The moment for a weekly step, under what to do. */
+  .zz-face-when {
+    margin-top: 0.75rem;
+    color: var(--zz-muted);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
   }
 
   /* A line to write on. */
@@ -1223,23 +1231,22 @@
       font-size: 12pt;
     }
 
+    .zz-print-card .zz-face-when {
+      margin-top: 0.1in;
+      font-size: 11pt;
+    }
+
     .zz-print-card .zz-face-list {
       gap: 0.06in;
       font-size: 11pt;
     }
 
-    .zz-print-card .zz-hint,
     .zz-print-card .zz-dot-key {
       font-size: 8.5pt;
     }
 
     .zz-print-card .zz-dot-room {
       gap: 0.12in;
-      margin-top: 0.1in;
-    }
-
-    .zz-print-card .zz-dot-room > .zz-hint {
-      padding: 0.03in 0.08in;
     }
 
     .zz-print-card .zz-dot {

@@ -44,7 +44,7 @@ export default function NotebookPage() {
     <ReadPage
       page="dots"
       title="Keep it going on paper"
-      intro="The back of your goal card is enough. If you would rather have more room, a notebook page works the same way."
+      intro="The back of your weekly step card is enough. If you would rather have more room, a notebook page works the same way."
     >
       <Part title="Set up the page">
         <ol className="list-decimal space-y-2 pl-5">
@@ -84,7 +84,8 @@ export default function NotebookPage() {
             <strong>Too easy?</strong> Big dots without much effort. Add a little more, or one more day.
           </li>
           <li>
-            <strong>Awkward?</strong> That is what new feels like. It isn&rsquo;t a sign to stop.
+            <strong>Awkward?</strong>{' '}
+            That is what new feels like. It isn&rsquo;t a sign to stop.
           </li>
         </ul>
       </Part>

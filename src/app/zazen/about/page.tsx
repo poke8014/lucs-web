@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Back, Front } from '../CardFaces'
 import { DotGuide } from '../Dots'
-import type { GoalCard } from '../lib/card'
+import type { DeckCard } from '../lib/deck'
 import ReadPage, { Part } from '../ReadPage'
 
 export const metadata: Metadata = {
@@ -35,12 +35,10 @@ const LINKS = [
 ]
 
 /** What a finished goal looks like. */
-const SAMPLE: GoalCard = {
-  id: 'sample',
-  kind: 'goal',
-  goal: 'Save $5,000 for emergencies',
-  why: 'So a car repair is an errand, not a crisis',
-}
+const SAMPLES: DeckCard[] = [
+  { id: 'goal', kind: 'goal', goal: 'Save $5,000 for emergencies', why: 'So a car repair is an errand, not a crisis' },
+  { id: 'step', kind: 'step', often: 'Once a week', action: 'Move $125 to savings', when: 'I pour Monday’s coffee' },
+]
 
 export default function AboutPage() {
   return (
@@ -103,21 +101,25 @@ export default function AboutPage() {
 
       <Part title="After planning, it lives on paper">
         <p>
-          Once your goal has a plan, it goes on an index card: the goal on the front, and your why on the back,
-          with room for your dots. More cards make a deck. From then on the deck is all you need, so there is no
-          reason to keep checking this page.
+          Once your goal has a plan, it goes on two index cards. One has the goal, with your why on the back. The
+          other has what you will do each week, with room for your dots on the back. More cards make a deck. From
+          then on the deck is all you need, so there is no reason to keep checking this page.
         </p>
         <p>
-          If you plan with friends, each of you makes a second card with your milestones on it. When you reach
+          If you plan with friends, each of you makes one more card, with your milestones on it. When you reach
           one, a friend stamps it. When the card is full, celebrate.
         </p>
-        <div className="mx-auto max-w-[24rem] space-y-5 pt-2">
-          <div className="zz-card zz-sides rotate-[-0.8deg]">
-            <Front card={SAMPLE} />
-          </div>
-          <div className="zz-card zz-sides rotate-[0.6deg]">
-            <Back card={SAMPLE} />
-          </div>
+        <div className="mx-auto max-w-[24rem] space-y-9 pt-2 sm:max-w-none">
+          {SAMPLES.map((card) => (
+            <div key={card.id} className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+              <div className="zz-card grid min-h-[13rem] rotate-[-0.8deg]">
+                <Front card={card} />
+              </div>
+              <div className="zz-card grid min-h-[13rem] rotate-[0.6deg]">
+                <Back card={card} />
+              </div>
+            </div>
+          ))}
         </div>
       </Part>
 

@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { stepCards } from '../lib/card'
 import { DEFAULT_PER_WEEK, liveHabits, newHabit, replaceHabit, resizeHabit } from '../lib/plan'
 import { describeHabit, FRICTION, FRICTION_CAUSES, growOptions, shrinkOptions, type SizeOption } from '../lib/rules'
 import type { FrictionCause, Goal, Habit } from '../lib/types'
@@ -23,6 +24,8 @@ interface Change {
   /** It had become too easy, so nothing went wrong. */
   easier: boolean
   goalId?: string
+  /** The step that changed. Missing for a new one, which goes last. */
+  habitId?: string
 }
 
 /** For when a plan stops fitting. Asks what is wrong now; keeps no record of how things went. */
@@ -30,10 +33,12 @@ export default function ChangeView() {
   const { ready, plan, update } = usePlan()
   const [picked, setPicked] = useState<string>()
   const [changed, setChanged] = useState<Change | null>(null)
-  // Typed in when this browser has no plan. Never saved.
+  // Copied off a paper card when this browser has no plan. Never saved.
   const [copied, setCopied] = useState<Habit>(() => ({ ...newHabit(), id: 'copied' }))
   const habits = plan ? liveHabits(plan).filter(({ habit }) => habit.action.trim()) : []
   const current = habits.length === 1 ? habits[0] : habits.find(({ habit }) => habit.id === picked)
+  const changedGoal = plan?.goals.find((g) => g.id === changed?.goalId)
+  const newCard = changedGoal && (changed?.habitId ? `${changedGoal.id}-${changed.habitId}` : stepCards(changedGoal).at(-1)?.id)
 
   return (
     <main className="mx-auto w-full max-w-[52rem] px-4 pb-16 pt-5 sm:px-6 sm:pt-8">
@@ -54,11 +59,11 @@ export default function ChangeView() {
               </p>
               <p>
                 {!changed.easier && 'Now you know one thing that doesn’t work. '}
-                Your goal card stays the same.
+                Write the new step on a fresh card, and keep the old one behind it.
               </p>
               <div className="flex flex-wrap gap-2">
                 {habits.length > 0 && (
-                  <StepLink href={`/zazen/plan?step=summary${changed.goalId ? `&open=${changed.goalId}` : ''}`} className="zz-btn zz-btn-primary">
+                  <StepLink href={`/zazen/plan?step=summary${newCard ? `&open=${newCard}` : ''}`} className="zz-btn zz-btn-primary">
                     See your deck
                   </StepLink>
                 )}
@@ -78,7 +83,7 @@ export default function ChangeView() {
             <>
               <section className="space-y-5">
                 <p>
-                  No plan is saved here. Write your weekly step.
+                  No plan is saved here. Copy your weekly step from its card.
                 </p>
                 <LineField
                   label="I will"
@@ -149,7 +154,7 @@ function HabitChange({
   onChanged,
 }: {
   habit: Habit
-  /** Both missing for a habit that was typed in: then there is no plan to write the change to. */
+  /** Both missing for a habit copied off a card: then there is no plan to write the change to. */
   goal?: Goal
   update?: PlanUpdate
   onChanged: (change: Change) => void
@@ -157,12 +162,12 @@ function HabitChange({
   const [reason, setReason] = useState<Reason>()
   const [replacement, setReplacement] = useState('')
   const friction = reason && reason !== 'too_easy' ? FRICTION[reason] : null
-  const done = (to: string) => onChanged({ to, easier: reason === 'too_easy', goalId: goal?.id })
+  const done = (to: string, habitId?: string) => onChanged({ to, easier: reason === 'too_easy', goalId: goal?.id, habitId })
 
   const resize = (o: SizeOption, kind: 'shrink' | 'grow') => {
     const now = new Date().toISOString()
     if (goal) update?.((p) => resizeHabit(p, goal.id, habit.id, o.patch, kind, now, reason))
-    done(describeHabit({ ...habit, ...o.patch }))
+    done(describeHabit({ ...habit, ...o.patch }), habit.id)
   }
 
   return (

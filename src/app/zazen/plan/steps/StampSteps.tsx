@@ -123,7 +123,7 @@ export function StampCardStep({ goal, plan }: GoalStepProps) {
   const card = stampCard(goal)
   return (
     <>
-      <CardHead title="Copy this onto a second index card." />
+      <CardHead title="Copy this onto one more index card." />
       <div className="space-y-6">
         <CopyCard card={card} />
         <p>

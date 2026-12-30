@@ -67,6 +67,17 @@ export function Front({ card }: { card: DeckCard }) {
           <Answer>{card.goal}</Answer>
         </Side>
       )
+    case 'step':
+      return (
+        <Side label={card.often}>
+          <Answer>{card.action}</Answer>
+          {card.when && (
+            <p className="zz-face-when">
+              When <span className="zz-hand">{card.when}</span>
+            </p>
+          )}
+        </Side>
+      )
     case 'stamps':
       return (
         <Side label={<span className="zz-hand">{card.goal}</span>}>
@@ -94,15 +105,19 @@ export function Front({ card }: { card: DeckCard }) {
   }
 }
 
-/** The side for when it is needed: forgot why, a full stamp card, proof. */
+/** The side for when it is needed: forgot why, a dot to draw, a full stamp card, proof. */
 export function Back({ card }: { card: DeckCard }) {
   switch (card.kind) {
     case 'goal':
       return (
         <Side label="Why">
           <Answer>{card.why}</Answer>
+        </Side>
+      )
+    case 'step':
+      return (
+        <Side label="A dot each time">
           <div className="zz-dot-room">
-            <p className="zz-hint">A dot each time</p>
             <DotKey />
           </div>
         </Side>
@@ -130,6 +145,8 @@ export function Back({ card }: { card: DeckCard }) {
 export function hasWordsOnBack(card: DeckCard): boolean {
   switch (card.kind) {
     case 'goal':
+      return !!card.why
+    case 'step':
       return true
     case 'stamps':
       return !!card.celebration

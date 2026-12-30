@@ -1,6 +1,6 @@
 // The order the planner asks things in, and what is open to whom. Pure logic.
 // First walkthrough: one step at a time, taking a single goal from an idea to
-// a page with every answer and one index card. Other goals are a second, separate
+// a page with every answer and two index cards. Other goals are a second, separate
 // run, started from the deck: list them, see how they connect, choose what to fund.
 
 import { readFrequency } from './clarity'
@@ -23,13 +23,13 @@ export const PARTS: Part[] = [
   { name: 'Look ahead', steps: ['worst_day', 'premortem', 'first_time'] },
 ]
 
-/** The walkthrough: one goal, start to finish. It ends on every answer in one place, then the card to copy. */
+/** The walkthrough: one goal, start to finish. It ends on every answer in one place, then the cards to copy. */
 export const WALKTHROUGH_STEPS: StepId[] = [...PARTS.flatMap((p) => p.steps), 'review', 'card']
 
 /** Steps that work on one funded goal, in order. */
 export const GOAL_STEPS: StepId[] = WALKTHROUGH_STEPS.filter((id) => id !== 'company' && id !== 'first_goal')
 
-/** The stamp card. Friends who plan together go on to it from the first card; anyone can make one from the deck. */
+/** The stamp card. Friends who plan together go on to it from the first cards; anyone can make one from the deck. */
 export const STAMP_STEPS: StepId[] = ['stamps', 'stamp_card']
 
 /** About one goal too, but not part of setting it up. */
