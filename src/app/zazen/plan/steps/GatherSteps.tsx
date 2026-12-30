@@ -23,22 +23,14 @@ export function CompanyStep({ plan, update }: StepProps) {
           label="Who is planning today?"
           options={[
             { value: 'solo', label: 'Just me' },
-            { value: 'friends', label: 'Me and friends', hint: 'In the same room, or on a call' },
+            { value: 'friends', label: 'Me and friends' },
           ]}
           value={company}
           onChange={(v) => update((p) => ({ ...p, company: v }))}
           stacked
         />
         {company === 'friends' && (
-          <div className="space-y-2">
-            <p className="zz-label">How it works</p>
-            <ul className="list-disc space-y-1.5 pl-5">
-              <li>Everyone opens this page on their own phone and picks their own goal.</li>
-              <li>Answer for yourself first. After a few cards, a question comes up to share with the group.</li>
-              <li>Once everyone is done, take turns. Ask rather than advise, and anyone can pass.</li>
-              <li>Have two index cards and a pen each. Nothing you type is shared by the site.</li>
-            </ul>
-          </div>
+          <p>Each of you needs a phone, a pen and two index cards.</p>
         )}
       </div>
     </>
@@ -56,14 +48,7 @@ export function FirstGoalStep({ plan, update, goal }: StepProps & { goal?: Goal 
     })
   return (
     <>
-      <CardHead
-        title={<label htmlFor={id}>What is one thing you want to make happen?</label>}
-        lede={
-          goal
-            ? undefined
-            : 'Whatever brought you here. Rough words are fine. Start with just one; you can add others once it has a plan.'
-        }
-      />
+      <CardHead title={<label htmlFor={id}>What is one thing you want to make happen?</label>} />
       <LineText
         id={id}
         value={(goal ?? walkthroughGoal(plan))?.title ?? ''}
@@ -95,22 +80,17 @@ export function GoalsStep({ plan, update }: StepProps) {
 
   return (
     <>
-      <CardHead
-        title="What other goals do you have in mind?"
-        lede="For the year or just the next month, big or small. Don't sort or judge them yet. If one goal is enough, leave it at that."
-      />
+      <CardHead title="What other goals do you have in mind?" />
       {low.length > 0 && (
         <p className="zz-note mb-6">
-          You scored {joinNames(low)} lowest. What would move one of them up a point or two by the
-          end of the year? Not to a 10, just better.
+          Lowest in your life check: {joinNames(low)}
         </p>
       )}
       {ideas.length > 0 && (
         <section aria-labelledby="ideas-h" className="mb-6 space-y-2">
           <h2 id="ideas-h" className="zz-label">
-            From your look ahead
+            Tap to add from your look ahead
           </h2>
-          <p className="zz-hint">Tap one to put it on your list. You can reword it there.</p>
           <div className="flex flex-wrap gap-2">
             {ideas.map((idea) => (
               <button key={idea.title} type="button" className="zz-chip max-w-full" onClick={() => add(idea)}>

@@ -9,7 +9,6 @@ import { CardHead, LineField } from '../ui'
 export default function LookBackView() {
   return (
     <LookPage
-      closed="Looking back opens once your first goal has a plan."
       next={(plan) => ({ href: lookAheadStart(plan), label: `Look ahead to ${plan.year}` })}
     >
       {(plan, update) => {
@@ -22,10 +21,8 @@ export default function LookBackView() {
         })
         return (
           <>
-            <CardHead
-              title={`Look back at ${year}`}
-              lede="Scroll through your calendar and camera roll first, month by month. More happened than you remember. Then answer whichever of these you like."
-            />
+            <CardHead title={`Look back at ${year}`} />
+            <p className="zz-hint mb-6">Scroll through your camera roll first.</p>
             <div className="space-y-6">
               <LineField
                 label="What are you proudest of, and who helped?"
@@ -53,7 +50,6 @@ export default function LookBackView() {
               />
               <LineField
                 label={`If ${year} were a movie, what would it be called?`}
-                hint="A good one to tell a friend."
                 placeholder="The Year of Cardboard Boxes"
                 {...field('movie')}
               />

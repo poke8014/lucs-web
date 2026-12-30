@@ -7,13 +7,12 @@ export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')
 }
 
+/** The question, and nothing under it: the examples in the field do the explaining. */
 export function CardHead({
   title,
-  lede,
   subject,
 }: {
   title: ReactNode
-  lede?: ReactNode
   /** The goal this card is about, written in hand above the question. */
   subject?: ReactNode
 }) {
@@ -21,7 +20,6 @@ export function CardHead({
     <header className="zz-card-head">
       {subject && <p className="zz-hand mb-1 text-xl leading-snug">{subject}</p>}
       <h1 className="zz-title">{title}</h1>
-      {lede && <p className="zz-lede">{lede}</p>}
     </header>
   )
 }

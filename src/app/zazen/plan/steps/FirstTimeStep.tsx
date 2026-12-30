@@ -68,16 +68,12 @@ export function WitnessLine({
 export function FirstTimeStep(props: GoalStepProps) {
   return (
     <>
-      <CardHead
-        subject={props.goal.title}
-        title="When is the first time?"
-        lede="Your 13 weeks start with it."
-      />
+      <CardHead subject={props.goal.title} title="When is the first time?" />
       <div className="space-y-8">
         <FirstTimeFields {...props} />
         <div className="space-y-1">
           <WitnessLine {...props} />
-          <p className="zz-hint">Optional: someone who will ask you how it is going, once a week.</p>
+          <p className="zz-hint">Optional. They ask you each week how it is going.</p>
         </div>
       </div>
     </>

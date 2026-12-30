@@ -358,3 +358,14 @@ Luc: the page feels cluttered once the first goal is set up, with separate block
 | "Edit" opens a list of the answers, each with "Change" beside it. Skipped questions say so, and the "Once it is done" answers get a place. | Claude | **Extends** editing from the plan page. Also solves an open point in the audit | built |
 | Offer the redesign as a question under the card, "Keeps slipping?", instead of a tab. | Claude | **Extends** goal readjustments | built |
 | Put other goals and the shelf behind "Plan another goal". | Claude | **Same** as other goals being their own run | built. The life check stays in the look ahead, as Luc decided above, and the list of goals links there for ideas |
+
+## 2026-12-29: fewer words on every screen
+
+Luc: use as few words as necessary, so the screen isn't cluttered, especially on a phone.
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Take away the detail under the questions. The rotating examples are enough help. | Luc | **Extends** the calmer page after the first goal, and less on screen of 2026-12-26 | built, on every question screen |
+| The weekly step asks "When, where and what will you do?" | Luc | **Changes** the wording "When and where, and what will you do?" | built |
+| Cut the instructions around the cards, the plan page, the look back and the look ahead the same way. | Claude | **Extends** the first row | built. The pages meant for reading keep their text |
+| Keep the reminder to put a number on a step, shorter, because Luc asked for it on 2026-12-28. "Why this question?" stays too: it is closed until tapped. | Claude | **Same** as before | built |

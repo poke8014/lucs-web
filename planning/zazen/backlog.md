@@ -20,6 +20,15 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 
 📋 At the trial with friends, watch whether people notice Edit and the row of links, and whether anyone looks for the tabs.
 
+## Fewer words
+
+🚧 Claude, 2026-12-29, branch `feat/zazen-fewer-words`. Luc: use as few words as necessary, above all on a phone. Built:
+- No text under any question. The rolling examples are the help.
+- The weekly step asks "When, where and what will you do?"
+- The instructions around the two cards are down to a line each.
+
+📋 At the trial with friends, watch whether anyone gets stuck without the explanations. The likeliest spots: the rough-day version against the way back after weeks off, and what "fund" means.
+
 ## Daily card and stamp card
 
 ✅ Claude, 2026-12-29, PR #62. Luc's direction. Built:
