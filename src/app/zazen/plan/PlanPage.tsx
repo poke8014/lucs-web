@@ -4,61 +4,36 @@ import Link from 'next/link'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import CardStack from '../CardStack'
 import DeckQuestions from '../DeckQuestions'
-import { buildDeck, goalCards, hardMomentCards, idealCards, type DeckCard } from '../lib/deck'
+import { buildDeck, goalCards, idealCards, type DeckCard } from '../lib/deck'
 import { isGoalSetUp } from '../lib/flow'
 import { fundedGoals } from '../lib/plan'
 import type { Goal, ZazenPlan } from '../lib/types'
+import PlusCard from '../PlusCard'
 import PrintDeck from '../PrintDeck'
 import type { PlanUpdate } from '../usePlan'
-
-const QUIET = 'zz-btn zz-btn-small zz-btn-quiet'
 
 /** What one goal put in the deck, and the few things to do with it. */
 function GoalPile({ goal, start, printLabel, onEdit }: { goal: Goal; start?: string; printLabel: string; onEdit: (goalId: string) => void }) {
   return (
-    <CardStack
-      cards={goalCards(goal)}
-      start={start}
-      edit={
-        <button type="button" className={QUIET} onClick={() => onEdit(goal.id)}>
-          Edit
-        </button>
-      }
-    >
+    <CardStack cards={goalCards(goal)} start={start}>
       <p>Copy it onto an index card. A few words are enough.</p>
       <p className="flex flex-wrap gap-x-5 text-[var(--zz-muted)]">
+        {/* The rest of the plan, which is not on the card. */}
+        <button type="button" className="zz-link" onClick={() => onEdit(goal.id)}>
+          Your answers
+        </button>
+        <button type="button" className="zz-link" onClick={() => window.print()}>
+          {printLabel}
+        </button>
         <span className="inline-flex flex-wrap items-center gap-x-1.5">
           Keeps slipping?
           <Link href="/zazen/change" className="zz-link">
             Redesign it
           </Link>
         </span>
-        <button type="button" className="zz-link" onClick={() => window.print()}>
-          {printLabel}
-        </button>
       </p>
     </CardStack>
   )
-}
-
-/** The piles of cards about the person, which go with every goal. */
-function personPiles(plan: ZazenPlan) {
-  return [
-    {
-      id: 'ideal',
-      title: 'My ideal self',
-      cards: idealCards(plan),
-      editHref: '/zazen/look-ahead/ideal-self',
-      note: 'Copy each one onto an index card. After a dot, write it on the back as proof.',
-    },
-    {
-      id: 'moments',
-      title: 'Hard moments',
-      cards: hardMomentCards(plan),
-      editHref: '/zazen/hard-moments',
-      note: 'Copy each one onto an index card. When the thought comes up, turn it over.',
-    },
-  ].filter((p) => p.cards.length > 0)
 }
 
 interface Pile {
@@ -84,10 +59,9 @@ function ClosedPile({ title, cards, onOpen }: Pile & { onOpen: () => void }) {
 }
 
 /**
- * The deck, after the first goal: a pile for each goal, the piles about the
- * person once there are any, and a blank card to make more. One pile is open,
- * and the card on top says what it is. Pages that are only for reading are in
- * the Guide tab (planning/zazen/CONTEXT.md).
+ * The deck, after the first goal: a pile for each goal, one for the ideal self
+ * once there is any, and a blank card to make more. One pile is open, and the
+ * card on top says what it is.
  */
 export default function PlanPage({
   plan,
@@ -123,24 +97,27 @@ export default function PlanPage({
     cards: goalCards(g),
     body: <GoalPile goal={g} start={startOpen} printLabel={printLabel} onEdit={onEdit} />,
   })
-  const aboutThem = personPiles(plan).map(({ editHref, note, ...pile }): Pile => ({
-    ...pile,
-    title: <span className="font-bold text-[var(--zz-graphite)]">{pile.title}</span>,
+  const ideals = idealCards(plan)
+  /** One card for each line. They go with every goal. */
+  const idealPile: Pile | false = ideals.length > 0 && {
+    id: 'ideal',
+    title: <span className="font-bold text-[var(--zz-graphite)]">My ideal self</span>,
+    cards: ideals,
     body: (
       <CardStack
-        cards={pile.cards}
+        cards={ideals}
         start={startOpen}
         edit={
-          <Link href={editHref} className={QUIET}>
+          <Link href="/zazen/look-ahead/ideal-self" className="zz-btn zz-btn-small zz-btn-quiet">
             Edit
           </Link>
         }
       >
-        <p>{note}</p>
+        <p>Copy each one onto an index card. After a dot, write it on the back as proof.</p>
       </CardStack>
     ),
-  }))
-  const piles = [...goals.filter(isGoalSetUp).map(goalPile), ...aboutThem]
+  }
+  const piles = [...goals.filter(isGoalSetUp).map(goalPile), ...(idealPile ? [idealPile] : [])]
   const asked = piles.find((p) => p.id === startOpen || p.cards.some((c) => c.id === startOpen))
   const openId = (piles.find((p) => p.id === picked) ?? asked ?? piles[0])?.id
   const showPile = (pile: Pile) => (
@@ -188,19 +165,13 @@ export default function PlanPage({
               </li>
             ),
           )}
-          {aboutThem.map(showPile)}
+          {idealPile && showPile(idealPile)}
         </ul>
 
         {/* Only in plans that wrote these before the deck became one card per goal. */}
         {deck.some((c) => c.kind === 'about') && <DeckQuestions plan={plan} update={update} />}
 
-        {piles.length > 0 && (
-          <button type="button" className="zz-template mt-8" onClick={onCreate}>
-            <span className="zz-face-label">
-              <span aria-hidden="true">+</span> Create more cards
-            </span>
-          </button>
-        )}
+        {piles.length > 0 && <PlusCard label="Create more cards" className="mt-8 aspect-[5/3]" onClick={onCreate} />}
       </div>
       <PrintDeck cards={deck} />
     </>

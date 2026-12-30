@@ -4,12 +4,11 @@
 // over keeps its place without lines, and the page says so. Pure logic.
 
 import { asksFor, type AskId } from './asks'
-import { sentenceCase } from './card'
 import { isAboutFear } from './clarity'
 import { formatDay, formatLong, formatMonth } from './dates'
 import { activeHabits } from './plan'
 import { CHECKABLE, DANGER, QUESTIONS } from './questions'
-import { formatAmount, formatFrequency } from './rules'
+import { formatAmount, formatFrequency, sentenceCase } from './rules'
 import { namedMilestones } from './stamps'
 import type { Goal, Habit, PremortemEntry, StepId } from './types'
 

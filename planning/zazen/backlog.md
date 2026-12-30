@@ -2,7 +2,7 @@
 
 Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog: 🚧 in progress (name the owner), 📋 up next, 🧊 icebox, ❓ blocked or open, ✅ done (with date).
 
-**Current state (2026-12-30):** Live at `/zazen`: the solo planner, which plans and doesn't track, with a stamp card, a look back, a look ahead and the ideal self after the first goal. In review: a page with every answer, a much shorter card, and one way to more cards. M3 and M4 are phase two.
+**Current state (2026-12-30):** Live at `/zazen`: the solo planner, which plans and doesn't track, with a stamp card, a look back, a look ahead and the ideal self after the first goal. Setting up a goal ends on a page with every answer and one short card. In review: only statements on cards, and tabs for the reading pages on the deck. M3 and M4 are phase two.
 
 ## Audit
 
@@ -10,19 +10,28 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 
 ❓ Eight open questions for Luc, near the end of it.
 
+## Only statements on cards
+
+🚧 Claude, 2026-12-30, branch `feat/zazen-statement-cards`. Luc's feedback on the shorter cards. Built:
+- A goal makes one card, the goal and its why, plus the stamp card. The cards for the weekly step and the way back are gone. Those answers are behind "Your answers" on the deck, which said "Edit".
+- The cards for hard moments are gone, with their page. They were Claude's idea for the reframes, and had questions on them.
+- On the ideal self page every answer is written on an index card of its own, the same one that lands in the deck.
+- Create more cards is a plain rectangle with a plus.
+- The reading pages have their tabs on the main page. The Guide tab is gone.
+
+📋 At the trial with friends, watch whether anyone misses the weekly step on paper, and whether they find it under "Your answers" or in their notebook.
+
 ## Every answer in one place, and shorter cards
 
-🚧 Claude, 2026-12-30, branch `feat/zazen-end-screen`. Luc's feedback after going through the flow. Built:
+✅ Claude, 2026-12-30, PR #72. Luc's feedback after going through the flow. Built:
 - Setting up a goal ends on a page with every question and its answer, each with a way to change it. Then comes the card, and for friends the stamp card.
 - The card to copy has the goal on the front, and the why and the dots on the back. Nothing else.
-- Every card in the deck has one thing on each side. The weekly step and the way back have cards of their own, which wait on the deck.
+- Every card in the deck has one thing on each side. The weekly step and the way back had cards of their own, until later that day.
 - The deck is explained once, at the end of the first run.
-- "Create more cards" on a blank card is the way to every flow that ends in one. Pages for reading are in the Guide tab.
+- "Create more cards" on a blank card is the way to every flow that ends in one. Pages for reading were in a Guide tab, until later that day.
 - Text boxes: a milestone lost its place after the first letter, so the letter ended up last or the rest of the typing went nowhere. A sweep of every text box found three more: the cursor started in front of an answer that was already there, "5.5" turned into "55" in the number fields, and a follow-up opened too early lost its first letter.
 
-📋 At the trial with friends, watch whether people shorten what they copy, whether they copy the cards that wait on the deck, and whether three screens after the last question (every answer, the card, the deck) are too many.
-
-❓ Should the card for the weekly step be copied during the flow too? Today only the goal card is, as Luc described it, so someone who stops there has the goal and the why on paper, but not when to do it.
+📋 At the trial with friends, watch whether people shorten what they copy, and whether three screens after the last question (every answer, the card, the deck) are too many.
 
 ## The ideal self, and cards about the person
 
@@ -30,7 +39,7 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 - An ideal self page: "I'm someone who" for each pillar, with "Whose idea is it?" in the read before it.
 - The life check became "today": a line next to the ideal self, and how close it is from 1 to 10. The edge of the circle is the ideal self.
 - The look ahead works backwards: what has to happen this year to get closer. Its answers become goals, and a goal quotes the ideal self at its why.
-- Every ideal line is a card, with room for proof on the back. Flash cards for hard moments have a thought on the front and a reframe on the back.
+- Every ideal line is a card, with room for proof on the back. (The flash cards for hard moments went on 2026-12-30.)
 - "It scares me" is a reason that can get in the way, in planning and in Redesign. It asks whether there is danger.
 - Up to five pillars instead of ten. What someone is proudest of is asked only in the look back.
 - Fixed on the way: cards said "If It rains" instead of "If it rains".

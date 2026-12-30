@@ -6,8 +6,6 @@ type Kind = Exclude<CardKind, 'about'>
 /** What each kind of card is for. The other side is for the moment someone needs it. */
 const USES: { kind: Kind; name: string; use: string; withFriends?: string }[] = [
   { kind: 'goal', name: 'Goal', use: 'Forgot why? Turn it over. Your dots go there too.' },
-  { kind: 'step', name: 'Weekly step', use: 'Rough day? Turn it over for the small version.' },
-  { kind: 'slip', name: 'What could get in the way', use: 'It happened? Turn it over for your way back.' },
   {
     kind: 'stamps',
     name: 'Stamp card',
@@ -15,7 +13,6 @@ const USES: { kind: Kind; name: string; use: string; withFriends?: string }[] = 
     withFriends: 'Reached a milestone? A friend stamps it. Full? Turn it over.',
   },
   { kind: 'ideal', name: 'My ideal self', use: 'Did something they would do? Write it on the back as proof.' },
-  { kind: 'moment', name: 'Hard moments', use: 'That thought again? Turn it over.' },
 ]
 
 /** A pack of index cards in a binder clip, with a goal on top. */
@@ -48,7 +45,7 @@ export default function DeckGuide({ goal, kinds, friends }: { goal: string; kind
         ))}
       </dl>
       <p className="mt-6">
-        Clip them together and keep them where you will see them. Swap a card when it stops fitting. Add one when
+        Keep your cards clipped together, where you will see them. Swap one when it stops fitting. Add one when
         something new comes up.
       </p>
     </>

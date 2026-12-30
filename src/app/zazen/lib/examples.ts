@@ -147,12 +147,6 @@ export const EXAMPLES = {
     'Show the first page to one person',
     'Order one coffee in Spanish',
   ],
-  thought: ['I always quit after two weeks', 'I’m too old to start', 'Everyone else is further along'],
-  toAFriend: [
-    'Two weeks is two weeks. Start again on Monday',
-    'You will be the same age next year, with or without it',
-    'You are not in a race with them',
-  ],
   // Milestones go on the stamp card, so they fit in 60 characters. The last list sits
   // among ten lines: keep those to one line on a phone, or the row jumps.
   firstMilestone: [

@@ -1,16 +1,17 @@
 'use client'
 
 import { AREA_EXAMPLES, OWN_AREA_EXAMPLE } from '../../lib/examples'
-import { hasIdeal, IDEAL_LENGTH, idealLines, MAX_IDEALS } from '../../lib/ideal'
+import { hasIdeal, idealLines } from '../../lib/ideal'
 import { hasPillars, pillarsOf, updatePillar } from '../../lib/pillars'
 import LookPage from '../../LookPage'
-import { CardHead, StringList } from '../../ui'
+import { CardHead } from '../../ui'
+import IdealCards from './IdealCards'
 
 /**
  * The dream, before anything about today: what someone's ideal self has and does
- * in each pillar, written as if it is already true. Every line becomes a card
- * just as it stands (lib/ideal.ts), and the gap to today becomes goals
- * (LookAheadView).
+ * in each pillar, written as if it is already true. Every answer is written on an
+ * index card of its own and goes in the deck just as it stands (lib/ideal.ts).
+ * The gap to today becomes goals (LookAheadView).
  */
 export default function IdealSelfView() {
   return (
@@ -46,26 +47,15 @@ export default function IdealSelfView() {
                 Worth keeping from {plan.year - 1}: <span className="zz-hand text-lg">{keep}</span>
               </p>
             )}
-            <ul className="space-y-6">
+            <ul className="space-y-8">
               {pillars.map((r, i) =>
                 r.area.trim() ? (
                   <li key={i}>
-                    <StringList
-                      head={
-                        <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5">
-                          <h2 className="zz-label text-lg">{r.area}</h2>
-                          <span className="text-[var(--zz-muted)]" aria-hidden="true">
-                            I&rsquo;m someone who
-                          </span>
-                        </div>
-                      }
-                      enterAdds
-                      autoCapitalize="none"
-                      items={r.ideal ?? []}
-                      label={`${r.area}: I'm someone who`}
+                    <h2 className="zz-label mb-2 text-lg">{r.area}</h2>
+                    <IdealCards
+                      pillar={r.area}
+                      lines={r.ideal ?? []}
                       placeholder={i === nextBlank ? (AREA_EXAMPLES[r.area] ?? OWN_AREA_EXAMPLE).ideal : undefined}
-                      max={MAX_IDEALS}
-                      maxLength={IDEAL_LENGTH}
                       onChange={(ideal) => update((p) => updatePillar(p, i, { ideal }, new Date().toISOString()))}
                     />
                   </li>

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 /** Links to the deck saved before 2026-12-29 come here too. The cards themselves are at /zazen/plan. */
 export default function DeckPage() {
   return (
-    <ReadPage page="deck" title="How your deck works">
+    <ReadPage page="how" title="How your deck works">
       <div className="mt-14">
         <DeckGuide goal="Hike more this year" />
         <p className="mt-6">Goals come and go. The cards about you can stay for years.</p>

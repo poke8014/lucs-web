@@ -18,7 +18,7 @@ function Choice({ label, children }: { label: string; children: ReactNode }) {
 
 /**
  * What the next card could be. Every flow that ends in a card starts here, and
- * nothing else does: pages that are only for reading are in the Guide tab.
+ * nothing else does: pages that are only for reading have a tab on top.
  */
 export default function CreatePage({
   plan,
@@ -57,11 +57,6 @@ export default function CreatePage({
         <li>
           <Link href={hasPillars(plan) ? '/zazen/look-ahead/ideal-self' : '/zazen/look-ahead/pillars'} className="zz-choice">
             <Choice label="My ideal self">I&rsquo;m someone who&hellip;</Choice>
-          </Link>
-        </li>
-        <li>
-          <Link href="/zazen/hard-moments" className="zz-choice">
-            <Choice label="Hard moments">I want to quit.</Choice>
           </Link>
         </li>
       </ul>

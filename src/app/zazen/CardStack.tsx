@@ -15,8 +15,8 @@ export default function CardStack({
   cards: DeckCard[]
   /** The card on top when the pile opens, by id. The first one, unless told otherwise. */
   start?: string
-  /** The way in to change what the cards say. */
-  edit: ReactNode
+  /** The way in to change what the cards say, next to the buttons. */
+  edit?: ReactNode
   /** What to do with them. */
   children: ReactNode
 }) {

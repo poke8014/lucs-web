@@ -3,7 +3,6 @@
 import { useId, type ReactNode } from 'react'
 import { weeklySteps, type AskId } from '../../lib/asks'
 import { isAboutFear, readFrequency, saysHowMuch } from '../../lib/clarity'
-import { COMMON_RISKS } from '../../lib/card'
 import { EXAMPLES } from '../../lib/examples'
 import { idealLines, pillarFor } from '../../lib/ideal'
 import {
@@ -15,7 +14,7 @@ import {
   updateGoal,
   updateHabit,
 } from '../../lib/plan'
-import { CHECKABLE, DANGER, QUESTIONS } from '../../lib/questions'
+import { CHECKABLE, COMMON_RISKS, DANGER, QUESTIONS } from '../../lib/questions'
 import { halfwaySpot, MILESTONE_LENGTH, milestoneSpots, stampCount, writeMilestone } from '../../lib/stamps'
 import { TIPS } from '../../lib/tips'
 import type { Goal, Habit, PremortemEntry, Target } from '../../lib/types'

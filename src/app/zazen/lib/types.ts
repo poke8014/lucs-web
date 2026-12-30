@@ -218,7 +218,7 @@ export interface PlanSettings {
   reviewTime: string
 }
 
-/** A flash card in the person's own words: a thought that stops them, and what they would tell a friend who had it. */
+/** Only in plans from 2026-12-30, the one day there were cards for hard moments. No longer shown, only kept. */
 export interface OwnMoment {
   thought: string
   answer: string
@@ -228,7 +228,7 @@ export interface Deck {
   values: string[]
   mission?: string
   proof: string[]
-  /** Ready-made cards for hard moments they picked, by id: see lib/moments.ts. */
+  /** Both only kept, like OwnMoment. */
   moments?: string[]
   ownMoments?: OwnMoment[]
 }

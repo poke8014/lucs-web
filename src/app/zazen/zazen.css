@@ -280,17 +280,13 @@
     border-bottom: 1.5px solid var(--zz-rule);
   }
 
-  /* "When" and "I will", the way the question had them. */
-  .zz-face-blanks {
+  /* Several lines on one side. Only on the cards of older plans, in print. */
+  .zz-face-list {
     display: grid;
     gap: 0.6rem;
-    font-size: 1.3rem;
+    font-size: 1.1rem;
     line-height: 1.3;
     overflow-wrap: anywhere;
-  }
-
-  .zz-face-blanks[data-long] {
-    font-size: 1.1rem;
   }
 
   /* Laid out to copy: 3 by 5, and taller when the words need it. */
@@ -304,13 +300,46 @@
     border-radius: 4px;
   }
 
-  /* A blank one, ruled, for the next card: see plan/PlanPage.tsx and plan/CreatePage.tsx. */
-  .zz-template,
+  /* An answer written straight onto its card: see look-ahead/ideal-self/IdealCards.tsx. */
+  .zz-write-card {
+    cursor: text;
+  }
+
+  .zz-write-card:focus-within {
+    border-color: var(--zz-ink);
+  }
+
+  .zz-write-card .zz-face-label {
+    padding-right: 1.75rem; /* clear of the button that removes the card */
+  }
+
+  /* Only the lines that are written on, not a whole ruled card. */
+  .zz-write-card .zz-grow {
+    flex: none;
+  }
+
+  /* A blank card with a plus: see PlusCard.tsx. */
+  .zz-plus-card {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 4rem;
+    border: 1.5px solid var(--zz-rule);
+    border-radius: 4px;
+    background: var(--zz-card);
+    color: var(--zz-muted);
+    cursor: pointer;
+    transition: transform 150ms ease-out;
+  }
+
+  /* What the next card could be: see plan/CreatePage.tsx. */
   .zz-choice {
     display: flex;
     flex-direction: column;
     width: 100%;
+    height: 100%;
     aspect-ratio: 5 / 3;
+    padding: 0.7rem 0.85rem 0.8rem;
     border: 0;
     border-radius: 4px;
     background: var(--zz-card);
@@ -323,31 +352,10 @@
     transition: transform 150ms ease-out;
   }
 
-  .zz-template {
-    padding: 1.25rem 1.25rem 1.5rem;
-  }
-
-  .zz-template > .zz-face-label {
-    margin-bottom: 0;
-    font-size: 1.25rem;
-  }
-
-  .zz-template::after {
-    content: '';
-    flex: 1;
-    background: repeating-linear-gradient(transparent 0 calc(var(--zz-line) - 1px), var(--zz-rule) 0 var(--zz-line));
-    opacity: 0.55;
-  }
-
   .zz-choices {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
-  }
-
-  .zz-choice {
-    height: 100%;
-    padding: 0.7rem 0.85rem 0.8rem;
   }
 
   .zz-choice > .zz-face-label {
@@ -360,17 +368,17 @@
   }
 
   @media (hover: hover) {
-    .zz-template:hover,
+    .zz-plus-card:hover,
     .zz-choice:hover {
       transform: translateY(-2px) rotate(-0.3deg);
+    }
+
+    .zz-plus-card:hover {
+      color: var(--zz-graphite);
     }
   }
 
   @media (min-width: 640px) {
-    .zz-template {
-      padding: 1.75rem 2rem 2rem;
-    }
-
     .zz-choice {
       padding: 1rem 1.25rem;
     }
@@ -440,7 +448,7 @@
 
   /* ---------- the deck: the cards, and little else. See plan/PlanPage.tsx ---------- */
 
-  /* The two tabs on top. */
+  /* The tabs on top. */
   .zz-tab {
     display: inline-flex;
     align-items: center;
@@ -458,12 +466,6 @@
     border-color: var(--zz-accent);
     color: var(--zz-graphite);
     font-weight: 700;
-  }
-
-  .zz-link[aria-current] {
-    color: var(--zz-graphite);
-    font-weight: 700;
-    text-decoration: none;
   }
 
   /* Front and back share one cell, so the longer side sets the size. */
@@ -1144,7 +1146,7 @@
     }
 
     .zz-progress > span,
-    .zz-template,
+    .zz-plus-card,
     .zz-choice {
       transition: none;
     }
@@ -1221,12 +1223,8 @@
       font-size: 12pt;
     }
 
-    .zz-print-card .zz-face-blanks {
+    .zz-print-card .zz-face-list {
       gap: 0.06in;
-      font-size: 15pt;
-    }
-
-    .zz-print-card .zz-face-blanks[data-long] {
       font-size: 11pt;
     }
 

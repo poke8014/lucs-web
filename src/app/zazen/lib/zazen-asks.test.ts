@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { asksFor, currentAsk, lastAsk, neighborAsk } from './asks'
-import { COMMON_RISKS } from './card'
 import { isAboutFear, isAboutStopping, mentionsWhenOrWhere, readFrequency, saysHowMuch } from './clarity'
 import { newGoal, newHabit } from './plan'
+import { COMMON_RISKS } from './questions'
 import type { Goal } from './types'
 
 const goal = (patch: Partial<Goal>): Goal => ({ ...newGoal('Run a 10k', '2026-12-26T12:00:00.000Z'), ...patch })

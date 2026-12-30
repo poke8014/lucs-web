@@ -121,16 +121,15 @@ Why it is short, and why it asks about obstacles: Lisa's own warning is that a y
 
 ## Cards about the person
 
-Two kinds of cards go with every goal (Luc, 2026-12-29). Both extend Lefie's deck, where cards about who she is stay while the goal cards change.
+One kind of card goes with every goal (Luc, 2026-12-29). It extends Lefie's deck, where cards about who she is stay while the goal cards change.
 
 | Card | Front | Back | From |
 |---|---|---|---|
 | Ideal self | "I'm someone who ...", as if it is already true | Proof, written by hand after a dot that fits | Lefie's ideal self cards, her affirmations ("the truth") and her list of things she did; Mark's beliefs |
-| Hard moments | A thought that stops people | Another way to look at it | Lefie's beliefs, which often answer a thought she has; Mark's reframes, in our words |
 
 - **Why there is proof on the back.** Repeating a positive line did nothing in a [2020 study](https://doi.org/10.1016/j.jcbs.2020.03.003) (read in a search summary) that repeated [an older one](https://pubmed.ncbi.nlm.nih.gov/19493324/) where it made some people feel worse. In a trial with 264 eighth graders, tying who they wanted to be to concrete steps raised grades, still visible two years later ([Oyserman 2006](https://pubmed.ncbi.nlm.nih.gov/16834488/)).
-- **Why the reframes are on cards.** The hard moment comes when nobody has the site open. People pick the thoughts they know. For their own, the card asks what they would tell a friend, because taking another point of view helped a bit more than rethinking alone (0.45, Webb 2012 above).
-- **Why pain and danger are named.** Discomfort can be a good sign: people told to look for it were more motivated ([Woolley and Fishbach 2022](https://pubmed.ncbi.nlm.nih.gov/35348014/)). Pain on a run isn't, so no card says that fear or discomfort is always fine.
+- **Why the reframes are not on cards.** For a day there were cards for hard moments, with a thought on the front and another way to look at it on the back. Luc took them out on 2026-12-30: a card is a statement about what someone planned or is working towards. The reframes stay where the flow asks about fear and on the dots page.
+- **Why danger is asked about.** Discomfort can be a good sign: people told to look for it were more motivated ([Woolley and Fishbach 2022](https://pubmed.ncbi.nlm.nih.gov/35348014/)). Danger isn't, so nothing here says that fear is always fine.
 - **Left out of the video:** believing things that aren't true, cutting people off, moving to another city, and daring bad things to happen.
 
 ## After planning
@@ -143,8 +142,7 @@ The site is done once the plan is on paper (Luc, 2026-12-28). Nothing below need
 | After the first few dots or stamps | The first check-in, alone or with friends: how hard does it feel? Too hard, write a smaller habit. Too easy, add a little. | Luc |
 | A milestone reached | A stamp on the stamp card, from a friend, or from the person if they plan alone. A full card earns a celebration. | Luc; [group-rewards.md](group-rewards.md) |
 | After a dot that fits an ideal self card | A line of proof on its back. | Lefie; Luc |
-| A thought that stops them | Turn its card over. | Lefie; Mark |
-| A rough day, or what they saw coming | Turn that card over: the small version, or the way back. | Sandeep; Lefie |
+| A rough day, or what they saw coming | The small version, or the way back, decided while planning. | Sandeep; Lefie |
 | Two empty weeks in a row | Write a smaller habit. `/zazen/change` helps if wanted: it asks what gets in the way (no time, low energy, no cue, environment, too big, unclear, lost the why, life event) and offers a fix. | Sandeep, Ira |
 
 The weekly, monthly, quarterly and half-year check-ins from the videos were built on 2026-12-23 and removed on 2026-12-28, because they needed people to keep coming back.

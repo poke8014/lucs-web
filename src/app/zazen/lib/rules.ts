@@ -35,6 +35,11 @@ export function formatFrequency(perWeek: number): string {
   return `${perWeek} times a week`
 }
 
+/** "once a week" -> "Once a week" */
+export function sentenceCase(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1)
+}
+
 /** "Transfer to savings, $75 each time, once a week" */
 export function describeHabit(h: Pick<Habit, 'action' | 'amount' | 'unit' | 'perWeek'>): string {
   const bits = [h.action.trim() || 'Unnamed habit']
