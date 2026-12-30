@@ -10,9 +10,9 @@
    these component classes beat preflight, and Tailwind utilities beat them. */
 @layer theme, base, components, utilities;
 
+/* No paper size here, so the cards print at full size on Letter and on A4. */
 @media print {
   @page {
-    size: letter;
     margin: 0.5in;
   }
 }
@@ -1004,17 +1004,6 @@
 
     .zz-print-only {
       display: block;
-    }
-
-    /* The planner's own card is only a frame around the ones to print. */
-    .zz-stack::before {
-      display: none;
-    }
-
-    .zz-card:has(> .zz-print-only) {
-      padding: 0;
-      background: none;
-      box-shadow: none;
     }
 
     .zz-print-grid {

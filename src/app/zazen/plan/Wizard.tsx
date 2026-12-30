@@ -101,7 +101,7 @@ function Frame({
   inert?: boolean
 }) {
   return (
-    <main inert={inert} className={cx('mx-auto w-full max-w-[52rem] px-4 pt-5 sm:px-6 sm:pt-8', arriving && 'zz-arrive')}>
+    <main inert={inert} className={cx('mx-auto w-full max-w-[52rem] px-4 pt-5 sm:px-6 sm:pt-8 print:pt-0', arriving && 'zz-arrive')}>
       {header ?? (
         <div className="zz-screen-only mb-5 flex items-baseline justify-between gap-4">
           <Link href="/zazen" className="text-lg font-bold no-underline">
