@@ -25,10 +25,10 @@ export default function Image() {
             color: '#25282d',
           }}
         >
-          <div style={{ display: 'flex', fontSize: 150, letterSpacing: -6, borderBottom: '5px solid #d4524b', paddingBottom: 14 }}>
+          <div style={{ display: 'flex', fontSize: 150, letterSpacing: -6, borderBottom: '5px solid #b8470f', paddingBottom: 14 }}>
             Zazen
           </div>
-          <div style={{ display: 'flex', fontSize: 44, color: '#5f656d' }}>Consistent effort, lasting momentum.</div>
+          <div style={{ display: 'flex', fontSize: 44, color: '#454a51' }}>Consistent effort, lasting momentum.</div>
           <div style={{ display: 'flex', gap: 14 }}>
             {Array.from({ length: STAMP_COUNT }, (_, i) => (
               <div
@@ -36,7 +36,7 @@ export default function Image() {
                 style={{
                   width: 60,
                   height: 60,
-                  border: '3px dashed #5f656d',
+                  border: '3px dashed #454a51',
                   borderRadius: 30,
                 }}
               />

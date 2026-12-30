@@ -61,12 +61,13 @@ export default function WheelChart({
           points={ratings.map((_, i) => point(i, ring).join(',')).join(' ')}
           fill="none"
           stroke="var(--zz-rule)"
+          strokeOpacity={0.5}
           strokeWidth={ring === 10 ? 1.5 : 1}
         />
       ))}
       {ratings.map((_, i) => {
         const [x, y] = point(i, 10)
-        return <line key={i} x1={c} y1={c} x2={x} y2={y} stroke="var(--zz-rule)" strokeWidth={1} />
+        return <line key={i} x1={c} y1={c} x2={x} y2={y} stroke="var(--zz-rule)" strokeOpacity={0.5} strokeWidth={1} />
       })}
       {baseAligned && (
         <polygon
