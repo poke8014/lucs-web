@@ -446,6 +446,65 @@
     opacity: 0.75;
   }
 
+  /* A click turns the card on top. Clicking fast shouldn't select its words. */
+  .zz-stack > .zz-sides {
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* To the card before or after: see CardStack.tsx. On a phone they sit in the edge
+     of the card, clear of its words. With room to spare they stand beside it. */
+  .zz-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 4rem;
+    margin-top: -2rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--zz-muted);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .zz-arrow[data-to='previous'] {
+    left: -0.8rem;
+  }
+
+  .zz-arrow[data-to='next'] {
+    right: -0.8rem;
+  }
+
+  .zz-arrow > svg {
+    width: 1.1rem;
+  }
+
+  .zz-arrow:hover {
+    color: var(--zz-graphite);
+  }
+
+  @media (min-width: 768px) {
+    .zz-arrow[data-to='previous'] {
+      left: -3.4rem;
+    }
+
+    .zz-arrow[data-to='next'] {
+      right: -3.4rem;
+    }
+
+    .zz-arrow > svg {
+      width: 1.75rem;
+    }
+  }
+
   /* ---------- the deck: the cards, and little else. See plan/PlanPage.tsx ---------- */
 
   /* The tabs on top. */
@@ -462,10 +521,10 @@
     color: var(--zz-graphite);
   }
 
+  /* Not bold: that is wider, and pushes the other tabs aside. */
   .zz-tab[aria-current] {
     border-color: var(--zz-accent);
     color: var(--zz-graphite);
-    font-weight: 700;
   }
 
   /* Front and back share one cell, so the longer side sets the size. */
@@ -1114,7 +1173,7 @@
   @keyframes zz-deal {
     from {
       opacity: 0;
-      transform: translateX(14px) rotate(0.6deg);
+      transform: translateX(var(--zz-deal-from, 14px)) rotate(0.6deg);
     }
     to {
       opacity: 1;
@@ -1124,6 +1183,11 @@
 
   .zz-deal {
     animation: zz-deal 220ms ease-out;
+  }
+
+  /* The card before comes back from the other side. */
+  [data-from='left'] > .zz-deal {
+    --zz-deal-from: -14px;
   }
 
   @media (prefers-reduced-motion: reduce) {
