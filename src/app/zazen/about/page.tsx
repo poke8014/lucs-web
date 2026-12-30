@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import type { ReactNode } from 'react'
+import { Back, Front } from '../CardFaces'
 import { DotGuide } from '../Dots'
-import type { CardContent } from '../lib/card'
-import { CardFront } from '../OneCard'
+import type { GoalCard } from '../lib/card'
+import ReadPage, { Part } from '../ReadPage'
 
 export const metadata: Metadata = {
   title: 'What is zazen? | Zazen',
@@ -35,42 +34,21 @@ const LINKS = [
   },
 ]
 
-function Part({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="mt-12 space-y-4">
-      <h2 className="zz-title">{title}</h2>
-      {children}
-    </section>
-  )
-}
-
 /** What a finished goal looks like. */
-const SAMPLE: CardContent = {
-  steps: [
-    {
-      sentence: 'When I pour Monday’s coffee, I will move $125 to savings.',
-      often: 'once a week',
-      rough: 'move $5',
-    },
-  ],
-  ifThen: 'If a bill eats it: move $20 that week, then carry on.',
+const SAMPLE: GoalCard = {
+  id: 'sample',
+  kind: 'goal',
   goal: 'Save $5,000 for emergencies',
+  why: 'So a car repair is an errand, not a crisis',
 }
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto w-full max-w-[40rem] px-4 pb-20 pt-5 text-[1.05rem] leading-relaxed text-pretty sm:px-6 sm:pt-8">
-      <Link href="/zazen" className="text-lg font-bold no-underline">
-        Zazen
-      </Link>
-
-      <h1 className="mt-12 text-[clamp(2.2rem,1.6rem+3vw,3.4rem)] font-bold leading-[1.05] tracking-[-0.02em]">
-        What is zazen?
-      </h1>
-      <p className="mt-5 text-xl text-[var(--zz-muted)]">
-        Zazen is seated meditation, and it is at the heart of Zen Buddhism. This goal planner is named
-        after it and borrows one idea from it.
-      </p>
+    <ReadPage
+      page="zazen"
+      title="What is zazen?"
+      intro="Zazen is seated meditation, and it is at the heart of Zen Buddhism. This goal planner is named after it and borrows one idea from it."
+    >
 
       <Part title="Sit, drift, come back">
         <p>
@@ -125,15 +103,21 @@ export default function AboutPage() {
 
       <Part title="After planning, it lives on paper">
         <p>
-          Once your goal has a plan, copy it onto an index card, with room for your dots. From then on the
-          card is all you need, so there is no reason to keep checking this page.
+          Once your goal has a plan, it goes on an index card: the goal on the front, and your why on the back,
+          with room for your dots. More cards make a deck. From then on the deck is all you need, so there is no
+          reason to keep checking this page.
         </p>
         <p>
           If you plan with friends, each of you makes a second card with your milestones on it. When you reach
           one, a friend stamps it. When the card is full, celebrate.
         </p>
-        <div className="zz-card mx-auto max-w-[26rem] rotate-[-0.8deg]">
-          <CardFront card={SAMPLE} />
+        <div className="mx-auto max-w-[24rem] space-y-5 pt-2">
+          <div className="zz-card zz-sides rotate-[-0.8deg]">
+            <Front card={SAMPLE} />
+          </div>
+          <div className="zz-card zz-sides rotate-[0.6deg]">
+            <Back card={SAMPLE} />
+          </div>
         </div>
       </Part>
 
@@ -149,12 +133,6 @@ export default function AboutPage() {
           ))}
         </ul>
       </Part>
-
-      <p className="mt-12">
-        <Link href="/zazen" className="zz-btn zz-btn-primary">
-          Back to your goal
-        </Link>
-      </p>
-    </main>
+    </ReadPage>
   )
 }

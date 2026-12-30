@@ -167,6 +167,8 @@ export function normalizePlan(raw: ZazenPlan, fallback: ZazenPlan): ZazenPlan {
       if (steps.first_goal !== 'todo') steps.company = 'skipped'
       if (OLD_WALKTHROUGH.every((id) => steps[id] !== 'todo')) steps.first_time = steps.card = 'skipped'
     }
+    // The page with every answer came in just before the card (2026-12-30).
+    if (!('review' in r.steps) && steps.card !== 'todo') steps.review = 'skipped'
   }
   const settings = isObj(r.settings) ? r.settings : {}
   return {

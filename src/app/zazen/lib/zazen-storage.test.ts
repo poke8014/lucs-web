@@ -20,9 +20,9 @@ import {
   toggleHelps,
   unmergeGoal,
 } from './plan'
-import { walkthroughDone } from './flow'
+import { frontierStep, walkthroughDone, WALKTHROUGH_STEPS } from './flow'
 import { exportPlanJson, importPlanJson, parseStoredPlan } from './storage'
-import type { ZazenPlan } from './types'
+import type { StepId, ZazenPlan } from './types'
 
 const NOW = '2026-12-23T12:00:00.000Z'
 const fallback = () => emptyPlan('2026-12-23', NOW)
@@ -310,6 +310,36 @@ describe('plans saved before the walkthrough ended on one card', () => {
     const p = old(['first_goal', 'why'])
     expect([p.steps.company, p.steps.first_time, p.steps.card]).toEqual(['skipped', 'todo', 'todo'])
     expect(old([]).steps.company).toBe('todo')
+  })
+})
+
+describe('plans saved before the page with every answer', () => {
+  /** What a plan from the day before holds: every step but the new ones. */
+  const old = (done: StepId[]) => {
+    const { steps, ...base } = withGoals('Run')
+    const before = Object.fromEntries(
+      Object.keys(steps)
+        .filter((id) => id !== 'review' && id !== 'deck')
+        .map((id) => [id, (done as string[]).includes(id) ? 'done' : 'todo']),
+    )
+    return parseStoredPlan(JSON.stringify({ ...base, steps: before }), fallback())!
+  }
+  const questions = WALKTHROUGH_STEPS.filter((id) => id !== 'review' && id !== 'card')
+
+  it('does not send a finished plan back for it', () => {
+    const p = old([...questions, 'card'])
+    expect(p.steps.review).toBe('skipped')
+    expect(walkthroughDone(p)).toBe(true)
+  })
+
+  it('shows it to someone who had not reached the card yet', () => {
+    const p = setFunded(updateGoal(old(questions), 'Run', { why: ['x'], target: { text: 'x', due: '2027-04-01' }, habits: [newHabit('x')] }), 'Run', true)
+    expect(p.steps.review).toBe('todo')
+    expect(frontierStep(p)).toBe('review')
+  })
+
+  it('still explains the deck once', () => {
+    expect(old([...questions, 'card']).steps.deck).toBe('todo')
   })
 })
 

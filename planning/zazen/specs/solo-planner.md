@@ -2,6 +2,16 @@
 
 Build spec for the first usable release: the onboarding planner (M1) and living with the plan (M2).
 
+> **2026-12-30: every answer in one place, and one thing on each side of a card.** This replaces what the notes below say about the daily card, the `answers` page, the row of links and the end of the walkthrough.
+> - After `first_time` come two steps, in the walkthrough and in each setup run: `review`, every question that came up with its answer (`answersFor` in `lib/answers.ts`, in the words of `lib/questions.ts`), then `card`. A plan that had reached the card before this counts `review` as skipped (`normalizePlan`).
+> - Change on `review` opens the same question again with `&from=review`, and Done returns to that answer. Edit on the deck opens `?step=review&goal=<id>`, where Change opens the step's full form. `?step=answers` still leads there.
+> - `card` is the goal card: the goal, and on the back the last why with room for dots. `lib/card.ts` also makes a card for each weekly step (the rough-day version on the back), for each risk with a way back, and for the stamps (the celebration on the back). Answers are never worked into a sentence. `CardFaces.tsx` draws both sides of every kind, on screen and in print.
+> - `deck` is a step outside the walkthrough. It explains the cards someone has, once: after `card`, or after `stamp_card` with friends. `/zazen/deck` is the same explanation for every kind of card.
+> - `summary` is the deck: one open pile, the titles of the others, and a blank card. `&open=<id>` takes a pile or a card, and that card is on top. `?step=create` is what the blank card opens. It offers a stamp card while a goal has none (`goalsToStamp`), and asks which goal if there are several.
+> - The tabs in `PageTop.tsx` are Your deck and Guide. Guide has `/zazen/deck`, `/zazen/notebook`, `/zazen/about` and `/zazen/backup`. Before the first goal is set up there are no tabs.
+> - A follow-up opened without the answer it builds on shows the question before it, and the URL says so (`currentAsk`).
+> - New step ids `review` and `deck`. The stored version stays 1.
+>
 > **2026-12-30: the ideal self, and cards about the person.** This replaces what the notes below say about the life check, the first look ahead question and ten pillars.
 > - The path is now pillars, `/zazen/look-ahead/ideal-self` (new), `/zazen/look-ahead/life-check`, then the look ahead. `lookAheadStart` opens the first of these that hasn't been used.
 > - New optional fields: `ideal` (up to three lines) and `today` on a pillar in `wheel[0].ratings`; `moments` (ids from `lib/moments.ts`) and `ownMoments` on `deck`; `danger` on a pre-mortem entry. The stored version stays 1. A pillar's score now says how close today is to the ideal self.
@@ -73,18 +83,18 @@ Build spec for the first usable release: the onboarding planner (M1) and living 
 | Route | What it is |
 |---|---|
 | `/zazen` | Start screen until the first walkthrough is done; then on to the finished plan at `/zazen/plan?step=summary`. A click anywhere (or Enter or Space) fades to two sentences on the name, and another goes on to the first question. Nothing moves on by itself. A click while the sentences are still fading in shows them all first. Someone with a draft picks up where they left off and skips the note. No links on either screen |
-| `/zazen/about` | What zazen is, what the planner borrows, where it differs, what happens after planning, and links to the real thing. Linked from the summary only, so it waits until a goal is set up |
+| `/zazen/about` | What zazen is, what the planner borrows, where it differs, what happens after planning, and links to the real thing. In the Guide tab, so it waits until a goal is set up |
 | `/zazen/plan` | The planner, one step per page. `?step=<id>` opens a step (during the walkthrough, only one already reached); `&goal=<id>` picks the goal; `&setup=1` runs the per-goal steps in a row; `&paper=1` runs the paper steps |
-| `/zazen/deck` | Redirects to the plan page, which shows the cards since 2026-12-29 |
+| `/zazen/deck` | How the deck works: what each kind of card is for, and when to turn it over. Information only, in the Guide tab |
 | `/zazen/backup` | Download the plan as a file, load one, or start over |
-| `/zazen/look-back` | Five optional questions about the year before the plan's. Linked from the summary; until the walkthrough is done it only points back to the planner |
+| `/zazen/look-back` | Five optional questions about the year before the plan's. Linked from "Create more cards"; until the walkthrough is done it only points back to the planner |
 | `/zazen/look-ahead/pillars` | The read about the parts of a life, and choosing up to five pillars. Leads on to the ideal self, or to the questions if nothing is chosen |
 | `/zazen/look-ahead/ideal-self` | Up to three "I'm someone who" lines for each pillar. Leads on to today |
 | `/zazen/look-ahead/life-check` | What someone has or does today in each pillar, how close that is from 1 to 10, and the life circle. Leads on to the questions |
 | `/zazen/hard-moments` | Pick thoughts that stop you, or write your own, for the flash cards. Leads back to the plan page |
 | `/zazen/look-ahead` | Five optional questions about the plan's year, starting from the gap between the ideal self and today, and quoting the look back. Leads on to the `goals` step. Closed until the walkthrough is done, like the look back |
 | `/zazen/change` | "Redesign my plan" (it said "Change" until 2026-12-29). Pick a habit, say what gets in the way (or that it is too easy), then shrink, grow, edit or swap it. Asks about now and logs no history of how things went, only the change itself |
-| `/zazen/notebook` | How to set up a notebook page and draw a dot for each session. Information only |
+| `/zazen/notebook` | How to set up a notebook page and draw a dot for each session. Information only, in the Guide tab |
 | `/zazen/check-in` | Redirects to `/zazen/change`, for links in old calendar files |
 
 ## Data contract
@@ -142,7 +152,10 @@ The walkthrough counts as done when each of its steps is settled, or when the pl
 | `identity` | What is different once the goal is done, the feeling, and up to three "I'm someone who..." statements. Deck-wide values, mission and proof are asked on `/zazen/deck`, open until something is answered. |
 | `stamps` | Ten spots. The first is for writing the cards, up to nine are named steps (`stampSteps`), the rest are kept weeks. Warns when the kept weeks don't fit before the target date. A celebration line (`celebration`) with ideas to tap. |
 | `cards` | The goal's cards from `buildDeck`, laid out to copy by hand, and how to use them, alone or with friends. |
-| `summary` | The plan page: the cards and a row of links. See the note of 2026-12-29 at the top. |
+| `review` | Every question that came up, with its answer and a way to change it. Ends each setup, and is behind Edit on the deck. |
+| `card` | The goal card, front and back, to copy by hand. |
+| `deck` | What the cards are for. Once, at the end of the first run. |
+| `summary` | The deck: the cards, and a blank one for more. See the notes of 2026-12-30 at the top. |
 
 ## Rules and thresholds (`lib/rules.ts`)
 

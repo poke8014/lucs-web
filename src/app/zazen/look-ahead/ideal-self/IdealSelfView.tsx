@@ -1,7 +1,7 @@
 'use client'
 
 import { AREA_EXAMPLES, OWN_AREA_EXAMPLE } from '../../lib/examples'
-import { IDEAL_LENGTH, idealLines, MAX_IDEALS } from '../../lib/ideal'
+import { hasIdeal, IDEAL_LENGTH, idealLines, MAX_IDEALS } from '../../lib/ideal'
 import { hasPillars, pillarsOf, updatePillar } from '../../lib/pillars'
 import LookPage from '../../LookPage'
 import { CardHead, StringList } from '../../ui'
@@ -20,6 +20,7 @@ export default function IdealSelfView() {
           ? { href: '/zazen/look-ahead/life-check', label: 'Where are you today?' }
           : { href: '/zazen/look-ahead/pillars', label: 'Choose your pillars' }
       }
+      cards={(plan) => hasIdeal(plan) && 'ideal'}
     >
       {(plan, update) => {
         if (!hasPillars(plan)) {

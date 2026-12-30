@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildDeck } from './deck'
+import { buildDeck, goalCards, goalsToStamp } from './deck'
 import { setPillars } from './pillars'
 import { cardNumber, emptyPlan, newGoal, newHabit, replaceHabit, resizeHabit } from './plan'
 import type { Habit, ZazenPlan } from './types'
@@ -52,19 +52,39 @@ describe('cardNumber', () => {
 
 describe('deck', () => {
   const second = { ...plan().goals[0], id: 'g2', title: 'Save $5,000', rank: 1 }
+  const ids = (p: ZazenPlan) => buildDeck(p).map((c) => c.id)
 
-  it('is one card until another goal has a plan, with the first goal on top', () => {
+  it('has the goal on top, then its weekly step, and the first goal before the others', () => {
     const one = plan()
-    expect(buildDeck(one).map((c) => c.id)).toEqual(['g'])
-    expect(buildDeck({ ...one, goals: [...one.goals, { ...second, habits: [] }] }).map((c) => c.id)).toEqual(['g'])
-    expect(buildDeck({ ...one, goals: [second, ...one.goals] }).map((c) => c.id)).toEqual(['g', 'g2'])
+    expect(ids(one)).toEqual(['g', 'g-h'])
+    expect(ids({ ...one, goals: [second, ...one.goals] })).toEqual(['g', 'g-h', 'g2', 'g2-h'])
   })
 
-  it('puts a stamp card after its goal once a milestone is named', () => {
+  it('leaves out a goal without a plan', () => {
+    const one = plan()
+    expect(ids({ ...one, goals: [...one.goals, { ...second, habits: [] }] })).toEqual(['g', 'g-h'])
+  })
+
+  it('makes a card for each answer that has two sides', () => {
+    const [goal] = plan().goals
+    const cards = goalCards({
+      ...goal,
+      habits: [...goal.habits, { ...newHabit('Stretch'), id: 'h2' }],
+      premortem: [
+        { id: 'a', failure: 'It rains', ifThen: 'Run indoors' },
+        { id: 'b', failure: 'No way back yet' },
+      ],
+      stampSteps: ['', 'Run 5 km'],
+    })
+    expect(cards.map((c) => c.kind)).toEqual(['goal', 'step', 'step', 'slip', 'stamps'])
+  })
+
+  it('has a stamp card once a milestone is named', () => {
     const one = plan()
     const named = { ...one.goals[0], stampSteps: ['', 'Run 5 km'] }
-    expect(buildDeck({ ...one, goals: [named, second] }).map((c) => c.id)).toEqual(['g', 'g-stamps', 'g2'])
-    expect(buildDeck({ ...one, goals: [{ ...named, stampSteps: ['', ' '] }] }).map((c) => c.id)).toEqual(['g'])
+    expect(ids({ ...one, goals: [named] })).toEqual(['g', 'g-h', 'g-stamps'])
+    expect(ids({ ...one, goals: [{ ...named, stampSteps: ['', ' '] }] })).toEqual(['g', 'g-h'])
+    expect(goalsToStamp({ ...one, goals: [named, second, { ...second, id: 'g3', habits: [] }] }).map((g) => g.id)).toEqual(['g2'])
   })
 
   it('puts the ideal self and hard moments behind the goals', () => {
@@ -73,7 +93,7 @@ describe('deck', () => {
       [{ area: 'Money', score: 2, ideal: ['has six months of rent saved', ' '] }],
       NOW,
     )
-    const [, ideal, quit, own, ...rest] = buildDeck(p)
+    const [, , ideal, quit, own, ...rest] = buildDeck(p)
     expect(ideal).toEqual({ id: 'ideal-0', kind: 'ideal', text: 'I’m someone who has six months of rent saved.' })
     expect(quit).toMatchObject({ id: 'moment-quit', kind: 'moment', thought: 'I want to quit.' })
     expect(own).toMatchObject({ id: 'moment-own-0', kind: 'moment', thought: 'I am too old' })
@@ -83,13 +103,16 @@ describe('deck', () => {
   it('makes a card of the "I\'m someone who" lines an older plan wrote for a goal', () => {
     const one = plan()
     const goals = [{ ...one.goals[0], identity: ['runs in the rain', ' '] }]
-    expect(buildDeck({ ...one, goals }).slice(1)).toEqual([
+    expect(buildDeck({ ...one, goals }).slice(2)).toEqual([
       { id: 'ideal-0', kind: 'ideal', text: 'I’m someone who runs in the rain.' },
     ])
   })
 
-  it('keeps what older plans wrote about the person, after the goals', () => {
-    const p: ZazenPlan = { ...plan(), deck: { values: ['Health first'], proof: ['Learned to swim'] } }
-    expect(buildDeck(p).map((c) => c.id)).toEqual(['g', 'values', 'proof'])
+  it('keeps what older plans wrote about the person, after everything else', () => {
+    const p: ZazenPlan = { ...plan(), deck: { mission: ' ', values: ['Health first', ''], proof: ['Learned to swim'] } }
+    expect(buildDeck(p).slice(2)).toEqual([
+      { id: 'values', kind: 'about', head: 'What I stand for', lines: ['Health first'] },
+      { id: 'proof', kind: 'about', head: 'I have done hard things', lines: ['Learned to swim'] },
+    ])
   })
 })

@@ -4,7 +4,7 @@ import Wizard from './Wizard'
 export const metadata: Metadata = {
   title: 'Plan your year | Zazen',
   description:
-    'Gather your goals, choose three to five, find the why, and build small weekly habits with a plan for the bad days.',
+    'A few questions take one goal to small weekly steps, a plan for the bad days, and an index card to keep.',
 }
 
 export default function PlanPage() {

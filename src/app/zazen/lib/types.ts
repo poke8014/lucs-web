@@ -24,9 +24,13 @@ export type StepId =
   | 'identity'
   | 'premortem'
   | 'first_time'
+  /** Every question with its answer. */
+  | 'review'
   | 'card'
   | 'stamps'
   | 'stamp_card'
+  /** What the deck is for. Comes up once, when the first run ends. */
+  | 'deck'
   /** Only in plans from before 2026-12-28, when a goal was copied onto several cards. */
   | 'cards'
 

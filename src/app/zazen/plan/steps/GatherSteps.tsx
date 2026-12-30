@@ -7,6 +7,7 @@ import { EXAMPLES } from '../../lib/examples'
 import { newGoal, removeGoal, updateGoal } from '../../lib/plan'
 import { walkthroughGoal } from '../../lib/flow'
 import { areaNames } from '../../lib/pillars'
+import { QUESTIONS } from '../../lib/questions'
 import { lowestAreas } from '../../lib/rules'
 import type { Goal } from '../../lib/types'
 import { CardHead, Choice, joinNames, LineText } from '../../ui'
@@ -30,7 +31,7 @@ export function CompanyStep({ plan, update }: StepProps) {
           stacked
         />
         {company === 'friends' && (
-          <p>Each of you needs a phone, a pen and two index cards.</p>
+          <p>Each of you needs a phone, a pen and a few index cards.</p>
         )}
       </div>
     </>
@@ -48,7 +49,7 @@ export function FirstGoalStep({ plan, update, goal }: StepProps & { goal?: Goal 
     })
   return (
     <>
-      <CardHead title={<label htmlFor={id}>What is one thing you want to make happen?</label>} />
+      <CardHead title={<label htmlFor={id}>{QUESTIONS.first_goal}</label>} />
       <LineText
         id={id}
         value={(goal ?? walkthroughGoal(plan))?.title ?? ''}

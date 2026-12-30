@@ -5,9 +5,19 @@ import type { ReactNode } from 'react'
  * in a production build the Next.js router can swap `?step=` for the one it
  * loaded first, and open the wrong step. The plan is saved as the page unloads.
  */
-export default function StepLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+export default function StepLink({
+  href,
+  className,
+  current,
+  children,
+}: {
+  href: string
+  className?: string
+  current?: 'page'
+  children: ReactNode
+}) {
   return (
-    <a href={href} className={className}>
+    <a href={href} className={className} aria-current={current}>
       {children}
     </a>
   )

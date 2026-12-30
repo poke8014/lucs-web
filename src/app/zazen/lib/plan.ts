@@ -30,9 +30,11 @@ export const STEP_IDS: StepId[] = [
   'identity',
   'premortem',
   'first_time',
+  'review',
   'card',
   'stamps',
   'stamp_card',
+  'deck',
   'cards',
 ]
 

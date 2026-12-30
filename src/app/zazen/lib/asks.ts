@@ -1,7 +1,7 @@
 // One question on screen at a time. A step opens with its main question; the
 // rest are follow-ups, asked only when the answers so far leave a gap.
 // What counts as a gap: lib/clarity.ts. Everything a follow-up can fill in is
-// also on the full form, opened from the plan page.
+// also on the full form, opened from the deck.
 
 import { isAboutStopping, isBrief, mentionsFeeling, mentionsWhenOrWhere } from './clarity'
 import { activeHabits } from './plan'
@@ -61,10 +61,8 @@ export function asksFor(step: StepId, goal: Goal, withFriends = false): AskId[] 
       const said = [...goal.why, goal.endResult ?? ''].join(' ')
       return goal.feeling?.trim() || !mentionsFeeling(said) ? ['picture', 'feeling', 'who'] : ['picture', 'who']
     }
-    case 'premortem': {
-      const risk = goal.premortem[0]
-      return risk?.failure.trim() || risk?.ifThen?.trim() ? ['risk', 'response'] : ['risk']
-    }
+    case 'premortem':
+      return canAsk('response', goal) ? ['risk', 'response'] : ['risk']
     case 'first_time':
       return withFriends ? ['first', 'witness'] : ['first']
     default:
@@ -72,11 +70,28 @@ export function asksFor(step: StepId, goal: Goal, withFriends = false): AskId[] 
   }
 }
 
-/** The question to show: the one asked for if this step has it, else the first worth asking. Null for one-question steps. */
+/** Whether the answer a follow-up builds on is there. */
+function canAsk(ask: AskId, goal: Goal): boolean {
+  switch (ask) {
+    case 'proof':
+      return !!goal.target?.text.trim()
+    case 'cue':
+      return weeklySteps(goal).length > 0
+    case 'response':
+      return !!goal.premortem[0]?.failure.trim()
+    default:
+      return true
+  }
+}
+
+/**
+ * The question to show: the one asked for if this step has it and it can be
+ * answered yet, else the first worth asking. Null for one-question steps.
+ */
 export function currentAsk(step: StepId, asked: string | null, goal: Goal): AskId | null {
   const all = ASKS[step]
   if (!all) return null
-  return all.find((a) => a === asked) ?? asksFor(step, goal)[0]
+  return all.find((a) => a === asked && canAsk(a, goal)) ?? asksFor(step, goal)[0]
 }
 
 /** The next question worth asking (or the previous one, with -1). Undefined when the step is finished. */

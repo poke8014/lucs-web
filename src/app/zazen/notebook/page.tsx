@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
 import { Dot, DotGuide, type DotSize } from '../Dots'
+import ReadPage, { Part } from '../ReadPage'
 
 export const metadata: Metadata = {
   title: 'Keep it going on paper | Zazen',
@@ -14,15 +14,6 @@ const WEEKS: { week: string; dots: DotSize[] }[] = [
   { week: 'Jan 18', dots: ['medium', 'small', 'big'] },
   { week: 'Jan 25', dots: [] },
 ]
-
-function Part({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="mt-12 space-y-4">
-      <h2 className="zz-title">{title}</h2>
-      {children}
-    </section>
-  )
-}
 
 function SamplePage() {
   return (
@@ -50,17 +41,11 @@ function SamplePage() {
 /** The dot system, for people to set up by hand. The site never records it. */
 export default function NotebookPage() {
   return (
-    <main className="mx-auto w-full max-w-[40rem] px-4 pb-20 pt-5 text-[1.05rem] leading-relaxed text-pretty sm:px-6 sm:pt-8">
-      <Link href="/zazen" className="text-lg font-bold no-underline">
-        Zazen
-      </Link>
-      <h1 className="mt-12 text-[clamp(2.2rem,1.6rem+3vw,3.4rem)] font-bold leading-[1.05] tracking-[-0.02em]">
-        Keep it going on paper
-      </h1>
-      <p className="mt-5 text-xl text-[var(--zz-muted)]">
-        Your card is enough. If you would rather have more room, a notebook page works the same way.
-      </p>
-
+    <ReadPage
+      page="dots"
+      title="Keep it going on paper"
+      intro="The back of your goal card is enough. If you would rather have more room, a notebook page works the same way."
+    >
       <Part title="Set up the page">
         <ol className="list-decimal space-y-2 pl-5">
           <li>Write your habit at the top, with your rough-day version under it.</li>
@@ -121,12 +106,6 @@ export default function NotebookPage() {
           asks what gets in the way and suggests a fix.
         </p>
       </Part>
-
-      <p className="mt-12">
-        <Link href="/zazen" className="zz-btn zz-btn-primary">
-          Back to your plan
-        </Link>
-      </p>
-    </main>
+    </ReadPage>
   )
 }

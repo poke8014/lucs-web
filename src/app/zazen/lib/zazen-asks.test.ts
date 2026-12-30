@@ -140,6 +140,26 @@ describe('something that scares people', () => {
   })
 })
 
+describe('a follow-up opened without the answer it builds on', () => {
+  it('goes back to that question', () => {
+    expect(currentAsk('target', 'proof', goal({}))).toBe('target')
+    expect(currentAsk('habits', 'cue', goal({ habits: [newHabit(' ')] }))).toBe('action')
+    expect(currentAsk('premortem', 'response', goal({}))).toBe('risk')
+  })
+
+  it('never asks how to get back from a reason that was cleared', () => {
+    const g = goal({ premortem: [{ id: 'r', failure: ' ', ifThen: 'Start again on Monday' }] })
+    expect(asksFor('premortem', g)).toEqual(['risk'])
+    expect(currentAsk('premortem', 'response', g)).toBe('risk')
+  })
+
+  it('stays put once the answer is there', () => {
+    expect(currentAsk('target', 'proof', goal({ target: { text: 'Get fitter', due: '2027-03-26' } }))).toBe('proof')
+    expect(currentAsk('habits', 'cue', goal({ habits: [{ ...newHabit('Run'), cue: 'I get home' }] }))).toBe('cue')
+    expect(currentAsk('premortem', 'response', goal({ premortem: [{ id: 'r', failure: 'It rains' }] }))).toBe('response')
+  })
+})
+
 describe('moving between questions', () => {
   it('walks forward and back over the ones worth asking', () => {
     const g = goal({ why: ['For my health'] })

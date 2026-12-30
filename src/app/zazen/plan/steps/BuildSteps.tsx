@@ -1,6 +1,6 @@
 'use client'
 
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { formatLong, formatMonth } from '../../lib/dates'
 import { EXAMPLES } from '../../lib/examples'
 import {
@@ -15,6 +15,7 @@ import {
   updateGoal,
   updateHabit,
 } from '../../lib/plan'
+import { QUESTIONS } from '../../lib/questions'
 import {
   describeHabit,
   formatAmount,
@@ -30,6 +31,34 @@ function parseAmount(v: string): number | undefined {
   return Number.isFinite(n) && n >= 0 ? n : undefined
 }
 
+/** A number, shown the way it was typed: "5." is on its way to "5.5". */
+function AmountInput({
+  value,
+  onChange,
+  ...props
+}: {
+  id: string
+  className: string
+  placeholder: string
+  value: number | undefined
+  onChange: (n: number | undefined) => void
+}) {
+  const [typed, setTyped] = useState('')
+  return (
+    <LineInput
+      {...props}
+      inputMode="decimal"
+      value={parseAmount(typed) === value ? typed : String(value ?? '')}
+      onChange={(e) => {
+        const text = e.target.value
+        if (!/^\d*[.,]?\d*$/.test(text)) return
+        setTyped(text)
+        onChange(parseAmount(text))
+      }}
+    />
+  )
+}
+
 // ---------- the target ----------
 
 export function TargetStep({ goal, plan, today, update }: GoalStepProps) {
@@ -43,7 +72,7 @@ export function TargetStep({ goal, plan, today, update }: GoalStepProps) {
 
   return (
     <>
-      <CardHead subject={goal.title} title="What will be true 13 weeks from now?" />
+      <CardHead subject={goal.title} title={QUESTIONS.target} />
       <div className="space-y-6">
         <LineField
           label="Your 13-week target"
@@ -52,21 +81,20 @@ export function TargetStep({ goal, plan, today, update }: GoalStepProps) {
           onChange={(text) => setTarget({ text })}
         />
         <LineField
-          label="What could you show a friend that day? (optional)"
+          label={`${QUESTIONS.proof} (optional)`}
           value={target.proof}
           placeholder={EXAMPLES.check}
-          onChange={(proof) => setTarget({ proof, checkable: !proof.trim() })}
+          onChange={(proof) => setTarget({ proof })}
         />
         <div className="flex flex-wrap gap-4">
           <Field label="A number to check (optional)" htmlFor={`${ids}-amt`}>
             <div className="flex items-end gap-2">
-              <LineInput
+              <AmountInput
                 id={`${ids}-amt`}
-                inputMode="decimal"
                 className="w-28"
-                value={target.amount ?? ''}
+                value={target.amount}
                 placeholder={EXAMPLES.number}
-                onChange={(e) => setTarget({ amount: parseAmount(e.target.value) })}
+                onChange={(amount) => setTarget({ amount })}
               />
               <LineInput
                 aria-label="Unit"
@@ -184,13 +212,12 @@ function HabitEditor({
       />
       <Field label="How much each time (optional)" htmlFor={`${ids}-amt`}>
         <div className="flex items-end gap-2">
-          <LineInput
+          <AmountInput
             id={`${ids}-amt`}
-            inputMode="decimal"
             className="w-24"
-            value={habit.amount ?? ''}
+            value={habit.amount}
             placeholder={EXAMPLES.habitAmount}
-            onChange={(e) => set({ amount: parseAmount(e.target.value) })}
+            onChange={(amount) => set({ amount })}
           />
           <LineInput
             aria-label="Unit"
@@ -244,7 +271,7 @@ export function HabitsStep({ goal, update }: GoalStepProps) {
   const habits = activeHabits(goal)
   return (
     <>
-      <CardHead subject={goal.title} title="When, where and what will you do?" />
+      <CardHead subject={goal.title} title={QUESTIONS.action} />
       {goal.target?.text && (
         <p className="zz-hint mb-5">
           Toward: {goal.target.text}
@@ -277,7 +304,7 @@ export function WorstDayStep({ goal, update, goTo }: GoalStepProps) {
   const habits = activeHabits(goal)
   return (
     <>
-      <CardHead subject={goal.title} title="What does just showing up look like?" />
+      <CardHead subject={goal.title} title={QUESTIONS.worst_day} />
       {habits.length === 0 ? (
         <div className="space-y-3">
           <p>This goal has no weekly steps yet.</p>

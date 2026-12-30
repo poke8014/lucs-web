@@ -1,14 +1,15 @@
-// The index cards a goal ends on. The daily card has what to do on the front, with
-// room for dots, and why on the back. The stamp card has the milestones. Copied by
-// hand, so each holds only what it needs. Pure logic.
+// What a goal puts on index cards. One thing on each side, so a card is a
+// reminder and not a copy of the plan (Luc, 2026-12-30). Every answer stands the
+// way it was written, under a printed label: worked into a sentence of ours, half
+// of them stopped making sense. Pure logic.
 
-import { formatDay, formatLong } from './dates'
+import { dangerIn } from './clarity'
 import { activeHabits } from './plan'
 import { formatAmount, formatFrequency } from './rules'
 import { milestoneSpots } from './stamps'
-import type { FirstTime, Goal, Habit, Target } from './types'
+import type { Goal } from './types'
 
-/** Tapped more than typed, so they have to read well after "If". */
+/** Tapped more than typed. Each has to stand on a card of its own. */
 export const COMMON_RISKS = [
   'Work or school gets busy',
   'I am too tired',
@@ -18,100 +19,103 @@ export const COMMON_RISKS = [
   'It scares me',
 ]
 
-export interface CardStep {
-  sentence: string
+/** The card to copy first. The dots go on the back, with the why. */
+export interface GoalCard {
+  id: string
+  kind: 'goal'
+  goal: string
+  why?: string
+}
+
+/** A weekly step, and on the back the same step for a rough day. */
+export interface StepCard {
+  id: string
+  kind: 'step'
+  when?: string
+  action: string
   often: string
   rough?: string
 }
 
-export interface CardContent {
-  steps: CardStep[]
-  ifThen?: string
-  firstTime?: string
-  goal: string
-  instead?: string
-  why?: string
-  by?: string
-  witness?: string
+/** What could get in the way, and on the back how to get back to it. */
+export interface SlipCard {
+  id: string
+  kind: 'slip'
+  risk: string
+  /** What the way back is called. Something that scares them has another name for it. */
+  label: string
+  wayBack: string
 }
 
-export interface StampCardContent {
+/** The milestones to stamp, and on the back how to celebrate. */
+export interface StampCard {
+  id: string
+  kind: 'stamps'
   goal: string
   /** One for each spot. Blank ones get named later, on paper. */
   spots: string[]
-  witness?: string
   celebration?: string
 }
 
-/** The target in the words a friend could check, with its number if it has one. */
-export function finishLine(t: Target): string {
-  const text = (t.checkable === false && t.proof?.trim()) || t.text.trim()
-  return t.amount !== undefined ? `${text} (${formatAmount(t.amount, t.unit)})` : text
+function written(text: string | undefined): string | undefined {
+  return text?.trim() || undefined
 }
 
-export function targetLine(t: Target): string {
-  return `By ${formatLong(t.due)}: ${finishLine(t)}`
+/** "when I pour coffee," -> "I pour coffee", because the card already says "When". */
+function afterWhen(cue: string | undefined): string | undefined {
+  return written(cue?.trim().replace(/^when(?:ever)?\s+/i, '').replace(/[,\s]+$/, ''))
 }
 
-/** "It rains" -> "it rains" for mid-sentence use; leaves "NYC", "I" and "I'm" alone. */
-export function softCase(s: string): string {
-  if (s.length > 1 && s[1] === s[1].toLowerCase() && !/^I\b/.test(s)) return s.charAt(0).toLowerCase() + s.slice(1)
-  return s
+/** The same for "I will". */
+function afterIWill(action: string): string {
+  return action.trim().replace(/^i(?:\s+will|['’]ll)\s+/i, '')
 }
 
-function bare(text: string): string {
-  return text.trim().replace(/[.,;\s]+$/, '')
-}
-
-const CLAUSE = /^(?:i|i'm|i’m|i've|i’ve|my|the|it|we|our|he|she|they|someone|everyone)\b/i
-
-/**
- * "When I pour Monday's coffee, I will move $125 to savings." An answer that
- * isn't a clause ("before work") stands on its own, without the "When".
- */
-export function planSentence(habit: Pick<Habit, 'action' | 'cue'>): string {
-  const action = softCase(bare(habit.action).replace(/^i(?: will|'ll|’ll) /i, ''))
-  const cue = bare(habit.cue ?? '').replace(/^when(?:ever)? /i, '')
-  if (!cue) return `I will ${action}.`
-  const start = CLAUSE.test(cue) ? `When ${softCase(cue)}` : cue.charAt(0).toUpperCase() + cue.slice(1)
-  return `${start}, I will ${action}.`
-}
-
-export function firstTimeLine(first: FirstTime): string {
-  return formatDay(first.date)
-}
-
-export function ifThenLine(failure: string, response: string): string {
-  return `If ${softCase(bare(failure).replace(/^if /i, ''))}: ${softCase(bare(response).replace(/^i(?: will|'ll|’ll) /i, ''))}.`
-}
-
-export function cardFor(goal: Goal): CardContent {
-  // The risk someone marked as the biggest, or else the first one with a way back.
-  const risks = goal.premortem.filter((e) => e.failure.trim() && e.ifThen?.trim())
-  const risk = risks.find((e) => e.biggest) ?? risks[0]
+export function goalCard(goal: Goal): GoalCard {
   return {
-    steps: activeHabits(goal)
-      .filter((h) => h.action.trim())
-      .map((h) => ({
-        sentence: planSentence(h),
-        often: formatFrequency(h.perWeek),
-        rough: h.minimumVersion.trim() || undefined,
-      })),
-    ifThen: risk && ifThenLine(risk.failure, risk.ifThen ?? ''),
-    firstTime: goal.firstTime && firstTimeLine(goal.firstTime),
+    id: goal.id,
+    kind: 'goal',
     goal: goal.title.trim(),
-    instead: goal.instead?.trim() || undefined,
-    why: [...goal.why].reverse().find((w) => w.trim())?.trim(),
-    by: goal.target?.text.trim() ? targetLine(goal.target) : undefined,
-    witness: goal.witness?.trim() || undefined,
+    // The last one is the deepest.
+    why: written([...goal.why].reverse().find((w) => w.trim())),
   }
 }
 
-export function stampCardFor(goal: Goal): StampCardContent {
+export function stepCards(goal: Goal): StepCard[] {
+  return activeHabits(goal)
+    .filter((h) => h.action.trim())
+    .map((h) => ({
+      id: `${goal.id}-${h.id}`,
+      kind: 'step',
+      when: afterWhen(h.cue),
+      action: afterIWill(h.action) + (h.amount === undefined ? '' : ` (${formatAmount(h.amount, h.unit)})`),
+      often: sentenceCase(formatFrequency(h.perWeek)),
+      rough: written(h.minimumVersion),
+    }))
+}
+
+export function slipCards(goal: Goal): SlipCard[] {
+  return goal.premortem.flatMap((entry): SlipCard[] => {
+    const risk = written(entry.failure)
+    const wayBack = written(entry.ifThen)
+    if (!risk || !wayBack) return []
+    const danger = dangerIn(entry)
+    const label = danger === undefined ? 'How I get back to it' : danger ? 'What makes it safe' : 'The smallest step I can take anyway'
+    return [{ id: `${goal.id}-${entry.id}`, kind: 'slip', risk, label, wayBack }]
+  })
+}
+
+export function stampCard(goal: Goal): StampCard {
   return {
+    id: `${goal.id}-stamps`,
+    kind: 'stamps',
     goal: goal.title.trim(),
     spots: milestoneSpots(goal).map((m) => m.trim()),
-    witness: goal.witness?.trim() || undefined,
-    celebration: goal.celebration?.trim() || undefined,
+    celebration: written(goal.celebration),
   }
+}
+
+/** "once a week" -> "Once a week" */
+export function sentenceCase(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1)
 }

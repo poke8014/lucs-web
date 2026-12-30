@@ -49,6 +49,8 @@ Each follow-up explains itself under "Why this question?" (`src/app/zazen/lib/ti
 
 ## The flow
 
+> **2026-12-30: every answer in one place, then a deck.** Setting up a goal ends on a page with every question and its answer. The card to copy holds the goal, and on the back the why and the dots. The rest of the plan has cards of its own, with one thing on each side, so a rough day or a setback means turning a card over. It replaces what the notes below say about the daily card.
+>
 > **2026-12-29: two cards.** The daily card holds the plan and the dots. Friends go on to a stamp card with ten milestones, or five, stamped by a friend once each is reached. After most answers, friends get a question to talk over. Where the note and the table below differ on stamps, this is right.
 >
 > **2026-12-28: the flow now ends on one card.** It asks: who is planning, the goal, why, what will be true in 13 weeks, when and what they will do, what just showing up looks like, what will get in the way, and the first time. Friends who plan together also pick who will check in, what earns a stamp and how to celebrate ten. The future-self questions moved to the plan page, and the paper run below is gone. Where the table differs, this note and [specs/solo-planner.md](specs/solo-planner.md) are right.
@@ -137,11 +139,12 @@ The site is done once the plan is on paper (Luc, 2026-12-28). Nothing below need
 
 | When | What happens | Borrowed from |
 |---|---|---|
-| Each session | A dot on the daily card or in a notebook, sized by how far it got. `/zazen/notebook` shows how to set up a page. | Luc, Sandeep |
+| Each session | A dot on the back of the goal card or in a notebook, sized by how far it got. `/zazen/notebook` shows how to set up a page. | Luc, Sandeep |
 | After the first few dots or stamps | The first check-in, alone or with friends: how hard does it feel? Too hard, write a smaller habit. Too easy, add a little. | Luc |
 | A milestone reached | A stamp on the stamp card, from a friend, or from the person if they plan alone. A full card earns a celebration. | Luc; [group-rewards.md](group-rewards.md) |
 | After a dot that fits an ideal self card | A line of proof on its back. | Lefie; Luc |
 | A thought that stops them | Turn its card over. | Lefie; Mark |
+| A rough day, or what they saw coming | Turn that card over: the small version, or the way back. | Sandeep; Lefie |
 | Two empty weeks in a row | Write a smaller habit. `/zazen/change` helps if wanted: it asks what gets in the way (no time, low energy, no cue, environment, too big, unclear, lost the why, life event) and offers a fix. | Sandeep, Ira |
 
 The weekly, monthly, quarterly and half-year check-ins from the videos were built on 2026-12-23 and removed on 2026-12-28, because they needed people to keep coming back.
