@@ -1,8 +1,8 @@
-// The deck: a card for each goal that has a plan, with its stamp card behind it,
-// the first goal on top. Then one card for each line about the ideal self. Every
-// card is a statement, never a question (Luc, 2026-12-30). Pure logic.
+// The deck: for each goal that has a plan, its card, one for each weekly step and
+// its stamp card, the first goal on top. Then one card for each line about the ideal
+// self. Every card is a statement, never a question (Luc, 2026-12-30). Pure logic.
 
-import { goalCard, stampCard, type GoalCard, type StampCard } from './card'
+import { goalCard, stampCard, stepCards, type GoalCard, type StampCard, type StepCard } from './card'
 import { plannedGoals } from './flow'
 import { affirmations } from './ideal'
 import { namedMilestones } from './stamps'
@@ -23,12 +23,12 @@ export interface AboutCard {
   lines: string[]
 }
 
-export type DeckCard = GoalCard | StampCard | IdealCard | AboutCard
+export type DeckCard = GoalCard | StepCard | StampCard | IdealCard | AboutCard
 export type CardKind = DeckCard['kind']
 
 /** Everything one goal puts in the deck. The card to copy first is on top. */
 export function goalCards(goal: Goal): DeckCard[] {
-  return [goalCard(goal), ...(namedMilestones(goal).length > 0 ? [stampCard(goal)] : [])]
+  return [goalCard(goal), ...stepCards(goal), ...(namedMilestones(goal).length > 0 ? [stampCard(goal)] : [])]
 }
 
 export function idealCards(plan: ZazenPlan): IdealCard[] {

@@ -2,6 +2,12 @@
 
 Build spec for the first usable release: the onboarding planner (M1) and living with the plan (M2).
 
+> **2026-12-30 (later still): two cards for a goal.** This replaces what the notes below say about the weekly step, where the dots go, and Redesign.
+> - For each goal, `buildDeck` makes the goal card (the why on the back), a card for each weekly step (`stepCards` in `lib/card.ts`: how often, what and when, with room for dots on the back), and the stamp card once a milestone is named. The rough day and the way back are only on `review`.
+> - `card` shows the goal card and the step cards together. Its title says how many there are.
+> - Redesign asks for a fresh card for the step, and its link opens the deck with that card on top (`&open=<goal>-<habit>`). Cards have no numbers.
+> - The stamp card uses both sides: `stampCard` returns `front` (spots 1 to 5) and `back` (6 to 10, empty on a card with five). With ten, the celebration is in the heading of the back. New celebrations stop at `CELEBRATION_LENGTH`, and longer ones from before are printed smaller.
+>
 > **2026-12-30 (later): only statements on cards.** This replaces what the notes below say about cards for the weekly step, the way back and hard moments, and about the Guide tab.
 > - `buildDeck` makes the goal card, the stamp card once a milestone is named, and one card for each ideal line. The weekly step, the rough day and the way back are only on `review`, behind Your answers on the deck (it said Edit).
 > - `/zazen/hard-moments` and `lib/moments.ts` are gone. `moments` and `ownMoments` in a saved plan are kept and not shown.
@@ -161,7 +167,7 @@ The walkthrough counts as done when each of its steps is settled, or when the pl
 | `stamps` | Ten spots. The first is for writing the cards, up to nine are named steps (`stampSteps`), the rest are kept weeks. Warns when the kept weeks don't fit before the target date. A celebration line (`celebration`) with ideas to tap. |
 | `cards` | The goal's cards from `buildDeck`, laid out to copy by hand, and how to use them, alone or with friends. |
 | `review` | Every question that came up, with its answer and a way to change it. Ends each setup, and is behind Edit on the deck. |
-| `card` | The goal card, front and back, to copy by hand. |
+| `card` | The goal card and a card for each weekly step, front and back, to copy by hand. |
 | `deck` | What the cards are for. Once, at the end of the first run. |
 | `summary` | The deck: the cards, and a blank one for more. See the notes of 2026-12-30 at the top. |
 

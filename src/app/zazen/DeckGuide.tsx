@@ -5,12 +5,13 @@ type Kind = Exclude<CardKind, 'about'>
 
 /** What each kind of card is for. The other side is for the moment someone needs it. */
 const USES: { kind: Kind; name: string; use: string; withFriends?: string }[] = [
-  { kind: 'goal', name: 'Goal', use: 'Forgot why? Turn it over. Your dots go there too.' },
+  { kind: 'goal', name: 'Goal', use: 'Forgot why? Turn it over.' },
+  { kind: 'step', name: 'Weekly step', use: 'Did it? Turn it over and draw a dot.' },
   {
     kind: 'stamps',
     name: 'Stamp card',
-    use: 'Reached a milestone? Stamp it. Full? Turn it over.',
-    withFriends: 'Reached a milestone? A friend stamps it. Full? Turn it over.',
+    use: 'Reached a milestone? Stamp it. Front full? Turn it over.',
+    withFriends: 'Reached a milestone? A friend stamps it. Front full? Turn it over.',
   },
   { kind: 'ideal', name: 'My ideal self', use: 'Did something they would do? Write it on the back as proof.' },
 ]

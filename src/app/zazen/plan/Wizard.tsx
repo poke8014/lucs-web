@@ -49,7 +49,7 @@ type WizardStepId = StepId | 'summary' | 'create'
 /**
  * walkthrough: the first pass, one goal, one step at a time, nothing ahead is reachable.
  * setup: the per-goal steps in a row, for each goal after the first.
- * stamp: break a goal into milestones for its stamp card. Friends go on to it from the goal's card.
+ * stamp: break a goal into milestones for its stamp card. Friends go on to it from the goal's cards.
  * more: list other goals, see how they connect, choose what to fund.
  * edit: one step on its own, then straight back to where it was opened.
  */
@@ -293,7 +293,7 @@ function WizardInner() {
   const moveTo = (id: StepId, askId?: AskId, instead?: boolean) =>
     open({ id, goalId: run && goal?.id, run, ask: askId }, instead)
   const settingUp = mode === 'walkthrough' || mode === 'setup'
-  // The goal has its card, and friends make a second one for stamps.
+  // The goal has its cards, and friends make one more for stamps.
   const onToStamps = friends && settingUp && step === 'card' && !!goal
   // The first run ends on what the deck is for. After that, runs end on the deck itself.
   const explainDeck = (settingUp || mode === 'stamp') && plan.steps.deck === 'todo'

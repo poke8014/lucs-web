@@ -11,8 +11,13 @@ export const FEWER_STAMPS = 5
 
 export type StampCount = NonNullable<Goal['stampCount']>
 
-/** Short enough to copy, and for ten to fit on an index card. */
+/** Five on the front and the rest on the back, so long ones don't push the others off the card (Luc, 2026-12-30). */
+export const SPOTS_PER_SIDE = 5
+
+/** Short enough to copy, and for five to fit on one side of an index card. */
 export const MILESTONE_LENGTH = 60
+/** The celebration shares the back with five milestones. */
+export const CELEBRATION_LENGTH = 100
 
 export function stampCount(goal: Goal): StampCount {
   return goal.stampCount ?? STAMP_COUNT
