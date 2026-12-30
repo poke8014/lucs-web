@@ -14,12 +14,9 @@ import { usePlan, type PlanUpdate } from './usePlan'
  * look ahead. All open once the first goal is set up, and all lead on somewhere.
  */
 export default function LookPage({
-  closed,
   next,
   children,
 }: {
-  /** What to say while the first goal is still being set up. */
-  closed: string
   next: (plan: ZazenPlan) => { href: string; label: string }
   children: (plan: ZazenPlan, update: PlanUpdate) => ReactNode
 }) {
@@ -41,7 +38,7 @@ export default function LookPage({
       <div className="zz-card">
         {!walkthroughDone(plan) ? (
           <>
-            <CardHead title="One goal first." lede={closed} />
+            <CardHead title="One goal first." />
             <Link href="/zazen/plan" className="zz-btn zz-btn-primary">
               Go to your goal
             </Link>
@@ -56,7 +53,7 @@ export default function LookPage({
               <Link href="/zazen/plan?step=summary" className="zz-btn">
                 Back to your plan
               </Link>
-              <span className="zz-hint">Saved in this browser. Nothing here is shared.</span>
+              <span className="zz-hint">Saved in this browser</span>
             </div>
           </>
         )}

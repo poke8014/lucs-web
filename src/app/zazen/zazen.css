@@ -87,13 +87,6 @@
     text-wrap: balance;
   }
 
-  .zz-lede {
-    margin-top: 0.5rem;
-    color: var(--zz-muted);
-    max-width: 34rem;
-    text-wrap: pretty;
-  }
-
   .zz-label {
     display: block;
     font-weight: 700;

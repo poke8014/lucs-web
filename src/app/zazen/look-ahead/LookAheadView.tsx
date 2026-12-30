@@ -28,7 +28,6 @@ export default function LookAheadView() {
 
   return (
     <LookPage
-      closed="Looking ahead opens once your first goal has a plan."
       next={(plan) => ({
         href: '/zazen/plan?step=goals&more=1',
         label: goalIdeas(plan).length > 0 ? 'Pick goals from your answers' : 'List your other goals',
@@ -56,10 +55,7 @@ export default function LookAheadView() {
 
         return (
           <>
-            <CardHead
-              title={`Look ahead to ${year}`}
-              lede="Not a master plan, just what you want from the year. Answer whichever of these you like. Some answers become ideas for goals, and you choose later which ones are worth a card."
-            />
+            <CardHead title={`Look ahead to ${year}`} />
             <div className="space-y-6">
               <div className="space-y-3">
                 <div role="group" aria-labelledby="areas-q" aria-describedby="areas-hint" className="space-y-2">
@@ -67,8 +63,7 @@ export default function LookAheadView() {
                     Which {own ? 'of your pillars' : 'parts of your life'} should get more of your energy in {year}?
                   </p>
                   <p id="areas-hint" className="zz-hint">
-                    Up to three. The others can carry on as they are.
-                    {low.length > 0 && ` You scored ${joinNames(low)} lowest, if that helps you choose.`}
+                    Up to three.{low.length > 0 && ` Lowest in your life check: ${joinNames(low)}.`}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {areaChoices(plan).map((area) => {
@@ -102,7 +97,7 @@ export default function LookAheadView() {
                   <div role="group" aria-labelledby="wishes-q" className="space-y-3">
                     <p id="wishes-q">
                       What would make {chosen.length === 1 ? 'it' : 'each of them'} a little better by the end of{' '}
-                      {year}? Not perfect, just better.
+                      {year}?
                     </p>
                     {chosen.map((a) => (
                       <LineField

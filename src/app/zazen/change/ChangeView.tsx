@@ -37,10 +37,6 @@ export default function ChangeView() {
         <div className="zz-card">
           <header className="zz-card-head">
             <h1 className="zz-title">Redesign my plan</h1>
-            <p className="zz-lede">
-              If something keeps slipping, the plan needs a redesign, not you. Come here only when you
-              want to.
-            </p>
           </header>
 
           <div className="space-y-8">
@@ -49,7 +45,7 @@ export default function ChangeView() {
               <p className="zz-note zz-note-ok">
                 Changed to: <span className="zz-hand">{changed}</span>
               </p>
-              <p>Write the new version on your paper card, and carry on from there.</p>
+              <p>Write it on your paper card.</p>
               <div className="flex flex-wrap gap-2">
                 {habits.length > 0 && (
                   <Link href="/zazen/plan?step=summary" className="zz-btn zz-btn-primary">
@@ -72,8 +68,7 @@ export default function ChangeView() {
             <>
               <section className="space-y-5">
                 <p>
-                  This browser has no plan saved, and that is fine. Copy the habit from your card, and
-                  nothing you type here is kept.
+                  No plan is saved here. Copy the habit from your card.
                 </p>
                 <LineField
                   label="I will"
@@ -124,11 +119,10 @@ export default function ChangeView() {
 
           {habits.length > 0 && !changed && (
             <p className="zz-hint border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
-              Is it the goal or the target that changed? Edit any part of it from{' '}
+              Did the goal change?{' '}
               <Link href="/zazen/plan?step=summary" className="underline">
-                your plan
+                Edit your plan
               </Link>
-              .
             </p>
           )}
           </div>

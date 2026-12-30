@@ -32,11 +32,7 @@ export function WhyStep({ goal, update }: GoalStepProps) {
 
   return (
     <>
-      <CardHead
-        subject={goal.title}
-        title="Why does it matter to you?"
-        lede="The goal is the means. The reason underneath is the meaning, and it is what keeps you going when the week gets hard. Keep asking why until you hit something true."
-      />
+      <CardHead subject={goal.title} title="Why does it matter to you?" />
       <Moonshot text={goal.moonshot} />
       <div className="space-y-6">
         {(goal.instead?.trim() || isAboutStopping(goal.title)) && (
@@ -80,15 +76,10 @@ export function IdentityLines({ goal, update, autoFocus }: Pick<GoalStepProps, '
 export function IdentityStep({ goal, update }: GoalStepProps) {
   return (
     <>
-      <CardHead
-        subject={goal.title}
-        title="Picture it done."
-        lede="Imagine the day you get there, and the person you have become by then."
-      />
+      <CardHead subject={goal.title} title="Picture it done." />
       <div className="space-y-6">
         <LineField
           label="What is different?"
-          hint="Something you can see or do that you can't today."
           value={goal.endResult}
           placeholder={EXAMPLES.picture}
           multiline

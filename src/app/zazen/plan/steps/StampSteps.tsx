@@ -51,8 +51,8 @@ function MilestoneList({ goal, plan, update, autoFocus }: GoalStepProps & { auto
       {namedMilestones(goal).length < spots.length && (
         <p className="zz-note">
           {friends
-            ? 'Stuck? Ask the group what they would count as progress, and settle on something you all agree with.'
-            : 'Stuck? Leave the rest blank, and name them on the card as you go.'}
+            ? 'Stuck? Ask the group.'
+            : 'Stuck? Leave the rest for later.'}
         </p>
       )}
       {canHaveFewer(goal) && (
@@ -78,15 +78,7 @@ function MilestoneList({ goal, plan, update, autoFocus }: GoalStepProps & { auto
 export function Milestones(props: GoalStepProps) {
   return (
     <>
-      <CardHead
-        subject={props.goal.title}
-        title="Which milestones come in between?"
-        lede={
-          stampCount(props.goal) === STAMP_COUNT
-            ? 'Try for ten, in the order you expect to reach them. The last one can be the goal itself.'
-            : 'Five, in the order you expect to reach them. The last one can be the goal itself.'
-        }
-      />
+      <CardHead subject={props.goal.title} title="Which milestones come in between?" />
       <MilestoneList {...props} autoFocus />
     </>
   )
@@ -108,17 +100,12 @@ export function StampsStep(props: GoalStepProps) {
   const { goal, update } = props
   return (
     <>
-      <CardHead
-        subject={goal.title}
-        title="Which milestones lead to it?"
-        lede="Each one gets a spot on your stamp card. Reach it, and a friend stamps it, or you do."
-      />
+      <CardHead subject={goal.title} title="Which milestones lead to it?" />
       <div className="space-y-8">
         <MilestoneList {...props} />
         <div className="space-y-3 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
           <LineField
             label="How would you like to celebrate a full card?"
-            hint="A first idea is enough, on your own or with others."
             value={goal.celebration}
             placeholder={EXAMPLES.celebration}
             onChange={(celebration) => update((p) => updateGoal(p, goal.id, { celebration }))}
@@ -138,27 +125,18 @@ export function StampCardStep({ goal, plan }: GoalStepProps) {
   return (
     <>
       <div className="zz-screen-only">
-        <CardHead
-          title="Copy this onto a second index card."
-          lede="This one stays with the goal. Your daily card can be replaced whenever the plan needs a redesign."
-        />
+        <CardHead title="Copy this onto a second index card." />
         <div className="zz-subcard">
           <StampCard card={card} />
         </div>
         <section className="mt-8 space-y-3">
-          <h2 className="zz-label text-lg">Using it</h2>
           <ul className="list-disc space-y-1.5 pl-5">
-            <li>
-              {friends
-                ? 'Reached a milestone? Show a friend, and they stamp it. A sticker or a star works too.'
-                : 'Reached a milestone? Show someone and have them stamp it, or stamp it yourself. A sticker or a star works too.'}
-            </li>
-            {blanks && <li>Leave a line for each blank spot, and name it when you know what comes next.</li>}
-            <li>When every spot has a stamp, celebrate.</li>
-            <li>If the goal itself needs a redesign, write a new card and keep the old one.</li>
+            <li>{friends ? 'Reach a milestone, and a friend stamps it.' : 'Reach a milestone, and stamp it.'}</li>
+            {blanks && <li>Name the blank spots later.</li>}
+            <li>When it is full, celebrate.</li>
             <li>Take a photo of this card too.</li>
           </ul>
-          <p className="pt-1 font-bold">That is everything. You can close this page.</p>
+          <p className="pt-1 font-bold">Done. You can close this page.</p>
           <button type="button" className="zz-btn zz-btn-small" onClick={() => window.print()}>
             Print it instead
           </button>

@@ -515,7 +515,6 @@ function PickGoal({
     return (
       <div className="space-y-3">
         <h1 className="zz-title">Fund a goal first.</h1>
-        <p className="zz-lede">This page works on a goal you funded. Pick at least one, then come back.</p>
         <button type="button" className="zz-btn" onClick={onFund}>
           Choose what to fund
         </button>
