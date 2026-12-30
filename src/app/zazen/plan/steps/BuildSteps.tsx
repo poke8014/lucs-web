@@ -1,6 +1,6 @@
 'use client'
 
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { formatLong, formatMonth } from '../../lib/dates'
 import { EXAMPLES } from '../../lib/examples'
 import {
@@ -28,6 +28,34 @@ function parseAmount(v: string): number | undefined {
   if (!v.trim()) return undefined
   const n = Number(v.replace(',', '.'))
   return Number.isFinite(n) && n >= 0 ? n : undefined
+}
+
+/** A number, shown the way it was typed: "5." is on its way to "5.5". */
+function AmountInput({
+  value,
+  onChange,
+  ...props
+}: {
+  id: string
+  className: string
+  placeholder: string
+  value: number | undefined
+  onChange: (n: number | undefined) => void
+}) {
+  const [typed, setTyped] = useState('')
+  return (
+    <LineInput
+      {...props}
+      inputMode="decimal"
+      value={parseAmount(typed) === value ? typed : String(value ?? '')}
+      onChange={(e) => {
+        const text = e.target.value
+        if (!/^\d*[.,]?\d*$/.test(text)) return
+        setTyped(text)
+        onChange(parseAmount(text))
+      }}
+    />
+  )
 }
 
 // ---------- the target ----------
@@ -60,13 +88,12 @@ export function TargetStep({ goal, plan, today, update }: GoalStepProps) {
         <div className="flex flex-wrap gap-4">
           <Field label="A number to check (optional)" htmlFor={`${ids}-amt`}>
             <div className="flex items-end gap-2">
-              <LineInput
+              <AmountInput
                 id={`${ids}-amt`}
-                inputMode="decimal"
                 className="w-28"
-                value={target.amount ?? ''}
+                value={target.amount}
                 placeholder={EXAMPLES.number}
-                onChange={(e) => setTarget({ amount: parseAmount(e.target.value) })}
+                onChange={(amount) => setTarget({ amount })}
               />
               <LineInput
                 aria-label="Unit"
@@ -184,13 +211,12 @@ function HabitEditor({
       />
       <Field label="How much each time (optional)" htmlFor={`${ids}-amt`}>
         <div className="flex items-end gap-2">
-          <LineInput
+          <AmountInput
             id={`${ids}-amt`}
-            inputMode="decimal"
             className="w-24"
-            value={habit.amount ?? ''}
+            value={habit.amount}
             placeholder={EXAMPLES.habitAmount}
-            onChange={(e) => set({ amount: parseAmount(e.target.value) })}
+            onChange={(amount) => set({ amount })}
           />
           <LineInput
             aria-label="Unit"

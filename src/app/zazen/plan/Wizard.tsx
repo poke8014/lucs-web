@@ -177,6 +177,16 @@ function WizardInner() {
     window.history.replaceState(null, '', stepUrl({ id: current, goalId: goalParam ?? undefined }))
   }, [ready, plan, stepParam, goalParam, current, walking])
 
+  // A follow-up without the answer it builds on shows the question before it. The
+  // URL has to say so too, or the first letter typed there would bring it back.
+  const askParam = params.get('ask')
+  useEffect(() => {
+    if (!ask || !askParam || ask === askParam) return
+    const q = new URLSearchParams(params)
+    q.set('ask', ask)
+    window.history.replaceState(null, '', `/zazen/plan?${q}`)
+  }, [ask, askParam, params])
+
   // Each question is its own page: start at the top, with focus on the new card.
   const pageKey = ready ? `${current}-${goal?.id ?? ''}-${ask ?? ''}` : null
   useEffect(() => {

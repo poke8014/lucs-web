@@ -68,7 +68,8 @@ export type Examples = string | readonly string[]
  * stands still (a rule in planning/zazen/CONTEXT.md). After one round it rests,
  * then goes around again at half the speed (exampleMs). Native placeholder text
  * can't be moved, so it is kept for assistive tech and drawn here instead
- * (zazen.css hides it).
+ * (zazen.css hides it). Also used for one example, or none: a field can lose its
+ * examples with the first letter typed, and it has to stay the same field.
  */
 function RollingExamples({
   examples,
@@ -79,7 +80,7 @@ function RollingExamples({
   examples: readonly string[]
   className?: string
   after?: ReactNode
-  children: (placeholder: string) => ReactNode
+  children: (placeholder: string | undefined) => ReactNode
 }) {
   const box = useRef<HTMLSpanElement>(null)
   const [turn, setTurn] = useState(0)
@@ -97,7 +98,7 @@ function RollingExamples({
         // A filled field stands still.
         if (own.querySelector(':placeholder-shown')) {
           shown += 1
-          setTurn(shown)
+          setTurn((t) => t + 1)
         }
         start()
       }, exampleMs(shown, count))
@@ -115,46 +116,45 @@ function RollingExamples({
     }
   }, [count])
 
-  const current = examples[turn % count]
+  const current = count > 0 ? examples[turn % count] : undefined
   return (
     <span ref={box} className={cx('zz-examples', className)}>
       {children(current)}
-      <span className="zz-example-window" aria-hidden="true">
-        {turn > 0 && (
-          <span key={turn - 1} className="zz-example-out">
-            {examples[(turn - 1) % count]}
+      {count > 0 && (
+        <span className="zz-example-window" aria-hidden="true">
+          {turn > 0 && (
+            <span key={turn - 1} className="zz-example-out">
+              {examples[(turn - 1) % count]}
+            </span>
+          )}
+          <span key={turn} className={turn > 0 ? 'zz-example-in' : undefined}>
+            {current}
           </span>
-        )}
-        <span key={turn} className={turn > 0 ? 'zz-example-in' : undefined}>
-          {current}
         </span>
-      </span>
+      )}
       {after}
     </span>
   )
 }
 
-type WithExamples<T> = Omit<T, 'placeholder'> & { placeholder?: Examples }
-
-/** A field that is never more than a few characters: numbers, units, names of areas. */
-export function LineInput({
-  placeholder,
-  className,
-  ...props
-}: WithExamples<InputHTMLAttributes<HTMLInputElement>>) {
-  if (typeof placeholder === 'object') {
-    return (
-      <RollingExamples examples={placeholder} className={className}>
-        {(example) => <input type="text" autoComplete="off" {...props} placeholder={example} className="zz-line" />}
-      </RollingExamples>
-    )
-  }
-  return (
-    <input type="text" autoComplete="off" {...props} placeholder={placeholder} className={cx('zz-line', className)} />
-  )
+/** A field that is never more than a few characters: a number, a unit, a swap. */
+export function LineInput({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
+  return <input type="text" autoComplete="off" {...props} className={cx('zz-line', className)} />
 }
 
-type TextProps = WithExamples<Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'value'>> & { value: string }
+type TextProps = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'value' | 'placeholder'> & {
+  value: string
+  placeholder?: Examples
+}
+
+/** Pasted line breaks have no place in a one-line answer. The cursor stays where it was. */
+function flattenLines(el: HTMLTextAreaElement) {
+  if (!el.value.includes('\n')) return
+  const flat = (text: string) => text.replace(/\s*\n\s*/g, ' ')
+  const at = flat(el.value.slice(0, el.selectionStart)).length
+  el.value = flat(el.value)
+  el.setSelectionRange(at, at)
+}
 
 /**
  * Handwriting that wraps. The box is as tall as its text, and never shorter
@@ -165,49 +165,51 @@ function GrowingText({
   placeholder,
   className,
   multiline,
+  autoFocus,
   onChange,
   onKeyDown,
   ...props
 }: TextProps & { multiline: boolean }) {
-  const examples = typeof placeholder === 'object' ? placeholder : placeholder ? [placeholder] : []
-  const field = (example?: string) => (
-    <textarea
-      rows={1}
-      autoComplete="off"
-      enterKeyHint="next"
-      {...props}
-      placeholder={example}
-      className="zz-area"
-      onChange={(e) => {
-        // Pasted line breaks have no place in a one-line answer.
-        if (!multiline && e.target.value.includes('\n')) e.target.value = e.target.value.replace(/\s*\n\s*/g, ' ')
-        onChange?.(e)
-      }}
-      onKeyDown={(e) => {
-        onKeyDown?.(e)
-        if (!multiline && e.key === 'Enter' && !e.nativeEvent.isComposing) e.preventDefault()
-      }}
-    />
-  )
-  const sizers = [...examples, props.value].map((text, i) => (
-    <span key={i} className="zz-sizer" aria-hidden="true">
-      {/* The zero-width space gives an empty last line its height. */}
-      {`${text}\u200b`}
-    </span>
-  ))
-  const box = cx('zz-grow', multiline && 'zz-grow-tall', className)
-  if (typeof placeholder === 'object') {
-    return (
-      <RollingExamples examples={placeholder} className={box} after={sizers}>
-        {field}
-      </RollingExamples>
-    )
-  }
+  const examples = typeof placeholder === 'string' ? [placeholder] : (placeholder ?? [])
+  const field = useRef<HTMLTextAreaElement>(null)
+  // A field that opens with the cursor in it starts in front of its text. An
+  // answer that is already there gets carried on from its end instead.
+  useEffect(() => {
+    const el = field.current
+    if (autoFocus && el && el === document.activeElement) el.setSelectionRange(el.value.length, el.value.length)
+  }, [autoFocus])
   return (
-    <span className={box}>
-      {field(placeholder)}
-      {sizers}
-    </span>
+    <RollingExamples
+      examples={examples}
+      className={cx('zz-grow', multiline && 'zz-grow-tall', className)}
+      after={[...examples, props.value].map((text, i) => (
+        <span key={i} className="zz-sizer" aria-hidden="true">
+          {/* The zero-width space gives an empty last line its height. */}
+          {`${text}\u200b`}
+        </span>
+      ))}
+    >
+      {(example) => (
+        <textarea
+          rows={1}
+          autoComplete="off"
+          enterKeyHint="next"
+          {...props}
+          ref={field}
+          autoFocus={autoFocus}
+          placeholder={example}
+          className="zz-area"
+          onChange={(e) => {
+            if (!multiline) flattenLines(e.target)
+            onChange?.(e)
+          }}
+          onKeyDown={(e) => {
+            onKeyDown?.(e)
+            if (!multiline && e.key === 'Enter' && !e.nativeEvent.isComposing) e.preventDefault()
+          }}
+        />
+      )}
+    </RollingExamples>
   )
 }
 

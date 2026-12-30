@@ -149,7 +149,7 @@ export default function AskCard(props: AskProps) {
     case 'proof': {
       const target: Target = goal.target ?? newTarget(goal, today)
       const setTarget = (patch: Partial<Target>) => set({ target: { ...target, ...patch } })
-      if (ask === 'proof' && target.text.trim()) {
+      if (ask === 'proof') {
         return (
           <Question
             subject={target.text}
@@ -190,8 +190,7 @@ export default function AskCard(props: AskProps) {
     case 'action':
       return <WeeklySteps {...props} />
     case 'cue':
-      // With no step written there is nothing to ask about it yet.
-      return weeklySteps(goal).length === 0 ? <WeeklySteps {...props} /> : <WhenAndWhere {...props} />
+      return <WhenAndWhere {...props} />
 
     // ---------- once it is done ----------
     case 'picture':
