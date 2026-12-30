@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { goalCard, stampCard, stepCards } from './card'
 import { newGoal, newHabit } from './plan'
+import { halfwaySpot } from './stamps'
 import type { Goal, Habit } from './types'
 
 const goal = (patch: Partial<Goal>): Goal => ({ ...newGoal('Save $5,000', '2026-12-28T12:00:00.000Z'), id: 'g', ...patch })
@@ -60,8 +61,17 @@ describe('the stamp card', () => {
       id: 'g-stamps',
       kind: 'stamps',
       goal: 'Save $5,000',
-      spots: ['Open the account', '', '$2,500 saved', '', ''],
+      front: ['Open the account', '', '$2,500 saved', '', ''],
+      back: [],
       celebration: 'Dinner by the water',
     })
+  })
+
+  it('has five of ten on each side, and turns over at the halfway milestone', () => {
+    const steps = Array.from({ length: 10 }, (_, i) => `$${(i + 1) * 500} saved`)
+    const { front, back } = stampCard(goal({ stampSteps: steps }))
+    expect([front.length, back.length]).toEqual([5, 5])
+    expect([...front, ...back]).toEqual(steps)
+    expect(front.at(-1)).toBe(steps[halfwaySpot(10)])
   })
 })

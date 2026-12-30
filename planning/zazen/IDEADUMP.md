@@ -476,3 +476,13 @@ Luc's feedback on the step that copies the card, the same day.
 | With two or three weekly steps, each has a card and dots of its own. | Claude | **Extends** one answer on each side of a card above | built |
 | A redesign means a fresh card for the step again, with the old one behind it. Still no numbers on them. | Claude | **Changes** "Stop numbering the cards" above, which had no card to replace | built |
 | Next to the medium dot, write what the rough day is: "Walk 10 minutes" instead of "Rough day". | Claude | **Extends** the dots by size (2026-12-28) | idea |
+
+### Both sides of the stamp card
+
+Luc's feedback on the stamp card, the same day.
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| The stamp card is double sided, so long milestones don't push the others off the card. | Luc | **Changes** the ten spots on one side of 2026-12-29. Splits them the way "two rows of five" did (2026-12-28) | built: 1 to 5 on the front, 6 to 10 on the back |
+| Put the celebration in the heading of the back, and stop it at 100 characters. | Claude | **Changes** the celebration, which had the back to itself | built |
+| Five stamps still fit on the front, with the celebration alone on the back. | Claude | **Same** as "Five is enough" (2026-12-29) | built |

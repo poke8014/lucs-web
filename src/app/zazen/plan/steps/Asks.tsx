@@ -15,7 +15,7 @@ import {
   updateHabit,
 } from '../../lib/plan'
 import { CHECKABLE, COMMON_RISKS, DANGER, QUESTIONS } from '../../lib/questions'
-import { halfwaySpot, MILESTONE_LENGTH, milestoneSpots, stampCount, writeMilestone } from '../../lib/stamps'
+import { CELEBRATION_LENGTH, halfwaySpot, MILESTONE_LENGTH, milestoneSpots, stampCount, writeMilestone } from '../../lib/stamps'
 import { TIPS } from '../../lib/tips'
 import type { Goal, Habit, PremortemEntry, Target } from '../../lib/types'
 import IdealAndToday from '../../IdealAndToday'
@@ -322,6 +322,7 @@ export default function AskCard(props: AskProps) {
           title={QUESTIONS.celebrate}
           value={goal.celebration}
           placeholder={EXAMPLES.celebration}
+          maxLength={CELEBRATION_LENGTH}
           onChange={(celebration) => set({ celebration })}
         >
           <CelebrationIdeas goal={goal} update={update} />

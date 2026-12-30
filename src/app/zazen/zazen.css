@@ -142,11 +142,19 @@
     color: var(--zz-ink);
   }
 
+  /* Up to five on a side, spread over its height. */
   .zz-milestones {
     display: grid;
-    gap: 0.6rem 1.25rem;
+    flex: 1;
+    align-content: space-between;
+    gap: 0.6rem;
     font-size: 1.125rem;
     line-height: 1.375;
+  }
+
+  .zz-milestones[data-long] {
+    font-size: 1rem;
+    line-height: 1.3;
   }
 
   .zz-milestones > li {
@@ -155,14 +163,6 @@
     gap: 0.65rem;
     min-width: 0;
     min-height: 2rem;
-  }
-
-  /* Ten go down the left, then down the right. */
-  @media (min-width: 640px) {
-    .zz-milestones[data-many] {
-      grid-template: repeat(5, auto) / repeat(2, minmax(0, 1fr));
-      grid-auto-flow: column;
-    }
   }
 
   .zz-blank-line {
@@ -252,6 +252,7 @@
     font-weight: 700;
     line-height: 1.35;
     overflow-wrap: anywhere;
+    text-wrap: pretty;
   }
 
   /* Read at a glance, so the fewer words, the bigger they are. */
@@ -1255,14 +1256,13 @@
     }
 
     .zz-print-card .zz-milestones {
-      gap: 0.06in 0.2in;
-      font-size: 10pt;
+      gap: 0.03in;
+      font-size: 13pt;
       line-height: 1.15;
     }
 
-    .zz-print-card .zz-milestones[data-many] {
-      grid-template: repeat(5, auto) / repeat(2, minmax(0, 1fr));
-      grid-auto-flow: column;
+    .zz-print-card .zz-milestones[data-long] {
+      font-size: 10pt;
     }
 
     .zz-print-card .zz-milestones > li {
@@ -1276,19 +1276,10 @@
       font-size: 7.5pt;
     }
 
-    .zz-print-card .zz-milestones[data-tight] {
-      row-gap: 0.03in;
+    /* A celebration from before it had a limit still leaves room for five milestones. */
+    .zz-print-card .zz-face-label > [data-long] {
+      display: block; /* or its lines keep the height of the bigger label */
       font-size: 8pt;
-      line-height: 1.1;
-    }
-
-    .zz-print-card .zz-milestones[data-tight] > li {
-      min-height: 0.29in;
-    }
-
-    .zz-print-card .zz-milestones[data-tight] .zz-spot {
-      width: 0.29in;
-      height: 0.29in;
     }
   }
 }

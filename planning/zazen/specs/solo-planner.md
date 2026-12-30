@@ -6,6 +6,7 @@ Build spec for the first usable release: the onboarding planner (M1) and living 
 > - For each goal, `buildDeck` makes the goal card (the why on the back), a card for each weekly step (`stepCards` in `lib/card.ts`: how often, what and when, with room for dots on the back), and the stamp card once a milestone is named. The rough day and the way back are only on `review`.
 > - `card` shows the goal card and the step cards together. Its title says how many there are.
 > - Redesign asks for a fresh card for the step, and its link opens the deck with that card on top (`&open=<goal>-<habit>`). Cards have no numbers.
+> - The stamp card uses both sides: `stampCard` returns `front` (spots 1 to 5) and `back` (6 to 10, empty on a card with five). With ten, the celebration is in the heading of the back. New celebrations stop at `CELEBRATION_LENGTH`, and longer ones from before are printed smaller.
 >
 > **2026-12-30 (later): only statements on cards.** This replaces what the notes below say about cards for the weekly step, the way back and hard moments, and about the Guide tab.
 > - `buildDeck` makes the goal card, the stamp card once a milestone is named, and one card for each ideal line. The weekly step, the rough day and the way back are only on `review`, behind Your answers on the deck (it said Edit).

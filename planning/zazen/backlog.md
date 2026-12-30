@@ -2,7 +2,7 @@
 
 Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog: 🚧 in progress (name the owner), 📋 up next, 🧊 icebox, ❓ blocked or open, ✅ done (with date).
 
-**Current state (2026-12-30):** Live at `/zazen`: the solo planner, which plans and doesn't track, with a stamp card, a look back, a look ahead and the ideal self after the first goal. Setting up a goal ends on a page with every answer and the cards to copy. In review: two cards for a goal instead of one. M3 and M4 are phase two.
+**Current state (2026-12-30):** Live at `/zazen`: the solo planner, which plans and doesn't track, with a stamp card, a look back, a look ahead and the ideal self after the first goal. Setting up a goal ends on a page with every answer and the cards to copy. In review: two cards for a goal instead of one, and a stamp card that uses both sides. M3 and M4 are phase two.
 
 ## Audit
 
@@ -22,6 +22,16 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 
 ❓ On the back, say what the rough day is next to its dot ("Walk 10 minutes" instead of "Rough day")? For now it is only on the page with every answer. Luc hasn't decided.
 
+## Both sides of the stamp card
+
+🚧 Claude, 2026-12-30, branch `feat/zazen-two-cards`. Luc: long milestones pushed the others off the card. Built:
+- Milestones 1 to 5 are on the front and 6 to 10 on the back. The halfway milestone is the last one on the front.
+- How to celebrate moved into the heading of the back, and new ones stop at 100 characters, so they can't push milestones off either.
+- A card with five stamps stays as it was: all five on the front, the celebration on the back.
+- Ten milestones of any length fit a printed card, at 10 pt or more instead of 8.
+
+📋 At the trial with friends, watch whether people copy the back, and whether they miss seeing all ten at once.
+
 ## Only statements on cards
 
 ✅ Claude, 2026-12-30, PR #74. Luc's feedback on the shorter cards. Built:
@@ -40,6 +50,8 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 - The deck is explained once, at the end of the first run.
 - "Create more cards" on a blank card is the way to every flow that ends in one. Pages for reading were in a Guide tab, until later that day.
 - Text boxes: a milestone lost its place after the first letter, so the letter ended up last or the rest of the typing went nowhere. A sweep of every text box found three more: the cursor started in front of an answer that was already there, "5.5" turned into "55" in the number fields, and a follow-up opened too early lost its first letter.
+
+📋 Tabbing into a text box that already has an answer puts the cursor in front of it. Only a box that opens with the cursor in it starts at the end (found 2026-12-30).
 
 📋 At the trial with friends, watch whether people shorten what they copy, and whether three screens after the last question (every answer, the cards, the deck) are too many.
 

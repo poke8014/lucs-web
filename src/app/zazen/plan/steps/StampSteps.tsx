@@ -9,6 +9,7 @@ import { QUESTIONS } from '../../lib/questions'
 import {
   canHaveFewer,
   CELEBRATION_IDEAS,
+  CELEBRATION_LENGTH,
   FEWER_STAMPS,
   halfwaySpot,
   MILESTONE_LENGTH,
@@ -109,6 +110,7 @@ export function StampsStep(props: GoalStepProps) {
             label={QUESTIONS.celebrate}
             value={goal.celebration}
             placeholder={EXAMPLES.celebration}
+            maxLength={CELEBRATION_LENGTH}
             onChange={(celebration) => update((p) => updateGoal(p, goal.id, { celebration }))}
           />
           <CelebrationIdeas goal={goal} update={update} />
@@ -120,15 +122,14 @@ export function StampsStep(props: GoalStepProps) {
 
 /** The stamp card itself, copied by hand onto a card of its own. */
 export function StampCardStep({ goal, plan }: GoalStepProps) {
-  const card = stampCard(goal)
   return (
     <>
       <CardHead title="Copy this onto one more index card." />
       <div className="space-y-6">
-        <CopyCard card={card} />
+        <CopyCard card={stampCard(goal)} />
         <p>
           {plan.company === 'friends' ? 'Reach a milestone, and a friend stamps it.' : 'Reach a milestone, and stamp it.'}
-          {card.spots.some((m) => !m) && ' Name the blank spots later.'}
+          {namedMilestones(goal).length < stampCount(goal) && ' Name the blank spots later.'}
         </p>
       </div>
     </>

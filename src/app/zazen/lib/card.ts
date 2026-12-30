@@ -6,7 +6,7 @@
 
 import { weeklySteps } from './asks'
 import { formatAmount, formatFrequency, sentenceCase } from './rules'
-import { milestoneSpots } from './stamps'
+import { milestoneSpots, SPOTS_PER_SIDE } from './stamps'
 import type { Goal } from './types'
 
 /** The card to copy first. */
@@ -26,13 +26,15 @@ export interface StepCard {
   when?: string
 }
 
-/** The milestones to stamp, and on the back how to celebrate. */
+/** The milestones to stamp, on both sides, and on the back how to celebrate. */
 export interface StampCard {
   id: string
   kind: 'stamps'
   goal: string
   /** One for each spot. Blank ones get named later, on paper. */
-  spots: string[]
+  front: string[]
+  /** The other five of ten. None on a card with five. */
+  back: string[]
   celebration?: string
 }
 
@@ -68,11 +70,13 @@ export function stepCards(goal: Goal): StepCard[] {
 }
 
 export function stampCard(goal: Goal): StampCard {
+  const spots = milestoneSpots(goal).map((m) => m.trim())
   return {
     id: `${goal.id}-stamps`,
     kind: 'stamps',
     goal: goal.title.trim(),
-    spots: milestoneSpots(goal).map((m) => m.trim()),
+    front: spots.slice(0, SPOTS_PER_SIDE),
+    back: spots.slice(SPOTS_PER_SIDE),
     celebration: written(goal.celebration),
   }
 }
