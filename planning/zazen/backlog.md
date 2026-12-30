@@ -31,6 +31,14 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 
 📋 At the trial with friends, watch whether anyone takes an example for an answer already filled in.
 
+## Printing is a fallback
+
+🚧 Claude, 2026-12-29, branch `fix/zazen-print-a4`. A friend of Luc's found that printing didn't work well on A4. Built:
+- Cards print at full size on Letter and on A4. The page used to force Letter.
+- "Print it instead" is gone from the daily card and the stamp card, so both end on copying by hand. The plan page keeps its Print button.
+
+📋 Ask the friend why they wanted to print, and which browser they used. Try it on a real printer with A4 paper.
+
 ## Fewer words
 
 🚧 Claude, 2026-12-29, branch `feat/zazen-fewer-words`. Luc: use as few words as necessary, above all on a phone. Built:

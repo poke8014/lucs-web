@@ -370,6 +370,17 @@ Luc: use as few words as necessary, so the screen isn't cluttered, especially on
 | Cut the instructions around the cards, the plan page, the look back and the look ahead the same way. | Claude | **Extends** the first row | built. The pages meant for reading keep their text |
 | Keep the reminder to put a number on a step, shorter, because Luc asked for it on 2026-12-28. "Why this question?" stays too: it is closed until tapped. | Claude | **Same** as before | built |
 
+## 2026-12-29: printing is a fallback
+
+A friend of Luc's found that printing didn't work well on A4. Luc then asked whether printing fits at all, when the goal is a deck of index cards people have on hand.
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Print the cards properly on A4. | A friend, through Luc | New | built: full-size cards on Letter and on A4 |
+| Question whether printing belongs, since people should end up with real index cards. | Luc | **Same** as the handwritten cards of 2026-12-24 | decided: it stays as a fallback |
+| Take "Print it instead" off the two card steps, and keep one quiet button on the plan page for people who can't write by hand comfortably. | Claude | **Extends** the row above | built (Luc agreed) |
+| Print both sides of a card, or feed real index cards through a printer. | Claude | New | left out: too fiddly for a fallback |
+
 ## 2026-12-29: colors for color blind readers, and easier fonts
 
 Luc asked for color combinations that work for color blind people and keep the clean, Buddhist-inspired look, and for fonts that are easier to see. The top five of each, with pictures of the real screens, are in research/colors-and-fonts.md (local only). Luc chose Indigo and persimmon, and Atkinson, the same day.

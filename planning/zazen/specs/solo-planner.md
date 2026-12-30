@@ -6,7 +6,7 @@ Build spec for the first usable release: the onboarding planner (M1) and living 
 > - `summary` (`plan/PlanPage.tsx`) shows the first goal's daily card, which turns over. Under it: Edit, Print, a way to redesign, and its stamp card. Then "Plan another goal" (the More run) and one row of links: `/zazen/notebook`, the look back, the look ahead, `/zazen/about` and `/zazen/backup`.
 > - With several goals, one card is open and the others show only their title. `&goal=<id>` says which one is open. A funded goal without a plan has a Set it up button.
 > - `?step=answers&goal=<id>` lists every answer about a goal (`answersFor` in `lib/answers.ts`), each with Change. Skipped ones say "Not written yet". A step opened from there has `&from=answers`, and Done goes back to the list. `first_goal` can be opened this way to change the title.
-> - The tabs are gone. The pages around the plan have a link back at the top (`PageTop.tsx`). Backup, restore and start over moved to `/zazen/backup`, and `/zazen/deck` redirects to the plan page. Print still prints every card.
+> - The tabs are gone. The pages around the plan have a link back at the top (`PageTop.tsx`). Backup, restore and start over moved to `/zazen/backup`, and `/zazen/deck` redirects to the plan page. Print still prints every card, and since 2026-12-29 it is only on the plan page, not on the two card steps.
 > - The shelf is not on the plan page. Parked goals are in the More run.
 >
 > **2026-12-29: the bigger picture is one path.** Three stops: the look back, the look ahead (`/zazen/look-ahead`, new) and other goals (the More run).
@@ -41,7 +41,7 @@ Build spec for the first usable release: the onboarding planner (M1) and living 
 >
 > **Status: LIVE (2026-12-23). One-step flow, paper cards and stamps live 2026-12-24**; the one-step flow replaced the chapter tabs, step row, goal tabs and Skip button. Where the build differs from or adds to the text below:
 > - Life-area scores start at 0, meaning not scored yet, so the wheel never shows a made-up 5.
-> - Print lays the deck out as real 3x5 cards in one centered column, three to a letter page.
+> - Print lays the deck out as real 3x5 cards in one centered column, three to a page on Letter and on A4.
 > - Wizard steps live one file per chapter in `src/app/zazen/plan/steps/`; the M2 logic is in `src/app/zazen/lib/living.ts`. Content and the reasons behind each step: [../method.md](../method.md). Project rules: [../CONTEXT.md](../CONTEXT.md).
 
 ## Scope decisions (Luc, 2026-12-23)

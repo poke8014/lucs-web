@@ -124,31 +124,19 @@ export function StampCardStep({ goal, plan }: GoalStepProps) {
   const blanks = card.spots.some((m) => !m)
   return (
     <>
-      <div className="zz-screen-only">
-        <CardHead title="Copy this onto a second index card." />
-        <div className="zz-subcard">
-          <StampCard card={card} />
-        </div>
-        <section className="mt-8 space-y-3">
-          <ul className="list-disc space-y-1.5 pl-5">
-            <li>{friends ? 'Reach a milestone, and a friend stamps it.' : 'Reach a milestone, and stamp it.'}</li>
-            {blanks && <li>Name the blank spots later.</li>}
-            <li>When it is full, celebrate.</li>
-            <li>Take a photo of this card too.</li>
-          </ul>
-          <p className="pt-1 font-bold">Done. You can close this page.</p>
-          <button type="button" className="zz-btn zz-btn-small" onClick={() => window.print()}>
-            Print it instead
-          </button>
-        </section>
+      <CardHead title="Copy this onto a second index card." />
+      <div className="zz-subcard">
+        <StampCard card={card} />
       </div>
-      <div className="zz-print-only" aria-hidden="true">
-        <div className="zz-print-grid">
-          <div className="zz-print-card">
-            <StampCard card={card} print />
-          </div>
-        </div>
-      </div>
+      <section className="mt-8 space-y-3">
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>{friends ? 'Reach a milestone, and a friend stamps it.' : 'Reach a milestone, and stamp it.'}</li>
+          {blanks && <li>Name the blank spots later.</li>}
+          <li>When it is full, celebrate.</li>
+          <li>Take a photo of this card too.</li>
+        </ul>
+        <p className="pt-1 font-bold">Done. You can close this page.</p>
+      </section>
     </>
   )
 }
