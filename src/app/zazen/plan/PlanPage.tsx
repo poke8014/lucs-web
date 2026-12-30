@@ -1,16 +1,18 @@
 'use client'
 
 import Link from 'next/link'
-import { useId, useState } from 'react'
+import { useId, useState, type ReactNode } from 'react'
+import CardStack, { type TwoSides } from '../CardStack'
 import DeckQuestions from '../DeckQuestions'
 import { lookAheadStart } from '../lib/ahead'
 import { cardFor } from '../lib/card'
-import { buildDeck } from '../lib/deck'
+import { buildDeck, type DeckCard } from '../lib/deck'
 import { isGoalSetUp } from '../lib/flow'
 import { fundedGoals } from '../lib/plan'
 import { namedMilestones } from '../lib/stamps'
 import type { Goal, ZazenPlan } from '../lib/types'
 import { CardBack, CardFront } from '../OneCard'
+import { AffirmationFront, AnswerBack, ProofBack, ThoughtFront } from '../PersonCards'
 import PrintDeck from '../PrintDeck'
 import { cx } from '../ui'
 import type { PlanUpdate } from '../usePlan'
@@ -72,21 +74,82 @@ function OpenCard({ goal, printLabel, onEdit, onStamps, onStampCard }: CardActio
   )
 }
 
+/** The title of a card or a pile. It is all that shows until someone taps it. */
+function CardTitle({ id, open, onToggle, children }: { id: string; open: boolean; onToggle: () => void; children: ReactNode }) {
+  return (
+    <h2>
+      <button type="button" className={cx('zz-goal-title', !open && 'zz-card')} aria-expanded={open} aria-controls={id} onClick={onToggle}>
+        {children}
+        <svg viewBox="0 0 16 16" aria-hidden="true" className={cx('size-4 shrink-0', open && 'rotate-180')}>
+          <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.75" />
+        </svg>
+      </button>
+    </h2>
+  )
+}
+
 /** With several goals, each card shows its title and opens on a tap. */
 function GoalCard({ goal, open, onToggle, ...rest }: CardActions & { goal: Goal; printLabel: string; open: boolean; onToggle: () => void }) {
   const id = useId()
   return (
     <>
-      <h2>
-        <button type="button" className={cx('zz-goal-title', !open && 'zz-card')} aria-expanded={open} aria-controls={id} onClick={onToggle}>
-          <span className="zz-hand min-w-0 text-xl leading-snug break-words">{goal.title}</span>
-          <svg viewBox="0 0 16 16" aria-hidden="true" className={cx('size-4 shrink-0', open && 'rotate-180')}>
-            <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.75" />
-          </svg>
-        </button>
-      </h2>
+      <CardTitle id={id} open={open} onToggle={onToggle}>
+        <span className="zz-hand min-w-0 text-xl leading-snug break-words">{goal.title}</span>
+      </CardTitle>
       <div id={id} hidden={!open}>
         {open && <OpenCard goal={goal} {...rest} />}
+      </div>
+    </>
+  )
+}
+
+/** The piles of cards about the person, which go with every goal. */
+type PileId = 'ideal' | 'moments'
+
+interface Pile {
+  id: PileId
+  title: string
+  cards: TwoSides[]
+  editHref: string
+  note: string
+}
+
+function pilesFor(deck: DeckCard[]): Pile[] {
+  const piles: Pile[] = [
+    {
+      id: 'ideal',
+      title: 'My ideal self',
+      cards: deck.flatMap((c) =>
+        c.kind === 'ideal' ? [{ id: c.id, front: <AffirmationFront text={c.text} />, back: <ProofBack /> }] : [],
+      ),
+      editHref: '/zazen/look-ahead/ideal-self',
+      note: 'Copy each one onto an index card. After a dot, write it on the back as proof.',
+    },
+    {
+      id: 'moments',
+      title: 'Hard moments',
+      cards: deck.flatMap((c) =>
+        c.kind === 'moment'
+          ? [{ id: c.id, front: <ThoughtFront thought={c.thought} />, back: <AnswerBack answer={c.answer} /> }]
+          : [],
+      ),
+      editHref: '/zazen/hard-moments',
+      note: 'Copy each one onto an index card. When the thought comes up, turn it over.',
+    },
+  ]
+  return piles.filter((p) => p.cards.length > 0)
+}
+
+function PileOfCards({ title, cards, editHref, note, open, onToggle }: Pile & { open: boolean; onToggle: () => void }) {
+  const id = useId()
+  return (
+    <>
+      <CardTitle id={id} open={open} onToggle={onToggle}>
+        <span className="min-w-0 flex-1 text-xl font-bold leading-snug text-[var(--zz-graphite)]">{title}</span>
+        <span className="shrink-0">{cards.length === 1 ? '1 card' : `${cards.length} cards`}</span>
+      </CardTitle>
+      <div id={id} hidden={!open}>
+        {open && <CardStack cards={cards} editHref={editHref} note={note} />}
       </div>
     </>
   )
@@ -95,7 +158,7 @@ function GoalCard({ goal, open, onToggle, ...rest }: CardActions & { goal: Goal;
 interface PlanPageProps extends CardActions {
   plan: ZazenPlan
   update: PlanUpdate
-  /** The goal whose card is open on arrival. The first one, unless told otherwise. */
+  /** The goal or pile that is open on arrival. The first goal, unless told otherwise. */
   startOpen?: string
   onSetUp: (goalId: string) => void
   /** Start the run for other goals: list, connect, choose. */
@@ -104,15 +167,19 @@ interface PlanPageProps extends CardActions {
 }
 
 /**
- * The page after the first goal: its card, one way to plan another goal, and
- * the other pages together in one quiet row (planning/zazen/CONTEXT.md).
+ * The page after the first goal: its card, one way to plan another goal, the
+ * piles of cards about the person once there are any, and the other pages
+ * together in one quiet row (planning/zazen/CONTEXT.md).
  */
 export default function PlanPage({ plan, update, startOpen, onSetUp, onMore, onFund, ...actions }: PlanPageProps) {
   const [picked, setPicked] = useState<string | null>()
   const goals = fundedGoals(plan)
   const ready = goals.filter(isGoalSetUp)
-  const openId = picked === undefined ? (ready.find((g) => g.id === startOpen) ?? ready[0])?.id : picked
   const deck = buildDeck(plan)
+  const piles = pilesFor(deck)
+  const openId =
+    picked === undefined ? ([...piles, ...ready].find((x) => x.id === startOpen) ?? ready[0])?.id : picked
+  const toggle = (id: string) => setPicked(id === openId ? null : id)
   /** What they would call the year, from the look ahead. */
   const movie = plan.lookAhead?.movie?.trim()
   const printLabel = deck.length > 1 ? 'Print all cards' : 'Print'
@@ -153,7 +220,7 @@ export default function PlanPage({ plan, update, startOpen, onSetUp, onMore, onF
                     goal={g}
                     printLabel={printLabel}
                     open={g.id === openId}
-                    onToggle={() => setPicked(g.id === openId ? null : g.id)}
+                    onToggle={() => toggle(g.id)}
                     {...actions}
                   />
                 )}
@@ -168,6 +235,16 @@ export default function PlanPage({ plan, update, startOpen, onSetUp, onMore, onF
           </button>
         )}
 
+        {piles.length > 0 && (
+          <ul className="mt-8 space-y-4">
+            {piles.map((p) => (
+              <li key={p.id}>
+                <PileOfCards {...p} open={p.id === openId} onToggle={() => toggle(p.id)} />
+              </li>
+            ))}
+          </ul>
+        )}
+
         {/* Only in plans that wrote these before the deck became one card per goal. */}
         {deck.some((c) => c.kind === 'about') && <DeckQuestions plan={plan} update={update} />}
 
@@ -175,6 +252,11 @@ export default function PlanPage({ plan, update, startOpen, onSetUp, onMore, onF
           <Link href="/zazen/notebook" className="zz-link">
             Dots on paper
           </Link>
+          {!piles.some((p) => p.id === 'moments') && (
+            <Link href="/zazen/hard-moments" className="zz-link">
+              Cards for hard moments
+            </Link>
+          )}
           <Link href="/zazen/look-back" className="zz-link">
             Look back at {plan.year - 1}
           </Link>

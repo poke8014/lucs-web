@@ -232,6 +232,7 @@ export function LineField({
   maxLength = 280,
   autoFocus,
   enterKeyHint,
+  autoCapitalize,
 }: {
   label: ReactNode
   hint?: ReactNode
@@ -243,6 +244,8 @@ export function LineField({
   autoFocus?: boolean
   /** What the Enter key of a phone's keyboard says. "next" unless told otherwise. */
   enterKeyHint?: 'next' | 'enter'
+  /** "none" for an answer that finishes a sentence, or phones start it with a capital. */
+  autoCapitalize?: 'none'
 }) {
   const id = useId()
   const Line = multiline ? LineArea : LineText
@@ -254,6 +257,7 @@ export function LineField({
         placeholder={placeholder}
         maxLength={maxLength}
         autoFocus={autoFocus}
+        autoCapitalize={autoCapitalize}
         {...(enterKeyHint && { enterKeyHint })}
         onChange={(e) => onChange(e.target.value)}
       />
@@ -276,6 +280,8 @@ export function StringList({
   label,
   autoFocus,
   enterAdds,
+  autoCapitalize,
+  head,
 }: {
   items: string[]
   onChange: (items: string[]) => void
@@ -291,6 +297,10 @@ export function StringList({
   autoFocus?: boolean
   /** For a page with no next step to go to: Enter opens another line instead. */
   enterAdds?: boolean
+  /** "none" for lines that finish a sentence, or phones start them with a capital. */
+  autoCapitalize?: 'none'
+  /** For one of several lists on a page: its name, with a plus beside it instead of a button under it. */
+  head?: ReactNode
 }) {
   const [adding, setAdding] = useState(false)
   const rows = items.length === 0 || adding ? [...items, ''] : items
@@ -306,7 +316,20 @@ export function StringList({
     else setAdding(false)
   }
   return (
-    <div className="space-y-3">
+    <div className={head ? undefined : 'space-y-3'}>
+      {head && (
+        <div className="flex items-end justify-between gap-2">
+          {head}
+          <button
+            type="button"
+            className={cx('zz-x', !(canAdd && rows.length < max) && 'invisible')}
+            aria-label={`${addLabel}: ${label}`}
+            onClick={() => setAdding(true)}
+          >
+            +
+          </button>
+        </div>
+      )}
       <ul className="space-y-1">
         {rows.map((row, i) => (
           <li key={i} className={cx('flex items-end gap-x-2', prefix && 'flex-wrap sm:flex-nowrap')}>
@@ -317,6 +340,7 @@ export function StringList({
               maxLength={maxLength}
               placeholder={placeholder}
               autoFocus={i === 0 ? autoFocus : adding}
+              autoCapitalize={autoCapitalize}
               onChange={(e) => write(i, e.target.value)}
               onKeyDown={(e) => {
                 if (enterAdds && canAdd && e.key === 'Enter' && !e.nativeEvent.isComposing) setAdding(true)
@@ -333,7 +357,7 @@ export function StringList({
           </li>
         ))}
       </ul>
-      {rows.length < max && (
+      {!head && rows.length < max && (
         <button type="button" className="zz-btn zz-btn-small" onClick={() => setAdding(true)} disabled={!canAdd}>
           {addLabel}
         </button>

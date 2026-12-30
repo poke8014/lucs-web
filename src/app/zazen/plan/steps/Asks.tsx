@@ -2,9 +2,10 @@
 
 import { useId, type ReactNode } from 'react'
 import { weeklySteps, type AskId } from '../../lib/asks'
-import { readFrequency, saysHowMuch } from '../../lib/clarity'
+import { isAboutFear, readFrequency, saysHowMuch } from '../../lib/clarity'
 import { COMMON_RISKS } from '../../lib/card'
 import { EXAMPLES } from '../../lib/examples'
+import { idealLines, pillarFor } from '../../lib/ideal'
 import {
   activeHabits,
   DEFAULT_PER_WEEK,
@@ -16,7 +17,8 @@ import {
 } from '../../lib/plan'
 import { halfwaySpot, MILESTONE_LENGTH, milestoneSpots, stampCount, writeMilestone } from '../../lib/stamps'
 import { TIPS } from '../../lib/tips'
-import type { Goal, Habit, Target } from '../../lib/types'
+import type { Goal, Habit, PremortemEntry, Target } from '../../lib/types'
+import IdealAndToday from '../../IdealAndToday'
 import { CardHead, Choice, cx, LineArea, LineField, LineText, NumberPad, type Examples, WhyTip } from '../../ui'
 import type { GoalStepProps } from '../stepTypes'
 import { FirstTimeFields, WitnessLine } from './FirstTimeStep'
@@ -112,6 +114,7 @@ export default function AskCard(props: AskProps) {
         while (why.length && !why[why.length - 1].trim()) why.pop()
         set({ why })
       }
+      const ideal = idealLines(pillarFor(plan, goal.area))
       return ask === 'why' ? (
         <Question
           subject={goal.title}
@@ -120,7 +123,13 @@ export default function AskCard(props: AskProps) {
           placeholder={EXAMPLES.why}
           long
           onChange={write}
-        />
+        >
+          {ideal.length > 0 && (
+            <p className="zz-note">
+              <IdealAndToday pillar={{ ideal }} />
+            </p>
+          )}
+        </Question>
       ) : (
         <Question
           subject={goal.why[0]}
@@ -252,6 +261,9 @@ export default function AskCard(props: AskProps) {
           </Question>
         )
       }
+      if (isAboutFear(first.failure)) {
+        return <FearCard risk={first} onChange={(patch) => set({ premortem: [{ ...first, ...patch }, ...others] })} />
+      }
       return (
         <Question
           subject={first.failure}
@@ -317,6 +329,42 @@ export default function AskCard(props: AskProps) {
         </Question>
       )
   }
+}
+
+/**
+ * The way back from something that scares them. Whether there is danger in it
+ * decides what to do next, so that is a tap before the line to write on.
+ */
+function FearCard({ risk, onChange }: { risk: PremortemEntry; onChange: (patch: Partial<PremortemEntry>) => void }) {
+  const title = 'The fear is real. Is the danger?'
+  const { danger, ifThen } = risk
+  return (
+    <>
+      <CardHead subject={risk.failure} title={title} />
+      <div className="space-y-6">
+        <Choice
+          label={title}
+          options={[
+            { value: 'yes', label: 'Yes' },
+            { value: 'no', label: 'No, it is only uncomfortable' },
+          ]}
+          value={danger === undefined ? undefined : danger ? 'yes' : 'no'}
+          onChange={(v) => onChange({ danger: v === 'yes' })}
+        />
+        {(danger !== undefined || ifThen?.trim()) && (
+          <LineField
+            label={danger ? 'What would make it safe?' : 'What is the smallest step you could take anyway?'}
+            value={ifThen}
+            placeholder={danger ? EXAMPLES.safe : EXAMPLES.anyway}
+            maxLength={200}
+            onChange={(text) => onChange({ ifThen: text })}
+          />
+        )}
+        <PassHint />
+        {TIPS.fear && <WhyTip {...TIPS.fear} />}
+      </div>
+    </>
+  )
 }
 
 const MAX_STEPS = 3

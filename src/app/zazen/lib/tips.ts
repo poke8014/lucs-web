@@ -10,7 +10,10 @@ export interface Tip {
   source: string
 }
 
-export const TIPS: Partial<Record<AskId, Tip>> = {
+/** A question, or what changes about it: something that scares people gets its own way back. */
+export type TipId = AskId | 'fear'
+
+export const TIPS: Partial<Record<TipId, Tip>> = {
   instead: {
     text: 'It is easier to replace a habit than to just stop one. An old habit has its moments, and they keep coming. Planning only what not to do can keep it on your mind, but if you know what you will do instead, you have somewhere to go.',
     source: 'Adriaanse and others, 2011',
@@ -30,5 +33,9 @@ export const TIPS: Partial<Record<AskId, Tip>> = {
   response: {
     text: 'When things go wrong is a hard time to come up with a plan. If you have already decided “if this happens, I will do that”, there is less to work out in the moment.',
     source: 'Sheeran and others, 2024, on if-then plans',
+  },
+  fear: {
+    text: 'Asking what is really at risk is a new way to look at the same situation. In a review of 306 comparisons, rethinking the situation changed how people felt. Trying not to feel it did not.',
+    source: 'Webb, Miles and Sheeran, 2012',
   },
 }

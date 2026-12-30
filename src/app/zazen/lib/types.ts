@@ -44,10 +44,14 @@ export type GoalStatus = 'candidate' | 'funded' | 'parked' | 'merged' | 'done' |
 
 export interface WheelRating {
   area: string
-  /** 1-10, gut feel; 0 = not scored yet. */
+  /** 1-10: how close today is to the ideal self, on gut feel; 0 = not scored yet. */
   score: number
   /** A pillar in the person's own words, kept apart from the listed ones even while it is typed ("Home" on the way to "Homework"). */
   own?: boolean
+  /** What their ideal self has or does here. Each line finishes "I'm someone who ...": see lib/ideal.ts. */
+  ideal?: string[]
+  /** What they have or do now. Finishes "Today I ...". */
+  today?: string
 }
 
 export interface WheelSnapshot {
@@ -114,6 +118,8 @@ export interface PremortemEntry {
   failure: string
   ifThen?: string
   biggest?: boolean
+  /** For something that scares them: whether there is danger in it. */
+  danger?: boolean
 }
 
 /** The first session, picked while planning. */
@@ -177,6 +183,7 @@ export type FrictionCause =
   | 'environment'
   | 'too_big'
   | 'unclear'
+  | 'scared'
   | 'lost_why'
   | 'life_event'
 
@@ -207,10 +214,19 @@ export interface PlanSettings {
   reviewTime: string
 }
 
+/** A flash card in the person's own words: a thought that stops them, and what they would tell a friend who had it. */
+export interface OwnMoment {
+  thought: string
+  answer: string
+}
+
 export interface Deck {
   values: string[]
   mission?: string
   proof: string[]
+  /** Ready-made cards for hard moments they picked, by id: see lib/moments.ts. */
+  moments?: string[]
+  ownMoments?: OwnMoment[]
 }
 
 /** Optional answers about the year before the plan's. */
@@ -222,7 +238,7 @@ export interface LookBack {
   movie?: string
 }
 
-/** A part of life that should get more energy, and what would make it a little better. */
+/** A part of life to bring closer to the ideal self, and what has to happen this year for that. */
 export interface AreaWish {
   area: string
   wish: string
@@ -230,6 +246,7 @@ export interface AreaWish {
 
 /** Optional answers about the year being planned. Each one is used somewhere: see lib/ahead.ts. */
 export interface LookAhead {
+  /** Only in plans from before 2026-12-30. The ideal self covers it now. */
   proud?: string
   areas?: AreaWish[]
   putOff?: string

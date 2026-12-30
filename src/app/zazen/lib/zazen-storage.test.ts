@@ -109,6 +109,36 @@ describe('look ahead answers', () => {
   })
 })
 
+describe('the ideal self, today and hard moments', () => {
+  it('survive a reload and a backup', () => {
+    const p: ZazenPlan = {
+      ...withGoals('Run'),
+      wheel: [
+        {
+          takenAt: NOW,
+          ratings: [{ area: 'Money', score: 2, ideal: ['has six months of rent saved'], today: 'have two weeks of it' }],
+        },
+      ],
+      deck: { values: [], proof: [], moments: ['scared'], ownMoments: [{ thought: 'I always quit', answer: 'Start on Monday' }] },
+    }
+    expect(parseStoredPlan(JSON.stringify(p), fallback())).toEqual(p)
+    expect(importPlanJson(exportPlanJson(p, NOW), fallback())).toEqual({ ok: true, plan: p })
+  })
+
+  it('drop what cannot be read, and leave an older plan as it was', () => {
+    const old = { ...fallback(), wheel: [{ takenAt: NOW, ratings: [{ area: 'Fun', score: 6 }] }] }
+    expect(parseStoredPlan(JSON.stringify(old), fallback())).toEqual(old)
+    const raw = {
+      ...fallback(),
+      wheel: [{ takenAt: NOW, ratings: ['Fun', { score: 3 }, { area: 'Home', ideal: ['has a garden', 4], today: 7 }] }, 'x'],
+      deck: { moments: ['quit', 2], ownMoments: ['x', { answer: 'y' }, { thought: 'Too late' }] },
+    }
+    const p = parseStoredPlan(JSON.stringify(raw), fallback())!
+    expect(p.wheel).toEqual([{ takenAt: NOW, ratings: [{ area: 'Home', score: 0, ideal: ['has a garden'] }] }])
+    expect(p.deck).toEqual({ values: [], proof: [], moments: ['quit'], ownMoments: [{ thought: 'Too late', answer: '' }] })
+  })
+})
+
 describe('backup file', () => {
   it('imports what it exports', () => {
     const p = withGoals('Run')

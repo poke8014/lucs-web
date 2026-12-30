@@ -1,21 +1,19 @@
+import { NAME_WIDTH, nameLines } from './lib/pillars'
 import type { WheelRating } from './lib/types'
 
-/** Split a long area name over two lines at the space nearest its middle. */
-function labelLines(area: string): string[] {
-  const text = area.length > 24 ? `${area.slice(0, 23)}…` : area
-  if (text.length <= 10 || !text.includes(' ')) return [text]
-  const mid = text.length / 2
-  let best = -1
-  for (let i = 0; i < text.length; i++) {
-    if (text[i] === ' ' && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) best = i
-  }
-  return [text.slice(0, best), text.slice(best + 1)]
+/** The height of a line in a pillar's name. */
+const LINE = 16
+
+/** Smaller only for a word too long to fit beside the circle on a narrow phone. */
+function labelSize(lines: string[]): number {
+  const longest = Math.max(...lines.map((line) => line.length))
+  return Math.max(10, Math.min(14, (14 * NAME_WIDTH) / longest))
 }
 
 /**
- * The life-areas wheel as a radar: one spoke per area, 1-10 outward. A
- * lopsided shape is the point. An optional baseline draws dashed underneath
- * for the half-year comparison.
+ * The life circle: one spoke per pillar, 1-10 outward. The edge is the ideal
+ * self, so the shape shows how close today is. A lopsided one is the point. An
+ * optional baseline draws dashed underneath for the half-year comparison.
  */
 export default function WheelChart({
   ratings,
@@ -29,7 +27,7 @@ export default function WheelChart({
   const n = ratings.length
   if (n < 3) return null
   const c = size / 2
-  const r = size / 2 - 58
+  const r = size / 2 - 62
   const angle = (i: number) => -Math.PI / 2 + (i * 2 * Math.PI) / n
   const point = (i: number, score: number) => {
     const d = (Math.max(0, Math.min(10, score)) / 10) * r
@@ -51,18 +49,20 @@ export default function WheelChart({
       width="100%"
       style={{ maxWidth: size }}
       role="img"
-      aria-label={`Life areas: ${summary}`}
+      aria-label={`How close each pillar is to your ideal self, out of 10: ${summary}`}
       // A long name on the side runs into the padding around the chart instead of being cut off.
       className="mx-auto block overflow-visible"
     >
       {[2, 4, 6, 8, 10].map((ring) => (
-        <polygon
+        <circle
           key={ring}
-          points={ratings.map((_, i) => point(i, ring).join(',')).join(' ')}
+          cx={c}
+          cy={c}
+          r={(ring / 10) * r}
           fill="none"
-          stroke="var(--zz-rule)"
-          strokeOpacity={0.5}
-          strokeWidth={ring === 10 ? 1.5 : 1}
+          stroke={ring === 10 ? 'var(--zz-accent)' : 'var(--zz-rule)'}
+          strokeOpacity={ring === 10 ? 1 : 0.5}
+          strokeWidth={ring === 10 ? 2 : 1}
         />
       ))}
       {ratings.map((_, i) => {
@@ -93,24 +93,25 @@ export default function WheelChart({
       })}
       {ratings.map((x, i) => {
         const a = angle(i)
-        const lx = c + (r + 14) * Math.cos(a)
-        const ly = c + (r + 14) * Math.sin(a)
+        const lx = c + (r + 12) * Math.cos(a)
+        const ly = c + (r + 12) * Math.sin(a)
         const cos = Math.cos(a)
         const anchor = Math.abs(cos) < 0.25 ? 'middle' : cos > 0 ? 'start' : 'end'
-        const lines = labelLines(x.area)
+        const lines = nameLines(x.area)
         return (
           <text
             key={i}
             x={lx}
-            y={ly - ((lines.length - 1) * 13) / 2}
+            // More lines grow away from the circle: down below it, up above it, both ways beside it.
+            y={ly - ((lines.length - 1) * LINE * (1 - Math.sin(a))) / 2}
             textAnchor={anchor}
             dominantBaseline="middle"
-            fontSize={11.5}
+            fontSize={labelSize(lines)}
             fontWeight={700}
             fill="var(--zz-graphite)"
           >
             {lines.map((line, j) => (
-              <tspan key={j} x={lx} dy={j === 0 ? 0 : 13}>
+              <tspan key={j} x={lx} dy={j === 0 ? 0 : LINE}>
                 {line}
               </tspan>
             ))}

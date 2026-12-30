@@ -4,7 +4,7 @@
 
 import { emptyPlan, STEP_IDS } from './plan'
 import { isDateString } from './dates'
-import type { FirstTime, Goal, Habit, LookAhead, LookBack, StepId, ZazenPlan } from './types'
+import type { Deck, FirstTime, Goal, Habit, LookAhead, LookBack, StepId, WheelRating, WheelSnapshot, ZazenPlan } from './types'
 
 export const STORAGE_KEY = 'zazen.plan.v1'
 export const EXPORT_APP = 'zazen'
@@ -111,6 +111,41 @@ function normalizeLookAhead(v: unknown): LookAhead | undefined {
   return out
 }
 
+function normalizePillar(r: Obj): WheelRating {
+  return {
+    ...(r as unknown as WheelRating),
+    score: typeof r.score === 'number' ? r.score : 0,
+    ...(r.ideal !== undefined ? { ideal: arr(r.ideal, isString) } : {}),
+    today: isString(r.today) ? r.today : undefined,
+  }
+}
+
+function normalizeWheel(v: unknown): WheelSnapshot[] {
+  return arr(v, isObj).map((s) => ({
+    ...(s as unknown as WheelSnapshot),
+    ratings: arr(s.ratings, isObj)
+      .filter((r) => isString(r.area))
+      .map(normalizePillar),
+  }))
+}
+
+function normalizeDeck(v: unknown): Deck {
+  const deck = isObj(v) ? v : {}
+  return {
+    values: arr(deck.values, isString),
+    proof: arr(deck.proof, isString),
+    mission: isString(deck.mission) ? deck.mission : undefined,
+    ...(deck.moments !== undefined ? { moments: arr(deck.moments, isString) } : {}),
+    ...(deck.ownMoments !== undefined
+      ? {
+          ownMoments: arr(deck.ownMoments, isObj)
+            .filter((m) => isString(m.thought))
+            .map((m) => ({ thought: m.thought as string, answer: isString(m.answer) ? m.answer : '' })),
+        }
+      : {}),
+  }
+}
+
 /**
  * Fill in anything missing so the UI can trust every field. Unknown extra
  * fields are kept as-is (a newer build may have written them).
@@ -133,19 +168,14 @@ export function normalizePlan(raw: ZazenPlan, fallback: ZazenPlan): ZazenPlan {
       if (OLD_WALKTHROUGH.every((id) => steps[id] !== 'todo')) steps.first_time = steps.card = 'skipped'
     }
   }
-  const deck = isObj(r.deck) ? r.deck : {}
   const settings = isObj(r.settings) ? r.settings : {}
   return {
     ...fallback,
     ...raw,
     steps,
     company: r.company === 'solo' || r.company === 'friends' ? r.company : undefined,
-    wheel: Array.isArray(r.wheel) ? (r.wheel as ZazenPlan['wheel']) : [],
-    deck: {
-      values: arr(deck.values, isString),
-      proof: arr(deck.proof, isString),
-      mission: isString(deck.mission) ? deck.mission : undefined,
-    },
+    wheel: normalizeWheel(r.wheel),
+    deck: normalizeDeck(r.deck),
     lookBack: normalizeLookBack(r.lookBack),
     lookAhead: normalizeLookAhead(r.lookAhead),
     goals: arr(r.goals, isObj)

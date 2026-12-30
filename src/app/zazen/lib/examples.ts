@@ -136,6 +136,23 @@ export const EXAMPLES = {
     'Text a friend the day I feel better, and go for a walk together',
     'Take a week off, then come back for one easy day a week',
   ],
+  // Two ways on from something that scares people: there is danger in it, or there isn't.
+  safe: [
+    'Hike with a friend, on a marked trail',
+    'Ask my doctor before I start running',
+    'Keep two months of rent aside before I quit',
+  ],
+  anyway: [
+    'Walk in, say hello and stay ten minutes',
+    'Show the first page to one person',
+    'Order one coffee in Spanish',
+  ],
+  thought: ['I always quit after two weeks', 'I’m too old to start', 'Everyone else is further along'],
+  toAFriend: [
+    'Two weeks is two weeks. Start again on Monday',
+    'You will be the same age next year, with or without it',
+    'You are not in a race with them',
+  ],
   // Milestones go on the stamp card, so they fit in 60 characters. The last list sits
   // among ten lines: keep those to one line on a phone, or the row jumps.
   firstMilestone: [
@@ -181,16 +198,72 @@ export const EXAMPLES = {
   ],
 }
 
-/** What would make each part of life a little better. Areas someone named themselves have none. */
-export const AREA_EXAMPLES: Record<string, string | undefined> = {
-  Health: 'Asleep before midnight on weeknights',
-  Work: 'Lunch away from my desk',
-  Money: 'One month of rent saved',
-  'Family and friends': 'A call with my brother every Sunday',
-  Love: 'One evening a week with our phones in a drawer',
-  Growth: 'Finish the photography course I paid for',
-  Fun: 'One concert every season',
-  Home: 'A kitchen table with nothing stored on it',
-  Community: 'Know three neighbors by name',
-  Meaning: 'Ten quiet minutes before the house wakes up',
+interface AreaExample {
+  /** Finishes "I'm someone who ...", and "My ideal self ..." where it is read back. */
+  ideal: string
+  /** Finishes "Today I ...". */
+  today: string
+  /** What has to happen this year to get closer. */
+  next: string
+}
+
+/** One person's answers for each part of life, from the ideal self back to this year. */
+export const AREA_EXAMPLES: Record<string, AreaExample | undefined> = {
+  Health: {
+    ideal: 'wakes up rested and runs before work',
+    today: 'sleep six hours and run now and then',
+    next: 'Asleep before midnight on weeknights',
+  },
+  Work: {
+    ideal: 'makes things people use, and is home by six',
+    today: 'answer emails until eight',
+    next: 'Home by six, three days a week',
+  },
+  Money: {
+    ideal: 'has six months of rent saved',
+    today: 'have about two weeks of it',
+    next: 'One month of rent saved',
+  },
+  'Family and friends': {
+    ideal: 'knows what is going on in my brother’s life',
+    today: 'text him on his birthday',
+    next: 'A call with my brother every Sunday',
+  },
+  Love: {
+    ideal: 'goes on a date every Friday, phones off',
+    today: 'watch a show next to them while we both scroll',
+    next: 'One evening a week with our phones in a drawer',
+  },
+  Growth: {
+    ideal: 'jokes around in Spanish',
+    today: 'know about fifty words',
+    next: 'One real conversation in Spanish',
+  },
+  Fun: {
+    ideal: 'plays in a loud, bad band',
+    today: 'own a guitar with a broken string',
+    next: 'One song, played in front of friends',
+  },
+  Home: {
+    ideal: 'has a table where friends stay too long',
+    today: 'eat on the couch, because the table is full',
+    next: 'A kitchen table with nothing stored on it',
+  },
+  Community: {
+    ideal: 'knows the neighbors by name',
+    today: 'nod at people in the elevator',
+    next: 'Know three neighbors by name',
+  },
+  Meaning: {
+    ideal: 'starts the day in silence',
+    today: 'check my phone before I am awake',
+    next: 'Ten quiet minutes before the house wakes up',
+  },
+}
+
+/** For a pillar in someone's own words, so it has to fit any of them. */
+export const OWN_AREA_EXAMPLE: AreaExample = {
+  ideal: 'makes time for it every week',
+  today: 'get to it about once a month',
+  next: 'Two evenings a month, kept free for it',
 }

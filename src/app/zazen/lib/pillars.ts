@@ -1,7 +1,8 @@
 // The parts of a life, as the read before the look ahead describes them, and
 // the ones a person chose as their own pillars. The choice is stored as the
 // baseline of the life check (`wheel[0]`), at score 0 until it is scored, so
-// every page that offers parts of life offers theirs. Pure logic.
+// every page that offers parts of life offers theirs. What someone writes about
+// their ideal self and about today is kept with each pillar. Pure logic.
 
 import type { Timestamp, WheelRating, ZazenPlan } from './types'
 
@@ -66,13 +67,28 @@ export const LIFE_AREAS: LifeArea[] = [
   },
 ]
 
-export const MAX_PILLARS = 10
+/** Each one gets lines to write, so five is plenty. Plans from before 2026-12-30 can hold up to ten, and keep them. */
+export const MAX_PILLARS = 5
 
 const ORDER = LIFE_AREAS.map((a) => a.name)
 
 /** In the person's own words. Before `own` existed an area could be renamed, so a name that isn't listed counts too. */
 export function isOwn(r: WheelRating): boolean {
   return !!r.own || !ORDER.includes(r.area)
+}
+
+/** Letters to a line beside the life circle. */
+export const NAME_WIDTH = 12
+
+/** A pillar's name in short lines, to stand beside the life circle. Three at most, and a mark if there is more. */
+export function nameLines(name: string): string[] {
+  const lines: string[] = []
+  for (const word of name.trim().split(/\s+/)) {
+    const last = lines.at(-1)
+    if (last !== undefined && last.length + 1 + word.length <= NAME_WIDTH) lines[lines.length - 1] = `${last} ${word}`
+    else lines.push(word)
+  }
+  return lines.length > 3 ? [...lines.slice(0, 2), `${lines[2]}…`] : lines
 }
 
 /** The pillars someone chose, or none yet. A line in their own words can still be blank. */
@@ -95,16 +111,25 @@ export function setPillars(plan: ZazenPlan, ratings: WheelRating[], now: Timesta
   return { ...plan, wheel: [{ takenAt: first?.takenAt || now, ratings }, ...later] }
 }
 
-/** Choose a listed part or let it go. Listed ones keep the order of the read, and the person's own come last. */
-export function togglePillar(ratings: WheelRating[], name: string, score = 0): WheelRating[] {
+/** Change what is written about one pillar. */
+export function updatePillar(plan: ZazenPlan, at: number, patch: Partial<WheelRating>, now: Timestamp): ZazenPlan {
+  return setPillars(plan, pillarsOf(plan).map((r, i) => (i === at ? { ...r, ...patch } : r)), now)
+}
+
+/**
+ * Choose a listed part or let it go. Listed ones keep the order of the read, and
+ * the person's own come last. `before` is what was written about it the last
+ * time it was chosen.
+ */
+export function togglePillar(ratings: WheelRating[], name: string, before?: WheelRating): WheelRating[] {
   const rest = ratings.filter((r) => isOwn(r) || r.area !== name)
   if (rest.length < ratings.length) return rest
   if (ratings.length >= MAX_PILLARS) return ratings
   const place = (r: WheelRating) => (isOwn(r) ? ORDER.length : ORDER.indexOf(r.area))
-  return [...ratings, { area: name, score }].sort((a, b) => place(a) - place(b))
+  return [...ratings, before ?? { area: name, score: 0 }].sort((a, b) => place(a) - place(b))
 }
 
-/** Replace the pillars in the person's own words. One that is only reworded keeps its score. */
+/** Replace the pillars in the person's own words. One that is only reworded keeps everything written about it. */
 export function writeOwn(ratings: WheelRating[], names: string[]): WheelRating[] {
   const own = ratings.filter(isOwn)
   const removed = names.length < own.length
@@ -112,7 +137,7 @@ export function writeOwn(ratings: WheelRating[], names: string[]): WheelRating[]
     ...ratings.filter((r) => !isOwn(r)),
     ...names.map((area, i) => {
       const before = removed ? own.find((r) => r.area === area) : own[i]
-      return { area, score: before?.score ?? 0, own: true }
+      return { ...before, area, score: before?.score ?? 0, own: true }
     }),
   ]
 }

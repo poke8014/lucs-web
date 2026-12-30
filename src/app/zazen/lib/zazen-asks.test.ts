@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { asksFor, currentAsk, lastAsk, neighborAsk } from './asks'
-import { isAboutStopping, mentionsWhenOrWhere, readFrequency, saysHowMuch } from './clarity'
+import { COMMON_RISKS } from './card'
+import { isAboutFear, isAboutStopping, mentionsWhenOrWhere, readFrequency, saysHowMuch } from './clarity'
 import { newGoal, newHabit } from './plan'
 import type { Goal } from './types'
 
@@ -117,6 +118,25 @@ describe('premortem follow-ups', () => {
     expect(asksFor('premortem', goal({}))).toEqual(['risk'])
     expect(asksFor('premortem', risk('Work gets busy'))).toEqual(['risk', 'response'])
     expect(asksFor('premortem', risk("I'll forget"))).toEqual(['risk', 'response'])
+  })
+})
+
+describe('something that scares people', () => {
+  it('is told apart from the other common reasons', () => {
+    expect(COMMON_RISKS.filter(isAboutFear)).toEqual(['It scares me'])
+  })
+
+  it('is heard in their own words too', () => {
+    for (const t of ["I'm scared of looking stupid", 'I get nervous', 'fear of falling', 'The gym intimidates me', 'Heights terrify me']) {
+      expect(isAboutFear(t), t).toBe(true)
+    }
+    for (const t of ['Work gets busy', 'My anxiety flares up', 'I get a panic attack', 'Scarce time']) {
+      expect(isAboutFear(t), t).toBe(false)
+    }
+  })
+
+  it('takes no extra question: it changes the one about the way back', () => {
+    expect(asksFor('premortem', goal({ premortem: [{ id: 'r', failure: 'It scares me' }] }))).toEqual(['risk', 'response'])
   })
 })
 

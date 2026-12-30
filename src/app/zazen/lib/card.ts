@@ -15,6 +15,7 @@ export const COMMON_RISKS = [
   'I forget',
   'I get sick or travel',
   'I stop feeling like it',
+  'It scares me',
 ]
 
 export interface CardStep {
@@ -52,9 +53,9 @@ export function targetLine(t: Target): string {
   return `By ${formatLong(t.due)}: ${finishLine(t)}`
 }
 
-/** "Calm" -> "calm" for mid-sentence use; leaves "NYC" and "I" alone. */
+/** "It rains" -> "it rains" for mid-sentence use; leaves "NYC", "I" and "I'm" alone. */
 export function softCase(s: string): string {
-  if (s.length > 1 && s[1] === s[1].toLowerCase() && s[0] !== 'I') return s.charAt(0).toLowerCase() + s.slice(1)
+  if (s.length > 1 && s[1] === s[1].toLowerCase() && !/^I\b/.test(s)) return s.charAt(0).toLowerCase() + s.slice(1)
   return s
 }
 

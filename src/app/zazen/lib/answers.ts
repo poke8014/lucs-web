@@ -65,7 +65,7 @@ export function answersFor(goal: Goal): AnswerRow[] {
       lines: [
         goal.endResult ?? '',
         ...labelled('It feels', goal.feeling),
-        ...goal.identity.filter((x) => x.trim()).map((x) => `I'm someone who ${x.trim()}`),
+        ...goal.identity.filter((x) => x.trim()).map((x) => `I’m someone who ${x.trim()}`),
       ],
     },
     {
@@ -74,5 +74,10 @@ export function answersFor(goal: Goal): AnswerRow[] {
       lines: [...namedMilestones(goal), ...labelled('When the stamp card is full', goal.celebration)],
     },
   ]
-  return rows.map((r) => ({ ...r, lines: r.lines.map((l) => l.trim()).filter(Boolean) }))
+  return (
+    rows
+      .map((r) => ({ ...r, lines: r.lines.map((l) => l.trim()).filter(Boolean) }))
+      // Not asked since 2026-12-30, when the ideal self took its place. Older answers can still be changed.
+      .filter((r) => r.step !== 'identity' || r.lines.length > 0)
+  )
 }
