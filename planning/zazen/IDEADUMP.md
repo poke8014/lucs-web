@@ -402,10 +402,29 @@ Luc shared a video on reinventing yourself (the "witness protection method") and
 |---|---|---|---|
 | Help people become the person they want to be, and can be. | Luc | **Same** as the future identity, which left the main flow on 2026-12-28 | direction |
 | Set up the place: after the first day is picked, ask "What will you set up first?" and put the answer on the card. | Claude, from the video's "relocate" | **Extends** the small step earlier in the week that gets an outing ready (first user test, 2026-12-28) | idea: needs Luc's decision |
-| Ask "Who does that make you?" right after the weekly step, and write the answer beside the dots. Today "I'm someone who" is only asked under Edit and never reaches the card. | Claude, from the video's identity step | **Same** as the future identity. **Changes** the follow-up "And why does that matter?", which it would replace | idea: needs Luc's decision |
-| Write a note for the first empty week, with what you would tell a friend who wanted to quit. Keep it behind the card. Friends can swap notes. | Claude, from the video's low point | **Changes** the letter from the group of 2026-12-24, which is opened when the card is full | idea: needs Luc's decision |
-| Number the cards. A redesign makes card 2, and card 1 stays behind it. | Claude, from the video's "experience points" | **Extends** keeping every card (2026-12-28) and "Redesign my plan" | idea: needs Luc's decision |
+| Ask "Who does that make you?" right after the weekly step, and write the answer beside the dots. Today "I'm someone who" is only asked under Edit and never reaches the card. | Claude, from the video's identity step | **Same** as the future identity. **Changes** the follow-up "And why does that matter?", which it would replace | replaced by the ideal self cards below |
+| Write a note for the first empty week, with what you would tell a friend who wanted to quit. Keep it behind the card. Friends can swap notes. | Claude, from the video's low point | **Changes** the letter from the group of 2026-12-24, which is opened when the card is full | replaced by the hard moment cards below |
+| Number the cards. A redesign makes card 2, and card 1 stays behind it. | Claude, from the video's "experience points" | **Extends** keeping every card (2026-12-28) and "Redesign my plan" | part of the reframes below |
 | Friends say what they have already seen someone do that says they can. | Claude, in place of the video's "no contact" | **Extends** the question for the group after the goal and its why. **Same** as the toast in the group rewards, at the start instead of the end | idea: needs Luc's decision |
-| End the look ahead on a page: for each chosen pillar, "By the end of 2027" and "Today", side by side. | Claude, from the video's two columns | **Extends** the pillars and the life check above | idea: can wait |
+| End the look ahead on a page: for each chosen pillar, "By the end of 2027" and "Today", side by side. | Claude, from the video's two columns | **Extends** the pillars and the life check above | chosen by Luc, and grew into the section below |
 | A second way in for someone without a goal: who they want to be, what that person does in an ordinary week, then pick one to start with. | Claude, from the video's question about money, status and approval | **Same** as the future identity. **Changes** "ask for one goal first" of 2026-12-24, only for people who choose it | idea: try it by hand first |
-| Leave out believing things that aren't true, repeating lines about yourself, cutting people off, moving away, and "fear isn't real". | Claude | New | left out: little support, or against the forgiving tone |
+| Leave out believing things that aren't true, repeating lines about yourself, cutting people off, moving away, and "fear isn't real". | Claude | New | changed by Luc the same day: affirmations and the fear reframe are in, see below. The rest stays out |
+
+### The ideal self, worked back into goals and cards
+
+Luc's answer to the draft, the same day. It builds on the life check and the look ahead above, and comes after the first goal. Still no code: the plan is in research/becoming-that-person.md (local only).
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Next to the life circle, people list what their ideal self has or does in each part of life, and what they have or do today. | Luc, from the video | **Same** as the future identity. **Extends** the life check above | direction, in the draft |
+| Work backwards from that list to add goals after the first one. | Luc | **Extends** entering and prioritizing goals. **Changes** "what would make it a little better" in the look ahead | direction, in the draft |
+| Turn what people write about their ideal self into affirmation cards, and add them to the deck. | Luc, from "Better than a vision board!" | **Extends** the physical cards of 2026-12-24. **Changes** the deck of one daily card per goal (2026-12-28) | direction, in the draft |
+| Use the video's reframes, above all that most fear isn't real, and how to tell it from danger. | Luc | New | direction. Where they go is Claude's answer, below |
+| Ask people to dream big, ignore societal conditioning, and strive to be their true self. | Luc | **Extends** the future identity | direction, in the draft |
+| The edge of the circle is the ideal self, so a score says how close today is. | Claude | **Changes** what the 1 to 10 in the life check means | idea: needs Luc's decision |
+| Write the ideal first and today second. | Claude | **Same** order as the wish and its obstacle in the look ahead | idea: needs Luc's decision |
+| "I'm becoming someone who..." on the front, and "Proof" on the back, filled in by hand. | Claude | **Extends** the proof cards in method.md | idea: needs Luc's decision |
+| Flash cards for hard moments: the thought that stops you on the front, the reframe on the back. | Claude, for where the reframes go | **Same** as the flash cards of 2026-12-24 | idea: needs Luc's decision |
+| "It scares me" joins the common reasons, in planning and in Redesign, and leads to "The fear is real. Is the danger?" | Claude | **Extends** the friction questions | idea: needs Luc's decision |
+| A short part in the read on pillars: "Whose idea is it?" | Claude, for Luc's "ignore societal conditioning" | **Extends** the read above | idea: needs Luc's decision |
+| Drop "What one thing are you proudest of?" from the look ahead, and choose up to five pillars instead of ten. | Claude | **Changes** the look ahead and the pillars above, to make room | idea: needs Luc's decision |
