@@ -12,9 +12,9 @@ import { usePlan, type PlanUpdate } from './usePlan'
 const PLAN_PAGE = '/zazen/plan?step=summary'
 
 /**
- * The shell of the pages about more than one goal: the year behind, the ones
- * that look ahead, and the cards for hard moments. All open once the first goal
- * is set up, and all lead on somewhere.
+ * The shell of the pages about more than one goal: the year behind, and the ones
+ * that look ahead. All open once the first goal is set up, and all lead on
+ * somewhere.
  */
 export default function LookPage({
   next,

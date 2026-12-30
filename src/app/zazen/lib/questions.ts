@@ -28,6 +28,16 @@ export const QUESTIONS = {
   who: 'Who have you become by then?',
 } as const
 
+/** Reasons that get in the way, tapped more than typed. */
+export const COMMON_RISKS = [
+  'Work or school gets busy',
+  'I am too tired',
+  'I forget',
+  'I get sick or travel',
+  'I stop feeling like it',
+  'It scares me',
+]
+
 /** What a tap on "Would a friend be able to tell?" and "Is the danger?" says. */
 export const CHECKABLE = { yes: 'Yes, easily', no: 'Not really' } as const
 export const DANGER = { yes: 'Yes', no: 'No, it is only uncomfortable' } as const

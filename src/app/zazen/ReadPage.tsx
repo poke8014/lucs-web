@@ -1,12 +1,12 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { GuideTop, type GuidePage } from './PageTop'
+import { ReadTop, type TabId } from './PageTop'
 
-/** The shell of the pages that are only for reading: the Guide tab. */
-export default function ReadPage({ page, title, intro, children }: { page: GuidePage; title: string; intro?: ReactNode; children: ReactNode }) {
+/** The shell of the pages that are only for reading. Each has its own tab. */
+export default function ReadPage({ page, title, intro, children }: { page: TabId; title: string; intro?: ReactNode; children: ReactNode }) {
   return (
     <main className="mx-auto w-full max-w-[40rem] px-4 pb-20 pt-5 text-[1.05rem] leading-relaxed text-pretty sm:px-6 sm:pt-8">
-      <GuideTop page={page} />
+      <ReadTop page={page} />
       <h1 className="mt-10 text-[clamp(2.2rem,1.6rem+3vw,3.4rem)] font-bold leading-[1.05] tracking-[-0.02em]">{title}</h1>
       {intro && <p className="mt-5 text-xl text-[var(--zz-muted)]">{intro}</p>}
       {children}

@@ -322,11 +322,6 @@ export function replaceHabit(
   })
 }
 
-/** Which card a goal is on: every redesign since the first one makes a new card. */
-export function cardNumber(goal: Goal): number {
-  return 1 + goal.habits.flatMap((h) => h.history).filter((change) => change.kind !== 'keep').length
-}
-
 /** The month a new focus habit is for: this month, or the plan's first month if it hasn't started. */
 export function focusMonthFor(plan: ZazenPlan, today: DateString): string {
   return monthKey(today >= plan.startDate ? today : plan.startDate)

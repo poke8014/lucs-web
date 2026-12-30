@@ -424,7 +424,7 @@ Luc's answer to the draft, the same day. It builds on the life check and the loo
 | The edge of the circle is the ideal self, so a score says how close today is. | Claude | **Changes** what the 1 to 10 in the life check means | built |
 | Write the ideal first and today second. | Claude | **Same** order as the wish and its obstacle in the look ahead | built |
 | "I'm becoming someone who..." on the front, and "Proof" on the back, filled in by hand. | Claude | **Extends** the proof cards in method.md | built, with "I'm someone who..." (Luc, below) |
-| Flash cards for hard moments: the thought that stops you on the front, the reframe on the back. | Claude, for where the reframes go | **Same** as the flash cards of 2026-12-24 | built: seven to pick from, or their own |
+| Flash cards for hard moments: the thought that stops you on the front, the reframe on the back. | Claude, for where the reframes go | **Same** as the flash cards of 2026-12-24 | built, and removed by Luc on 2026-12-30 (below) |
 | "It scares me" joins the common reasons, in planning and in Redesign, and leads to "The fear is real. Is the danger?" | Claude | **Extends** the friction questions | built |
 | A short part in the read on pillars: "Whose idea is it?" | Claude, for Luc's "ignore societal conditioning" | **Extends** the read above | built |
 | Drop "What one thing are you proudest of?" from the look ahead, and choose up to five pillars instead of ten. | Claude | **Changes** the look ahead and the pillars above, to make room | built, with Luc's reason for the first (below) |
@@ -441,12 +441,26 @@ Luc's feedback after going through the flow. The sequence of questions stays: Lu
 | An end screen after the first goal, before friends start the next phase, with all the questions and their answers in one spot. | Luc | **Extends** the onboarding-like series of questions. **Changes** the flow that went straight to the card (2026-12-28) | built |
 | Way less text on the card to copy. It is a reminder of the plan, not a word for word copy of the answers: the goal on the front, the why and the dots on the back. | Luc | **Changes** the daily card of 2026-12-29, which held the whole plan | built |
 | Only one answer on each side of a card. People will have several cards, because it is a deck. | Luc | **Same** as the deck in "Better than a vision board!". **Changes** one daily card per goal (2026-12-28) | built, for every kind of card |
-| Explain the deck at the end of the first goal, or of the stamp card. | Luc | New | built: once, at the end of the first run, and as a page in the Guide tab |
+| Explain the deck at the end of the first goal, or of the stamp card. | Luc | New | built: once, at the end of the first run, and as a page of its own |
 | One "Create more cards" on a picture of an empty index card, instead of the links to different flows at the bottom. It opens every flow that helps make another card. | Luc | **Changes** the quiet row of links and "Plan another goal" of 2026-12-29 | built |
-| Pages that are only for information move to a tab at the top. | Luc | **Changes** the same row of links | built as the Guide tab: how the deck works, dots, zazen and backup |
+| Pages that are only for information move to a tab at the top. | Luc | **Changes** the same row of links | built as a Guide tab, and changed the same day: each page has its own tab on top (below) |
 | Put answers on cards the way they were written, under a label. | Claude, for Luc's "some of the responses don't make sense" on the card | **Changes** the sentences on the daily card, which made "If motivation: ask Maya to come with me" | built |
-| Give the weekly step and the way back cards of their own, made from answers people already gave. The rough-day version and the way back go on the backs. | Claude | **Same** as a plan people can follow without the site (2026-12-28) | built: they wait on the deck, and the flow asks nobody to copy them. Luc hasn't seen them yet |
-| The back of a card is for the moment someone needs it: forgot why, a rough day, something in the way, a full stamp card. | Claude | **Extends** the hard moment cards of 2026-12-29 | built |
+| Give the weekly step and the way back cards of their own, made from answers people already gave. The rough-day version and the way back go on the backs. | Claude | **Same** as a plan people can follow without the site (2026-12-28) | built, and removed by Luc the same day (below) |
+| The back of a card is for the moment someone needs it: forgot why, a rough day, something in the way, a full stamp card. | Claude | **Extends** the hard moment cards of 2026-12-29 | built. Since the change below: forgot why, a full stamp card, proof |
 | Keep the look back and the look ahead on the same page as the other flows, under "Need ideas first?", because they lead to a card without making one. | Claude | **Same** as the bigger picture as one path | built |
 | When an answer is too long for a card, ask for it in a few words. | Claude | **Extends** the card as a reminder | idea: for now the page says a few words are enough |
 | Make a card from the look back, such as what someone is proudest of. | Claude | **Same** as the proof card suggested on 2026-12-26 | idea |
+
+### Only statements on cards
+
+Luc's feedback on the version above, the same day.
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| "Create more cards" is a plain rectangle with a plus in the middle, without the lines of an index card. | Luc | **Changes** the picture of an empty index card above | built |
+| Show the tabs that were under Guide on the main page. The informational pages don't need a tab of their own to get to. | Luc | **Changes** the Guide tab above | built: Deck, How it works, Dots, About, Backup |
+| Drop the cards made from the other answers: they don't work as individual index cards. Setting up a goal makes one card, the goal and the why. | Luc | **Changes** Claude's cards for the weekly step and the way back above | built. The answers are behind "Your answers" on the deck |
+| Each answer on the ideal self page is an index card. | Luc | **Extends** the affirmation cards of 2026-12-29 | built: written on the card itself, and the same card is in the deck |
+| Drop the hard moments. This was meant to be an affirmation creator. | Luc | **Changes** Claude's flash cards for the reframes of 2026-12-29 | built. "I'm someone who" is the affirmation creator |
+| No questions on index cards, only statements that remind people of what they planned or are working towards. | Luc | **Extends** the card as a reminder above | built, and a rule in CONTEXT.md |
+| Stop numbering the cards after a redesign, because the step that changes isn't on a card anymore. | Claude | **Changes** "Number the cards" of 2026-12-29 | built |

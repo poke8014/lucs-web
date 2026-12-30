@@ -2,6 +2,14 @@
 
 Build spec for the first usable release: the onboarding planner (M1) and living with the plan (M2).
 
+> **2026-12-30 (later): only statements on cards.** This replaces what the notes below say about cards for the weekly step, the way back and hard moments, and about the Guide tab.
+> - `buildDeck` makes the goal card, the stamp card once a milestone is named, and one card for each ideal line. The weekly step, the rough day and the way back are only on `review`, behind Your answers on the deck (it said Edit).
+> - `/zazen/hard-moments` and `lib/moments.ts` are gone. `moments` and `ownMoments` in a saved plan are kept and not shown.
+> - `PageTop.tsx` has one row of tabs: Deck, How it works, Dots, About, Backup. There is no Guide tab.
+> - `ideal-self` shows an index card for each answer, written on directly (`IdealCards.tsx`), and a blank one with a plus for the next, up to three in a pillar.
+> - The way to more cards is a plain card with a plus (`PlusCard.tsx`).
+> - Redesign no longer numbers cards: the step isn't on one, so the goal card stays the same.
+>
 > **2026-12-30: every answer in one place, and one thing on each side of a card.** This replaces what the notes below say about the daily card, the `answers` page, the row of links and the end of the walkthrough.
 > - After `first_time` come two steps, in the walkthrough and in each setup run: `review`, every question that came up with its answer (`answersFor` in `lib/answers.ts`, in the words of `lib/questions.ts`), then `card`. A plan that had reached the card before this counts `review` as skipped (`normalizePlan`).
 > - Change on `review` opens the same question again with `&from=review`, and Done returns to that answer. Edit on the deck opens `?step=review&goal=<id>`, where Change opens the step's full form. `?step=answers` still leads there.
@@ -83,25 +91,24 @@ Build spec for the first usable release: the onboarding planner (M1) and living 
 | Route | What it is |
 |---|---|
 | `/zazen` | Start screen until the first walkthrough is done; then on to the finished plan at `/zazen/plan?step=summary`. A click anywhere (or Enter or Space) fades to two sentences on the name, and another goes on to the first question. Nothing moves on by itself. A click while the sentences are still fading in shows them all first. Someone with a draft picks up where they left off and skips the note. No links on either screen |
-| `/zazen/about` | What zazen is, what the planner borrows, where it differs, what happens after planning, and links to the real thing. In the Guide tab, so it waits until a goal is set up |
+| `/zazen/about` | What zazen is, what the planner borrows, where it differs, what happens after planning, and links to the real thing. Its tab waits until a goal is set up |
 | `/zazen/plan` | The planner, one step per page. `?step=<id>` opens a step (during the walkthrough, only one already reached); `&goal=<id>` picks the goal; `&setup=1` runs the per-goal steps in a row; `&paper=1` runs the paper steps |
-| `/zazen/deck` | How the deck works: what each kind of card is for, and when to turn it over. Information only, in the Guide tab |
+| `/zazen/deck` | How the deck works: what each kind of card is for, and when to turn it over. Information only, with a tab on top |
 | `/zazen/backup` | Download the plan as a file, load one, or start over |
 | `/zazen/look-back` | Five optional questions about the year before the plan's. Linked from "Create more cards"; until the walkthrough is done it only points back to the planner |
 | `/zazen/look-ahead/pillars` | The read about the parts of a life, and choosing up to five pillars. Leads on to the ideal self, or to the questions if nothing is chosen |
-| `/zazen/look-ahead/ideal-self` | Up to three "I'm someone who" lines for each pillar. Leads on to today |
+| `/zazen/look-ahead/ideal-self` | Up to three "I'm someone who" cards for each pillar. Leads on to today |
 | `/zazen/look-ahead/life-check` | What someone has or does today in each pillar, how close that is from 1 to 10, and the life circle. Leads on to the questions |
-| `/zazen/hard-moments` | Pick thoughts that stop you, or write your own, for the flash cards. Leads back to the plan page |
 | `/zazen/look-ahead` | Five optional questions about the plan's year, starting from the gap between the ideal self and today, and quoting the look back. Leads on to the `goals` step. Closed until the walkthrough is done, like the look back |
 | `/zazen/change` | "Redesign my plan" (it said "Change" until 2026-12-29). Pick a habit, say what gets in the way (or that it is too easy), then shrink, grow, edit or swap it. Asks about now and logs no history of how things went, only the change itself |
-| `/zazen/notebook` | How to set up a notebook page and draw a dot for each session. Information only, in the Guide tab |
+| `/zazen/notebook` | How to set up a notebook page and draw a dot for each session. Information only, with a tab on top |
 | `/zazen/check-in` | Redirects to `/zazen/change`, for links in old calendar files |
 
 ## Data contract
 
 The source of truth is `src/app/zazen/lib/types.ts`. Shape in brief:
 
-- `ZazenPlan`: `version: 1`, `createdAt`, `updatedAt`, `year`, `startDate`, `steps` (status per wizard step), `wheel` (snapshots; `[0]` holds the pillars, with the ideal self, today and a score for each), `deck` (values, mission, proof, and the cards for hard moments), `lookBack` (optional answers about the previous year), `lookAhead` (the same for the plan's year), `goals`, and `ticks`, `checkIns` and `settings`, which are no longer written but are kept so older plans lose nothing.
+- `ZazenPlan`: `version: 1`, `createdAt`, `updatedAt`, `year`, `startDate`, `steps` (status per wizard step), `wheel` (snapshots; `[0]` holds the pillars, with the ideal self, today and a score for each), `deck` (values, mission and proof, only in older plans), `lookBack` (optional answers about the previous year), `lookAhead` (the same for the plan's year), `goals`, and `ticks`, `checkIns` and `settings`, which are no longer written but are kept so older plans lose nothing.
 - `Goal`: title, area, status (`candidate`, `funded`, `parked`, `merged`, `done`, `dropped`), rank, `helps` (synergy edges), `mergedInto`, the why chain, feeling, end result, identity statements, the current 90-day target and past targets, milestones, habits, pre-mortem entries. `difficulty` and `moonshot` are only in plans from before 2026-12-28.
 - `Habit`: action, optional amount and unit (per session), times per week, minimum version, cue, enjoyment pairing, reward, confidence (only in plans from before 2026-12-28), focus month, retired date, and a history of shrink, grow, replace and keep decisions.
 - Storage key `zazen.plan.v1`. Load falls back to an empty plan on missing, malformed or unknown-version data. Writes are debounced. The export file wraps the plan in `{ app: "zazen", exportVersion: 1, exportedAt, plan }`.

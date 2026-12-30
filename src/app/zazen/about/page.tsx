@@ -45,7 +45,7 @@ const SAMPLE: GoalCard = {
 export default function AboutPage() {
   return (
     <ReadPage
-      page="zazen"
+      page="about"
       title="What is zazen?"
       intro="Zazen is seated meditation, and it is at the heart of Zen Buddhism. This goal planner is named after it and borrows one idea from it."
     >

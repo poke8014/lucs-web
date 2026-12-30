@@ -3,8 +3,9 @@ import { DotKey } from './Dots'
 import type { DeckCard } from './lib/deck'
 
 // Both sides of every card in the deck, on screen and in print. A side is a
-// printed label over the colored line and one thing under it. How big the words are
-// depends on how many there are: see .zz-face in zazen.css.
+// printed label over the colored line and one thing under it, always a statement and
+// never a question. How big the words are depends on how many there are: see .zz-face
+// in zazen.css.
 
 function Side({ label, children }: { label: ReactNode; children: ReactNode }) {
   return (
@@ -66,29 +67,6 @@ export function Front({ card }: { card: DeckCard }) {
           <Answer>{card.goal}</Answer>
         </Side>
       )
-    case 'step':
-      return (
-        <Side label={card.often}>
-          <div className="zz-face-blanks" data-long={(card.when ?? '').length + card.action.length > 150 ? '' : undefined}>
-            {card.when && (
-              <p>
-                <span className="zz-hint">When</span>
-                <span className="zz-hand">{card.when}</span>
-              </p>
-            )}
-            <p>
-              <span className="zz-hint">I will</span>
-              <span className="zz-hand">{card.action}</span>
-            </p>
-          </div>
-        </Side>
-      )
-    case 'slip':
-      return (
-        <Side label="What could get in the way">
-          <Answer>{card.risk}</Answer>
-        </Side>
-      )
     case 'stamps':
       return (
         <Side label={<span className="zz-hand">{card.goal}</span>}>
@@ -101,16 +79,10 @@ export function Front({ card }: { card: DeckCard }) {
           <Answer>{card.text}</Answer>
         </Side>
       )
-    case 'moment':
-      return (
-        <Side label="Hard moment">
-          <Answer>{card.thought}</Answer>
-        </Side>
-      )
     case 'about':
       return (
         <Side label={card.head}>
-          <ul className="zz-face-blanks" data-long="">
+          <ul className="zz-face-list">
             {card.lines.map((line, i) => (
               <li key={i} className="zz-hand">
                 {line}
@@ -122,7 +94,7 @@ export function Front({ card }: { card: DeckCard }) {
   }
 }
 
-/** The side for when it is needed: forgot why, a rough day, something in the way. */
+/** The side for when it is needed: forgot why, a full stamp card, proof. */
 export function Back({ card }: { card: DeckCard }) {
   switch (card.kind) {
     case 'goal':
@@ -133,18 +105,6 @@ export function Back({ card }: { card: DeckCard }) {
             <p className="zz-hint">A dot each time</p>
             <DotKey />
           </div>
-        </Side>
-      )
-    case 'step':
-      return (
-        <Side label="On a rough day, it is enough to">
-          <Answer>{card.rough}</Answer>
-        </Side>
-      )
-    case 'slip':
-      return (
-        <Side label={card.label}>
-          <Answer>{card.wayBack}</Answer>
         </Side>
       )
     case 'stamps':
@@ -161,12 +121,6 @@ export function Back({ card }: { card: DeckCard }) {
           ))}
         </Side>
       )
-    case 'moment':
-      return (
-        <Side label="Another way to look at it">
-          <Answer>{card.answer}</Answer>
-        </Side>
-      )
     case 'about':
       return null
   }
@@ -176,11 +130,7 @@ export function Back({ card }: { card: DeckCard }) {
 export function hasWordsOnBack(card: DeckCard): boolean {
   switch (card.kind) {
     case 'goal':
-    case 'slip':
-    case 'moment':
       return true
-    case 'step':
-      return !!card.rough
     case 'stamps':
       return !!card.celebration
     case 'ideal':

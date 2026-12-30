@@ -268,9 +268,32 @@ export function LineField({
 }
 
 /**
- * An editable list of short lines. Every line is saved as it is typed, the
- * newest one included, so leaving the page by any route keeps it.
+ * The lines of a list that grows. Every line is saved as it is typed, the newest
+ * one included, so leaving the page by any route keeps it.
  */
+export function useLines(items: string[], onChange: (items: string[]) => void, max: number) {
+  const [adding, setAdding] = useState(false)
+  const rows = items.length === 0 || adding ? [...items, ''] : items
+  return {
+    rows,
+    /** The last line is a new one, still blank. */
+    adding,
+    canAdd: rows.length < max && !!rows[rows.length - 1].trim(),
+    add: () => setAdding(true),
+    write: (i: number, v: string) => {
+      if (i < items.length) return onChange(items.map((x, j) => (j === i ? v : x)))
+      // The first letter turns the blank line into a real one.
+      setAdding(false)
+      onChange([...items, v])
+    },
+    remove: (i: number) => {
+      if (i < items.length) onChange(items.filter((_, j) => j !== i))
+      else setAdding(false)
+    },
+  }
+}
+
+/** An editable list of short lines. */
 export function StringList({
   items,
   onChange,
@@ -282,8 +305,6 @@ export function StringList({
   label,
   autoFocus,
   enterAdds,
-  autoCapitalize,
-  head,
 }: {
   items: string[]
   onChange: (items: string[]) => void
@@ -299,39 +320,10 @@ export function StringList({
   autoFocus?: boolean
   /** For a page with no next step to go to: Enter opens another line instead. */
   enterAdds?: boolean
-  /** "none" for lines that finish a sentence, or phones start them with a capital. */
-  autoCapitalize?: 'none'
-  /** For one of several lists on a page: its name, with a plus beside it instead of a button under it. */
-  head?: ReactNode
 }) {
-  const [adding, setAdding] = useState(false)
-  const rows = items.length === 0 || adding ? [...items, ''] : items
-  const canAdd = rows.length < max && !!rows[rows.length - 1].trim()
-  const write = (i: number, v: string) => {
-    if (i < items.length) return onChange(items.map((x, j) => (j === i ? v : x)))
-    // The first letter turns the blank line into a real one.
-    setAdding(false)
-    onChange([...items, v])
-  }
-  const remove = (i: number) => {
-    if (i < items.length) onChange(items.filter((_, j) => j !== i))
-    else setAdding(false)
-  }
+  const { rows, adding, canAdd, add, write, remove } = useLines(items, onChange, max)
   return (
-    <div className={head ? undefined : 'space-y-3'}>
-      {head && (
-        <div className="flex items-end justify-between gap-2">
-          {head}
-          <button
-            type="button"
-            className={cx('zz-x', !(canAdd && rows.length < max) && 'invisible')}
-            aria-label={`${addLabel}: ${label}`}
-            onClick={() => setAdding(true)}
-          >
-            +
-          </button>
-        </div>
-      )}
+    <div className="space-y-3">
       <ul className="space-y-1">
         {rows.map((row, i) => (
           <li key={i} className={cx('flex items-end gap-x-2', prefix && 'flex-wrap sm:flex-nowrap')}>
@@ -342,10 +334,9 @@ export function StringList({
               maxLength={maxLength}
               placeholder={placeholder}
               autoFocus={i === 0 ? autoFocus : adding}
-              autoCapitalize={autoCapitalize}
               onChange={(e) => write(i, e.target.value)}
               onKeyDown={(e) => {
-                if (enterAdds && canAdd && e.key === 'Enter' && !e.nativeEvent.isComposing) setAdding(true)
+                if (enterAdds && canAdd && e.key === 'Enter' && !e.nativeEvent.isComposing) add()
               }}
             />
             <button
@@ -359,8 +350,8 @@ export function StringList({
           </li>
         ))}
       </ul>
-      {!head && rows.length < max && (
-        <button type="button" className="zz-btn zz-btn-small" onClick={() => setAdding(true)} disabled={!canAdd}>
+      {rows.length < max && (
+        <button type="button" className="zz-btn zz-btn-small" onClick={add} disabled={!canAdd}>
           {addLabel}
         </button>
       )}

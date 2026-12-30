@@ -8,13 +8,13 @@ import type { ReactNode } from 'react'
 export default function StepLink({
   href,
   className,
-  current,
   children,
+  'aria-current': current,
 }: {
   href: string
   className?: string
-  current?: 'page'
   children: ReactNode
+  'aria-current'?: 'page'
 }) {
   return (
     <a href={href} className={className} aria-current={current}>
