@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { areaChoices, goalIdeas, hasLookedAhead, lookAheadStart, toggleArea } from './ahead'
-import { setPillars } from './pillars'
+import { setPillars, updatePillar } from './pillars'
 import { emptyPlan, mergeGoal, newGoal } from './plan'
 import type { AreaWish, LookAhead, ZazenPlan } from './types'
 
@@ -73,9 +73,11 @@ describe('areaChoices', () => {
 })
 
 describe('lookAheadStart', () => {
-  it('starts with the parts of a life, and goes to the questions after that', () => {
+  it('starts with the parts of a life, then the ideal self, and goes to the questions after that', () => {
+    const fun = setPillars(plan(), [{ area: 'Fun', score: 7 }], NOW)
     expect(lookAheadStart(plan())).toBe('/zazen/look-ahead/pillars')
-    expect(lookAheadStart(setPillars(plan(), [{ area: 'Fun', score: 0 }], NOW))).toBe('/zazen/look-ahead')
+    expect(lookAheadStart(fun)).toBe('/zazen/look-ahead/ideal-self')
+    expect(lookAheadStart(updatePillar(fun, 0, { ideal: ['plays in a band'] }, NOW))).toBe('/zazen/look-ahead')
     expect(lookAheadStart(plan({ movie: 'Slow Mornings' }))).toBe('/zazen/look-ahead')
   })
 })

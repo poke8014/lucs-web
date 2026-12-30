@@ -2,13 +2,28 @@
 
 Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog: 🚧 in progress (name the owner), 📋 up next, 🧊 icebox, ❓ blocked or open, ✅ done (with date).
 
-**Current state (2026-12-28):** Live at `/zazen`: the solo planner, the one-step flow and the paper cards. Tracking was removed on 2026-12-28 (PR #48). The quieter start screen (PR #49), a new slogan (PR #50) and goals in three parts (PR #52) were merged the same day. A flow that ends on one card is in review. M3 and M4 are phase two.
+**Current state (2026-12-30):** Live at `/zazen`: the solo planner, which plans and doesn't track. It ends on a daily card, with a stamp card, a look back and a look ahead after it. In review: the ideal self, worked back into goals and cards. M3 and M4 are phase two.
 
 ## Audit
 
 ✅ Claude, 2026-12-28. All eleven bugs are fixed (PR #52 and PR #53). Trimmed on 2026-12-29 to what is still open: [audit-2026-12-28.md](audit-2026-12-28.md).
 
 ❓ Eight open questions for Luc, near the end of it.
+
+## The ideal self, and cards about the person
+
+🚧 Claude, 2026-12-30, branch `feat/zazen-ideal-self`. Luc's picks from a video on reinventing yourself. Built, all after the first goal:
+- An ideal self page: "I'm someone who" for each pillar, with "Whose idea is it?" in the read before it.
+- The life check became "today": a line next to the ideal self, and how close it is from 1 to 10. The edge of the circle is the ideal self.
+- The look ahead works backwards: what has to happen this year to get closer. Its answers become goals, and a goal quotes the ideal self at its why.
+- Every ideal line is a card, with room for proof on the back. Flash cards for hard moments have a thought on the front and a reframe on the back.
+- "It scares me" is a reason that can get in the way, in planning and in Redesign. It asks whether there is danger.
+- Up to five pillars instead of ten. What someone is proudest of is asked only in the look back.
+- Fixed on the way: cards said "If It rains" instead of "If it rains".
+
+📋 At the trial with friends, watch whether the longer look ahead tires people (up to about 17 lines with five pillars, from 8), whether they copy the ideal self cards, and whether anyone writes proof on the back.
+
+❓ Set up the place: ask "What will you set up first?" after the first day is picked. It had the best evidence of the video's ideas. Luc hasn't decided.
 
 ## The card is the page
 

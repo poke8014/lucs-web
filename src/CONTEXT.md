@@ -37,6 +37,10 @@ Each project is a regular App Router segment with its own `layout.tsx`, which sc
 | `/zazen/backup` | Save the plan to a file, load one, or start over |
 | `/zazen/change` | Change a habit that stopped fitting |
 | `/zazen/notebook` | How to track with dots in a notebook |
+| `/zazen/look-back` | Questions about the year behind |
+| `/zazen/look-ahead` | Questions about the year ahead, after `/pillars`, `/ideal-self` and `/life-check` |
+| `/zazen/hard-moments` | Flash cards for the thoughts that stop people |
+| `/zazen/about` | What zazen is, and what the planner borrows |
 
 ## Tests and scripts
 

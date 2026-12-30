@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { DEFAULT_PER_WEEK, liveHabits, newHabit, replaceHabit, resizeHabit } from '../lib/plan'
+import { cardNumber, DEFAULT_PER_WEEK, liveHabits, newHabit, replaceHabit, resizeHabit } from '../lib/plan'
 import { describeHabit, FRICTION, FRICTION_CAUSES, growOptions, shrinkOptions, type SizeOption } from '../lib/rules'
 import type { FrictionCause, Goal, Habit } from '../lib/types'
 import PageTop from '../PageTop'
@@ -18,15 +18,23 @@ const REASONS: { value: Reason; label: string }[] = [
   { value: 'too_easy', label: 'It is too easy now' },
 ]
 
+interface Change {
+  to: string
+  /** It had become too easy, so nothing went wrong. */
+  easier: boolean
+  goalId?: string
+}
+
 /** For when a plan stops fitting. Asks what is wrong now; keeps no record of how things went. */
 export default function ChangeView() {
   const { ready, plan, update } = usePlan()
   const [picked, setPicked] = useState<string>()
-  const [changed, setChanged] = useState<string | null>(null)
+  const [changed, setChanged] = useState<Change | null>(null)
   // Copied off a paper card when this browser has no plan. Never saved.
   const [copied, setCopied] = useState<Habit>(() => ({ ...newHabit(), id: 'copied' }))
   const habits = plan ? liveHabits(plan).filter(({ habit }) => habit.action.trim()) : []
   const current = habits.length === 1 ? habits[0] : habits.find(({ habit }) => habit.id === picked)
+  const changedGoal = plan?.goals.find((g) => g.id === changed?.goalId)
 
   return (
     <main className="mx-auto w-full max-w-[52rem] px-4 pb-16 pt-5 sm:px-6 sm:pt-8">
@@ -43,9 +51,13 @@ export default function ChangeView() {
           {changed ? (
             <div className="space-y-4" role="status">
               <p className="zz-note zz-note-ok">
-                Changed to: <span className="zz-hand">{changed}</span>
+                Changed to: <span className="zz-hand">{changed.to}</span>
               </p>
-              <p>Write it on your paper card.</p>
+              <p>
+                {!changed.easier && 'Now you know one thing that doesn’t work. '}
+                Write the new plan on a fresh card{changedGoal && `, number it ${cardNumber(changedGoal)},`} and keep
+                the old one behind it.
+              </p>
               <div className="flex flex-wrap gap-2">
                 {habits.length > 0 && (
                   <Link href="/zazen/plan?step=summary" className="zz-btn zz-btn-primary">
@@ -142,16 +154,17 @@ function HabitChange({
   /** Both missing for a habit copied off a card: then there is no plan to write the change to. */
   goal?: Goal
   update?: PlanUpdate
-  onChanged: (to: string) => void
+  onChanged: (change: Change) => void
 }) {
   const [reason, setReason] = useState<Reason>()
   const [replacement, setReplacement] = useState('')
   const friction = reason && reason !== 'too_easy' ? FRICTION[reason] : null
+  const done = (to: string) => onChanged({ to, easier: reason === 'too_easy', goalId: goal?.id })
 
   const resize = (o: SizeOption, kind: 'shrink' | 'grow') => {
     const now = new Date().toISOString()
     if (goal) update?.((p) => resizeHabit(p, goal.id, habit.id, o.patch, kind, now, reason))
-    onChanged(describeHabit({ ...habit, ...o.patch }))
+    done(describeHabit({ ...habit, ...o.patch }))
   }
 
   return (
@@ -212,7 +225,7 @@ function HabitChange({
             if (!action) return
             const now = new Date().toISOString()
             if (goal) update?.((p) => replaceHabit(p, goal.id, habit.id, action, now))
-            onChanged(action)
+            done(action)
           }}
         >
           <label className="zz-label block" htmlFor="zz-replacement">

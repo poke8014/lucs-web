@@ -167,7 +167,7 @@ export function PrioritizeStep({ plan, update, goTo }: StepProps) {
       {(wanted.length > 0 || sayNo) && (
         <div className="zz-note mb-6 space-y-1">
           <p className="font-bold">From your look ahead</p>
-          {wanted.length > 0 && <p>More energy for {joinNames(wanted)}.</p>}
+          {wanted.length > 0 && <p>Closer to your ideal self in: {joinNames(wanted)}.</p>}
           {sayNo && (
             <p>
               Saying no to: <span className="zz-hand text-lg">{sayNo}</span>

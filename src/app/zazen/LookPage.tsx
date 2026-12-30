@@ -9,9 +9,12 @@ import StepLink from './StepLink'
 import { CardHead, LoadingCard } from './ui'
 import { usePlan, type PlanUpdate } from './usePlan'
 
+const PLAN_PAGE = '/zazen/plan?step=summary'
+
 /**
- * The shell of the pages about a whole year: the one behind, and the ones that
- * look ahead. All open once the first goal is set up, and all lead on somewhere.
+ * The shell of the pages about more than one goal: the year behind, the ones
+ * that look ahead, and the cards for hard moments. All open once the first goal
+ * is set up, and all lead on somewhere.
  */
 export default function LookPage({
   next,
@@ -50,9 +53,11 @@ export default function LookPage({
               <Onward href={onward.href} className="zz-btn zz-btn-primary">
                 {onward.label}
               </Onward>
-              <Link href="/zazen/plan?step=summary" className="zz-btn">
-                Back to your plan
-              </Link>
+              {!onward.href.startsWith(PLAN_PAGE) && (
+                <Link href={PLAN_PAGE} className="zz-btn">
+                  Back to your plan
+                </Link>
+              )}
               <span className="zz-hint">Saved in this browser</span>
             </div>
           </>

@@ -29,6 +29,11 @@ export function isAboutStopping(goal: string): boolean {
   )
 }
 
+/** Something that scares them is in the way. Worries that sound like a health matter are left alone. */
+export function isAboutFear(text: string): boolean {
+  return /\b(?:scare[sd]?|scary|afraid|fears?|frighten(?:s|ed|ing)?|terrif(?:y|ies|ied|ying)|nervous|intimidat(?:es|ed|ing))\b/i.test(text)
+}
+
 export function mentionsFeeling(text: string): boolean {
   return /\b(feel|feels|feeling|felt|happy|happier|happiness|joy|proud|pride|calm|calmer|peace|peaceful|relaxed|relieved|relief|confident|confidence|free|freedom|energy|energetic|energized|excited|strong|stronger|safe|secure|content|fulfilled|love|enjoy|stress|stressed|anxious|anxiety|worry|worried|worrying|dread|dreading|tired|ashamed|guilt|guilty|lonely)\b/i.test(
     text,

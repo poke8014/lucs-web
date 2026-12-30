@@ -98,10 +98,20 @@ export default function NotebookPage() {
           <li>
             <strong>Too easy?</strong> Big dots without much effort. Add a little more, or one more day.
           </li>
+          <li>
+            <strong>Awkward?</strong> That is what new feels like. It isn&rsquo;t a sign to stop.
+          </li>
         </ul>
       </Part>
 
       <Part title="When something keeps slipping">
+        <p>
+          A low point doesn&rsquo;t mean you picked the wrong goal. In{' '}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/2980864/" className="underline">
+            one study
+          </a>
+          , more than half of the people who kept a New Year&rsquo;s resolution for two years slipped along the way.
+        </p>
         <p>
           Two empty lines in a row usually mean the habit is too big for your life right now. Cross it out
           and write a smaller one: fewer days, less time, or your rough-day version as the whole plan.

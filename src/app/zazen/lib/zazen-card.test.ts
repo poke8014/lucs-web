@@ -23,7 +23,9 @@ describe('the sentence on the front', () => {
 
 describe('the if-then line', () => {
   it('reads well with every common reason', () => {
-    for (const risk of COMMON_RISKS) expect(ifThenLine(risk, 'Start again on Monday')).toMatch(/^If [a-zI].*: start again on Monday\.$/)
+    for (const risk of COMMON_RISKS) expect(ifThenLine(risk, 'Start again on Monday')).toMatch(/^If (?:[a-z]|I\b).*: start again on Monday\.$/)
+    expect(ifThenLine('It scares me', 'Go with a friend')).toBe('If it scares me: go with a friend.')
+    expect(ifThenLine("I'm tired", 'IT stays off after nine')).toBe("If I'm tired: IT stays off after nine.")
     expect(ifThenLine('Work gets busy.', "I'll run on Saturdays")).toBe('If work gets busy: run on Saturdays.')
   })
 })

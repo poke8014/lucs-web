@@ -3,10 +3,12 @@
 import Link from 'next/link'
 import { useRef, type ReactNode } from 'react'
 import { areaChoices, goalIdeas, IDEA_LENGTH, toggleArea } from '../lib/ahead'
-import { AREA_EXAMPLES } from '../lib/examples'
+import { AREA_EXAMPLES, OWN_AREA_EXAMPLE } from '../lib/examples'
+import { pillarFor } from '../lib/ideal'
 import { hasPillars } from '../lib/pillars'
 import { FOCUS_AREA_LIMIT, lowestAreas } from '../lib/rules'
 import type { AreaWish, LookAhead } from '../lib/types'
+import IdealAndToday from '../IdealAndToday'
 import LookPage from '../LookPage'
 import { CardHead, joinNames, LineField } from '../ui'
 
@@ -21,7 +23,10 @@ function echo(...lines: [label: string, answer: string | undefined][]): ReactNod
   ))
 }
 
-/** The year ahead, in six optional questions. Where each answer goes: lib/ahead.ts. */
+/**
+ * The year ahead, in five optional questions. The first works backwards from the
+ * ideal self to what has to happen this year. Where each answer goes: lib/ahead.ts.
+ */
 export default function LookAheadView() {
   // Letting go of an area by accident shouldn't cost what was written under it.
   const letGo = useRef<Record<string, string>>({})
@@ -38,7 +43,7 @@ export default function LookAheadView() {
         const last = year - 1
         const set = (patch: Partial<LookAhead>) =>
           update((p) => ({ ...p, lookAhead: { ...p.lookAhead, ...patch } }))
-        const field = (key: Exclude<keyof LookAhead, 'areas'>) => ({
+        const field = (key: Exclude<keyof LookAhead, 'areas' | 'proud'>) => ({
           value: ahead?.[key],
           enterKeyHint: 'enter' as const,
           onChange: (v: string) => set({ [key]: v }),
@@ -60,10 +65,11 @@ export default function LookAheadView() {
               <div className="space-y-3">
                 <div role="group" aria-labelledby="areas-q" aria-describedby="areas-hint" className="space-y-2">
                   <p id="areas-q" className="zz-label">
-                    Which {own ? 'of your pillars' : 'parts of your life'} should get more of your energy in {year}?
+                    Which {own ? 'pillars' : 'parts of your life'} do you want to bring closer to your ideal self in{' '}
+                    {year}?
                   </p>
                   <p id="areas-hint" className="zz-hint">
-                    Up to three.{low.length > 0 && ` Lowest in your life check: ${joinNames(low)}.`}
+                    Up to three.{low.length > 0 && ` Furthest today: ${joinNames(low)}.`}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {areaChoices(plan).map((area) => {
@@ -87,24 +93,29 @@ export default function LookAheadView() {
                       {own ? 'Change your pillars' : 'Read about the parts of a life first'}
                     </Link>
                     {own && (
-                      <Link href="/zazen/look-ahead/life-check" className="underline underline-offset-[3px]">
-                        {low.length > 0 ? 'Open your life check' : 'Take the life check'}
-                      </Link>
+                      <>
+                        <Link href="/zazen/look-ahead/ideal-self" className="underline underline-offset-[3px]">
+                          Your ideal self
+                        </Link>
+                        <Link href="/zazen/look-ahead/life-check" className="underline underline-offset-[3px]">
+                          Your life today
+                        </Link>
+                      </>
                     )}
                   </p>
                 </div>
                 {chosen.length > 0 && (
-                  <div role="group" aria-labelledby="wishes-q" className="space-y-3">
-                    <p id="wishes-q">
-                      What would make {chosen.length === 1 ? 'it' : 'each of them'} a little better by the end of{' '}
-                      {year}?
+                  <div role="group" aria-labelledby="wishes-q" className="space-y-5 pt-3">
+                    <p id="wishes-q" className="zz-label">
+                      What has to happen in {year} to get you closer?
                     </p>
                     {chosen.map((a) => (
                       <LineField
                         key={a.area}
                         label={a.area}
+                        hint={<IdealAndToday pillar={pillarFor(plan, a.area)} />}
                         value={a.wish}
-                        placeholder={AREA_EXAMPLES[a.area]}
+                        placeholder={(AREA_EXAMPLES[a.area] ?? OWN_AREA_EXAMPLE).next}
                         maxLength={IDEA_LENGTH}
                         enterKeyHint="enter"
                         onChange={(wish) =>
@@ -116,13 +127,6 @@ export default function LookAheadView() {
                 )}
               </div>
 
-              <LineField
-                label={`It is the end of ${year}. What one thing are you proudest of?`}
-                hint={echo([`In ${last}`, back?.proud])}
-                placeholder="Running a half marathon with my sister"
-                maxLength={IDEA_LENGTH}
-                {...field('proud')}
-              />
               <LineField
                 label="What have you been putting off?"
                 placeholder="Learning to swim"

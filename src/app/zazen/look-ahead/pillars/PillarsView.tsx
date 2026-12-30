@@ -24,14 +24,14 @@ const OTHER_LISTS = {
 
 /** A short read about the parts of a life, then choosing the ones that are yours. The look ahead starts here. */
 export default function PillarsView() {
-  // Letting go of a pillar by accident shouldn't cost its score.
-  const letGo = useRef<Record<string, number>>({})
+  // Letting go of a pillar by accident shouldn't cost what was written about it.
+  const letGo = useRef<Record<string, WheelRating>>({})
 
   return (
     <LookPage
       next={(plan) =>
         hasPillars(plan)
-          ? { href: '/zazen/look-ahead/life-check', label: 'See how each one is going' }
+          ? { href: '/zazen/look-ahead/ideal-self', label: 'Meet your ideal self' }
           : { href: '/zazen/look-ahead', label: 'Go on without choosing' }
       }
     >
@@ -44,7 +44,7 @@ export default function PillarsView() {
           update((p) => setPillars(p, change(pillarsOf(p)), new Date().toISOString()))
         const toggle = (name: string) => {
           const before = ratings.find((r) => !isOwn(r) && r.area === name)
-          if (before) letGo.current[name] = before.score
+          if (before) letGo.current[name] = before
           write((now) => togglePillar(now, name, letGo.current[name]))
         }
 
@@ -86,6 +86,15 @@ export default function PillarsView() {
                 </p>
               </section>
 
+              <section className="space-y-3">
+                <h2 className="zz-label text-lg">Whose idea is it?</h2>
+                <p>
+                  Some of what we want was handed to us, by family, by work, by a feed. Put that down for a
+                  minute. Leave out what pays, what looks good and what people would say. What is left is
+                  yours, and it is allowed to be big. Nobody sees your answers. They stay in this browser.
+                </p>
+              </section>
+
               <section className="space-y-6 border-t-2 border-dashed border-[var(--zz-rule)] pt-6">
                 <div role="group" aria-labelledby="pillars-h" aria-describedby="pillars-hint" className="space-y-3">
                   <h2 id="pillars-h" className="zz-title">
@@ -113,7 +122,10 @@ export default function PillarsView() {
                   </div>
                 </div>
                 {full && own.length === 0 ? (
-                  <p className="zz-hint">That is {MAX_PILLARS}. Let one go to make room for one of your own.</p>
+                  <p className="zz-hint">
+                    That is {ratings.length}. Let {ratings.length > MAX_PILLARS ? 'some' : 'one'} go to make room for
+                    one of your own.
+                  </p>
                 ) : (
                   <div className="space-y-2">
                     <p className="zz-label">Is something missing, or would you call it something else?</p>
@@ -133,7 +145,7 @@ export default function PillarsView() {
 
               {hasPillars(plan) && (
                 <p className="zz-hint">
-                  Next, a quick score for each one. If you would rather not,{' '}
+                  Next, your ideal self in each of them. If you would rather not,{' '}
                   <Link href="/zazen/look-ahead" className="underline underline-offset-[3px]">
                     go straight to the questions
                   </Link>

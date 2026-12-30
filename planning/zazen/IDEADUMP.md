@@ -412,19 +412,22 @@ Luc shared a video on reinventing yourself (the "witness protection method") and
 
 ### The ideal self, worked back into goals and cards
 
-Luc's answer to the draft, the same day. It builds on the life check and the look ahead above, and comes after the first goal. Still no code: the plan is in research/becoming-that-person.md (local only).
+Luc's answer to the draft, the same day. It builds on the life check and the look ahead above, and comes after the first goal. Luc said to build it that night, with the three changes at the end of the table. The plan is in research/becoming-that-person.md (local only).
 
 | New idea | From | Against the original | Status |
 |---|---|---|---|
-| Next to the life circle, people list what their ideal self has or does in each part of life, and what they have or do today. | Luc, from the video | **Same** as the future identity. **Extends** the life check above | direction, in the draft |
-| Work backwards from that list to add goals after the first one. | Luc | **Extends** entering and prioritizing goals. **Changes** "what would make it a little better" in the look ahead | direction, in the draft |
-| Turn what people write about their ideal self into affirmation cards, and add them to the deck. | Luc, from "Better than a vision board!" | **Extends** the physical cards of 2026-12-24. **Changes** the deck of one daily card per goal (2026-12-28) | direction, in the draft |
-| Use the video's reframes, above all that most fear isn't real, and how to tell it from danger. | Luc | New | direction. Where they go is Claude's answer, below |
-| Ask people to dream big, ignore societal conditioning, and strive to be their true self. | Luc | **Extends** the future identity | direction, in the draft |
-| The edge of the circle is the ideal self, so a score says how close today is. | Claude | **Changes** what the 1 to 10 in the life check means | idea: needs Luc's decision |
-| Write the ideal first and today second. | Claude | **Same** order as the wish and its obstacle in the look ahead | idea: needs Luc's decision |
-| "I'm becoming someone who..." on the front, and "Proof" on the back, filled in by hand. | Claude | **Extends** the proof cards in method.md | idea: needs Luc's decision |
-| Flash cards for hard moments: the thought that stops you on the front, the reframe on the back. | Claude, for where the reframes go | **Same** as the flash cards of 2026-12-24 | idea: needs Luc's decision |
-| "It scares me" joins the common reasons, in planning and in Redesign, and leads to "The fear is real. Is the danger?" | Claude | **Extends** the friction questions | idea: needs Luc's decision |
-| A short part in the read on pillars: "Whose idea is it?" | Claude, for Luc's "ignore societal conditioning" | **Extends** the read above | idea: needs Luc's decision |
-| Drop "What one thing are you proudest of?" from the look ahead, and choose up to five pillars instead of ten. | Claude | **Changes** the look ahead and the pillars above, to make room | idea: needs Luc's decision |
+| Next to the life circle, people list what their ideal self has or does in each part of life, and what they have or do today. | Luc, from the video | **Same** as the future identity. **Extends** the life check above | built |
+| Work backwards from that list to add goals after the first one. | Luc | **Extends** entering and prioritizing goals. **Changes** "what would make it a little better" in the look ahead | built |
+| Turn what people write about their ideal self into affirmation cards, and add them to the deck. | Luc, from "Better than a vision board!" | **Extends** the physical cards of 2026-12-24. **Changes** the deck of one daily card per goal (2026-12-28) | built |
+| Use the video's reframes, above all that most fear isn't real, and how to tell it from danger. | Luc | New | built. Where they go is Claude's answer, below |
+| Ask people to dream big, ignore societal conditioning, and strive to be their true self. | Luc | **Extends** the future identity | built, in the read and as "Dream big" |
+| The edge of the circle is the ideal self, so a score says how close today is. | Claude | **Changes** what the 1 to 10 in the life check means | built |
+| Write the ideal first and today second. | Claude | **Same** order as the wish and its obstacle in the look ahead | built |
+| "I'm becoming someone who..." on the front, and "Proof" on the back, filled in by hand. | Claude | **Extends** the proof cards in method.md | built, with "I'm someone who..." (Luc, below) |
+| Flash cards for hard moments: the thought that stops you on the front, the reframe on the back. | Claude, for where the reframes go | **Same** as the flash cards of 2026-12-24 | built: seven to pick from, or their own |
+| "It scares me" joins the common reasons, in planning and in Redesign, and leads to "The fear is real. Is the danger?" | Claude | **Extends** the friction questions | built |
+| A short part in the read on pillars: "Whose idea is it?" | Claude, for Luc's "ignore societal conditioning" | **Extends** the read above | built |
+| Drop "What one thing are you proudest of?" from the look ahead, and choose up to five pillars instead of ten. | Claude | **Changes** the look ahead and the pillars above, to make room | built, with Luc's reason for the first (below) |
+| The cards say "I'm someone who", as if it is already true. | Luc | **Changes** "I'm becoming someone who" above | built |
+| Limit how many pillars people pick. | Luc | **Changes** ten pillars | built: five. Older plans keep theirs |
+| What someone is proud of stays in the reflection, because it shows what should stay the same in their life. | Luc | **Extends** the look back of 2026-12-26 | built: asked only in the look back, and quoted on the ideal self page as worth keeping |

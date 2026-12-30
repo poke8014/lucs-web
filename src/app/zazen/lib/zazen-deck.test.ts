@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { buildDeck } from './deck'
-import { emptyPlan, newGoal, newHabit, replaceHabit } from './plan'
+import { setPillars } from './pillars'
+import { cardNumber, emptyPlan, newGoal, newHabit, replaceHabit, resizeHabit } from './plan'
 import type { Habit, ZazenPlan } from './types'
 
 const NOW = '2027-01-06T12:00:00.000Z'
@@ -14,7 +15,6 @@ function plan(habit: Partial<Habit> = {}): ZazenPlan {
     rank: 0,
     why: ['Feel capable', ''],
     feeling: 'Proud',
-    identity: ['runs in the rain'],
     endResult: 'I finished in October.',
     target: { text: 'Run 10k', amount: 10, unit: 'km', due: '2027-04-01' },
     habits: [h],
@@ -34,6 +34,22 @@ describe('changing a habit', () => {
   })
 })
 
+describe('cardNumber', () => {
+  it('goes up by one with every redesign, whichever habit it was', () => {
+    let p = plan()
+    expect(cardNumber(p.goals[0])).toBe(1)
+    p = resizeHabit(p, 'g', 'h', { perWeek: 2 }, 'shrink', NOW, 'scared')
+    expect(cardNumber(p.goals[0])).toBe(2)
+    p = replaceHabit(p, 'g', 'h', 'Cycle 30 minutes', NOW)
+    expect(cardNumber(p.goals[0])).toBe(3)
+  })
+
+  it('does not count a check-in from an older plan that changed nothing', () => {
+    const kept = { at: NOW, kind: 'keep' as const, from: 'Run', to: 'Run' }
+    expect(cardNumber(plan({ history: [kept] }).goals[0])).toBe(1)
+  })
+})
+
 describe('deck', () => {
   const second = { ...plan().goals[0], id: 'g2', title: 'Save $5,000', rank: 1 }
 
@@ -49,6 +65,27 @@ describe('deck', () => {
     const named = { ...one.goals[0], stampSteps: ['', 'Run 5 km'] }
     expect(buildDeck({ ...one, goals: [named, second] }).map((c) => c.id)).toEqual(['g', 'g-stamps', 'g2'])
     expect(buildDeck({ ...one, goals: [{ ...named, stampSteps: ['', ' '] }] }).map((c) => c.id)).toEqual(['g'])
+  })
+
+  it('puts the ideal self and hard moments behind the goals', () => {
+    const p = setPillars(
+      { ...plan(), deck: { values: [], proof: [], moments: ['quit'], ownMoments: [{ thought: 'I am too old', answer: '' }] } },
+      [{ area: 'Money', score: 2, ideal: ['has six months of rent saved', ' '] }],
+      NOW,
+    )
+    const [, ideal, quit, own, ...rest] = buildDeck(p)
+    expect(ideal).toEqual({ id: 'ideal-0', kind: 'ideal', text: 'I’m someone who has six months of rent saved.' })
+    expect(quit).toMatchObject({ id: 'moment-quit', kind: 'moment', thought: 'I want to quit.' })
+    expect(own).toMatchObject({ id: 'moment-own-0', kind: 'moment', thought: 'I am too old' })
+    expect(rest).toEqual([])
+  })
+
+  it('makes a card of the "I\'m someone who" lines an older plan wrote for a goal', () => {
+    const one = plan()
+    const goals = [{ ...one.goals[0], identity: ['runs in the rain', ' '] }]
+    expect(buildDeck({ ...one, goals }).slice(1)).toEqual([
+      { id: 'ideal-0', kind: 'ideal', text: 'I’m someone who runs in the rain.' },
+    ])
   })
 
   it('keeps what older plans wrote about the person, after the goals', () => {

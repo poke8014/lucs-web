@@ -227,7 +227,7 @@ function WizardInner() {
             <PlanPage
               plan={plan}
               update={update}
-              startOpen={goalParam ?? undefined}
+              startOpen={params.get('open') ?? goalParam ?? undefined}
               onEdit={(goalId) => open({ id: 'answers', goalId })}
               onSetUp={(goalId) => open({ id: GOAL_STEPS[0], goalId, run: 'setup' })}
               onStamps={(goalId) => open({ id: STAMP_STEPS[0], goalId, run: 'stamp' })}

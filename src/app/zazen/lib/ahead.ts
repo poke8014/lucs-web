@@ -1,11 +1,12 @@
 // The look ahead: a few answers about the year being planned, and where each one
 // goes. Nothing is asked for its own sake:
-//   proud, areas, putOff -> ideas to tap on the list of other goals
+//   areas, putOff        -> ideas to tap on the list of other goals
 //   areas, sayNo         -> shown while choosing what to fund
 //   obstacle             -> shown when a goal asks what will get in the way
 //   movie                -> the name of the year, on the plan page
 // Pure logic.
 
+import { hasIdeal } from './ideal'
 import { areaNames, hasPillars } from './pillars'
 import { FOCUS_AREA_LIMIT } from './rules'
 import type { AreaWish, LookAhead, ZazenPlan } from './types'
@@ -49,9 +50,10 @@ export function areaChoices(plan: ZazenPlan): string[] {
   return [...new Set([...areaNames(plan), ...picked])]
 }
 
-/** Where the look ahead begins: with the parts of a life, unless they have been there already. */
+/** Where the look ahead begins: with the parts of a life, then the ideal self, unless they have been there already. */
 export function lookAheadStart(plan: ZazenPlan): string {
-  return hasPillars(plan) || hasLookedAhead(plan.lookAhead) ? '/zazen/look-ahead' : '/zazen/look-ahead/pillars'
+  if (hasIdeal(plan) || hasLookedAhead(plan.lookAhead)) return '/zazen/look-ahead'
+  return hasPillars(plan) ? '/zazen/look-ahead/ideal-self' : '/zazen/look-ahead/pillars'
 }
 
 /** Whether there is anything to come back to. */

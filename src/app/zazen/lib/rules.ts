@@ -205,6 +205,14 @@ export const FRICTION: Record<FrictionCause, FrictionInfo> = {
     ],
     offerShrink: false,
   },
+  scared: {
+    label: 'It scares me',
+    fixes: [
+      'The fear is real. Is the danger? If it is, change the plan until it is safe.',
+      'If it is only uncomfortable, that is what new feels like. Go smaller, and stay with it.',
+    ],
+    offerShrink: true,
+  },
   lost_why: {
     label: 'Lost the why',
     fixes: [

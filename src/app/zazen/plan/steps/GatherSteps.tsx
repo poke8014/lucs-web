@@ -83,7 +83,7 @@ export function GoalsStep({ plan, update }: StepProps) {
       <CardHead title="What other goals do you have in mind?" />
       {low.length > 0 && (
         <p className="zz-note mb-6">
-          Lowest in your life check: {joinNames(low)}
+          Furthest from your ideal self: {joinNames(low)}
         </p>
       )}
       {ideas.length > 0 && (
