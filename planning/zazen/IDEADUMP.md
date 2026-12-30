@@ -316,6 +316,7 @@ Luc's answer to what the audit left open about dots and stamps. The stamps go ba
 | Write the questions for the group in the first person, and invite the reader to share once everyone is done. | Luc | **Extends** the questions for the group, and sharing with the group | built |
 | Share the goal, why now and why it matters all at once, after both cards are filled in. | Luc | **Changes** a question for the group after nearly every card | built |
 | Leave out the card check at the end of the first goal. | Luc | **Changes** friends reading and swapping their daily cards | built |
+| Do the same for the other two parts of a goal: fill in the cards, then one question to share, at the end of Break it down and of Look ahead. | Claude | **Extends** sharing the goal and why at once | built (Luc agreed) |
 
 ## 2026-12-29: look ahead, and one path for the bigger picture
 

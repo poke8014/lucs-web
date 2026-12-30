@@ -27,9 +27,9 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 - The stamp card is a second card: ten milestones, or five, each stamped by a friend once it is reached. It asks for the first milestone, the halfway one, then the rest, and how to celebrate.
 - Planning with friends goes straight on to it after the daily card. Alone, it is a button on the plan page.
 - Questions for the group are hidden until Next, fade in on their own screen, wait for a tap, and are behind a "?" afterwards. They are written as "I", to share once everyone is done.
-- Nine questions for the group instead of eleven: the goal and its why are shared together, and the daily card has none.
+- Six questions for the group instead of eleven: one at the end of each part of a goal, none for the daily card, and three for the stamp card.
 
-📋 At the trial with friends, watch whether ten milestones is too many to name in one sitting, and whether nine questions for the group slow the evening down.
+📋 At the trial with friends, watch whether ten milestones is too many to name in one sitting, and whether people who finish a part early wait too long for the rest. Look ahead is the longest, at about five cards.
 
 ## One card
 
