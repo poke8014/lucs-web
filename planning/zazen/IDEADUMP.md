@@ -369,3 +369,16 @@ Luc: use as few words as necessary, so the screen isn't cluttered, especially on
 | The weekly step asks "When, where and what will you do?" | Luc | **Changes** the wording "When and where, and what will you do?" | built |
 | Cut the instructions around the cards, the plan page, the look back and the look ahead the same way. | Claude | **Extends** the first row | built. The pages meant for reading keep their text |
 | Keep the reminder to put a number on a step, shorter, because Luc asked for it on 2026-12-28. "Why this question?" stays too: it is closed until tapped. | Claude | **Same** as before | built |
+
+## 2026-12-29: colors for color blind readers, and easier fonts
+
+Luc asked for color combinations that work for color blind people and keep the clean, Buddhist-inspired look, and for fonts that are easier to see. The top five of each, with pictures of the real screens, are in research/colors-and-fonts.md (local only). Luc chose Indigo and persimmon, and Atkinson, the same day.
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Colors that color blind people can tell apart, in the same clean look. | Luc | New | built: indigo answers and a persimmon accent on the same pale page |
+| Fonts that are easier to see. | Luc | New | built: Atkinson Hyperlegible Next for the questions and the answers |
+| Light gray cursive on dark gray was hard to read. | A tester, through Luc | **Extends** the row above | built: no cursive anywhere, and stronger gray text, above all in dark mode |
+| Two colors instead of three: the green for "it worked" goes away, because it looks the same as the red with one kind of color blindness. | Claude | **Extends** Luc's colors above | built, with a check mark so color isn't the only sign |
+| Darker lines to write on, and small text of at least 16 px. | Claude | **Extends** both of Luc's requests | built. The numbers in the stamp spots and the names on the life check chart are still smaller |
+| An ochre accent on warm paper. | Claude | **Extends** Luc's colors above | left out: Luc chose persimmon |

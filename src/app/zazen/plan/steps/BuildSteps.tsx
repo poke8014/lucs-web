@@ -347,7 +347,7 @@ export function PremortemStep({ goal, plan, update, today }: GoalStepProps) {
               </button>
             </div>
             <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:gap-2">
-              <span className="shrink-0 text-[0.95rem] font-bold sm:pb-1.5">If that happens, I will</span>
+              <span className="shrink-0 font-bold sm:pb-1.5">If that happens, I will</span>
               <LineText
                 aria-label={`If that happens, I will (${i + 1})`}
                 value={e.ifThen ?? ''}

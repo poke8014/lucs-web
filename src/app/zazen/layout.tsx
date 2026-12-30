@@ -1,19 +1,13 @@
 import type { Metadata } from 'next'
-import { Atkinson_Hyperlegible, Kalam } from 'next/font/google'
+import { Atkinson_Hyperlegible_Next } from 'next/font/google'
 import './zazen.css'
 
-// Printed type for the questions, handwriting for the person's answers.
-const printed = Atkinson_Hyperlegible({
+// One easy-to-read font for the questions and the answers. Cursive was hard to
+// read for one of the first testers (planning/zazen/CONTEXT.md).
+const printed = Atkinson_Hyperlegible_Next({
   subsets: ['latin'],
-  weight: ['400', '700'],
   style: ['normal', 'italic'],
   variable: '--font-zz-print',
-})
-
-const hand = Kalam({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-zz-hand',
 })
 
 export const metadata: Metadata = {
@@ -24,5 +18,5 @@ export const metadata: Metadata = {
 }
 
 export default function ZazenLayout({ children }: { children: React.ReactNode }) {
-  return <div className={`zazen ${printed.variable} ${hand.variable}`}>{children}</div>
+  return <div className={`zazen ${printed.variable}`}>{children}</div>
 }

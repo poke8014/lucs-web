@@ -1,6 +1,10 @@
-/* Zazen: index cards on a desk. The app prints the questions (graphite,
-   Atkinson Hyperlegible); the person writes the answers (ballpoint blue,
-   Kalam) on ruled lines. Everything is scoped under .zazen. */
+/* Zazen: index cards on a desk. The app prints the questions (graphite); the
+   person writes the answers (indigo, a little heavier) on ruled lines. One
+   easy font for both, and no cursive. Everything is scoped under .zazen.
+
+   Two colors, indigo and persimmon, that stay apart with every kind of color
+   blindness. Text is at least 7:1 on the desk and on a card, examples 5.5:1,
+   lines and borders 3:1. Measure again before changing one. */
 
 /* Same layer order Tailwind declares, so it holds whichever file loads first:
    these component classes beat preflight, and Tailwind utilities beat them. */
@@ -16,17 +20,16 @@
 @layer components {
   .zazen {
     --zz-desk: #e3e7e3;
-    --zz-desk-deep: #cfd6d1;
+    --zz-desk-deep: #cbd3cd;
     --zz-card: #fffefa;
     --zz-card-edge: #e4e0d3;
-    --zz-red: #d4524b;
-    --zz-rule: #c3d5ea;
+    --zz-accent: #b8470f;
+    --zz-rule: #778491;
     --zz-graphite: #25282d;
-    --zz-muted: #5f656d;
-    --zz-ink: #2441a3;
-    --zz-ink-soft: #e7ecfa;
-    --zz-ok: #2d7550;
-    --zz-ok-soft: #e3f1e8;
+    --zz-muted: #454a51;
+    --zz-example: #5f656d; /* lighter, so it doesn't pass for an answer */
+    --zz-ink: #1c3787;
+    --zz-ink-soft: #e5eafa;
     --zz-shadow: 0 1px 0 var(--zz-card-edge), 0 14px 26px -20px rgb(28 40 36 / 0.55);
     --zz-line: 2.25rem;
 
@@ -44,17 +47,16 @@
   @media (prefers-color-scheme: dark) {
     .zazen {
       --zz-desk: #15181b;
-      --zz-desk-deep: #23282d;
+      --zz-desk-deep: #2a3036;
       --zz-card: #1f2328;
       --zz-card-edge: #2b3036;
-      --zz-red: #e0685f;
-      --zz-rule: #33455c;
+      --zz-accent: #e27a38;
+      --zz-rule: #6b7a8c;
       --zz-graphite: #e6e7e9;
-      --zz-muted: #a3a9b1;
-      --zz-ink: #9db6ff;
+      --zz-muted: #b9bec6;
+      --zz-example: #b9bec6; /* not darker: it was hard to read */
+      --zz-ink: #c3d1ff;
       --zz-ink-soft: #263354;
-      --zz-ok: #7fd1a1;
-      --zz-ok-soft: #1f3a2c;
       --zz-shadow: 0 1px 0 #0d0f11, 0 16px 28px -20px rgb(0 0 0 / 0.8);
     }
   }
@@ -71,8 +73,9 @@
 
   /* ---------- type ---------- */
 
+  /* What the person wrote. */
   .zz-hand {
-    font-family: var(--font-zz-hand), 'Comic Sans MS', cursive;
+    font-weight: 500;
     color: var(--zz-ink);
   }
 
@@ -87,13 +90,14 @@
   .zz-label {
     display: block;
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
 
   .zz-hint {
     display: block;
     color: var(--zz-muted);
-    font-size: 0.875rem;
+    font-size: 1rem;
+    text-wrap: pretty;
   }
 
   /* ---------- cards ---------- */
@@ -112,9 +116,9 @@
     }
   }
 
-  /* The red header rule every index card has. */
+  /* The colored header rule every index card has. */
   .zz-card-head {
-    border-bottom: 2px solid var(--zz-red);
+    border-bottom: 2px solid var(--zz-accent);
     padding-bottom: 0.85rem;
     margin-bottom: 1.25rem;
   }
@@ -129,7 +133,7 @@
     border: 1.5px dashed var(--zz-muted);
     border-radius: 50%;
     color: var(--zz-muted);
-    font-size: 0.8rem;
+    font-size: 0.95rem;
   }
 
   .zz-spot[data-named] {
@@ -373,7 +377,7 @@
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: var(--zz-red);
+    background: var(--zz-accent);
     transition: width 300ms ease-out;
   }
 
@@ -386,8 +390,9 @@
     border: 0;
     border-radius: 0;
     background-color: transparent;
-    font-family: var(--font-zz-hand), 'Comic Sans MS', cursive;
+    font: inherit;
     font-size: 1.22rem;
+    font-weight: 500;
     color: var(--zz-ink);
     line-height: var(--zz-line);
     padding: 0 0.15rem;
@@ -401,7 +406,12 @@
   .zz-area {
     resize: vertical;
     min-height: calc(var(--zz-line) * 2);
-    background-image: linear-gradient(transparent calc(var(--zz-line) - 1.5px), var(--zz-rule) 0);
+    /* The clear pixel under the line keeps it from showing again above the first row. */
+    background-image: linear-gradient(
+      transparent calc(var(--zz-line) - 2.5px),
+      var(--zz-rule) 0 calc(var(--zz-line) - 1px),
+      transparent 0
+    );
     background-size: 100% var(--zz-line);
     background-attachment: local;
   }
@@ -425,7 +435,8 @@
 
   .zz-line::placeholder,
   .zz-area::placeholder {
-    color: var(--zz-muted);
+    color: var(--zz-example);
+    font-weight: 400;
     opacity: 1;
   }
 
@@ -467,8 +478,8 @@
     visibility: hidden;
     pointer-events: none;
     padding: 0 0.15rem;
-    font-family: var(--font-zz-hand), 'Comic Sans MS', cursive;
     font-size: 1.22rem;
+    font-weight: 500;
     line-height: var(--zz-line);
   }
 
@@ -493,10 +504,9 @@
     inset: 0;
     overflow: hidden;
     pointer-events: none;
-    font-family: var(--font-zz-hand), 'Comic Sans MS', cursive;
     font-size: 1.22rem;
     line-height: var(--zz-line);
-    color: var(--zz-muted);
+    color: var(--zz-example);
   }
 
   :not(:placeholder-shown) + .zz-example-window {
@@ -539,7 +549,7 @@
   .zz-select,
   .zz-small-input {
     font: inherit;
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: var(--zz-graphite);
     background: transparent;
     border: 1.5px solid var(--zz-rule);
@@ -599,7 +609,7 @@
     background: transparent;
     color: var(--zz-muted);
     font: inherit;
-    font-size: 0.95rem;
+    font-size: 1rem;
     text-decoration: underline;
     text-underline-offset: 3px;
     cursor: pointer;
@@ -617,7 +627,7 @@
   .zz-btn-small {
     min-height: 2.25rem;
     padding: 0.25rem 0.7rem;
-    font-size: 0.9rem;
+    font-size: 1rem;
   }
 
   .zz-chip {
@@ -630,7 +640,7 @@
     background: transparent;
     color: var(--zz-graphite);
     font: inherit;
-    font-size: 0.95rem;
+    font-size: 1rem;
     cursor: pointer;
     text-align: left;
   }
@@ -676,7 +686,7 @@
     color: var(--zz-graphite);
     font: inherit;
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 1rem;
     cursor: pointer;
   }
 
@@ -700,7 +710,7 @@
   }
 
   .zz-x:hover {
-    color: var(--zz-red);
+    color: var(--zz-accent);
   }
 
   /* ---------- notes ---------- */
@@ -713,7 +723,7 @@
     width: fit-content;
     padding: 0.35rem 0;
     color: var(--zz-muted);
-    font-size: 0.95rem;
+    font-size: 1rem;
     text-decoration: underline dotted;
     text-underline-offset: 4px;
     cursor: help;
@@ -729,7 +739,7 @@
     border-radius: 4px;
     background: var(--zz-ink-soft);
     padding: 0.75rem 0.9rem;
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
 
   .zz-note {
@@ -739,13 +749,21 @@
   }
 
   .zz-note-warn {
-    border-left-color: var(--zz-red);
+    border-left-color: var(--zz-accent);
     color: var(--zz-graphite);
   }
 
   .zz-note-ok {
-    border-left-color: var(--zz-ok);
+    border-left-color: var(--zz-ink);
     color: var(--zz-graphite);
+  }
+
+  /* Good news has a mark as well as a color. */
+  .zz-note-ok::before {
+    content: '✓ ';
+    content: '✓ ' / '';
+    color: var(--zz-ink);
+    font-weight: 700;
   }
 
   /* ---------- motion: one question at a time ----------
@@ -1018,7 +1036,7 @@
     }
 
     .zz-print-card .zz-card-head {
-      border-bottom-color: #d4524b;
+      border-bottom-color: #b8470f;
       margin-bottom: 0.1in;
       padding-bottom: 0.05in;
     }

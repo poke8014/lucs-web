@@ -310,7 +310,7 @@ export function StringList({
       <ul className="space-y-1">
         {rows.map((row, i) => (
           <li key={i} className={cx('flex items-end gap-x-2', prefix && 'flex-wrap sm:flex-nowrap')}>
-            {prefix && <span className="basis-full text-[0.95rem] font-bold sm:shrink-0 sm:basis-auto sm:pb-1.5">{prefix}</span>}
+            {prefix && <span className="basis-full font-bold sm:shrink-0 sm:basis-auto sm:pb-1.5">{prefix}</span>}
             <LineText
               aria-label={rows.length > 1 ? `${label} ${i + 1}` : label}
               value={row}
