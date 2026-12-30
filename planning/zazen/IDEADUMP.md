@@ -393,3 +393,19 @@ Luc asked for color combinations that work for color blind people and keep the c
 | Two colors instead of three: the green for "it worked" goes away, because it looks the same as the red with one kind of color blindness. | Claude | **Extends** Luc's colors above | built, with a check mark so color isn't the only sign |
 | Darker lines to write on, and small text of at least 16 px. | Claude | **Extends** both of Luc's requests | built. The numbers in the stamp spots and the names on the life check chart are still smaller |
 | An ochre accent on warm paper. | Claude | **Extends** Luc's colors above | left out: Luc chose persimmon |
+
+## 2026-12-29: who people are becoming
+
+Luc shared a video on reinventing yourself (the "witness protection method") and asked for ways to use its ideas to help people become who they want to be, and can be. A draft for now, no code. The transcript is in research/FFDiah7vHjw-how-to-reinvent-yourself-in-2027.md, and the draft, with what holds up and what doesn't, in research/becoming-that-person.md (both local only).
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Help people become the person they want to be, and can be. | Luc | **Same** as the future identity, which left the main flow on 2026-12-28 | direction |
+| Set up the place: after the first day is picked, ask "What will you set up first?" and put the answer on the card. | Claude, from the video's "relocate" | **Extends** the small step earlier in the week that gets an outing ready (first user test, 2026-12-28) | idea: needs Luc's decision |
+| Ask "Who does that make you?" right after the weekly step, and write the answer beside the dots. Today "I'm someone who" is only asked under Edit and never reaches the card. | Claude, from the video's identity step | **Same** as the future identity. **Changes** the follow-up "And why does that matter?", which it would replace | idea: needs Luc's decision |
+| Write a note for the first empty week, with what you would tell a friend who wanted to quit. Keep it behind the card. Friends can swap notes. | Claude, from the video's low point | **Changes** the letter from the group of 2026-12-24, which is opened when the card is full | idea: needs Luc's decision |
+| Number the cards. A redesign makes card 2, and card 1 stays behind it. | Claude, from the video's "experience points" | **Extends** keeping every card (2026-12-28) and "Redesign my plan" | idea: needs Luc's decision |
+| Friends say what they have already seen someone do that says they can. | Claude, in place of the video's "no contact" | **Extends** the question for the group after the goal and its why. **Same** as the toast in the group rewards, at the start instead of the end | idea: needs Luc's decision |
+| End the look ahead on a page: for each chosen pillar, "By the end of 2027" and "Today", side by side. | Claude, from the video's two columns | **Extends** the pillars and the life check above | idea: can wait |
+| A second way in for someone without a goal: who they want to be, what that person does in an ordinary week, then pick one to start with. | Claude, from the video's question about money, status and approval | **Same** as the future identity. **Changes** "ask for one goal first" of 2026-12-24, only for people who choose it | idea: try it by hand first |
+| Leave out believing things that aren't true, repeating lines about yourself, cutting people off, moving away, and "fear isn't real". | Claude | New | left out: little support, or against the forgiving tone |
