@@ -455,8 +455,12 @@
     opacity: 0.75;
   }
 
+  .zz-top {
+    position: relative;
+  }
+
   /* A click turns the card on top. Clicking fast shouldn't select its words. */
-  .zz-stack > .zz-sides {
+  .zz-top > .zz-sides {
     cursor: pointer;
     touch-action: manipulation;
     user-select: none;
@@ -469,7 +473,7 @@
   .zz-arrow {
     position: absolute;
     top: 50%;
-    z-index: 1;
+    z-index: 2; /* over a card that is leaving */
     display: grid;
     place-items: center;
     width: 2.75rem;
@@ -1177,12 +1181,81 @@
     animation: zz-arrive 600ms ease-out;
   }
 
-  /* On the deck: one move, the card turning up its other side. */
+  /* On the deck, the whole card moves. Next takes the top card off to the left, and
+     the one under it comes up from where it peeks out: the transform is the place of
+     .zz-stack::before. Previous is the same, backwards. The card that slides is blank
+     by the time it is see-through, so the words of two cards never mix. See
+     CardStack.tsx. */
+
+  @keyframes zz-off-pile {
+    40% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: translateX(-2.25rem) rotate(-1.5deg);
+    }
+  }
+
+  @keyframes zz-onto-pile {
+    from {
+      opacity: 0;
+      transform: translateX(-2.25rem) rotate(-1.5deg);
+    }
+    60% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes zz-from-pile {
+    from {
+      transform: translate(0.375rem, 0.475rem) rotate(1.2deg);
+    }
+  }
+
+  @keyframes zz-into-pile {
+    to {
+      transform: translate(0.375rem, 0.475rem) rotate(1.2deg);
+    }
+  }
+
+  .zz-top[data-to] > .zz-sides {
+    animation: zz-from-pile 300ms ease-out;
+  }
+
+  .zz-top[data-to='previous'] > .zz-sides {
+    animation-name: zz-onto-pile;
+  }
+
+  .zz-top > .zz-sides[data-leaving] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    pointer-events: none;
+    animation: zz-off-pile 300ms ease-out forwards;
+  }
+
+  .zz-top[data-to='previous'] > .zz-sides[data-leaving] {
+    z-index: auto;
+    animation-name: zz-into-pile;
+  }
+
+  .zz-top[data-to='next'] > [data-leaving] > * {
+    animation: zz-fade-out 120ms ease-out forwards;
+  }
+
+  .zz-top[data-to='previous'] > :not([data-leaving]) > :not(.zz-deal) {
+    animation: zz-fade-in 120ms ease-out 180ms backwards;
+  }
+
+  /* One move, the card turning up its other side. */
 
   @keyframes zz-deal {
     from {
       opacity: 0;
-      transform: translateX(var(--zz-deal-from, 14px)) rotate(0.6deg);
+      transform: translateX(14px) rotate(0.6deg);
     }
     to {
       opacity: 1;
@@ -1194,12 +1267,13 @@
     animation: zz-deal 220ms ease-out;
   }
 
-  /* The card before comes back from the other side. */
-  [data-from='left'] > .zz-deal {
-    --zz-deal-from: -14px;
-  }
-
   @media (prefers-reduced-motion: reduce) {
+    .zz-top > .zz-sides[data-leaving] {
+      display: none;
+    }
+
+    .zz-top[data-to] > .zz-sides,
+    .zz-top[data-to='previous'] > :not([data-leaving]) > :not(.zz-deal),
     .zz-deal,
     .zz-fade-up,
     .zz-fade-away,
