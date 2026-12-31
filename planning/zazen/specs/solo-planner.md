@@ -4,6 +4,7 @@ Build spec for the first usable release: the onboarding planner (M1) and living 
 
 > **2026-12-30 (evening): text boxes, and one question for the target.** This replaces what the notes below say about `checkable` and `proof`.
 > - A text box is a tinted box with a border (`.zz-area` and `.zz-line` in `zazen.css`), no longer ruled lines. `asExample` puts "e.g." in front of every placeholder. On `ideal-self` the whole card is the box.
+> - What Next is waiting for (`stepBlocker`) is no longer on screen, only there for screen readers.
 > - `target` no longer asks "Would a friend be able to tell if you got there?", so nothing leads to `proof` anymore. A saved `checkable` is kept and not shown.
 > - An older answer to `proof` keeps its question: after the target, on `review`, and on the target's full form.
 >

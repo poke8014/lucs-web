@@ -16,6 +16,7 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 - Every text box is tinted and has a border, instead of lines to write on. On the ideal self page the whole card is the box.
 - Every example starts with "e.g.". The ones between milestones are shorter, so they stay on one line.
 - "Would a friend be able to tell if you got there?" is gone from the page about 13 weeks from now, and so is the question it led to. Older plans keep their answer.
+- The gray lines above Next ("Write one goal to keep going.") are gone. "Optional" stays.
 
 📋 Look at it on a real iPhone and a real Android phone. So far it was only checked in the browser engines those phones use.
 

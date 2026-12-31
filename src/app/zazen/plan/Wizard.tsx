@@ -394,8 +394,9 @@ function WizardInner() {
         </div>
 
         <nav className="zz-footer zz-screen-only" aria-label="Step navigation">
+          {/* For screen readers only: on screen, the empty box already says it. */}
           {blocker && (
-            <p id="zz-blocker" className="zz-hint mb-2 text-right">
+            <p id="zz-blocker" className="sr-only">
               {blocker}
             </p>
           )}
