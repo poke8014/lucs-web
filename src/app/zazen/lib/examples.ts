@@ -17,6 +17,11 @@ export function exampleMs(shown: number, count: number): number {
   return shown === count - 1 ? REST_MS : EXAMPLE_MS * 2
 }
 
+/** Gray text in a box can pass for an answer that is already there, so it says what it is. */
+export function asExample(text: string): string {
+  return `e.g. ${text}`
+}
+
 export const EXAMPLES = {
   goal: [
     'Run a half marathon',
@@ -148,7 +153,7 @@ export const EXAMPLES = {
     'Order one coffee in Spanish',
   ],
   // Milestones go on the stamp card, so they fit in 60 characters. The last list sits
-  // among ten lines: keep those to one line on a phone, or the row jumps.
+  // among ten boxes: keep those to one line on a phone (about 20 characters), or the row jumps.
   firstMilestone: [
     'My first $100 saved',
     'One hike, on a trail close to home',
@@ -164,9 +169,9 @@ export const EXAMPLES = {
     'Order a whole meal in Spanish',
   ],
   milestone: [
-    'A month with no dipping in',
-    'A hike with someone new',
-    'My first run in the rain',
+    'A month of saving',
+    'A hike with a friend',
+    'A run in the rain',
     '20 dots on my card',
   ],
   celebration: [

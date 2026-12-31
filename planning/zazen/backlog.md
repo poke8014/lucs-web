@@ -2,7 +2,7 @@
 
 Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog: 🚧 in progress (name the owner), 📋 up next, 🧊 icebox, ❓ blocked or open, ✅ done (with date).
 
-**Current state (2026-12-30):** Live at `/zazen`: the solo planner, which plans and doesn't track, with a stamp card, a look back, a look ahead and the ideal self after the first goal. Setting up a goal ends on a page with every answer and the cards to copy. In review: two cards for a goal instead of one, and a stamp card that uses both sides. M3 and M4 are phase two.
+**Current state (2026-12-30):** Live at `/zazen`: the solo planner, which plans and doesn't track, with a stamp card, a look back, a look ahead and the ideal self after the first goal. Setting up a goal ends on a page with every answer and the cards to copy. Since 2026-12-30 a goal makes two cards, and the stamp card uses both sides. In review: text boxes that look like boxes. M3 and M4 are phase two.
 
 ## Audit
 
@@ -10,9 +10,20 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 
 ❓ Eight open questions for Luc, near the end of it.
 
+## Text boxes that look like boxes
+
+🚧 Claude, 2026-12-30, branch `feat/zazen-clear-text-boxes`. Luc: on a phone it was hard to tell the question from the text box, because there is no cursor. Built:
+- Every text box is tinted and has a border, instead of lines to write on. On the ideal self page the whole card is the box.
+- Every example starts with "e.g.". The ones between milestones are shorter, so they stay on one line.
+- "Would a friend be able to tell if you got there?" is gone from the page about 13 weeks from now, and so is the question it led to. Older plans keep their answer.
+
+📋 Look at it on a real iPhone and a real Android phone. So far it was only checked in the browser engines those phones use.
+
+📋 At the trial with friends, watch whether anyone still takes an example for an answer already filled in. If so, move it under the box.
+
 ## Two cards for a goal
 
-🚧 Claude, 2026-12-30, branch `feat/zazen-two-cards`. Luc's feedback on the step that copies the card. Built:
+✅ Claude, 2026-12-30, PR #75. Luc's feedback on the step that copies the card. Built:
 - Setting up a goal ends on two cards: the goal with the why on the back, and the weekly step with the dots on the back. The why and the dots used to share one side.
 - The step's card says how often, what and when. With two or three weekly steps, each has its own card and its own dots.
 - Redesign asks for a fresh card for the step again, and opens the deck on it.
@@ -24,7 +35,7 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 
 ## Both sides of the stamp card
 
-🚧 Claude, 2026-12-30, branch `feat/zazen-two-cards`. Luc: long milestones pushed the others off the card. Built:
+✅ Claude, 2026-12-30, PR #75. Luc: long milestones pushed the others off the card. Built:
 - Milestones 1 to 5 are on the front and 6 to 10 on the back. The halfway milestone is the last one on the front.
 - How to celebrate moved into the heading of the back, and new ones stop at 100 characters, so they can't push milestones off either.
 - A card with five stamps stays as it was: all five on the front, the celebration on the back.
@@ -88,8 +99,6 @@ Milestone tracker for [Zazen](CONTEXT.md). Same markers as the Sunshower backlog
 - Stronger gray text, darker lines to write on, and small text raised to 16 px.
 
 📋 Show it to the tester who had trouble, in dark mode, and to someone who is color blind.
-
-📋 At the trial with friends, watch whether anyone takes an example for an answer already filled in.
 
 ## Printing is a fallback
 

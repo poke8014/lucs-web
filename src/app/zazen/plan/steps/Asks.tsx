@@ -400,7 +400,7 @@ function WeeklySteps({ goal, update }: AskProps) {
               <label className="zz-label !mb-1" htmlFor={`${id}-${i}`}>
                 I will
               </label>
-              <div className="!mt-0 flex items-end gap-2">
+              <div className="!mt-0 flex items-center gap-2">
                 <LineText
                   id={`${id}-${i}`}
                   value={step?.action ?? ''}

@@ -126,7 +126,7 @@ export function TargetStep({ goal, plan, today, update }: GoalStepProps) {
           <p className="zz-label">Checkpoints for the rest of {plan.year}</p>
           <ul className="space-y-3">
             {goal.milestones.map((m, i) => (
-              <li key={m.id} className="flex flex-wrap items-end gap-2">
+              <li key={m.id} className="flex flex-wrap items-center gap-2">
                 <LineText
                   aria-label={`Checkpoint ${i + 1}`}
                   className="min-w-[12rem] flex-1"
@@ -225,7 +225,7 @@ function HabitEditor({
           />
           <LineInput
             aria-label="Unit"
-            className="w-28"
+            className="w-36"
             value={habit.unit ?? ''}
             placeholder={EXAMPLES.habitUnit}
             maxLength={16}
@@ -358,7 +358,7 @@ export function PremortemStep({ goal, plan, update, today }: GoalStepProps) {
       <ol className="space-y-5">
         {entries.map((e, i) => (
           <li key={e.id} className="zz-subcard space-y-4">
-            <div className="flex items-end gap-2">
+            <div className="flex items-center gap-2">
               <LineText
                 aria-label={`What went wrong, ${i + 1}`}
                 value={e.failure}
@@ -377,8 +377,8 @@ export function PremortemStep({ goal, plan, update, today }: GoalStepProps) {
                 ×
               </button>
             </div>
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:gap-2">
-              <span className="shrink-0 font-bold sm:pb-1.5">If that happens, I will</span>
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2">
+              <span className="shrink-0 font-bold">If that happens, I will</span>
               <LineText
                 aria-label={`If that happens, I will (${i + 1})`}
                 value={e.ifThen ?? ''}

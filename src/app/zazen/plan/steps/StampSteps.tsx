@@ -34,8 +34,8 @@ function MilestoneList({ goal, plan, update, autoFocus }: GoalStepProps & { auto
     <div className="space-y-6">
       <ol className="space-y-2">
         {spots.map((text, i) => (
-          <li key={i} className="grid grid-cols-[2rem_1fr] items-end gap-x-2">
-            <span className="zz-spot mb-0.5" data-named={text.trim() ? '' : undefined} aria-hidden="true">
+          <li key={i} className="grid grid-cols-[2rem_1fr] items-center gap-x-2">
+            <span className="zz-spot" data-named={text.trim() ? '' : undefined} aria-hidden="true">
               {i + 1}
             </span>
             <LineText

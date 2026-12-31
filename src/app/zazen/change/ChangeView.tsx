@@ -234,11 +234,11 @@ function HabitChange({
           <label className="zz-label block" htmlFor="zz-replacement">
             Or swap it for a different habit
           </label>
-          <div className="flex items-end gap-2">
+          <div className="flex items-center gap-2">
             <LineInput
               id="zz-replacement"
               value={replacement}
-              placeholder="Something you would rather do"
+              placeholder="go for a swim"
               onChange={(e) => setReplacement(e.target.value)}
             />
             <button type="submit" className="zz-btn zz-btn-small" disabled={!replacement.trim()}>

@@ -1,5 +1,5 @@
 /* Zazen: index cards on a desk. The app prints the questions (graphite); the
-   person writes the answers (indigo, a little heavier) on ruled lines. One
+   person writes the answers (indigo, a little heavier) in tinted boxes. One
    easy font for both, and no cursive. Everything is scoped under .zazen.
 
    Two colors, indigo and persimmon, that stay apart with every kind of color
@@ -27,11 +27,14 @@
     --zz-rule: #778491;
     --zz-graphite: #25282d;
     --zz-muted: #454a51;
-    --zz-example: #5f656d; /* lighter, so it doesn't pass for an answer */
+    --zz-example: #5c626a; /* lighter, so it doesn't pass for an answer */
     --zz-ink: #1c3787;
     --zz-ink-soft: #e5eafa;
+    --zz-box: #f3f5fc; /* inside a text box, and nowhere else */
     --zz-shadow: 0 1px 0 var(--zz-card-edge), 0 14px 26px -20px rgb(28 40 36 / 0.55);
-    --zz-line: 2.25rem;
+    --zz-line: 1.7rem; /* a line of writing */
+    --zz-box-edge: 2px;
+    --zz-box-pad: 0.5rem 0.75rem;
 
     flex: 1;
     min-height: 100dvh;
@@ -57,6 +60,7 @@
       --zz-example: #b9bec6; /* not darker: it was hard to read */
       --zz-ink: #c3d1ff;
       --zz-ink-soft: #263354;
+      --zz-box: #262c3c;
       --zz-shadow: 0 1px 0 #0d0f11, 0 16px 28px -20px rgb(0 0 0 / 0.8);
     }
   }
@@ -309,8 +313,13 @@
     border-radius: 4px;
   }
 
-  /* An answer written straight onto its card: see look-ahead/ideal-self/IdealCards.tsx. */
+  /* An answer written straight onto its card: see look-ahead/ideal-self/IdealCards.tsx.
+     Here the whole card is the text box. */
   .zz-write-card {
+    --zz-box-edge: 0px;
+    --zz-box-pad: 0px;
+    border-width: 2px;
+    background: var(--zz-box);
     cursor: text;
   }
 
@@ -320,11 +329,6 @@
 
   .zz-write-card .zz-face-label {
     padding-right: 1.75rem; /* clear of the button that removes the card */
-  }
-
-  /* Only the lines that are written on, not a whole ruled card. */
-  .zz-write-card .zz-grow {
-    flex: none;
   }
 
   /* A blank card with a plus: see PlusCard.tsx. */
@@ -632,56 +636,32 @@
     transition: width 300ms ease-out;
   }
 
-  /* ---------- inputs: writing on the ruled lines ---------- */
+  /* ---------- text boxes ----------
+     Boxes, not lines to write on: a phone shows no cursor until someone taps, and
+     gray text on a line passed for more of the question. */
 
   .zz-line,
   .zz-area {
     display: block;
     width: 100%;
-    border: 0;
-    border-radius: 0;
-    background-color: transparent;
+    min-width: 0;
+    padding: var(--zz-box-pad);
+    border: var(--zz-box-edge) solid var(--zz-rule);
+    border-radius: 4px;
+    background: var(--zz-box);
     font: inherit;
     font-size: 1.22rem;
     font-weight: 500;
     color: var(--zz-ink);
     line-height: var(--zz-line);
-    padding: 0 0.15rem;
   }
 
-  .zz-line {
-    height: var(--zz-line);
-    border-bottom: 1.5px solid var(--zz-rule);
-  }
-
-  .zz-area {
-    resize: vertical;
-    min-height: calc(var(--zz-line) * 2);
-    /* The clear pixel under the line keeps it from showing again above the first row. */
-    background-image: linear-gradient(
-      transparent calc(var(--zz-line) - 2.5px),
-      var(--zz-rule) 0 calc(var(--zz-line) - 1px),
-      transparent 0
-    );
-    background-size: 100% var(--zz-line);
-    background-attachment: local;
-  }
-
+  /* The box to write in now. On a phone, without a cursor, only the border says so. */
   .zz-line:focus,
   .zz-area:focus {
     outline: none;
-  }
-
-  .zz-line:focus-visible {
-    outline: none;
-    border-bottom-color: var(--zz-ink);
-    box-shadow: 0 1.5px 0 0 var(--zz-ink);
-    border-radius: 0;
-  }
-
-  .zz-area:focus-visible {
-    outline: 2px solid var(--zz-ink-soft);
-    outline-offset: 4px;
+    border-color: var(--zz-ink);
+    border-radius: 4px;
   }
 
   .zz-line::placeholder,
@@ -705,7 +685,6 @@
   .zz-grow > .zz-area,
   .zz-grow > .zz-sizer {
     grid-area: 1 / 1;
-    min-height: var(--zz-line);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
@@ -716,19 +695,16 @@
     resize: none;
   }
 
+  /* Room for two lines from the start. */
   .zz-grow-tall > .zz-area {
-    min-height: calc(var(--zz-line) * 2);
-  }
-
-  .zz-grow > .zz-area:focus-visible {
-    --zz-rule: var(--zz-ink);
-    outline: none;
+    min-height: calc(var(--zz-line) * 2 + 1rem + var(--zz-box-edge) * 2);
   }
 
   .zz-sizer {
     visibility: hidden;
     pointer-events: none;
-    padding: 0 0.15rem;
+    padding: var(--zz-box-pad);
+    border: var(--zz-box-edge) solid transparent;
     font-size: 1.22rem;
     font-weight: 500;
     line-height: var(--zz-line);
@@ -745,10 +721,10 @@
     color: transparent;
   }
 
-  /* Covers the field. What rolls past the edge is cut off. */
+  /* Covers the inside of the box. What rolls past the edge is cut off. */
   .zz-example-window {
     position: absolute;
-    inset: 0;
+    inset: var(--zz-box-edge);
     overflow: hidden;
     pointer-events: none;
     font-size: 1.22rem;
@@ -763,7 +739,7 @@
   .zz-example-window > span {
     position: absolute;
     inset: 0;
-    padding: 0 0.15rem;
+    padding: var(--zz-box-pad);
     overflow-wrap: anywhere;
   }
 
@@ -792,11 +768,11 @@
     font: inherit;
     font-size: 1rem;
     color: var(--zz-graphite);
-    background: transparent;
-    border: 1.5px solid var(--zz-rule);
+    background: var(--zz-box);
+    border: 2px solid var(--zz-rule);
     border-radius: 4px;
     padding: 0.35rem 0.5rem;
-    min-height: 2.5rem;
+    min-height: 2.75rem;
   }
 
   .zz-small-input {

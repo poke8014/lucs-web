@@ -104,12 +104,13 @@ export function GoalsStep({ plan, update }: StepProps) {
       <ul className="space-y-4">
         {[...goals, ...(blank ? [null] : [])].map((g, i) => (
           <li key={i} className="space-y-1">
-            <div className="flex items-end gap-2">
+            <div className="flex items-center gap-2">
               <LineText
                 aria-label="Goal"
                 value={g?.title ?? ''}
                 maxLength={140}
-                placeholder={EXAMPLES.goal}
+                // Only the short ones: a box is as tall as its longest example, and there can be many here.
+                placeholder={EXAMPLES.goal.slice(0, 2)}
                 autoFocus={!g}
                 onChange={(e) => {
                   const title = e.target.value
