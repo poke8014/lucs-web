@@ -16,6 +16,12 @@ function Arrow({ to, onClick }: { to: 'previous' | 'next'; onClick: () => void }
   )
 }
 
+interface Shown {
+  card: DeckCard
+  /** Undefined until the first turn, so the words stay still while the card itself moves. */
+  back?: boolean
+}
+
 /** A pile of cards with one on top. A click turns it over, and the arrows go back and forth, around the pile. */
 export default function CardStack({
   cards,
@@ -32,41 +38,56 @@ export default function CardStack({
   children: ReactNode
 }) {
   const [at, setAt] = useState(() => Math.max(0, cards.findIndex((c) => c.id === start)))
+  const [back, setBack] = useState<Shown['back']>()
   // Undefined until the first move, so the card stays still when the pile opens.
-  const [back, setBack] = useState<boolean>()
-  const [goingBack, setGoingBack] = useState(false)
+  const [to, setTo] = useState<'previous' | 'next'>()
+  // The card that was on top, on its way off the pile or back into it.
+  const [leaving, setLeaving] = useState<Shown>()
   // A card can be gone after an edit in another tab.
   const i = at % cards.length
   const card = cards[i]
-  const turn = () => {
-    setGoingBack(false)
-    setBack(!back)
-  }
+  const turn = () => setBack(!back)
   const move = (by: 1 | -1) => {
-    setGoingBack(by < 0)
+    setTo(by < 0 ? 'previous' : 'next')
+    setLeaving({ card, back })
     setAt((i + by + cards.length) % cards.length)
-    setBack(false)
+    setBack(undefined)
   }
+  const shown: Shown[] = leaving && leaving.card.id !== card.id ? [leaving, { card, back }] : [{ card, back }]
   return (
     <div>
       <div className="zz-stack">
         {cards.length > 1 && <Arrow to="previous" onClick={() => move(-1)} />}
-        {/* Both sides are laid out, so the card keeps its size when it turns.
-            The click is a shortcut: the button under it does the same by keyboard. */}
         <div
           role="group"
           aria-live="polite"
           aria-label={`Card ${i + 1} of ${cards.length}, ${back ? 'back' : 'front'}`}
-          className="zz-card zz-sides"
-          data-from={goingBack ? 'left' : undefined}
-          onClick={turn}
+          className="zz-top"
+          data-to={to}
         >
-          <div key={`${card.id}-front`} className={cx(back ? 'invisible' : back === false && 'zz-deal')}>
-            <Front card={card} />
-          </div>
-          <div key={`${card.id}-back`} className={back ? 'zz-deal' : 'invisible'}>
-            <Back card={card} />
-          </div>
+          {/* Both sides are laid out, so the card keeps its size when it turns.
+              The click is a shortcut: the button under it does the same by keyboard. */}
+          {shown.map(({ card: c, back: turned }) => {
+            const gone = c.id !== card.id
+            return (
+              <div
+                key={c.id}
+                className="zz-card zz-sides"
+                data-leaving={gone ? '' : undefined}
+                inert={gone}
+                aria-hidden={gone || undefined}
+                onClick={gone ? undefined : turn}
+                onAnimationEnd={gone ? (e) => e.target === e.currentTarget && setLeaving(undefined) : undefined}
+              >
+                <div className={cx(turned ? 'invisible' : turned === false && 'zz-deal')}>
+                  <Front card={c} />
+                </div>
+                <div className={turned ? 'zz-deal' : 'invisible'}>
+                  <Back card={c} />
+                </div>
+              </div>
+            )
+          })}
         </div>
         {cards.length > 1 && <Arrow to="next" onClick={() => move(1)} />}
       </div>

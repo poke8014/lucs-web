@@ -14,7 +14,7 @@ Build spec for the first usable release: the onboarding planner (M1) and living 
 > - `PageTop.tsx` has one row of tabs: Deck, How it works, Dots, About, Backup. There is no Guide tab.
 > - `ideal-self` shows an index card for each answer, written on directly (`IdealCards.tsx`), and a blank one with a plus for the next, up to three in a pillar.
 > - The way to more cards is a plain card with a plus (`PlusCard.tsx`).
-> - On the deck, a click on the card turns it over, as Turn it over does. Arrows at its sides go to the card before and after, and around at the ends (`CardStack.tsx`). They replaced the Next card button.
+> - On the deck, a click on the card turns it over, as Turn it over does. Arrows at its sides go to the card before and after, and around at the ends (`CardStack.tsx`). They replaced the Next card button. The whole card moves: the next one comes up from the pile as the old one slides off to the left, and going back is the reverse. With reduced motion on, it just changes.
 > - Redesign no longer numbers cards: the step isn't on one, so the goal card stays the same.
 >
 > **2026-12-30: every answer in one place, and one thing on each side of a card.** This replaces what the notes below say about the daily card, the `answers` page, the row of links and the end of the walkthrough.

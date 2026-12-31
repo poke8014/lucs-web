@@ -460,6 +460,7 @@ Luc's feedback on the version above, the same day.
 | "Create more cards" is a plain rectangle with a plus in the middle, without the lines of an index card. | Luc | **Changes** the picture of an empty index card above | built |
 | Clicking a card on the deck turns it over. | Luc | **Extends** the card that turns over (2026-12-29) | built. The button under it stays, for the keyboard |
 | Arrows at the sides of the card in place of the "Next card" button, to go back and forth between cards. | Luc | **Changes** the button | built. After the last card comes the first |
+| Going to another card moves the whole card, not only its words. | Luc | **Extends** the row above | built. The next card comes up from the pile and the old one slides off. Going back is the reverse |
 | Show the tabs that were under Guide on the main page. The informational pages don't need a tab of their own to get to. | Luc | **Changes** the Guide tab above | built: Deck, How it works, Dots, About, Backup |
 | The tabs keep the same spacing whichever one is open, because words that move are off-putting. | Luc | **Extends** the row above | built. The open one has a line under it and is no longer bold, because bold is wider |
 | Drop the cards made from the other answers: they don't work as individual index cards. Setting up a goal makes one card, the goal and the why. | Luc | **Changes** Claude's cards for the weekly step and the way back above | built. The answers are behind "Your answers" on the deck |
