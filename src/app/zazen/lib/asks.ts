@@ -54,7 +54,7 @@ export function asksFor(step: StepId, goal: Goal, withFriends = false): AskId[] 
       ]
     }
     case 'target':
-      return goal.target?.checkable === false ? ['target', 'proof'] : ['target']
+      return goal.target?.proof?.trim() ? ['target', 'proof'] : ['target']
     case 'habits':
       return weeklySteps(goal).some(needsCue) ? ['action', 'cue'] : ['action']
     case 'identity': {

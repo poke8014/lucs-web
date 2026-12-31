@@ -14,7 +14,7 @@ import {
   updateGoal,
   updateHabit,
 } from '../../lib/plan'
-import { CHECKABLE, COMMON_RISKS, DANGER, QUESTIONS } from '../../lib/questions'
+import { COMMON_RISKS, DANGER, QUESTIONS } from '../../lib/questions'
 import { CELEBRATION_LENGTH, halfwaySpot, MILESTONE_LENGTH, milestoneSpots, stampCount, writeMilestone } from '../../lib/stamps'
 import { TIPS } from '../../lib/tips'
 import type { Goal, Habit, PremortemEntry, Target } from '../../lib/types'
@@ -169,20 +169,7 @@ export default function AskCard(props: AskProps) {
           value={target.text}
           placeholder={EXAMPLES.target}
           onChange={(text) => setTarget({ text })}
-        >
-          <div className="space-y-2 pt-2">
-            <p className="zz-label">{QUESTIONS.checkable}</p>
-            <Choice
-              label={QUESTIONS.checkable}
-              options={[
-                { value: 'yes', label: CHECKABLE.yes },
-                { value: 'no', label: CHECKABLE.no },
-              ]}
-              value={target.checkable === undefined ? undefined : target.checkable ? 'yes' : 'no'}
-              onChange={(v) => setTarget({ checkable: v === 'yes' })}
-            />
-          </div>
-        </Question>
+        />
       )
     }
 

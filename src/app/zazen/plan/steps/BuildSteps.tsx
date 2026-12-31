@@ -64,6 +64,8 @@ function AmountInput({
 export function TargetStep({ goal, plan, today, update }: GoalStepProps) {
   const ids = useId()
   const target: Target = goal.target ?? newTarget(goal, today)
+  // Only plans from before 2026-12-30 have an answer here. Clearing it shouldn't take the box away.
+  const [hasProof] = useState(() => !!target.proof?.trim())
   const setTarget = (patch: Partial<Target>) =>
     update((p) => updateGoal(p, goal.id, { target: { ...target, ...patch } }))
 
@@ -80,12 +82,14 @@ export function TargetStep({ goal, plan, today, update }: GoalStepProps) {
           placeholder={EXAMPLES.target}
           onChange={(text) => setTarget({ text })}
         />
-        <LineField
-          label={`${QUESTIONS.proof} (optional)`}
-          value={target.proof}
-          placeholder={EXAMPLES.check}
-          onChange={(proof) => setTarget({ proof })}
-        />
+        {hasProof && (
+          <LineField
+            label={`${QUESTIONS.proof} (optional)`}
+            value={target.proof}
+            placeholder={EXAMPLES.check}
+            onChange={(proof) => setTarget({ proof })}
+          />
+        )}
         <div className="flex flex-wrap gap-4">
           <Field label="A number to check (optional)" htmlFor={`${ids}-amt`}>
             <div className="flex items-end gap-2">

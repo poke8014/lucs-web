@@ -2,6 +2,10 @@
 
 Build spec for the first usable release: the onboarding planner (M1) and living with the plan (M2).
 
+> **2026-12-30 (evening): the target is one question.** This replaces what the notes below say about `checkable` and `proof`.
+> - `target` no longer asks "Would a friend be able to tell if you got there?", so nothing leads to `proof` anymore. A saved `checkable` is kept and not shown.
+> - An older answer to `proof` keeps its question: after the target, on `review`, and on the target's full form.
+>
 > **2026-12-30 (later still): two cards for a goal.** This replaces what the notes below say about the weekly step, where the dots go, and Redesign.
 > - For each goal, `buildDeck` makes the goal card (the why on the back), a card for each weekly step (`stepCards` in `lib/card.ts`: how often, what and when, with room for dots on the back), and the stamp card once a milestone is named. The rough day and the way back are only on `review`.
 > - `card` shows the goal card and the step cards together. Its title says how many there are.

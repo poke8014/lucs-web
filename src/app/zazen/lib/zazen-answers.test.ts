@@ -30,7 +30,6 @@ describe('every question with its answer', () => {
       ['Why does it matter to you?', 'More energy'],
       ['And why does that matter?', 'Keep up with my kids'],
       ['What will be true 13 weeks from now?', 'Run 5 km without stopping / By March 30, 2027'],
-      ['Would a friend be able to tell if you got there?', 'Yes, easily'],
       ['When, where and what will you do?', 'When after work / I will run around the park / 3 times a week'],
       ['What does just showing up look like?', 'put my shoes on'],
       ['What will most likely get in the way?', 'motivation'],
@@ -60,14 +59,14 @@ describe('every question with its answer', () => {
 
   it('leads each answer to the question that changes it', () => {
     expect(answersFor(FULL).map((a) => a.ask ?? a.step)).toEqual([
-      'first_goal', 'why', 'deeper', 'target', 'target', 'action', 'worst_day', 'risk', 'response', 'first',
+      'first_goal', 'why', 'deeper', 'target', 'action', 'worst_day', 'risk', 'response', 'first',
     ])
   })
 })
 
 describe('something that scares them', () => {
   const answers = (patch: object) =>
-    read(answersFor({ ...FULL, premortem: [{ id: 'a', failure: 'It scares me', ...patch }] })).slice(7, -1)
+    read(answersFor({ ...FULL, premortem: [{ id: 'a', failure: 'It scares me', ...patch }] })).slice(6, -1)
 
   it('shows the question about the danger, and the one that followed it', () => {
     expect(answers({ danger: true, ifThen: 'Go with a friend' })).toEqual([

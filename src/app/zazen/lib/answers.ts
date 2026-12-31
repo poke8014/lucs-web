@@ -7,7 +7,7 @@ import { asksFor, type AskId } from './asks'
 import { isAboutFear } from './clarity'
 import { formatDay, formatLong, formatMonth } from './dates'
 import { activeHabits } from './plan'
-import { CHECKABLE, DANGER, QUESTIONS } from './questions'
+import { DANGER, QUESTIONS } from './questions'
 import { formatAmount, formatFrequency, sentenceCase } from './rules'
 import { namedMilestones } from './stamps'
 import type { Goal, Habit, PremortemEntry, StepId } from './types'
@@ -92,18 +92,8 @@ export function answersFor(goal: Goal, withFriends = false): Answer[] {
           : [],
       ],
     },
-    target?.checkable !== undefined && {
-      step: 'target',
-      ask: 'target',
-      question: QUESTIONS.checkable,
-      groups: [lines(target.checkable ? CHECKABLE.yes : CHECKABLE.no)],
-    },
-    (asked('target', 'proof') || !!target?.proof?.trim()) && {
-      step: 'target',
-      ask: 'proof',
-      question: QUESTIONS.proof,
-      groups: [lines(target?.proof)],
-    },
+    // Not asked since 2026-12-30, like the ones at the end. It belongs to the target, so it stays with it.
+    asked('target', 'proof') && { step: 'target', ask: 'proof', question: QUESTIONS.proof, groups: [lines(target?.proof)] },
     goal.milestones.some((m) => m.title.trim()) && {
       step: 'target',
       question: 'Checkpoints for the rest of the year',
