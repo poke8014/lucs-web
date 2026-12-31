@@ -70,9 +70,9 @@ export interface Target {
   due: DateString
   /** The due date still follows the first time, because nobody picked it by hand. */
   dueAuto?: boolean
-  /** Whether a friend could say yes or no that day, by the person's own judgment. */
+  /** Only in plans from before 2026-12-30: whether a friend could tell. No longer shown, only kept. */
   checkable?: boolean
-  /** What a friend could look at or count, when the text alone is hard to check. */
+  /** Same, but still shown: what they could show that friend. */
   proof?: string
   /** Only in plans from before 2026-12-28, when check-ins scored it. */
   result?: 'hit' | 'partly' | 'missed'

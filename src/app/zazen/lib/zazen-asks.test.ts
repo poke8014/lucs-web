@@ -3,7 +3,7 @@ import { asksFor, currentAsk, lastAsk, neighborAsk } from './asks'
 import { isAboutFear, isAboutStopping, mentionsWhenOrWhere, readFrequency, saysHowMuch } from './clarity'
 import { newGoal, newHabit } from './plan'
 import { COMMON_RISKS } from './questions'
-import type { Goal } from './types'
+import type { Goal, Target } from './types'
 
 const goal = (patch: Partial<Goal>): Goal => ({ ...newGoal('Run a 10k', '2026-12-26T12:00:00.000Z'), ...patch })
 
@@ -19,11 +19,11 @@ describe('why follow-ups', () => {
 })
 
 describe('target', () => {
-  const target = (checkable?: boolean) => goal({ target: { text: 'Get fitter', due: '2027-03-26', checkable } })
-  it('asks what a friend could see only when the person says it is hard to check', () => {
-    expect(asksFor('target', target())).toEqual(['target'])
-    expect(asksFor('target', target(true))).toEqual(['target'])
-    expect(asksFor('target', target(false))).toEqual(['target', 'proof'])
+  const target = (older: Partial<Target>) => goal({ target: { text: 'Get fitter', due: '2027-03-26', ...older } })
+  it('is one question, and older plans keep the one they answered after it', () => {
+    expect(asksFor('target', target({}))).toEqual(['target'])
+    expect(asksFor('target', target({ checkable: false }))).toEqual(['target'])
+    expect(asksFor('target', target({ checkable: false, proof: 'Ten photos' }))).toEqual(['target', 'proof'])
     expect(currentAsk('target', null, goal({}))).toBe('target')
   })
 })

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type InputHTMLAttributes, type KeyboardEvent, type ReactNode, type TextareaHTMLAttributes } from 'react'
-import { exampleMs } from './lib/examples'
+import { asExample, exampleMs } from './lib/examples'
 
 export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')
@@ -36,7 +36,7 @@ export function WhyTip({ text, source }: { text: string; source: string }) {
   )
 }
 
-/** A labelled field: printed label, optional hint, then the writing line. */
+/** A labelled field: printed label, optional hint, then the text box. */
 export function Field({
   label,
   hint,
@@ -137,9 +137,17 @@ function RollingExamples({
   )
 }
 
-/** A field that is never more than a few characters: a number, a unit, a swap. */
-export function LineInput({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
-  return <input type="text" autoComplete="off" {...props} className={cx('zz-line', className)} />
+/** A field that is never more than a few characters: a number, a unit, a swap. Its placeholder is an example, too. */
+export function LineInput({ className, placeholder, ...props }: InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <input
+      type="text"
+      autoComplete="off"
+      {...props}
+      placeholder={placeholder && asExample(placeholder)}
+      className={cx('zz-line', className)}
+    />
+  )
 }
 
 type TextProps = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'value' | 'placeholder'> & {
@@ -157,9 +165,9 @@ function flattenLines(el: HTMLTextAreaElement) {
 }
 
 /**
- * Handwriting that wraps. The box is as tall as its text, and never shorter
- * than its longest example, so nothing jumps while the examples roll. Hidden
- * copies of the text do the measuring (.zz-grow in zazen.css).
+ * A text box that wraps. It is as tall as its text, and never shorter than its
+ * longest example, so nothing jumps while the examples roll. Hidden copies of
+ * the text do the measuring (.zz-grow in zazen.css).
  */
 function GrowingText({
   placeholder,
@@ -170,7 +178,7 @@ function GrowingText({
   onKeyDown,
   ...props
 }: TextProps & { multiline: boolean }) {
-  const examples = typeof placeholder === 'string' ? [placeholder] : (placeholder ?? [])
+  const examples = (typeof placeholder === 'string' ? [placeholder] : (placeholder ?? [])).map(asExample)
   const field = useRef<HTMLTextAreaElement>(null)
   // A field that opens with the cursor in it starts in front of its text. An
   // answer that is already there gets carried on from its end instead.
@@ -223,7 +231,7 @@ export function LineArea(props: TextProps) {
   return <GrowingText {...props} multiline />
 }
 
-/** A line field with its label wired up. */
+/** A text box with its label wired up. */
 export function LineField({
   label,
   hint,
@@ -324,10 +332,10 @@ export function StringList({
   const { rows, adding, canAdd, add, write, remove } = useLines(items, onChange, max)
   return (
     <div className="space-y-3">
-      <ul className="space-y-1">
+      <ul className="space-y-2">
         {rows.map((row, i) => (
-          <li key={i} className={cx('flex items-end gap-x-2', prefix && 'flex-wrap sm:flex-nowrap')}>
-            {prefix && <span className="basis-full font-bold sm:shrink-0 sm:basis-auto sm:pb-1.5">{prefix}</span>}
+          <li key={i} className={cx('flex items-center gap-x-2', prefix && 'flex-wrap sm:flex-nowrap')}>
+            {prefix && <span className="basis-full font-bold sm:shrink-0 sm:basis-auto">{prefix}</span>}
             <LineText
               aria-label={rows.length > 1 ? `${label} ${i + 1}` : label}
               value={row}

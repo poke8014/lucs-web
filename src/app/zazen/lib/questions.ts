@@ -7,8 +7,6 @@ export const QUESTIONS = {
   why: 'Why does it matter to you?',
   deeper: 'And why does that matter?',
   target: 'What will be true 13 weeks from now?',
-  checkable: 'Would a friend be able to tell if you got there?',
-  proof: 'What could you show a friend that day?',
   action: 'When, where and what will you do?',
   worst_day: 'What does just showing up look like?',
   risk: 'What will most likely get in the way?',
@@ -26,6 +24,8 @@ export const QUESTIONS = {
   picture: 'Picture it done. What is different?',
   feeling: 'How do you feel, now that you are there?',
   who: 'Who have you become by then?',
+  // Same. It followed "Would a friend be able to tell if you got there?", which cluttered the target.
+  proof: 'What could you show a friend that day?',
 } as const
 
 /** Reasons that get in the way, tapped more than typed. */
@@ -38,6 +38,5 @@ export const COMMON_RISKS = [
   'It scares me',
 ]
 
-/** What a tap on "Would a friend be able to tell?" and "Is the danger?" says. */
-export const CHECKABLE = { yes: 'Yes, easily', no: 'Not really' } as const
+/** What a tap on "Is the danger?" says. */
 export const DANGER = { yes: 'Yes', no: 'No, it is only uncomfortable' } as const

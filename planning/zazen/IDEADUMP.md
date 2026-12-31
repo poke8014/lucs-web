@@ -490,3 +490,17 @@ Luc's feedback on the stamp card, the same day.
 | The stamp card is double sided, so long milestones don't push the others off the card. | Luc | **Changes** the ten spots on one side of 2026-12-29. Splits them the way "two rows of five" did (2026-12-28) | built: 1 to 5 on the front, 6 to 10 on the back |
 | Put the celebration in the heading of the back, and stop it at 100 characters. | Claude | **Changes** the celebration, which had the back to itself | built |
 | Five stamps still fit on the front, with the celebration alone on the back. | Claude | **Same** as "Five is enough" (2026-12-29) | built |
+
+## 2026-12-30: text boxes that look like boxes
+
+Luc: on a phone it is hard to tell the question from the text box, because there is no cursor. Luc asked what other apps do. The findings, with pictures, are in research/text-boxes.md (local only).
+
+| New idea | From | Against the original | Status |
+|---|---|---|---|
+| Make it clear on a phone where the text box is. | Luc | **Extends** fewer words on every screen (2026-12-29): with nothing else around it, the box has to speak for itself | built: a tinted box with a border instead of lines to write on, everywhere in Zazen |
+| Take "Would a friend be able to tell if you got there?" off the page about 13 weeks from now, because it clutters it. | Luc | **Changes** asking people whether their target can be checked (2026-12-28) | built. The follow-up it led to is gone too |
+| Take away the gray lines above Next, such as "Write one goal to keep going." They tell people nothing new. "Optional" stays. | Luc | **Extends** fewer words on every screen (2026-12-29) | built. Screen readers still hear them |
+| Start every example with "e.g.", because gray text in a box can pass for an answer. | Claude, from the research | **Extends** the rolling examples of 2026-12-26 | built |
+| Put the example under the box and leave the box empty, as [GOV.UK](https://design-system.service.gov.uk/components/text-input/) advises. | Claude | **Changes** the rolling examples | idea: the next step if testers still take an example for an answer. It needs more room |
+| Say "Tap to write" in the box, like most apps, instead of an example. | Claude | **Changes** the rolling examples | left out: they are the only help on the screen |
+| Draw a cursor on phones, or open the keyboard right away. | Claude | New | left out: the keyboard covers half the screen before anyone has read the question, and iPhones [hold it back on purpose](https://bugs.webkit.org/show_bug.cgi?id=190017) |
